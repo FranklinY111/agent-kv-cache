@@ -1,0 +1,338 @@
+[
+ {
+  "title": "Adaptive Submodularity: Theory and Applications in Active Learning and Stochastic Optimization",
+  "title_norm": "adaptive submodularity theory and applications in active learning and stochastic",
+  "abstract": "Solving stochastic optimization problems under partial observability, where one needs to adaptively make decisions with uncertain outcomes, is a fundamental but notoriously difficult challenge. In this paper, we introduce the concept of adaptive submodularity, generalizing submodular set functions to adaptive policies. We prove that if a problem satisfies this property, a simple adaptive greedy algorithm is guaranteed to be competitive with the optimal policy. In addition to providing performance guarantees for both stochastic maximization and coverage, adaptive submodularity can be exploited to drastically speed up the greedy algorithm by using lazy evaluations. We illustrate the usefulness of the concept by giving several examples of adaptive submodular objectives arising in diverse applications including sensor placement, viral marketing and active learning. Proving adaptive submodularity for these problems allows us to recover existing results in these applications as special cases, improve approximation guarantees and handle natural generalizations.",
+  "tldr": "",
+  "year": 2010,
+  "venue": "Journal of Artificial Intelligence Research",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Daniel Golovin",
+   "Andreas Krause"
+  ],
+  "citations": 798,
+  "source": "semanticscholar",
+  "source_id": "52f3960fa991a3b9a0a750bd2740f3dade369011",
+  "paper_id": "dblp:journals/jair/GolovinK11",
+  "doi": "10.1613/jair.3278",
+  "arxiv_id": "1003.3967",
+  "dblp_key": "journals/jair/GolovinK11",
+  "paper_url": "https://www.semanticscholar.org/paper/52f3960fa991a3b9a0a750bd2740f3dade369011",
+  "published_iso": "2010-03-21",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Adaptive Submodularity with Varying Query Sets: An Application to Active Multi-label Learning",
+  "title_norm": "adaptive submodularity with varying query sets an application to active multi la",
+  "abstract": "",
+  "tldr": "",
+  "year": 2017,
+  "venue": "International Conference on Algorithmic Learning Theory",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Alan Fern",
+   "Robby Goetschalckx",
+   "Mandana Hamidi-Haines",
+   "P. Tadepalli"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "c6db932468004bd6ae7fe30813fcd3ddb2680c21",
+  "paper_id": "dblp:conf/alt/FernGHT17",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "conf/alt/FernGHT17",
+  "paper_url": "https://www.semanticscholar.org/paper/c6db932468004bd6ae7fe30813fcd3ddb2680c21",
+  "published_iso": "2017-10-11",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Adaptive Submodularity: A New Approach to Active Learning and Stochastic Optimization",
+  "title_norm": "adaptive submodularity a new approach to active learning and stochastic optimiza",
+  "abstract": "",
+  "tldr": "",
+  "year": 2010,
+  "venue": "Annual Conference Computational Learning Theory",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Daniel Golovin",
+   "Andreas Krause"
+  ],
+  "citations": 140,
+  "source": "semanticscholar",
+  "source_id": "87887d5f5c61a610cbe2312c2a6f99439d96da82",
+  "paper_id": "dblp:journals/corr/abs-1003-3967",
+  "doi": "10.48550/arXiv.1003.3967",
+  "arxiv_id": "",
+  "dblp_key": "journals/corr/abs-1003-3967",
+  "paper_url": "https://www.semanticscholar.org/paper/87887d5f5c61a610cbe2312c2a6f99439d96da82",
+  "published_iso": "2010-03-21",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Decision Region Determination for Touch Based Localization",
+  "title_norm": "decision region determination for touch based localization",
+  "abstract": "",
+  "tldr": "",
+  "year": 2014,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Shervin Javdani",
+   "Yuxin Chen",
+   "Amin Karbasi",
+   "Andreas Krause",
+   "J. Bagnell",
+   "Siddhartha S. Srinivasa"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b3999a48e326c9e85eff5fa50ddb062e238cd7a6",
+  "paper_id": "semanticscholar:b3999a48e326c9e85eff5fa50ddb062e238cd7a6",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/b3999a48e326c9e85eff5fa50ddb062e238cd7a6",
+  "published_iso": null,
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Minimum Cost Adaptive Submodular Cover",
+  "title_norm": "minimum cost adaptive submodular cover",
+  "abstract": "Adaptive submodularity is a fundamental concept in stochastic optimization, with numerous applications such as sensor placement, hypothesis identification, and viral marketing. We consider the problem of covering an adaptive submodular function at minimum expected cost, where the random realizations of different items may be correlated. We show that the natural greedy policy has an approximation ratio of [Formula: see text], where Q is the goal value. We also show that the greedy policy has approximation ratio of at least [Formula: see text] even when [Formula: see text], which invalidates a prior result on adaptive submodular cover. Moreover, we consider a significantly more general objective of minimizing the pth moment of the coverage cost and show that the greedy policy simultaneously achieves a [Formula: see text] approximation guarantee for all [Formula: see text]. All our approximation ratios are best possible up to constant factors (assuming [Formula: see text]). Our results also extend to the setting where one wants to cover multiple adaptive submodular functions, for which we obtain the same approximation guarantees.\n Funding: Financial support from the National Science Foundation Division of Computing and Communication Foundations [Grant 2418495] and the Qatar National Research Fund [QRDI Grant GSRA7-0419-20020] is gratefully acknowledged.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Mathematics of Operations Research",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Hessa Al-Thani",
+   "Yubing Cui",
+   "Blake Harris",
+   "Viswanath Nagarajan"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "885f21f6dd83ab55546951f408c410ba002dedce",
+  "paper_id": "doi:10.1287/moor.2024.0548",
+  "doi": "10.1287/moor.2024.0548",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://arxiv.org/pdf/2208.08351",
+  "published_iso": "2026-06-04",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Bayesian Active Edge Evaluation on Expensive Graphs",
+  "title_norm": "bayesian active edge evaluation on expensive graphs",
+  "abstract": "We consider the problem of real-time motion planning that requires evaluating a minimal number of edges on a graph to quickly discover collision-free paths. Evaluating edges is expensive, both for robots with complex geometries like robot arms, and for robots sensing the world online like UAVs. Until now, this challenge has been addressed via laziness, i.e. deferring edge evaluation until absolutely necessary, with the hope that edges turn out to be valid. However, all edges are not alike in value - some have a lot of potentially good paths flowing through them, and some others encode the likelihood of neighbouring edges being valid. This leads to our key insight - instead of passive laziness, we can actively choose edges that reduce the uncertainty about the validity of paths. We show that this is equivalent to the Bayesian active learning paradigm of decision region determination (DRD). However, the DRD problem is not only combinatorially hard but also requires explicit enumeration of all possible worlds. We propose a novel framework that combines two DRD algorithms, DIRECT and BISECT, to overcome both issues. We show that our approach outperforms several state-of-the-art algorithms on a spectrum of planning problems for mobile robots, manipulators and autonomous helicopters. ",
+  "tldr": "",
+  "year": 2017,
+  "venue": "International Joint Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Sanjiban Choudhury",
+   "Siddhartha S. Srinivasa",
+   "S. Scherer"
+  ],
+  "citations": 14,
+  "source": "semanticscholar",
+  "source_id": "6c7c37677b0b971562b7fbdefb59c8fa0288d439",
+  "paper_id": "dblp:conf/ijcai/ChoudhurySS18",
+  "doi": "10.48550/arXiv.1711.07329",
+  "arxiv_id": "1711.07329",
+  "dblp_key": "conf/ijcai/ChoudhurySS18",
+  "paper_url": "https://www.ijcai.org/proceedings/2018/0679.pdf",
+  "published_iso": "2017-11-20",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Adaptive Submodular Ranking",
+  "title_norm": "adaptive submodular ranking",
+  "abstract": "We study a general adaptive ranking problem where an algorithm needs to perform a sequence of actions on a random user, drawn from a known distribution, so as to \"satisfy\" the user as early as possible. The satisfaction of each user is captured by an individual submodular function, where the user is said to be satisfied when the function value goes above some threshold. We obtain a logarithmic factor approximation algorithm for this adaptive ranking problem, which is the best possible. The adaptive ranking problem has many applications in active learning and ranking: it significantly generalizes previously-studied problems such as optimal decision trees, equivalence class determination, decision region determination and submodular cover. We also present some preliminary experimental results based on our algorithm.",
+  "tldr": "",
+  "year": 2016,
+  "venue": "Conference on Integer Programming and Combinatorial Optimization",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "P. Kambadur",
+   "V. Nagarajan",
+   "Fatemeh Navidi"
+  ],
+  "citations": 9,
+  "source": "semanticscholar",
+  "source_id": "e0a7a437833f620fc6c6c8cfe2a8e8b81cf553f3",
+  "paper_id": "dblp:conf/ipco/KambadurNN17",
+  "doi": "10.1007/978-3-319-59250-3_26",
+  "arxiv_id": "1606.01530",
+  "dblp_key": "conf/ipco/KambadurNN17",
+  "paper_url": "https://www.semanticscholar.org/paper/e0a7a437833f620fc6c6c8cfe2a8e8b81cf553f3",
+  "published_iso": "2016-06-05",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Non-Monotone Adaptive Submodular Maximization",
+  "title_norm": "non monotone adaptive submodular maximization",
+  "abstract": "",
+  "tldr": "",
+  "year": 2015,
+  "venue": "International Joint Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Alkis Gotovos",
+   "Amin Karbasi",
+   "Andreas Krause"
+  ],
+  "citations": 33,
+  "source": "semanticscholar",
+  "source_id": "7d35a094a2cc9ec0473f947e3d0d7e0817cbf166",
+  "paper_id": "dblp:conf/ijcai/GotovosKK15",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "conf/ijcai/GotovosKK15",
+  "paper_url": "https://www.semanticscholar.org/paper/7d35a094a2cc9ec0473f947e3d0d7e0817cbf166",
+  "published_iso": "2015-07-25",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Sea Clutter Distribution Modeling: A Kernel Density Estimation Approach",
+  "title_norm": "sea clutter distribution modeling a kernel density estimation approach",
+  "abstract": "An accurate sea clutter distribution is crucial for decision region determination when detecting sea-surface floating targets. However, traditional parametric models possibly have a considerable gap to the realistic distribution of sea clutters due to the volatile sea states. In this paper, we develop a kernel density estimation based framework to model the sea clutter distributions without requiring any prior knowledge. In this framework, we jointly consider two embedded fundamental problems, the selection of a proper kernel density function and the determination of its corresponding optimal bandwidth. Regarding these two problems, we adopt the Gaussian, Gamma, and Weibull distributions as the kernel functions, and derive the closed-form optimal bandwidth equations for them. To deal with the highly complicated equations for the three kernels, we further design a fast iterative bandwidth selection algorithm to solve them. Experimental results show that, compared with existing methods, our proposed approach can significantly decrease the error incurred by sea clutter modeling (about two orders of magnitude reduction) and improve the target detection probability (up to 36% in low false alarm rate cases).",
+  "tldr": "",
+  "year": 2018,
+  "venue": "International Conference on Wireless Communications and Signal Processing",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Hongkuan Zhou",
+   "Yuzhou Li",
+   "Tao Jiang"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "45bf541fc316f42606203d58e9260ca5d9505cb1",
+  "paper_id": "dblp:conf/wcsp/ZhouLJ18",
+  "doi": "10.48550/arXiv.1809.00480",
+  "arxiv_id": "1809.00480",
+  "dblp_key": "conf/wcsp/ZhouLJ18",
+  "paper_url": "https://arxiv.org/pdf/1809.00480",
+  "published_iso": "2018-09-03",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Near-Optimal Edge Evaluation in Explicit Generalized Binomial Graphs",
+  "title_norm": "near optimal edge evaluation in explicit generalized binomial graphs",
+  "abstract": "Robotic motion-planning problems, such as a UAV flying fast in a partially-known environment or a robot arm moving around cluttered objects, require finding collision-free paths quickly. Typically, this is solved by constructing a graph, where vertices represent robot configurations and edges represent potentially valid movements of the robot between these configurations. The main computational bottlenecks are expensive edge evaluations to check for collisions. State of the art planning methods do not reason about the optimal sequence of edges to evaluate in order to find a collision free path quickly. In this paper, we do so by drawing a novel equivalence between motion planning and the Bayesian active learning paradigm of decision region determination (DRD). Unfortunately, a straight application of existing methods requires computation exponential in the number of edges in a graph. We present BISECT, an efficient and near-optimal algorithm to solve the DRD problem when edges are independent Bernoulli random variables. By leveraging this property, we are able to significantly reduce computational complexity from exponential to linear in the number of edges. We show that BISECT outperforms several state of the art algorithms on a spectrum of planning problems for mobile robots, manipulators, and real flight data collected from a full scale helicopter.",
+  "tldr": "",
+  "year": 2017,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Sanjiban Choudhury",
+   "Shervin Javdani",
+   "Siddhartha S. Srinivasa",
+   "S. Scherer"
+  ],
+  "citations": 16,
+  "source": "semanticscholar",
+  "source_id": "e72c457295c178a3c362bcbabe664b5c34dec6a1",
+  "paper_id": "dblp:conf/nips/ChoudhuryJSS17",
+  "doi": "10.48550/arXiv.1706.09351",
+  "arxiv_id": "1706.09351",
+  "dblp_key": "conf/nips/ChoudhuryJSS17",
+  "paper_url": "https://www.semanticscholar.org/paper/e72c457295c178a3c362bcbabe664b5c34dec6a1",
+  "published_iso": "2017-06-01",
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Acting under Uncertainty for Information Gathering and Shared Autonomy",
+  "title_norm": "acting under uncertainty for information gathering and shared autonomy",
+  "abstract": "",
+  "tldr": "",
+  "year": 2017,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Shervin Javdani"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "c23ac50336c32e4170a22ba348d40bf0cec3ed26",
+  "paper_id": "dblp:phd/us/Javdani18",
+  "doi": "10.1184/r1/6714560.v1",
+  "arxiv_id": "",
+  "dblp_key": "phd/us/Javdani18",
+  "paper_url": "https://www.semanticscholar.org/paper/c23ac50336c32e4170a22ba348d40bf0cec3ed26",
+  "published_iso": null,
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ },
+ {
+  "title": "Modified Group Generalized Binary Search with Near-Optimal Performance Guarantees",
+  "title_norm": "modified group generalized binary search with near optimal performance guarantee",
+  "abstract": "",
+  "tldr": "",
+  "year": 2010,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "G. Bellala",
+   "C. Scott"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "f78b52058deb87b7cb4f4cbd7cc1536b148d8d06",
+  "paper_id": "semanticscholar:f78b52058deb87b7cb4f4cbd7cc1536b148d8d06",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/f78b52058deb87b7cb4f4cbd7cc1536b148d8d06",
+  "published_iso": null,
+  "from_query": [
+   "(\"decision region determination\" | \"equivalence class determination\" | (\"adaptive submodularity\" (\"active perception\" | \"sensor placement\" | \"hypothesis identification\")))"
+  ]
+ }
+]

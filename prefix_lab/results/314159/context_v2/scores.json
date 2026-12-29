@@ -1,0 +1,131 @@
+{
+  "totals": {
+    "rules": {
+      "sessions": 500,
+      "turns": 1152,
+      "requests": 0,
+      "model_turns": 0,
+      "session_strict": 500,
+      "session_goal": 500,
+      "final_match": 500,
+      "exact_tool_sequence": 1152,
+      "goal_state_match": 1152,
+      "reference_state_match": 1152,
+      "all_tools_succeeded": 1152,
+      "extra_writes": 0,
+      "skills_match": 1152,
+      "first_name": 1152,
+      "names": 1152,
+      "strict": 1152,
+      "calls": 4544,
+      "elapsed_ms": 8564.584199877572,
+      "interrupted": 0,
+      "model_strict": 0,
+      "turn_p50_ms": 6.011850000504637,
+      "turn_p95_ms": 11.608200002228841
+    },
+    "scoped": {
+      "sessions": 500,
+      "turns": 1152,
+      "requests": 738,
+      "model_turns": 726,
+      "session_strict": 473,
+      "session_goal": 478,
+      "final_match": 479,
+      "exact_tool_sequence": 1125,
+      "goal_state_match": 1130,
+      "reference_state_match": 1125,
+      "all_tools_succeeded": 1152,
+      "extra_writes": 0,
+      "skills_match": 1152,
+      "first_name": 1130,
+      "names": 1125,
+      "strict": 1120,
+      "calls": 4482,
+      "elapsed_ms": 41830.86559986987,
+      "interrupted": 27,
+      "model_strict": 697,
+      "input_n": 125641,
+      "cache_n": 7194,
+      "prompt_n": 118447,
+      "predicted_n": 1761,
+      "prompt_ms": 12116.610000000013,
+      "wall_ms": 31304.976100051135,
+      "turn_p50_ms": 46.69894999824464,
+      "turn_p95_ms": 61.854999999923166
+    },
+    "shared": {
+      "sessions": 500,
+      "turns": 1152,
+      "requests": 737,
+      "model_turns": 725,
+      "session_strict": 472,
+      "session_goal": 472,
+      "final_match": 473,
+      "exact_tool_sequence": 1123,
+      "goal_state_match": 1124,
+      "reference_state_match": 1115,
+      "all_tools_succeeded": 1152,
+      "extra_writes": 0,
+      "skills_match": 1152,
+      "first_name": 1126,
+      "names": 1123,
+      "strict": 1114,
+      "calls": 4461,
+      "elapsed_ms": 43873.98110000504,
+      "interrupted": 29,
+      "model_strict": 695,
+      "input_n": 173555,
+      "cache_n": 6883,
+      "prompt_n": 166672,
+      "predicted_n": 1759,
+      "prompt_ms": 13912.542000000018,
+      "wall_ms": 33228.40499996528,
+      "turn_p50_ms": 50.500700002885424,
+      "turn_p95_ms": 65.84229999862146
+    }
+  },
+  "errors": {
+    "rules": {},
+    "scoped": {
+      "选择与显式约束冲突 使用哪种循环？": 5,
+      "选择与显式约束冲突 温度设给哪个区域？主副驾、前排或两个温区表示两侧。": 12,
+      "选择与显式约束冲突 关严左后窗还是右后窗？": 9,
+      "选择与显式约束冲突 氛围灯要哪种颜色？": 1
+    },
+    "shared": {
+      "选择与显式约束冲突 温度设给哪个区域？主副驾、前排或两个温区表示两侧。": 15,
+      "选择与显式约束冲突 路线偏好。": 1,
+      "缺少依赖 planned_routes": 1,
+      "选择与显式约束冲突 氛围灯要哪种颜色？": 3,
+      "选择与显式约束冲突 关严左后窗还是右后窗？": 9
+    }
+  },
+  "scoped_vs_shared": {
+    "strict": [
+      0.005208333333333333,
+      -0.0026064291920069507,
+      0.014109347442680775
+    ],
+    "session_strict": [
+      0.002,
+      -0.01,
+      0.014
+    ],
+    "prompt_n": [
+      0.28934074109628494,
+      0.27725263183605675,
+      0.3026965369898729
+    ],
+    "elapsed_ms": [
+      0.046567816480527637,
+      0.0260673866818387,
+      0.06574423750863614
+    ],
+    "prompt_ms": [
+      0.12908726528911818,
+      0.11849167339132,
+      0.1397613505883499
+    ]
+  }
+}

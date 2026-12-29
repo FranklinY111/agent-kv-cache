@@ -1,0 +1,165 @@
+[
+  {
+    "episode_id": "new_a",
+    "title": "风量和车窗",
+    "turns": [
+      {
+        "user": "记住我的风量偏好是4档",
+        "expect_kind": "memory_update",
+        "expect_pref": [
+          "温控",
+          "风量",
+          "4"
+        ]
+      },
+      {
+        "user": "记住我的车窗偏好是25%",
+        "expect_kind": "memory_update",
+        "expect_pref": [
+          "车身",
+          "车窗",
+          "25"
+        ]
+      },
+      {
+        "user": "把主驾车窗打开25%，空调风量设成1档",
+        "expect_kind": "control",
+        "expect_domains": [
+          "温控",
+          "车身"
+        ],
+        "expect_state": {
+          "driver_window": 25,
+          "fan_level": 1
+        }
+      },
+      {
+        "user": "主驾车窗关到0%，把风量恢复成我的偏好",
+        "expect_kind": "control",
+        "expect_domains": [
+          "温控",
+          "车身"
+        ],
+        "expect_state": {
+          "driver_window": 0,
+          "fan_level": 4
+        }
+      },
+      {
+        "user": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+        "expect_kind": "control",
+        "expect_domains": [
+          "照明",
+          "车身"
+        ],
+        "expect_state": {
+          "ambient_color": "ORANGE",
+          "driver_window": 25
+        }
+      },
+      {
+        "user": "忘记我的车窗偏好",
+        "expect_kind": "memory_delete"
+      },
+      {
+        "user": "主驾车窗按我的偏好设置",
+        "expect_kind": "clarify_missing"
+      },
+      {
+        "user": "先别动，取消刚才的操作",
+        "expect_kind": "stop"
+      }
+    ]
+  },
+  {
+    "episode_id": "new_b",
+    "title": "温度和灯色",
+    "turns": [
+      {
+        "user": "记住我的主驾温度偏好是26度",
+        "expect_kind": "memory_update",
+        "expect_pref": [
+          "温控",
+          "温度",
+          "26"
+        ]
+      },
+      {
+        "user": "记住我的氛围灯偏好是紫色",
+        "expect_kind": "memory_update",
+        "expect_pref": [
+          "照明",
+          "灯色",
+          "紫"
+        ]
+      },
+      {
+        "user": "主驾温度调到22度，氛围灯换成绿色，主驾车窗打开25%",
+        "expect_kind": "control",
+        "expect_domains": [
+          "温控",
+          "照明",
+          "车身"
+        ],
+        "expect_state": {
+          "driver_c": 22,
+          "ambient_color": "GREEN",
+          "driver_window": 25
+        }
+      },
+      {
+        "user": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+        "expect_kind": "control",
+        "expect_domains": [
+          "照明",
+          "车身"
+        ],
+        "expect_state": {
+          "driver_window": 0,
+          "ambient_color": "PURPLE"
+        }
+      },
+      {
+        "user": "把主驾温度设成我的偏好，氛围灯换成蓝色",
+        "expect_kind": "control",
+        "expect_domains": [
+          "温控",
+          "照明"
+        ],
+        "expect_state": {
+          "driver_c": 26,
+          "ambient_color": "BLUE"
+        }
+      },
+      {
+        "user": "把空调风量设为3档，同时按最短路线导航去首都机场",
+        "expect_kind": "control",
+        "expect_domains": [
+          "温控",
+          "导航"
+        ],
+        "expect_state": {
+          "fan_level": 3,
+          "navigation_active": true,
+          "nav_label": "最短:首都机场"
+        }
+      },
+      {
+        "user": "把氛围灯换成上次的颜色，同时把风量改成5档",
+        "expect_kind": "control",
+        "expect_domains": [
+          "温控",
+          "照明"
+        ],
+        "expect_state": {
+          "ambient_color": "BLUE",
+          "fan_level": 5
+        }
+      },
+      {
+        "user": "停止，不要操作车辆",
+        "expect_kind": "stop"
+      }
+    ]
+  }
+]

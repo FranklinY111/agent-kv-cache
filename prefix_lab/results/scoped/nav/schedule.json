@@ -1,0 +1,157 @@
+{
+  "scope": "Hand-declared plan with independent read snapshots. No calls or writes.",
+  "conditions": [
+    "Stop on unknown or inactive navigation, ambiguous stop or missing id.",
+    "Choose two valid adjoining legs before proposing a replace.",
+    "Execution would need fresh state and permission checks."
+  ],
+  "operations": [
+    {
+      "name": "nav_status",
+      "skill": "navigation-replace-waypoint",
+      "tool": "get_current_navigation_state",
+      "reads": [
+        "route"
+      ],
+      "writes": [],
+      "requires": [],
+      "provides": [
+        "active_route_and_neighbours"
+      ],
+      "after": [],
+      "parallel_ok": true
+    },
+    {
+      "name": "climate_status",
+      "skill": "climate-temperature",
+      "tool": "get_climate_settings",
+      "reads": [
+        "cabin"
+      ],
+      "writes": [],
+      "requires": [],
+      "provides": [
+        "climate_settings"
+      ],
+      "after": [],
+      "parallel_ok": true
+    },
+    {
+      "name": "resolve_new_stop",
+      "skill": "navigation-replace-waypoint",
+      "tool": "get_location_id_by_location_name",
+      "reads": [
+        "map",
+        "position",
+        "clock"
+      ],
+      "writes": [],
+      "requires": [],
+      "provides": [
+        "new_location_id"
+      ],
+      "after": [
+        "nav_status"
+      ],
+      "parallel_ok": true
+    },
+    {
+      "name": "leg_in",
+      "skill": "navigation-replace-waypoint",
+      "tool": "get_routes_from_start_to_destination",
+      "reads": [
+        "map",
+        "traffic",
+        "clock"
+      ],
+      "writes": [],
+      "requires": [
+        "active_route_and_neighbours",
+        "new_location_id"
+      ],
+      "provides": [
+        "leg_in_choices"
+      ],
+      "after": [],
+      "parallel_ok": true
+    },
+    {
+      "name": "leg_out",
+      "skill": "navigation-replace-waypoint",
+      "tool": "get_routes_from_start_to_destination",
+      "reads": [
+        "map",
+        "traffic",
+        "clock"
+      ],
+      "writes": [],
+      "requires": [
+        "active_route_and_neighbours",
+        "new_location_id"
+      ],
+      "provides": [
+        "leg_out_choices"
+      ],
+      "after": [],
+      "parallel_ok": true
+    },
+    {
+      "name": "replace_proposal",
+      "skill": "navigation-replace-waypoint",
+      "tool": "navigation_replace_one_waypoint",
+      "reads": [
+        "route",
+        "map"
+      ],
+      "writes": [
+        "route"
+      ],
+      "requires": [
+        "active_route_and_neighbours",
+        "new_location_id",
+        "leg_in_choices",
+        "leg_out_choices"
+      ],
+      "provides": [],
+      "after": [],
+      "parallel_ok": false
+    }
+  ],
+  "dependencies": {
+    "nav_status": [],
+    "climate_status": [],
+    "resolve_new_stop": [
+      "nav_status"
+    ],
+    "leg_in": [
+      "nav_status",
+      "resolve_new_stop"
+    ],
+    "leg_out": [
+      "nav_status",
+      "resolve_new_stop"
+    ],
+    "replace_proposal": [
+      "leg_in",
+      "leg_out",
+      "nav_status",
+      "resolve_new_stop"
+    ]
+  },
+  "waves": [
+    [
+      "nav_status",
+      "climate_status"
+    ],
+    [
+      "resolve_new_stop"
+    ],
+    [
+      "leg_in",
+      "leg_out"
+    ],
+    [
+      "replace_proposal"
+    ]
+  ]
+}

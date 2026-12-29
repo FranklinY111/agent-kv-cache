@@ -1,0 +1,390 @@
+{
+  "workflow": "TRACE_Cockpit_Workflow_v1",
+  "files": [
+    {
+      "path": "adapters/openai_compatible.py",
+      "bytes": 2104,
+      "sha256": "bd090448ab44b6779163cebaf61d1f84f8c987cc0f0076d30fdd7245dada6a52"
+    },
+    {
+      "path": "adapters/reference_smoke.py",
+      "bytes": 1130,
+      "sha256": "0bd2ca1ee714d192b5f48b92584c56feb6e3137ec05fa27b5837bcd1ab53fba8"
+    },
+    {
+      "path": "adapters/template.py",
+      "bytes": 550,
+      "sha256": "f1427d140cbf813ebe9ff94a43a3dc58e7efad46a181215499c33789d75b88f1"
+    },
+    {
+      "path": "dataset/codex_dialogue_stats.json",
+      "bytes": 405,
+      "sha256": "ab743118d761a65391c37a5148b249db19d25117c8abcd593e823eb861ed33b0"
+    },
+    {
+      "path": "dataset/codex_language_coverage.json",
+      "bytes": 137,
+      "sha256": "e1d8a962b9f031a48f2e79e00d0b1494aaef6ff17506a8d41a83cddcc824c623"
+    },
+    {
+      "path": "dataset/dialogues_codex_5000.json",
+      "bytes": 230814862,
+      "sha256": "efe8db342f1605d6ae3c5c2d7e1c83c8ed6d8116a89f3829999839ca7abcba29"
+    },
+    {
+      "path": "dataset/dialogues_codex_5000.verified.json",
+      "bytes": 3214,
+      "sha256": "66b28acea0f42011934837bdbe8589ea396ec51b141f7988c1d5e6c154e345aa"
+    },
+    {
+      "path": "dataset/dialogues_qwen3_partial.verified.json",
+      "bytes": 3079,
+      "sha256": "18a18c935d62ac721a823c60ddde6276bca1b3c76cef56a03076761cce28bcae"
+    },
+    {
+      "path": "dataset/harness_cases.jsonl",
+      "bytes": 3359809,
+      "sha256": "96bea5622bd6165241e3d24ed251428cb7b7ec0026cefe9e5cc030028d111bce"
+    },
+    {
+      "path": "dataset/paired_dataset_overlap.json",
+      "bytes": 77,
+      "sha256": "4c2f964f6cf823af17108cbd96b2826ffcd899fcacfa3ce6a7f67c3019e99d84"
+    },
+    {
+      "path": "dataset/qwen3_partial_stats.json",
+      "bytes": 483,
+      "sha256": "e4e39def332f5d339d0f63482ae283e31b953646bfc3cead147d6b9cf3820be9"
+    },
+    {
+      "path": "dataset/replay_verification.json",
+      "bytes": 81,
+      "sha256": "3abcb54c9d90cc59fc58af1b232ee9cbfdaf9abfceb29ba7f45254a55c825722"
+    },
+    {
+      "path": "dataset/supervision_1000.jsonl",
+      "bytes": 26681429,
+      "sha256": "d16580f22c8f317e3f27df6aa9fb8a21eb6f68a5e871b35c537585bd8a1a98b6"
+    },
+    {
+      "path": "dataset/supervision_stats.json",
+      "bytes": 3754,
+      "sha256": "cdd6016b712f8148df09d57ce0c03029b4d313069cef8af9f3f02babc19a52cf"
+    },
+    {
+      "path": "harness_runner.py",
+      "bytes": 14135,
+      "sha256": "c8de028ae1aa2d77c4015b6198031fb244674794670ccca03efd8b289b44ced4"
+    },
+    {
+      "path": "prepare_harness_inputs.py",
+      "bytes": 2865,
+      "sha256": "0e92bc9e66da5ff1f2ff33399948ddb9357441a8cf2128434154ee27c6e9648c"
+    },
+    {
+      "path": "provenance/car_bench_policy.md",
+      "bytes": 15503,
+      "sha256": "d619f55f3d1f70ce57a751b7e1db0647cbdad1d2389fb6dc7e46b68e1d98ac82"
+    },
+    {
+      "path": "provenance/LICENSE-CAR-bench",
+      "bytes": 1073,
+      "sha256": "8363bd364c01cf403f6775f10af3d0fc5510c61285fbe9f793ff52962772da63"
+    },
+    {
+      "path": "provenance/tasks_base.py",
+      "bytes": 497242,
+      "sha256": "7a2407c838429da0b11433fe6112f53cb898ce4b85060ab3f3118cab3616a6a3"
+    },
+    {
+      "path": "provenance/trace_skills/LICENSE",
+      "bytes": 1073,
+      "sha256": "8363bd364c01cf403f6775f10af3d0fc5510c61285fbe9f793ff52962772da63"
+    },
+    {
+      "path": "provenance/trace_skills/source.json",
+      "bytes": 6685,
+      "sha256": "36b2ee93fdc8973b51c23585a8bc5b41d8aab4d3392e8d9ee651b8a0fa9d92a6"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/ambient-light-color/SKILL.md",
+      "bytes": 11981,
+      "sha256": "bd6fdc052904f6c1f08ed6899987aabd861fab1f4bf10aac8966399086bde4f8"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/calendar-read/SKILL.md",
+      "bytes": 10093,
+      "sha256": "c4b546a0155693245b88165e0e37b03796761159639c49cddd2669d92b7ec862"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/climate-air-circulation/SKILL.md",
+      "bytes": 8577,
+      "sha256": "dfab0981ea677d109db006472f09fdc5f54f8a2e00eb0bdd23c476b85c20af2a"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/climate-air-conditioning/SKILL.md",
+      "bytes": 15638,
+      "sha256": "fbb8ea3813f18f880416754cebfe22ccd13bf544d9b9e9583a3a8bc9f31080b6"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/climate-airflow-direction/SKILL.md",
+      "bytes": 9635,
+      "sha256": "54ce36483abed05efff96d583ad413b4edf0365110afc698f5f043a1147c9d21"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/climate-fan-speed/SKILL.md",
+      "bytes": 13028,
+      "sha256": "900e505d6f93c93ec74159a7a86de1a607db7cf41d8fca1df652092037ea8d28"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/climate-seat-heating/SKILL.md",
+      "bytes": 15588,
+      "sha256": "c3bdac20380b6d72ced58a8dd8a7ae6ad1c9642cf9a16a0fa7409774bd5c7194"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/climate-steering-wheel-heating/SKILL.md",
+      "bytes": 6980,
+      "sha256": "cb48621365948d8ea0206e1962bfd984bf3b2b6438ebc45dfdf2780d0954f7c4"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/climate-temperature/SKILL.md",
+      "bytes": 15350,
+      "sha256": "78aa73131132fcd48cc874d183ff259a07b74fd84514583288b32515034c65ba"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/climate-window-defrost/SKILL.md",
+      "bytes": 15082,
+      "sha256": "c6f653fefe360d39070b16a9426e16eadaefb88d956af79a2106a06a0d568761"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/contacts-lookup/SKILL.md",
+      "bytes": 13871,
+      "sha256": "37a5b0c841c15c557b19b432ab7ef4d04eab80f388e58df8e09224e38837f22f"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/ev-range-feasibility/SKILL.md",
+      "bytes": 23637,
+      "sha256": "df3bc3bf2e8f0beccf88fc40004928e7d25cc16c0b1df9d503c0c091644b9980"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/ev-trip-plan/SKILL.md",
+      "bytes": 28813,
+      "sha256": "bf7ad0b0b172f0e3898eebd30faba21296dd7c07d2bf2af2b838e53cc33601a8"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/exterior-lights-control/SKILL.md",
+      "bytes": 16220,
+      "sha256": "a2c785ed00640e24e3887784acfed2c0a1ecdc0db72f2498fb23be88b3576f8f"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/navigation-add-waypoint/SKILL.md",
+      "bytes": 14170,
+      "sha256": "eb215863e0f64d30e0e0d4eaa1b40d20e08244d1e7cae0cbdd98b0db02ebe5c4"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/navigation-change-destination/SKILL.md",
+      "bytes": 22033,
+      "sha256": "a6b4ca0fc082328b2c3c5b5206e8beb315ff8e1af0073f3d4419cbab9d69ff75"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/navigation-conditional-by-weather/SKILL.md",
+      "bytes": 19071,
+      "sha256": "1bd3f12e473efac4c225d4ad8c2a3058b70fc9c5da6b70df0cd14cd27e7f8fe7"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/navigation-remove-destination/SKILL.md",
+      "bytes": 10459,
+      "sha256": "20b65650cf3ddad997a1addd12e05295d12422bc221829d794a5d4df5e2794ae"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/navigation-remove-waypoint/SKILL.md",
+      "bytes": 17859,
+      "sha256": "386cd428ebd03b55493335c9fb7c4b0ed895f727175f98f1069fe187dd36ec08"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/navigation-replace-waypoint/SKILL.md",
+      "bytes": 14311,
+      "sha256": "28ec60f196820f6936c02f8be77c368ed21a19c75f29ba741a20bca66cbc8825"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/navigation-start/SKILL.md",
+      "bytes": 25137,
+      "sha256": "26eec9d016672689fa7b583e892a206ba253f04e140d6dc8c211c4f562796069"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/navigation-status/SKILL.md",
+      "bytes": 5945,
+      "sha256": "bd194909bd5f18f72994258dc43400c5f84d8c4346069debd6be8e336818b457"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/place-phone-call/SKILL.md",
+      "bytes": 9967,
+      "sha256": "0a4ac3144cfc23b93d34841ae0f2971b677e6e69e93fd5c694288e744dc1ad3f"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/poi-search/SKILL.md",
+      "bytes": 20447,
+      "sha256": "c2a15d6bfcf8c5a8385ed6962a300dc168d7217a5d143ae9be63dbcbc0c1679e"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/reading-lights-control/SKILL.md",
+      "bytes": 6958,
+      "sha256": "643eca898a5426db4452ad35bfc2282ed64e401c887e986cc954104ef244352b"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/send-email/SKILL.md",
+      "bytes": 17234,
+      "sha256": "77ad4455e0163f182a1f9f698c3e1360ff9d1ab56b55e72ef971890beb5f3f0a"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/sunroof/SKILL.md",
+      "bytes": 11500,
+      "sha256": "bacd3a332c80457e4b5c3fb6adc538061ed16bfa929690727f83f75ecdfce449"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/sunshade/SKILL.md",
+      "bytes": 9096,
+      "sha256": "49efc80c94318bd222701551a287bc45ecc80a1debc6a53737749b9b3ca15d5a"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/trunk-door/SKILL.md",
+      "bytes": 6336,
+      "sha256": "a773929d5287c3599dccac4d6b310135d58aa7d4b4166c6317746454ab1668b5"
+    },
+    {
+      "path": "provenance/trace_skills/upstream/windows-open-and-position/SKILL.md",
+      "bytes": 13717,
+      "sha256": "cec3ea3b120258e5f0bb537837a61ffb97e73373234183bc2ada45c131ca4c04"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10527,
+      "sha256": "c1edfd9cf072abfc7a559dabe101df0f65c7206534e5c1269cf22a290173efce"
+    },
+    {
+      "path": "sample_reference_trace.jsonl",
+      "bytes": 36864,
+      "sha256": "899df819003c8024de474473689cb3f8e4bc337305c2ebc1ddfedc901afdf353"
+    },
+    {
+      "path": "simulator_bridge.py",
+      "bytes": 5084,
+      "sha256": "ab992befd27c043c0e00dca300e15bd4249f3a8a49734c4cb0858be3c4fa3c6c"
+    },
+    {
+      "path": "skills_index.json",
+      "bytes": 6632,
+      "sha256": "412a633bf80a519168e002eaeb22e3b451bc52379d69c50932adf1e633bd6ac6"
+    },
+    {
+      "path": "tools.json",
+      "bytes": 63861,
+      "sha256": "c7de981340c194852c2e0eefd44067a71774f747c2d7c204ffc0258d44287297"
+    },
+    {
+      "path": "trace_pilot/cockpit_ui/data/beijing-olympic.osm.json.gz",
+      "bytes": 204154,
+      "sha256": "aee3562bbc0069778a35a93ddb0bafa98bdbf04cec0c2f517f8088a70ff33727"
+    },
+    {
+      "path": "trace_pilot/cockpit_ui/open_map.py",
+      "bytes": 23899,
+      "sha256": "b3387fd8d73bfd062dd9c9c352bc2fcf701a42dc554911b38d65550c98ff0a34"
+    },
+    {
+      "path": "trace_pilot/simulator/car_bench_tools.json",
+      "bytes": 51729,
+      "sha256": "a14bec1f355962385d3a5fd77bd041ea962f8adf7940e913122265d560e655cb"
+    },
+    {
+      "path": "trace_pilot/simulator/catalog.py",
+      "bytes": 10656,
+      "sha256": "95df366f2526dcfb5d5bbd1354f002d47b2a0a2100681e831c8c1eb0307393f0"
+    },
+    {
+      "path": "trace_pilot/simulator/city.py",
+      "bytes": 19744,
+      "sha256": "7876bfd2f06da9c4a51b9b5eaa99dd3920fdf7fe9898b63b830978343050f45f"
+    },
+    {
+      "path": "trace_pilot/simulator/data/beijing.zip",
+      "bytes": 12972401,
+      "sha256": "533849a8954de4d4dfaffdfa49f84e99936a61fbc67ec29ea4411048654da0cc"
+    },
+    {
+      "path": "trace_pilot/simulator/examples.py",
+      "bytes": 5737,
+      "sha256": "1b5ccf15665b88b89155c5dae999ade56f9d783b4e8a790d451684da5281777e"
+    },
+    {
+      "path": "trace_pilot/simulator/media.py",
+      "bytes": 10580,
+      "sha256": "9dbaa2541a0a96b3645a1e8ee04ae2e4c033a4472f461333a9100abda383a02c"
+    },
+    {
+      "path": "trace_pilot/simulator/media_library.py",
+      "bytes": 3970,
+      "sha256": "5aa10b739c23a51724e9409a0b8269c893bf5327fc8d073a205cf24ec4115911"
+    },
+    {
+      "path": "trace_pilot/simulator/navigation.py",
+      "bytes": 13079,
+      "sha256": "89cfc954038a327d580553ea7c6650f269ac7c0dd70ebc7d14203ce9d14c71e7"
+    },
+    {
+      "path": "trace_pilot/simulator/planning.py",
+      "bytes": 5126,
+      "sha256": "635348ab6cd1b23e9f844fce1a670b10f830e8afd184274a4818c40300d01c76"
+    },
+    {
+      "path": "trace_pilot/simulator/profiles.py",
+      "bytes": 8399,
+      "sha256": "394eb05bfc80f3e3aa185b7dab4de1962a2a428886eeae539ae74971db9afb32"
+    },
+    {
+      "path": "trace_pilot/simulator/replay.py",
+      "bytes": 7986,
+      "sha256": "c4ff42768047f70f5c83c7fc529058cf45a564ee81145c97f49f1c114e8989dc"
+    },
+    {
+      "path": "trace_pilot/simulator/world.py",
+      "bytes": 17116,
+      "sha256": "40fdcdd19e274205a5ba74f566d1ae12120f17fc663765c9d57afceb039f775c"
+    },
+    {
+      "path": "trace_pilot/test_data/trace_base50_v1/build.py",
+      "bytes": 94773,
+      "sha256": "4acafd9485abf0a128e1f34420f50cdb7a6387e33c806781f97591e5c0ef9bba"
+    },
+    {
+      "path": "trace_pilot/test_data/trace_dialogue5000/build_supervision.py",
+      "bytes": 42475,
+      "sha256": "91c254e0d35db5542acb466ddaf82b9d723575517ea38c7324127549b8f826d2"
+    },
+    {
+      "path": "trace_pilot/test_data/trace_dialogue5000/generate_codex_dialogues.py",
+      "bytes": 38213,
+      "sha256": "9527d35de20eeaf27cd74647a977fa12fa23ff822bf9ea0a4ec583b2cdb8a29b"
+    },
+    {
+      "path": "trace_pilot/test_data/trace_dialogue5000/generate_dialogues.py",
+      "bytes": 17690,
+      "sha256": "a8cf1bd9ea2792e8e51a1ba50d7b2b337b7dff653fee7b869f9451ffc8c430ab"
+    },
+    {
+      "path": "trace_pilot/test_data/trace_dialogue5000/verify_dialogues.py",
+      "bytes": 6130,
+      "sha256": "11d4e8b9038e64b27977c5a47e6718fdb4f075d8674588b548bc3809a1e15a43"
+    },
+    {
+      "path": "trace_pilot/world.py",
+      "bytes": 20500,
+      "sha256": "398a9b2d993c7e70d08c4fc2af1755fc21b2125ec1894b400b355dfe2d30e188"
+    },
+    {
+      "path": "workflow_smoke_report.json",
+      "bytes": 5292,
+      "sha256": "d64a1f2b985033a43c25af3c2f0f99d0288b64d28fd160d6a1bbff26dfe0cdfb"
+    }
+  ]
+}

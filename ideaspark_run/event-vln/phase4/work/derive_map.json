@@ -1,0 +1,199 @@
+{
+  "title_zh": "路线记忆中的回访规划——剩余额度够补看哪些线索？",
+  "plain_motivation_en": "An indoor navigator may pass its last cheap chance to see a clue before the user tells it which clue matters. For example, suppose it must reach a lounge and then return to the doorway beside either a painting or a plant. The user will choose later. Swap the two decorations and the correct stop changes. If neither detail was recorded, the map geometry, the view from the lounge and every saved record could look identical. Hearing “the painting” still leaves the navigator wondering which door.\n\nRecent systems make it possible to study what to keep while holding the map and the route planner fixed. RecurNav lets a vision-language model (VLM) with fixed weights search past views and camera positions and orientations. CoReMem stores map information separately from visual history. A simulator can charge for turning the front camera, so we can vary how the navigator estimates the cost of looking again.\n\nA search can only find views the camera took and memory kept. LookStep selects events to save but drops the oldest when full. LERR-Nav gives older images and maps less space. STEGNav distinguishes recent decisions, yet an incidental passage may never qualify for long-term storage. Even a detailed map can preserve a doorway without showing its decoration. TANDEM can request a direction hint, but here the user can only clarify a preference. ESearch-R1 charges separately for asking, retrieving and moving. The cost of a lookup still tells us little about the trip needed when a clue is missing.\n\nTwo doors at opposite ends of a corridor might each be within reach, yet checking both could take more actions than remain. Elsewhere one scan might cover both. Estimating the whole trip for each possible reply could tell the navigator when to turn for a side view now, when it can move on and when asking the user might shorten the list enough to finish.",
+  "plain_motivation_zh": "室内导航时，等用户说清要找什么，机器人可能早已错过最省事的观察时机。比如，机器人要先到休息室，再折返回一扇门旁。究竟是旁边有画的门，还是旁边有盆栽的门，用户稍后才会说。如果把画和盆栽对调，正确的停靠地点就变了。可要是先前没记下这两处细节，地图上的空间布局、休息室里的视野和全部记录都可能原封不动。即使用户说“找画”，机器人依然不知道该回哪扇门。\n\n现在可以固定地图和路线规划器，单独研究该保留哪些线索。RecurNav 让视觉语言模型（VLM）查询先前的画面和当时相机的位置、朝向，模型权重保持不变。CoReMem 把地图信息和历史画面分开存放。模拟器还能逐次计算前置相机转向的代价，方便比较不同的回访费用估算方法。\n\n相机没拍到或记忆里没留下的细节，事后都查不到。LookStep 会挑选值得记录的事件，空间一满就删掉最早的记录。LERR-Nav 给较早的图像和地图分配较少空间。STEGNav 能区分近期的多次决策，但顺路经过某处未必够得上长期保存的条件。地图即便标出了门的位置，也可能看不出门旁摆着什么。TANDEM 可以请求方向提示，这里的用户却只能说明自己想找什么。ESearch-R1 分别计算提问、查询和移动的代价，但查一次记忆要花多少，推算不出查不到时要走多远。\n\n假如两扇门分处走廊两端，剩余动作可能够单独检查任意一扇，却不够把两扇都查完。换个位置，也许扫描一次就能看清两扇门。针对每种可能的答复算一遍完整行程，机器人就有望判断何时该趁早转头看一眼，何时可以继续走。它还能判断，问用户一句能否减少待查项目，让剩余额度够用。",
+  "plain_core_claim_en": "We propose Joint Revisit Planning (JRP). Before moving, the navigator estimates what it would take to recover all missing clues for each possible reply and uses that estimate to choose what to keep and whether to inspect now. With equal resource limits and delayed replies, we predict more correct stops than when each clue is priced separately, especially when every individual trip fits but the combined trip does not. This prediction remains untested.",
+  "plain_core_claim_zh": "我们提出联合回访规划（JRP）。机器人每走一步前，先针对每种可能的答复估算一次补齐全部缺失线索要花多少动作，据此决定保存哪些记录、是否先检查再走。我们预计，在资源上限相同、用户延迟答复时，这种方法比逐条估算回访代价更常停对地方，尤其是每条线索都能单独补看、合在一起却超出额度时。这个预测尚未经过实验验证。",
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Use Habitat-Sim’s standard movements on one floor. Feed front camera color and depth images, camera calibration and motion feedback into mapping. Use ORB-SLAM3 to estimate camera position and heading, together called pose x, and build a shared obstacle map. Run Qwen2.5-VL-7B-Instruct locally with fixed weights. Where depth is valid, project its landmark boxes onto an overhead map with landmark labels. Give the model the instruction, current view, public reply status, map, visit index, retrieved evidence and remaining budgets. It proposes actions. Only the controller updates the structured records.",
+      "why_this_makes_sense": "The map shows where to return. The camera supplies evidence only from directions it actually faced."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "Use the instruction and replies so far to identify ordered route clauses, a finite set H of possible intents and the next waypoint or stop action (STOP). For each intent, specify the clause, landmark type and visible feature. Use training routes to choose an approach radius r that separates successive landmarks. Open a visit on entry and close it on exit. Record the clause, order, entry pose, landmark patch relative to a reference frame and approach waypoint. Keep inspection trips out of the route count. After pose corrections, project patches again and suspend disputed links pending verification. For each intent h, pair every eligible visit with the feature to check, even if unreadable. This gives a checklist Qₕ and either a proposed next pose y shared by all intents or a decision still to make.",
+      "why_this_makes_sense": "A return trip may reveal a static detail. Only the visit record ties it to the right passage in the instruction."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "From the persistent storage limit B bytes, subtract the measured size b of the labelled map layer, plan, active visit log and indexes. Count how many whole evidence packets of p bytes each fit in the remaining space. Call this capacity M. Each packet records an observed match or clear mismatch with its image crop and pose. Leave missing, ambiguous or disputed readings unknown. Remove duplicate packets for the same check first. Retire a completed check only after its last referring clause. If the log overflows, flag the reference as unresolved. The localization system supplies only geometry and corrected poses, with no searchable images.",
+      "why_this_makes_sense": "The visit link must survive a deletion so the planner can estimate how to replace the lost evidence."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Connect reachable positions and headings by allowed turns and steps through space observed to be clear. At each pose v, predict which checks one scan could cover. Include a check in C(v) only if its patch falls inside the camera view, depth shows a clear line of sight and its image area exceeds a threshold A calibrated on training data. Exclude unknown geometry and previously failed pose and check combinations until the map changes.",
+      "why_this_makes_sense": "A single turn may expose several clues. Others require walking closer. Even when a doorway is visible, its decoration may still be hard to read."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Starting at x, search in order of increasing action count for trips P that return to x within the remaining inspection allowance R. Track pose and a yes or no flag for each covered check. Each turn, forward step or scan costs one action. A scan adds all predicted checks at that pose. Keep the cheapest trip for each set. At the same pose, skip a state if another already covers at least the same checks for no more cost. Extra readings can be declined.\n\nFor each trip, try every choice S of up to M packets from saved readings, current readings and slots reserved for planned scans. From y, search again for the shortest trip back to y that covers all remaining checks for each possible reply h. Call its cost Dₕ. It is zero if nothing is missing and infinite if the complete list cannot fit in M slots or the trip exceeds what remains of R after P. Once the user chooses, unrelated packets can go. Prefer a plan that works for every reply. Break ties by shorter P, then lower worst return cost, more valid packets kept and finally a fixed identifier order. Record which replies each plan can still accommodate.",
+      "why_this_makes_sense": "The same early trip and records must serve every possible reply. If the user chooses before the final checks, only that reply’s list needs to be completed, but the whole list must fit one trip. The number of combinations grows exponentially, limiting the search to short lists."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "If P is empty, keep S and take the shared step. Otherwise free slots outside S, carry out P, charge its actions and store only requested results actually seen. After a failed scan, mark the failed check at that pose and complete the return to x. If blocked, stop the trip and replan from the actual pose. Recompute before leaving with the updated map, readings and counters. For an unmapped waypoint, have the model choose a reachable edge of known free space toward the goal and check each step of the shortest known path there.",
+      "why_this_makes_sense": "A reservation only sets aside space. A scan can fail or change the map."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "If no plan works for every reply, ask which feature or reference the user means only if a reply is available, the question allowance U permits it and the answer could narrow the lists. Only an actual reply narrows H. Replan immediately on receipt, including any scans needed. Wait for availability to change before repeating an unanswered question. Without a reply, protect as many alternatives as possible, use the same tie rules, perform the selected inspection and take the shared step, recording which alternatives are at risk.",
+      "why_this_makes_sense": "A reply can identify what to check. The navigator still has to see it."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Look up evidence by clause, visit order and check. If all alternatives already point to the same verified waypoint, give it to the model. Otherwise ask about the preference if possible and plan all outstanding inspections from x without further delay. Stop inspecting when none remain. Once competing visits have been checked and exactly one observed match remains, let the model replan toward it or allow STOP after verifying arrival. Missing, conflicting or unresolved evidence cannot justify STOP. Report failure if no allowed action remains.",
+      "why_this_makes_sense": "The observations identify the matching visit. The independently labelled target region is for scoring only."
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "Try different storage limits B, initial inspection allowances R, motion limits L, model call limits F and question limits U on development routes within deployment constraints. Fix the same limits for each comparison from the start. Charge every turn and movement to L, inspection turns, steps and scans to R, every model call including scans and reads to F and every question attempt to U. Reject actions over budget. Log remaining allowances, path length, turns, calls, questions, overflows and failures. Count exhaustion as failure.",
+      "why_this_makes_sense": "Early inspections cost movement and model calls. Unsuccessful runs must count too."
+    }
+  ],
+  "plain_method_modules_en": [
+    {
+      "module_id": "M0",
+      "module_title": "Background",
+      "purpose_oneline": "Map the surroundings from the front camera.",
+      "step_ids": [
+        "S1"
+      ]
+    },
+    {
+      "module_id": "M1",
+      "module_title": "Visit records and evidence storage",
+      "purpose_oneline": "Keep track of what still needs checking for each visit.",
+      "step_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "module_id": "M2",
+      "module_title": "Joint revisit planning",
+      "purpose_oneline": "Choose what to keep by planning how to recover missing evidence.",
+      "step_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "module_id": "M3",
+      "module_title": "Inspections, questions and stopping",
+      "purpose_oneline": "Act on the plan and verify the destination against observations.",
+      "step_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "module_id": "M4",
+      "module_title": "Resource limits for comparison",
+      "purpose_oneline": "Apply equal limits to every policy.",
+      "step_ids": [
+        "S9"
+      ]
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "在 Habitat-Sim 的同一楼层，按模拟器规定的步长和转角移动。用前置相机的彩色图和深度图、相机内参及运动反馈建图。用 ORB-SLAM3 估计相机位置和朝向，合称当前位姿 x，并建立各组共用的障碍物地图。在本地运行权重固定的 Qwen2.5-VL-7B-Instruct。模型框出地标后，用有效深度把地标投影到俯视图上，标明类别。模型根据指令、当前画面、公开的答复状态、地图、经过记录索引、查到的证据和剩余额度提出建议。只有控制器能更新各项记录。",
+      "why_this_makes_sense": "地图告诉机器人可以回哪里看。前置相机只能提供实际朝向过的画面。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "模型根据指令和已有答复，按顺序拆分路线指令，列出有限种可能意图 H，提出下一个途经点或停止动作（STOP）。每种意图都指明一段指令、一类地标和一项可见特征。用训练路线校准接近半径 r，以便区分相邻地标。进入地标附近时开始记录，离开时结束。记下指令片段、经过顺序、进入时的位姿、地标区域在关键帧中的坐标和接近该地标的途经点。专程回去检查不计入经过次数。位姿修正后重新投影地标区域，有争议的关联暂停使用，等待复核。对每种意图 h，把每次符合条件的经过与待查特征配成一项，没看清的也列入清单 Qₕ。若各意图下一步相同，就提出下一位姿 y，否则暂缓决定。",
+      "why_this_makes_sense": "回去还能看清静止的物件，但要知道它对应指令里的第几次经过，还得靠原先的记录。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "持久存储上限为 B 字节。先扣除地图语义层、计划、仍在使用的经过记录和索引实占的 b 字节，再看剩下的空间能放多少份完整证据，记为 M。每份固定占 p 字节，保存明确的吻合或不吻合结论、对应的局部图像和相机位姿。缺失、模糊或有争议的结果一律记为未知。先删同一项的重复证据。已查完的项目要等到最后一段相关指令结束才能移除。经过记录存不下时标记溢出，相关指代仍待确认。定位系统只提供空间结构和修正后的位姿，不能从中检索旧图。",
+      "why_this_makes_sense": "删掉证据后仍要知道它对应哪次经过，才能估算重新核实的代价。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "只在已确认可通行的区域内，按允许的转向和步长连接各个位置与朝向。对每个位姿 v，预测扫描一次能核实哪些项目。只有地标区域落在视野内、深度信息表明中间没有遮挡、投影面积又超过训练数据上校准的阈值 A，才把该项列入 C(v)。地图更新前，排除空间情况未知的区域，也不在曾经失败的位姿重试同一项。",
+      "why_this_makes_sense": "有时转一次头就能看清好几处，有时得走近些。预测也会出错，看得见门，未必看得清门旁的装饰。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "从 x 出发，按动作数从少到多搜索，列出能在剩余核验额度 R 内回到原位姿的行程 P。搜索时记录位姿，并逐项标记是否已覆盖。转向、前进一步、扫描各算一次动作。扫描计入该位姿预计能查清的全部项目。覆盖相同项目的行程只留最省的一条。同一位姿下，如果已有方案花费相同或更少，又涵盖当前方案的全部项目，就跳过当前方案。多看到的结果可以不存。\n\n逐条考察行程，把旧证据、当前读到的结果和计划扫描要预留的位置组合起来，枚举所有不超过 M 份的保留方案 S。再针对每种可能的答复 h，从 y 出发，寻找能补齐该清单并回到 y 的最短行程，代价记为 Dₕ。无需补看时记零。若整份清单放不进 M 个位置，或扣除 P 后额度不够走完，就记为无穷大。用户选定后可删去无关证据。记录每个方案能应对哪些答复，优先选能兼顾所有答复的方案。依次优先考虑 P 更短、最费动作的回访更省、留下的有效证据更多，最后按固定编号顺序选择。",
+      "why_this_makes_sense": "答复前只能执行同一趟检查、保留同一批记录。若用户在最终核验前作出选择，之后只需完成对应的一份清单，但清单上所有缺项都得在一趟行程内补齐。组合数呈指数增长，因此只适合短清单。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "若 P 为空，就按 S 保存证据，执行各意图共用的下一步。否则先清出 S 以外的空间，走完 P，扣除动作开销，只保存计划要求且实际看清的结果。若扫描失败，记下位姿和失败项目，按计划返回 x。若去路受阻，中断行程，从实际位姿重新规划。出发前根据更新后的地图、证据和额度重算。若途经点尚未入图，由模型朝指令所指方向，在已知可通行区域的边界上选一个可达点，沿已知最短路径逐步做同样的检查。",
+      "why_this_makes_sense": "预留空间并不代表已经看清。扫描可能失败，也可能改变地图。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "如果没有方案能兼顾所有答复，只有在用户可以回答、提问额度 U 还有剩余、回答又能缩小核验范围时，才问用户指的是哪项特征或哪个对象。收到实际答复后再缩小 H，立即重算并安排必要的扫描。若没收到回答，在用户可否答复的状态改变前不重复提问。没有答复时，优先让尽可能多种意图仍有足够额度完成核验，同分时沿用原排序。执行选定的检查后迈出共用的一步，并记录哪些意图仍有风险。",
+      "why_this_makes_sense": "用户能指出该查什么，现场证据还要靠机器人自己观察。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "按指令片段、经过顺序和核验项查找证据。若所有可能意图都指向同一个已核实的途经点，就交给模型。否则尽可能询问用户，从 x 出发安排所有未完成的检查，不再推迟，查完即止。核实其他候选经过后，若亲眼确认的匹配项只有一个，就让模型重新规划前往该处的路线，核实已到达后才允许 STOP。证据缺失、矛盾或仍有疑问时不能确认停靠。若没有允许的动作可做，就报告失败。",
+      "why_this_makes_sense": "要靠观察来确定哪次经过符合要求。独立标注的目标区域只用于评分。"
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "在部署条件允许的范围内，用开发路线试设存储上限 B、初始核验额度 R、动作上限 L、模型调用上限 F 和提问上限 U。每次比较都固定各组上限，从起点开始计费。每次转向和平移都扣 L，核验时的转向、前进和扫描都扣 R。每次模型调用都扣 F，包括扫描和读取。每尝试提问一次就扣 U。拒绝超额动作，记录剩余额度、路径长度、转向次数、调用次数、提问次数、溢出和失败情况。额度耗尽计为失败。",
+      "why_this_makes_sense": "提前检查多花的动作和模型调用都要算进去，失败的行程也要计入比较。"
+    }
+  ],
+  "plain_method_modules_zh": [
+    {
+      "module_id": "M0",
+      "module_title": "背景",
+      "purpose_oneline": "用前置相机观察到的信息建图。",
+      "step_ids": [
+        "S1"
+      ]
+    },
+    {
+      "module_id": "M1",
+      "module_title": "经过记录与证据存储",
+      "purpose_oneline": "按经过顺序记录待查项目。",
+      "step_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "module_id": "M2",
+      "module_title": "联合回访规划",
+      "purpose_oneline": "先规划怎样补齐线索，再决定保留什么。",
+      "step_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "module_id": "M3",
+      "module_title": "核验、提问与停靠",
+      "purpose_oneline": "执行计划，用实际观察核实目的地。",
+      "step_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "module_id": "M4",
+      "module_title": "对照实验的资源限制",
+      "purpose_oneline": "各策略采用相同上限。",
+      "step_ids": [
+        "S9"
+      ]
+    }
+  ],
+  "plain_falsification_en": "Use the same fixed Qwen2.5-VL-7B-Instruct model and controller on unseen R2R-CE routes in Habitat-Sim. Report how often original instructions qualify separately from performance on a small set of manually checked variants. Variants share an initial route segment. Independently mark landmark approaches and script replies that clarify only intent, available early or at an announced checkpoint. Replay identical observations until the decision under study, then let each policy obtain its own views. Score the fraction of stops made in the independently marked target approach region across all runs, counting failures. Report path length, turns, calls, questions and overflows under equal limits.\n\nWith the controller fixed, compare language summaries, an overhead spatial map and that map linked to visits. Then hold the visit representation fixed and compare dropping the oldest record with planned removal, and direct model tool choice given explicit pending checks with planned inspection. For the decisive test, change only the forecast for each reply to the largest cost of checking any one missing clue alone. Keep the actual trip planner unchanged. We predict fewer correct stops under this control when independent mapping shows that separate trips each fit but the combined trip exceeds the allowance. The gap should shrink when checks share a view. Reject the explanation if this difference between groups disappears or direct tool choice with explicit checks performs just as well.",
+  "plain_falsification_zh": "在 Habitat-Sim 中使用 R2R-CE 未见路线，各组共用权重固定的 Qwen2.5-VL-7B-Instruct 和同一控制器。单独报告原始指令中符合条件的比例，另报一小批人工核查过的改写任务的表现。这些任务共用开头一段路线，地标附近的接近区域由独立人员标注。预先编写的答复只说明意图，可在早期或公开的检查点获得。比较策略介入前，各组回放完全相同的观察，之后各自行动并获取画面。以全部行程为分母，统计停在独立标注的目标接近区域内的比例，失败也计入分母。在相同上限下报告路径长度、转向次数、调用次数、提问次数和溢出情况。\n\n固定控制器，比较语言摘要、空间俯视图和关联了经过记录的俯视图。再固定经过记录的表示方式，分别比较按时间先删最早记录与按计划删除，以及把待查清单明确交给模型直接选工具与按计划检查。关键对照只改每种答复的回访代价预测，取各个缺项单独核验时的最大行程代价，实际执行时的规划器保持不变。若独立标注表明各项单查都够、合查却超额，预计该对照组的正确停靠率更低。若多个项目共用同一视角，预计差距缩小。若两类路线之间没有这种差异，或模型拿到清单后直接选工具也表现得一样好，就否定这一解释。",
+  "plain_resource_summary_en": "Feasibility remains unknown. The original plan called for timing complete paired runs with local fixed weights, including map updates, controls and repeats. Total graphics processing unit (GPU) time is still unmeasured. For illustration, 10,000 runs at 2–30 GPU minutes each would take about 14–208 GPU days. The working ceiling is about 150 GPU days over five months on one node with up to eight concurrent 80 GB A100 or H100 GPUs. That allows 21.6 GPU minutes per run in this example before development overhead. The inference and application programming interface (API) budget is about USD 10,000. Local inference incurs zero paid API fees. Both run count and throughput need checking, along with scene access, eligible route yield, processor time for exponential search and manual review of routes, replies and stopping regions.",
+  "plain_resource_summary_zh": "可行性仍未知。原计划在本地用固定权重跑完整的配对实验，实测图形处理器（GPU）用时，把地图更新、对照和重复运行都算进去。目前总量尚未测定。举例来说，若跑 10,000 次，每次占用一块 GPU 2 至 30 分钟，合计约 14 至 208 个 GPU 日。预算上限为五个月约 150 个 GPU 日，单节点最多同时使用 8 块 80 GB 级 A100 或 H100。按上述示例，在扣除开发开销前，每次平均可用 21.6 个 GPU 分钟。推理及应用程序接口（API）预算约为 1 万美元，本地推理的付费 API 开销为零。运行次数和速度都需核实，还要确认场景访问权限、合适路线数量，另计指数级搜索的处理器用时和人工核查路线、答复及停靠区域的工作量。",
+  "plain_open_questions_en": "Which map and visit fields can each comparison use? How should pose corrections trigger a disputed link, and which changes permit retrying a failed scan? Specify how to measure stored bytes as the map grows, how to charge a current view versus another read and whether stationary scans count toward the motion limit. Decide when to fix the missing checks, next pose and allowance for grouping routes, how to break ties between partial plans and which checks to finish or when to fail if no reply arrives. There is no theorem to prove. Whether this improves stopping under imperfect perception remains an empirical question.",
+  "plain_open_questions_zh": "各对照组能看哪些地图和经过记录字段？位姿修正后，怎样判定关联有争议？哪些变化允许重试失败的扫描？还需规定地图增长时怎样重算存储字节，当前画面和额外读取怎样计费，以及原地扫描是否占用动作额度。路线分组时要确定何时固定缺项、下一位姿和剩余额度。若方案只能兼顾部分意图，同分时如何取舍？用户一直没回答时，最后必须查完哪些项目，何时判定失败？没有待证明的定理。感知可能出错时能否提高正确停靠率，仍需实验检验。"
+}

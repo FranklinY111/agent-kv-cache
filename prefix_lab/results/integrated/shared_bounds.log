@@ -1,0 +1,4 @@
+C:\Users\FranklinY\anaconda3\Lib\site-packages\pydantic\_internal\_fields.py:161: UserWarning: Field "model_provider" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(

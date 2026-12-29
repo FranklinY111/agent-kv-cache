@@ -1,0 +1,5 @@
+[
+  {"role":"user","content":"I would like to return the jacket I bought last week."},
+  {"role":"assistant","content":"Can you provide the email address on your account?"},
+  {"role":"user","content":"It is taylor@example.org."}
+]

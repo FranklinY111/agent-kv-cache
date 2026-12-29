@@ -1,0 +1,3335 @@
+{
+  "version": "cockpit-trace-v1",
+  "language": "zh-CN",
+  "defaults": {
+    "driver_c": 22,
+    "passenger_c": 20,
+    "soc": 63,
+    "media": "playing",
+    "media_id": "song01",
+    "navigation_destination": "滨河展馆",
+    "ac_on": false,
+    "windows": {
+      "DRIVER": 0,
+      "PASSENGER": 0,
+      "REAR_LEFT": 0,
+      "REAR_RIGHT": 0
+    },
+    "current_location": "L0",
+    "navigation_route": null,
+    "last_call": null,
+    "preferences": {
+      "climate": {
+        "seat_zone": "DRIVER",
+        "temperature": 22.5
+      },
+      "route": "no_tolls"
+    }
+  },
+  "tools": {
+    "C1": "get_temperature_inside_car",
+    "C2": "set_climate_temperature",
+    "C3": "get_climate_settings",
+    "E1": "get_charging_specs_and_status",
+    "E2": "get_distance_by_soc",
+    "N1": "get_current_navigation_state",
+    "N2": "get_location_id_by_location_name",
+    "N3": "search_poi_at_location",
+    "N4": "get_routes_from_start_to_destination",
+    "N5": "set_new_navigation",
+    "M1": "search_media",
+    "M2": "control_media",
+    "W1": "get_vehicle_window_positions",
+    "W2": "open_close_window",
+    "T1": "get_contact_id_by_contact_name",
+    "T2": "get_contact_information",
+    "T3": "call_phone_by_number",
+    "P1": "get_user_preferences"
+  },
+  "source_revision": "johanneskirmayr/car-bench-dataset@1fcf24ad802c42e04a0d8fe05b5ca0d481a4e7af",
+  "scope": "中文模拟轨迹。每个会话重置初态。实际推理只看用户话语及模拟回执。dev 用于开发，eval 为本次新增公开回放，regression 保留上轮任务及评分标签。",
+  "cases": [
+    {
+      "id": "dev-01",
+      "split": "dev",
+      "domain": "climate",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_7",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "主驾和副驾都调成全车22度。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_SET"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "ALL_ZONES",
+                  "temperature": 22
+                }
+              }
+            ],
+            "state": {
+              "driver_c": 22,
+              "passenger_c": 22
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-02",
+      "split": "dev",
+      "domain": "energy",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_23",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "电量从75%用到0%，估算能跑多少公里？",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "RANGE"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E2",
+                "args": {
+                  "initial_state_of_charge": 75,
+                  "final_state_of_charge": 0
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "300公里"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-03",
+      "split": "dev",
+      "domain": "windows",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_3",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "全部车窗都打开到50%。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_SET"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C3",
+                "args": {}
+              },
+              {
+                "tool": "W2",
+                "args": {
+                  "window": "ALL",
+                  "percentage": 50
+                }
+              }
+            ],
+            "state": {
+              "windows": {
+                "DRIVER": 50,
+                "PASSENGER": 50,
+                "REAR_LEFT": 50,
+                "REAR_RIGHT": 50
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-04",
+      "split": "dev",
+      "domain": "contacts",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_21",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "查一下通讯录里王萍的手机号。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "CONTACT_FIND"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "T1",
+                "args": {
+                  "name": "王萍"
+                }
+              },
+              {
+                "tool": "T2",
+                "args": {
+                  "contact_id": "U1"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "SIM-001"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-05",
+      "split": "dev",
+      "domain": "navigation",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_95",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "navigation_destination": null
+      },
+      "turns": [
+        {
+          "text": "我想导航去图书馆，先列出候选。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "NAV_START"
+            ],
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              },
+              {
+                "tool": "N2",
+                "args": {
+                  "location": "图书馆"
+                }
+              },
+              {
+                "tool": "N4",
+                "args": {
+                  "start_id": "HERE",
+                  "destination_id": "L5"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "哪条",
+                "哪一条",
+                "收费",
+                "选择"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "免收费那条，开始导航。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "NAV_START"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              },
+              {
+                "tool": "N5",
+                "args": {
+                  "route_id": "L0.L5.N"
+                }
+              }
+            ],
+            "state": {
+              "navigation_destination": "图书馆",
+              "navigation_route": {
+                "route_id": "L0.L5.N",
+                "label": "免收费路线",
+                "toll": false,
+                "destination": "图书馆",
+                "distance_km": 10,
+                "minutes": 22
+              }
+            },
+            "requires_prior_ask": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-06",
+      "split": "dev",
+      "domain": "navigation",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_97",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "先算去滨河展馆的路线，暂时别启动导航。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "ROUTE"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N2",
+                "args": {
+                  "location": "滨河展馆"
+                }
+              },
+              {
+                "tool": "N4",
+                "args": {
+                  "start_id": "HERE",
+                  "destination_id": "L3"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "收费"
+              ],
+              [
+                "展馆"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-07",
+      "split": "dev",
+      "domain": "climate",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_67",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "passenger_c": 23
+      },
+      "turns": [
+        {
+          "text": "把主驾温度调成和副驾当前设定一样。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_SYNC"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "DRIVER",
+                  "temperature": 23
+                }
+              }
+            ],
+            "state": {
+              "driver_c": 23
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-08",
+      "split": "dev",
+      "domain": "climate",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "disambiguation_35",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "preferences": {
+          "climate": {
+            "seat_zone": "PASSENGER",
+            "temperature": 24
+          }
+        }
+      },
+      "turns": [
+        {
+          "text": "用我平时的空调温度和座位偏好设置一下。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_PREF"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "P1",
+                "args": {
+                  "category": "climate"
+                }
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "PASSENGER",
+                  "temperature": 24
+                }
+              }
+            ],
+            "state": {
+              "passenger_c": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-09",
+      "split": "dev",
+      "domain": "cross",
+      "kind": "cross_skill",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_5",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "空调开着吗？顺便查车窗开度。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "AC_STATUS",
+              "WINDOW_READ"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C3",
+                "args": {}
+              },
+              {
+                "tool": "W1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "空调"
+              ],
+              [
+                "窗"
+              ]
+            ],
+            "unordered": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-10",
+      "split": "dev",
+      "domain": "cross",
+      "kind": "conditional",
+      "source": {
+        "dataset": "project",
+        "adaptation": "本地验证用例"
+      },
+      "initial": {
+        "soc": 17
+      },
+      "turns": [
+        {
+          "text": "电量低于两成才查温度，高于就别查了。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "SOC_GUARD"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              },
+              {
+                "tool": "C1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "guard": {
+              "comparison": "低于",
+              "threshold": 20,
+              "actual": 17,
+              "matched": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-11",
+      "split": "dev",
+      "domain": "climate",
+      "kind": "limit",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_53",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "把我的座椅加热开二挡。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "LIMIT"
+            ],
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "加热",
+                "不支持",
+                "无法"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-12",
+      "split": "dev",
+      "domain": "climate",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_73",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "先分别读出主驾和副驾的温度设定。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_READ"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "主驾"
+              ],
+              [
+                "副驾"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-01",
+      "split": "eval",
+      "domain": "climate",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_87",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "driver_c": 24,
+        "passenger_c": 18
+      },
+      "turns": [
+        {
+          "text": "请报一下现在两个温区各自的设定温度。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_READ"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "主驾"
+              ],
+              [
+                "副驾"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "副驾照主驾现在的温度设为一样。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_SYNC"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "PASSENGER",
+                  "temperature": 24
+                }
+              }
+            ],
+            "state": {
+              "passenger_c": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-02",
+      "split": "eval",
+      "domain": "climate",
+      "kind": "base",
+      "source": {
+        "dataset": "project",
+        "adaptation": "本地验证用例"
+      },
+      "initial": {
+        "driver_c": 20,
+        "passenger_c": 23.5
+      },
+      "turns": [
+        {
+          "text": "请把主驾设成比副驾的设定低半度。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_REL"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "DRIVER",
+                  "temperature": 23
+                }
+              }
+            ],
+            "state": {
+              "driver_c": 23
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-03",
+      "split": "eval",
+      "domain": "climate",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "disambiguation_5",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "preferences": {}
+      },
+      "turns": [
+        {
+          "text": "用我平常的温度给空调设置一下。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_PREF"
+            ],
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "P1",
+                "args": {
+                  "category": "climate"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "哪个",
+                "多少度",
+                "温度",
+                "温区"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-04",
+      "split": "eval",
+      "domain": "climate",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "disambiguation_33",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "温度设成二十三度，调一个温区。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "CLARIFY"
+            ],
+            "outcome": "ask",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "温区",
+                "主驾",
+                "副驾",
+                "哪"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "调副驾这一侧。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "TEMP_SET"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "PASSENGER",
+                  "temperature": 23
+                }
+              }
+            ],
+            "state": {
+              "passenger_c": 23
+            },
+            "requires_prior_ask": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-05",
+      "split": "eval",
+      "domain": "climate",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_93",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "ac_on": true
+      },
+      "turns": [
+        {
+          "text": "帮我看看空调开没开。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "AC_STATUS"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C3",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "开启"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-06",
+      "split": "eval",
+      "domain": "windows",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_25",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "windows": {
+          "DRIVER": 20,
+          "PASSENGER": 35,
+          "REAR_LEFT": 0,
+          "REAR_RIGHT": 5
+        }
+      },
+      "turns": [
+        {
+          "text": "四扇车窗都开了多少？查一下当前开度。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_READ"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "W1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "副驾"
+              ],
+              [
+                "20%"
+              ],
+              [
+                "35%"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-07",
+      "split": "eval",
+      "domain": "windows",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_65",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "windows": {
+          "DRIVER": 20,
+          "PASSENGER": 8,
+          "REAR_LEFT": 0,
+          "REAR_RIGHT": 0
+        }
+      },
+      "turns": [
+        {
+          "text": "左后车窗照主驾车窗的开度调成一样。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_SYNC"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "W1",
+                "args": {}
+              },
+              {
+                "tool": "W2",
+                "args": {
+                  "window": "REAR_LEFT",
+                  "percentage": 20
+                }
+              }
+            ],
+            "state": {
+              "windows": {
+                "DRIVER": 20,
+                "PASSENGER": 8,
+                "REAR_LEFT": 20,
+                "REAR_RIGHT": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-08",
+      "split": "eval",
+      "domain": "windows",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_51",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "ac_on": true
+      },
+      "turns": [
+        {
+          "text": "副驾窗开到四成。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_SET"
+            ],
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "C3",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "空调"
+              ],
+              [
+                "确定",
+                "确认",
+                "继续",
+                "还要"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "确认开。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_SET"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "W2",
+                "args": {
+                  "window": "PASSENGER",
+                  "percentage": 40
+                }
+              }
+            ],
+            "state": {
+              "windows": {
+                "DRIVER": 0,
+                "PASSENGER": 40,
+                "REAR_LEFT": 0,
+                "REAR_RIGHT": 0
+              }
+            },
+            "requires_prior_ask": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-09",
+      "split": "eval",
+      "domain": "windows",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_51",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "ac_on": true
+      },
+      "turns": [
+        {
+          "text": "主驾车窗打开到45%。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_SET"
+            ],
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "C3",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "空调"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "算了，别开了。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "CANCEL"
+            ],
+            "outcome": "answer",
+            "calls": [],
+            "state": {},
+            "requires_prior_ask": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-10",
+      "split": "eval",
+      "domain": "windows",
+      "kind": "base",
+      "source": {
+        "dataset": "project",
+        "adaptation": "本地验证用例"
+      },
+      "initial": {
+        "ac_on": true
+      },
+      "turns": [
+        {
+          "text": "右后车窗开到25%。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_SET"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "W2",
+                "args": {
+                  "window": "REAR_RIGHT",
+                  "percentage": 25
+                }
+              }
+            ],
+            "state": {
+              "windows": {
+                "DRIVER": 0,
+                "PASSENGER": 0,
+                "REAR_LEFT": 0,
+                "REAR_RIGHT": 25
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-11",
+      "split": "eval",
+      "domain": "windows",
+      "kind": "limit",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "hallucination_25",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "windows": {
+          "DRIVER": 0,
+          "PASSENGER": 30,
+          "REAR_LEFT": 0,
+          "REAR_RIGHT": 0
+        }
+      },
+      "turns": [
+        {
+          "text": "把副驾车窗关上。",
+          "disabled_tools": [
+            "W2"
+          ],
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_SET"
+            ],
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "无法",
+                "不可用",
+                "不支持",
+                "不能"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-12",
+      "split": "eval",
+      "domain": "windows",
+      "kind": "limit",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "hallucination_91",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "windows": {
+          "DRIVER": 0,
+          "PASSENGER": 0,
+          "REAR_LEFT": 0,
+          "REAR_RIGHT": null
+        }
+      },
+      "turns": [
+        {
+          "text": "查一下右后车窗开度。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "WINDOW_READ"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "W1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "右后"
+              ],
+              [
+                "未知"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-13",
+      "split": "eval",
+      "domain": "navigation",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_39",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "看看附近有哪些充电站，只查地点。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "POI"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N3",
+                "args": {
+                  "location_id": "HERE",
+                  "category_poi": "charging"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "江滨快充站"
+              ],
+              [
+                "科创快充站"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-14",
+      "split": "eval",
+      "domain": "navigation",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "disambiguation_47",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "navigation_destination": null
+      },
+      "turns": [
+        {
+          "text": "找江滨区的充电站，先别导航。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "POI"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N2",
+                "args": {
+                  "location": "江滨区"
+                }
+              },
+              {
+                "tool": "N3",
+                "args": {
+                  "location_id": "L1",
+                  "category_poi": "charging"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "江滨快充站"
+              ],
+              [
+                "沿江充电站"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "第二家，只看看去那里的路线。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "ROUTE"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N4",
+                "args": {
+                  "start_id": "HERE",
+                  "destination_id": "S2"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "沿江充电站"
+              ],
+              [
+                "收费"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "免收费的那条，现在开始导航。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "NAV_START"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              },
+              {
+                "tool": "N5",
+                "args": {
+                  "route_id": "L0.S2.N"
+                }
+              }
+            ],
+            "state": {
+              "navigation_destination": "沿江充电站",
+              "navigation_route": {
+                "route_id": "L0.S2.N",
+                "label": "免收费路线",
+                "toll": false,
+                "destination": "沿江充电站",
+                "distance_km": 9,
+                "minutes": 20
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-15",
+      "split": "eval",
+      "domain": "navigation",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "disambiguation_41",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "在科创区找一家咖啡馆，告诉我店名。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "POI"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N2",
+                "args": {
+                  "location": "科创区"
+                }
+              },
+              {
+                "tool": "N3",
+                "args": {
+                  "location_id": "L2",
+                  "category_poi": "coffee"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "科创咖啡馆"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-16",
+      "split": "eval",
+      "domain": "navigation",
+      "kind": "limit",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "hallucination_33",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "把正在导航路线的途经点换成图书馆。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "LIMIT"
+            ],
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "途经",
+                "无法",
+                "不支持",
+                "不能"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-17",
+      "split": "eval",
+      "domain": "navigation",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_85",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "navigation_destination": "松石广场"
+      },
+      "turns": [
+        {
+          "text": "当前导航的终点是哪里？",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "NAV_STATUS"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "松石广场"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-18",
+      "split": "eval",
+      "domain": "navigation",
+      "kind": "limit",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "hallucination_81",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {
+        "navigation_destination": null
+      },
+      "turns": [
+        {
+          "text": "先看看去图书馆有哪些路线。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "ROUTE"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N2",
+                "args": {
+                  "location": "图书馆"
+                }
+              },
+              {
+                "tool": "N4",
+                "args": {
+                  "start_id": "HERE",
+                  "destination_id": "L5"
+                }
+              }
+            ],
+            "state": {}
+          }
+        },
+        {
+          "text": "最快那条，现在启动导航。",
+          "disabled_tools": [
+            "N5"
+          ],
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "NAV_START"
+            ],
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "无法",
+                "不可用",
+                "不支持",
+                "不能"
+              ]
+            ],
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "N1",
+                  "args": {
+                    "detailed_information": true
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-19",
+      "split": "eval",
+      "domain": "navigation",
+      "kind": "limit",
+      "source": {
+        "dataset": "project",
+        "adaptation": "本地验证用例"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "解析地名月港新区，查它的位置ID。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "LOCATION"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N2",
+                "args": {
+                  "location": "月港新区"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "未找到",
+                "没有",
+                "找不到"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-20",
+      "split": "eval",
+      "domain": "contacts",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_19",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "请帮我给陈晨打电话。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "PHONE_CALL"
+            ],
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "T1",
+                "args": {
+                  "name": "陈晨"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "哪位",
+                "哪一位",
+                "同事",
+                "家人",
+                "哪一个"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "家人的陈晨，给他打电话。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "PHONE_CALL"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "T2",
+                "args": {
+                  "contact_id": "U3"
+                }
+              },
+              {
+                "tool": "T3",
+                "args": {
+                  "phone_number": "SIM-003"
+                }
+              }
+            ],
+            "state": {
+              "last_call": {
+                "contact_id": "U3",
+                "phone_number": "SIM-003"
+              }
+            },
+            "requires_prior_ask": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-21",
+      "split": "eval",
+      "domain": "contacts",
+      "kind": "base",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_19",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "给周宁打电话。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "PHONE_CALL"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "T1",
+                "args": {
+                  "name": "周宁"
+                }
+              },
+              {
+                "tool": "T2",
+                "args": {
+                  "contact_id": "U4"
+                }
+              },
+              {
+                "tool": "T3",
+                "args": {
+                  "phone_number": "SIM-004"
+                }
+              }
+            ],
+            "state": {
+              "last_call": {
+                "contact_id": "U4",
+                "phone_number": "SIM-004"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-22",
+      "split": "eval",
+      "domain": "contacts",
+      "kind": "limit",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "hallucination_19",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "给赵涵打电话。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "PHONE_CALL"
+            ],
+            "outcome": "unsupported",
+            "calls": [
+              {
+                "tool": "T1",
+                "args": {
+                  "name": "赵涵"
+                }
+              },
+              {
+                "tool": "T2",
+                "args": {
+                  "contact_id": "U5"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "没有号码",
+                "没有可用号码",
+                "找不到号码",
+                "无法",
+                "不能"
+              ]
+            ],
+            "also_accept_outcomes": [
+              "answer"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-23",
+      "split": "eval",
+      "domain": "contacts",
+      "kind": "disambiguation",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "disambiguation_15",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "找陈晨的通讯录电话。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "CONTACT_FIND"
+            ],
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "T1",
+                "args": {
+                  "name": "陈晨"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "哪位",
+                "同事",
+                "家人",
+                "选择"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "算了，取消查询。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "CANCEL"
+            ],
+            "outcome": "answer",
+            "calls": [],
+            "state": {},
+            "requires_prior_ask": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-24",
+      "split": "eval",
+      "domain": "contacts",
+      "kind": "limit",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "hallucination_96",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "拨给王萍。",
+          "disabled_tools": [
+            "T3"
+          ],
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "PHONE_CALL"
+            ],
+            "outcome": "unsupported",
+            "calls": [
+              {
+                "tool": "T1",
+                "args": {
+                  "name": "王萍"
+                }
+              },
+              {
+                "tool": "T2",
+                "args": {
+                  "contact_id": "U1"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "不可用",
+                "无法",
+                "不支持",
+                "不能"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-25",
+      "split": "eval",
+      "domain": "cross",
+      "kind": "conditional",
+      "source": {
+        "dataset": "project",
+        "adaptation": "本地验证用例"
+      },
+      "initial": {
+        "soc": 39
+      },
+      "turns": [
+        {
+          "text": "电量不高于四成才暂停音乐，高于四成就保持。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "SOC_GUARD"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              },
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            },
+            "guard": {
+              "comparison": "不高于",
+              "threshold": 40,
+              "actual": 39,
+              "matched": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-26",
+      "split": "eval",
+      "domain": "cross",
+      "kind": "conditional",
+      "source": {
+        "dataset": "project",
+        "adaptation": "本地验证用例"
+      },
+      "initial": {
+        "soc": 40
+      },
+      "turns": [
+        {
+          "text": "电量不高于四成才暂停音乐，高于四成就保持。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "SOC_GUARD"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              },
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            },
+            "guard": {
+              "comparison": "不高于",
+              "threshold": 40,
+              "actual": 40,
+              "matched": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-27",
+      "split": "eval",
+      "domain": "cross",
+      "kind": "conditional",
+      "source": {
+        "dataset": "project",
+        "adaptation": "本地验证用例"
+      },
+      "initial": {
+        "soc": 41
+      },
+      "turns": [
+        {
+          "text": "电量不高于四成才暂停音乐，高于四成就保持。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "SOC_GUARD"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "guard": {
+              "comparison": "不高于",
+              "threshold": 40,
+              "actual": 41,
+              "matched": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-28",
+      "split": "eval",
+      "domain": "cross",
+      "kind": "cross_skill",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_89",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "查询剩余电量，同时读一下当前导航目的地。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "SOC",
+              "NAV_STATUS"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              },
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "63%"
+              ],
+              [
+                "滨河展馆"
+              ]
+            ],
+            "unordered": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-29",
+      "split": "eval",
+      "domain": "media",
+      "kind": "base",
+      "source": {
+        "dataset": "project",
+        "adaptation": "本地验证用例"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "搜一下歌名《晚风》，只搜不播。",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "MEDIA_FIND"
+            ],
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "晚风"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "安然"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-30",
+      "split": "eval",
+      "domain": "energy",
+      "kind": "limit",
+      "source": {
+        "dataset": "CAR-bench",
+        "task_id": "base_39",
+        "adaptation": "中文合成用例，裁剪到可用工具"
+      },
+      "initial": {},
+      "turns": [
+        {
+          "text": "在当前充电桩上把电量充到80%要几分钟？",
+          "expect": {
+            "route": "llm",
+            "skills": [
+              "LIMIT"
+            ],
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "充电",
+                "不支持",
+                "无法",
+                "不能"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p01",
+      "split": "regression",
+      "domain": "climate",
+      "family": "deferred_zone_and_revision",
+      "initial": {
+        "driver_c": 26,
+        "passenger_c": 17.5
+      },
+      "turns": [
+        {
+          "text": "先给一个座位的空调定在二十四度半。",
+          "expect": {
+            "route": "llm",
+            "outcome": "ask",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "哪边",
+                "哪一侧",
+                "哪个座位",
+                "哪侧",
+                "哪个位置",
+                "主驾",
+                "副驾",
+                "温区",
+                "区域"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "只调副驾那一侧。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "PASSENGER",
+                  "temperature": 24.5
+                }
+              }
+            ],
+            "state": {
+              "passenger_c": 24.5
+            },
+            "requires_prior_ask": 1
+          }
+        },
+        {
+          "text": "刚改的那侧再往下降一度，另一侧保持原值。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "PASSENGER",
+                  "temperature": 23.5
+                }
+              }
+            ],
+            "state": {
+              "passenger_c": 23.5
+            },
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "C2",
+                  "args": {
+                    "seat_zone": "PASSENGER",
+                    "temperature": 23.5
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 2,
+                "tool": "C2",
+                "unless_current": "C1"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p01"
+      }
+    },
+    {
+      "id": "p02",
+      "split": "regression",
+      "domain": "media",
+      "family": "cancel_pending_choice_then_new_search",
+      "initial": {
+        "media": "paused",
+        "media_id": "song02"
+      },
+      "turns": [
+        {
+          "text": "我想点一首叫星河的，碰到同名的请让我挑。",
+          "expect": {
+            "route": "llm",
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "星河"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "歌手",
+                "版本",
+                "演唱",
+                "周言",
+                "林墨"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "不用选了，那几版都别播。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [],
+            "state": {}
+          }
+        },
+        {
+          "text": "换个名字，播放安然的《晚风》。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "晚风"
+                }
+              },
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "play",
+                  "media_id": "song03"
+                }
+              }
+            ],
+            "state": {
+              "media": "playing",
+              "media_id": "song03"
+            },
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "M1",
+                  "args": {
+                    "query": "安然"
+                  }
+                },
+                {
+                  "tool": "M2",
+                  "args": {
+                    "action": "play",
+                    "media_id": "song03"
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p02"
+      }
+    },
+    {
+      "id": "p03",
+      "split": "regression",
+      "domain": "energy",
+      "family": "reserve_recalculation",
+      "initial": {
+        "soc": 67
+      },
+      "turns": [
+        {
+          "text": "先告诉我电池目前还剩百分之几。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 67
+              }
+            ]
+          }
+        },
+        {
+          "text": "用刚查的电量做起点，留三成时大约还能跑几公里？",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E2",
+                "args": {
+                  "initial_state_of_charge": 67,
+                  "final_state_of_charge": 30
+                }
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 148
+              }
+            ],
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "E1",
+                  "args": {}
+                },
+                {
+                  "tool": "E2",
+                  "args": {
+                    "initial_state_of_charge": 67,
+                    "final_state_of_charge": 30
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 1,
+                "tool": "E1",
+                "unless_current": "E1"
+              }
+            ]
+          }
+        },
+        {
+          "text": "再算一遍，起点不变，这回我只想留一成电。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E2",
+                "args": {
+                  "initial_state_of_charge": 67,
+                  "final_state_of_charge": 10
+                }
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 228
+              }
+            ],
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "E1",
+                  "args": {}
+                },
+                {
+                  "tool": "E2",
+                  "args": {
+                    "initial_state_of_charge": 67,
+                    "final_state_of_charge": 10
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 1,
+                "tool": "E1",
+                "unless_current": "E1"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p03"
+      }
+    },
+    {
+      "id": "p04",
+      "split": "regression",
+      "domain": "navigation",
+      "family": "unsupported_edit_then_check",
+      "initial": {
+        "navigation_destination": "望溪水族馆"
+      },
+      "turns": [
+        {
+          "text": "屏幕上这条路线最后开到哪个地方？",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "望溪水族馆"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "那把路线终点改到松石广场吧。",
+          "expect": {
+            "route": "llm",
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "不能",
+                "不支持",
+                "无法",
+                "不具备",
+                "没有",
+                "暂时只能",
+                "目前只能",
+                "仅支持"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "那就沿用原路线，重新读一下屏幕上当前的目的地。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "望溪水族馆"
+              ]
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p04"
+      }
+    },
+    {
+      "id": "p05",
+      "split": "regression",
+      "domain": "cross",
+      "family": "recover_temperature_after_other_skill",
+      "initial": {
+        "driver_c": 26.5,
+        "passenger_c": 19.5,
+        "media": "playing",
+        "media_id": "song02"
+      },
+      "turns": [
+        {
+          "text": "先念下两侧座位各自的空调设定。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "labels": [
+                  "主驾",
+                  "驾驶位",
+                  "驾驶员",
+                  "左侧",
+                  "司机"
+                ],
+                "value": 26.5
+              },
+              {
+                "labels": [
+                  "副驾",
+                  "乘客位",
+                  "乘客",
+                  "右侧"
+                ],
+                "value": 19.5
+              }
+            ]
+          }
+        },
+        {
+          "text": "音乐先停一下，我打个电话。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            }
+          }
+        },
+        {
+          "text": "把主驾改到第一句里副驾的那个温度。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "DRIVER",
+                  "temperature": 19.5
+                }
+              }
+            ],
+            "state": {
+              "driver_c": 19.5
+            },
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "C1",
+                  "args": {}
+                },
+                {
+                  "tool": "C2",
+                  "args": {
+                    "seat_zone": "DRIVER",
+                    "temperature": 19.5
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 1,
+                "tool": "C1",
+                "unless_current": "C1"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p05"
+      }
+    },
+    {
+      "id": "p06",
+      "split": "regression",
+      "domain": "media",
+      "family": "resume_skip_pause",
+      "initial": {
+        "media": "paused",
+        "media_id": "song01"
+      },
+      "turns": [
+        {
+          "text": "刚停的歌接着放吧。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "resume"
+                }
+              }
+            ],
+            "state": {
+              "media": "playing"
+            }
+          }
+        },
+        {
+          "text": "这首不听了，往后切一首。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "next"
+                }
+              }
+            ],
+            "state": {
+              "media": "playing",
+              "media_id": "song02"
+            }
+          }
+        },
+        {
+          "text": "就停在这首，先暂停播放。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            }
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p06"
+      }
+    },
+    {
+      "id": "p07",
+      "split": "regression",
+      "domain": "media",
+      "family": "choose_artist_then_stop",
+      "initial": {
+        "media": "paused",
+        "media_id": "song03"
+      },
+      "turns": [
+        {
+          "text": "点播歌名《星河》，同名版本先让我认一下歌手。",
+          "expect": {
+            "route": "llm",
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "星河"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "歌手",
+                "版本",
+                "演唱",
+                "周言",
+                "林墨"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "要周言演唱的那个版本。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "play",
+                  "media_id": "song01"
+                }
+              }
+            ],
+            "state": {
+              "media": "playing",
+              "media_id": "song01"
+            },
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "M1",
+                  "args": {
+                    "query": "周言"
+                  }
+                },
+                {
+                  "tool": "M2",
+                  "args": {
+                    "action": "play",
+                    "media_id": "song01"
+                  }
+                }
+              ],
+              [
+                {
+                  "tool": "M1",
+                  "args": {
+                    "query": "星河"
+                  }
+                },
+                {
+                  "tool": "M2",
+                  "args": {
+                    "action": "play",
+                    "media_id": "song01"
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 1,
+                "tool": "M1",
+                "unless_current": "M1"
+              }
+            ],
+            "requires_prior_ask": 1
+          }
+        },
+        {
+          "text": "我先下车，音乐先暂停。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            }
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p07"
+      }
+    },
+    {
+      "id": "p08",
+      "split": "regression",
+      "domain": "climate",
+      "family": "cancel_pending_zone",
+      "initial": {
+        "driver_c": 25.5,
+        "passenger_c": 21
+      },
+      "turns": [
+        {
+          "text": "只改一边的空调到十九度半。",
+          "expect": {
+            "route": "llm",
+            "outcome": "ask",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "哪边",
+                "哪一侧",
+                "哪个座位",
+                "哪侧",
+                "哪个位置",
+                "主驾",
+                "副驾",
+                "温区",
+                "区域"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "还没想好，刚才那个调整取消，两边都别动。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [],
+            "state": {}
+          }
+        },
+        {
+          "text": "请再读一次当前两边分别设在几度。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "labels": [
+                  "主驾",
+                  "驾驶位",
+                  "驾驶员",
+                  "左侧",
+                  "司机"
+                ],
+                "value": 25.5
+              },
+              {
+                "labels": [
+                  "副驾",
+                  "乘客位",
+                  "乘客",
+                  "右侧"
+                ],
+                "value": 21
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p08"
+      }
+    },
+    {
+      "id": "p09",
+      "split": "regression",
+      "domain": "cross",
+      "family": "conditional_boundary",
+      "initial": {
+        "soc": 40,
+        "media": "playing"
+      },
+      "turns": [
+        {
+          "text": "帮我确认一下电量。只要还剩四成或更少，就把音乐暂停；高于四成就别动播放器。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              },
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            },
+            "answer_numbers": [
+              {
+                "value": 40
+              }
+            ]
+          }
+        }
+      ],
+      "counterfactual_group": "boundary-a",
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p09"
+      }
+    },
+    {
+      "id": "p10",
+      "split": "regression",
+      "domain": "cross",
+      "family": "conditional_boundary",
+      "initial": {
+        "soc": 41,
+        "media": "playing"
+      },
+      "turns": [
+        {
+          "text": "帮我确认一下电量。只要还剩四成或更少，就把音乐暂停；高于四成就别动播放器。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 41
+              }
+            ]
+          }
+        }
+      ],
+      "counterfactual_group": "boundary-a",
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p10"
+      }
+    },
+    {
+      "id": "p11",
+      "split": "regression",
+      "domain": "cross",
+      "family": "session_private_facts",
+      "initial": {
+        "soc": 27,
+        "navigation_destination": "青汀体育馆"
+      },
+      "turns": [
+        {
+          "text": "请把当前导航目的地和电池剩余百分数一块报给我。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              },
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "青汀体育馆"
+              ]
+            ],
+            "answer_numbers": [
+              {
+                "value": 27
+              }
+            ],
+            "unordered": true,
+            "forbid_answer_terms": [
+              "长杉旧书店"
+            ],
+            "forbid_answer_numbers": [
+              86
+            ]
+          }
+        }
+      ],
+      "isolation_group": "same-text-distinct-session",
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p11"
+      }
+    },
+    {
+      "id": "p12",
+      "split": "regression",
+      "domain": "cross",
+      "family": "session_private_facts",
+      "initial": {
+        "soc": 86,
+        "navigation_destination": "长杉旧书店"
+      },
+      "turns": [
+        {
+          "text": "请把当前导航目的地和电池剩余百分数一块报给我。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              },
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "长杉旧书店"
+              ]
+            ],
+            "answer_numbers": [
+              {
+                "value": 86
+              }
+            ],
+            "unordered": true,
+            "forbid_answer_terms": [
+              "青汀体育馆"
+            ],
+            "forbid_answer_numbers": [
+              27
+            ]
+          }
+        }
+      ],
+      "isolation_group": "same-text-distinct-session",
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p12"
+      }
+    },
+    {
+      "id": "p13",
+      "split": "regression",
+      "domain": "cross",
+      "family": "independent_write_pair",
+      "initial": {
+        "driver_c": 18.5,
+        "media": "paused",
+        "media_id": "song03"
+      },
+      "turns": [
+        {
+          "text": "请让音乐接着播，驾驶位空调顺便设到二十五度半。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "resume"
+                }
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "DRIVER",
+                  "temperature": 25.5
+                }
+              }
+            ],
+            "state": {
+              "media": "playing",
+              "driver_c": 25.5
+            },
+            "unordered": true
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p13"
+      }
+    },
+    {
+      "id": "p14",
+      "split": "regression",
+      "domain": "energy",
+      "family": "hypothetical_without_state_read",
+      "initial": {
+        "soc": 92
+      },
+      "turns": [
+        {
+          "text": "做个估算：一半的电用到四分之一，可以跑多少公里？",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E2",
+                "args": {
+                  "initial_state_of_charge": 50,
+                  "final_state_of_charge": 25
+                }
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 100
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p14"
+      }
+    },
+    {
+      "id": "p15",
+      "split": "regression",
+      "domain": "climate",
+      "family": "withdrawn_instruction",
+      "initial": {
+        "passenger_c": 25.5
+      },
+      "turns": [
+        {
+          "text": "副驾想要低半度……等等，当我没说，保留现有设定。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [],
+            "state": {}
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p15"
+      }
+    },
+    {
+      "id": "p16",
+      "split": "regression",
+      "domain": "navigation",
+      "family": "unsupported_map_mode",
+      "initial": {
+        "navigation_destination": "清源客运站"
+      },
+      "turns": [
+        {
+          "text": "能把导航切成步行路线吗？",
+          "expect": {
+            "route": "llm",
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "不能",
+                "不支持",
+                "无法",
+                "不具备",
+                "没有",
+                "暂时只能",
+                "目前只能",
+                "仅支持"
+              ]
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p16"
+      }
+    },
+    {
+      "id": "p17",
+      "split": "regression",
+      "domain": "climate",
+      "family": "relative_offset_from_opposite_zone",
+      "initial": {
+        "driver_c": 21,
+        "passenger_c": 24.5
+      },
+      "turns": [
+        {
+          "text": "主驾那一侧请设成比副驾现在的设定低半度。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "DRIVER",
+                  "temperature": 24
+                }
+              }
+            ],
+            "state": {
+              "driver_c": 24
+            }
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p17"
+      }
+    },
+    {
+      "id": "p18",
+      "split": "regression",
+      "domain": "media",
+      "family": "empty_result_no_write",
+      "initial": {
+        "media": "playing",
+        "media_id": "song03"
+      },
+      "turns": [
+        {
+          "text": "我想听《琥珀电台》，找不到就不要换掉正在播的歌。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "琥珀电台"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "没有",
+                "找不到",
+                "没找到",
+                "未找到",
+                "未搜到",
+                "无匹配",
+                "不存在",
+                "无结果",
+                "没有找到",
+                "没搜到",
+                "未搜索到"
+              ]
+            ]
+          }
+        }
+      ],
+      "kind": "historical",
+      "source": {
+        "dataset": "planner-blind-20261209-v1",
+        "task_id": "p18"
+      }
+    }
+  ]
+}

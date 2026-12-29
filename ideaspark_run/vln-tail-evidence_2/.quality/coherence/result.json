@@ -1,0 +1,299 @@
+{
+  "request_id": "065d9178-6a5f-4659-8fa7-b0ca1a67f2f3",
+  "artifacts": {
+    "phase2_coherence/phase2_coherence_output.json": {
+      "trace_report": {
+        "likely_fatal_step": "S4→S5. Keeping the first action of each description's plan may spend the resources needed to ask and return when the plans diverge, especially when the shared inspection physically moves. Try a common Explore followed by incompatible continuations and test each residual vector.",
+        "first_attack": "With common physical A, two incompatible best suffixes R/T and separate answer choices, each residual after A is (3,1,0,3,1). Both Q+suffix+return vectors fit exactly. Any feasible fixed-path witness has a feasible suffix by componentwise subtraction. This assumes predicted costs remain valid and says nothing about later blocked motion or the remaining route.",
+        "formalized_procedure": [
+          {
+            "step": "S1",
+            "verbatim_step_quote": "1. In Habitat-Sim replay a common R2R-CE approach with front RGB-D and measured poses. Build a graph of visited poses and traversed segments. At the decision pause, have frozen Qwen2.5-VL-7B-Instruct greedily mark visible navigable openings by floor pixels and parse explicitly named alternatives and coarse nouns. Back-project valid pixels to local exit waypoints and connect each by a straight observed free segment from the pause pose. Keep world coordinates fixed during inspection.",
+            "consumes": [
+              "Synthetic RGB-D pixel and depth tuples, pinhole intrinsics, measured prefix poses and parsed instruction"
+            ],
+            "produces": [
+              "Metric graph G, exits E ⊂ ℝ², descriptions I and nouns"
+            ],
+            "note": "Back-project the two synthetic portal detections. The chain A–B–C–P has shortest distances |Δy|.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S2",
+            "verbatim_step_quote": "2. Index prefix frames using the same frozen model with only each coarse noun, retaining every valid box-center pixel with depth, back-projected to the floor plane via intrinsics and pose. Use those points as initial S_d for each matching noun. Apply the detail-reading rule in step 6 to the current view for free. Invalid schema, empty support, fewer than two usable openings at a fork, or contradictory updates terminate unresolved. Count these failures.",
+            "consumes": [
+              "G,E,I, coarse pixels with depth, current details"
+            ],
+            "produces": [
+              "One finite S_d ⊂ ℝ² per description or unresolved"
+            ],
+            "note": "Apply S6 to the free image. Reject malformed top-level schema or inconsistent supports. An invalid individual detail box counts as unknown.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S3",
+            "verbatim_step_quote": "3. List Retrieve(i) for each archived frame i, Observe(h) for new headings here, and Explore(v,h) for a trip to a visited approach pose v with a final view facing h. Use headings toward remaining points snapped to the simulator turn increment. Deduplicate identical pose and heading within a sequence and retire a tried viewpoint even on silence. Use measured bearings for archived cameras and planned bearings for new ones. Test occlusion against observed obstacle segments from depth at camera height, treating unknown space as provisionally clear and coincident camera-point pairs as uninformative with W zero for either endpoint.",
+            "consumes": [
+              "G, S_d, pose archive, current pose, seen set, ε, calibration"
+            ],
+            "produces": [
+              "Finite tool tuples a, directed rivals R_d ⊆ S_d², W_d in {0,1}^(|a|×|R_d|)"
+            ],
+            "note": "Use b(x)=all nearest exits. Build rays on a clear map, suppress coincident endpoints, snap new headings. Halfway ties can round to even or toward the increasing heading.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S4",
+            "verbatim_step_quote": "4. Enumerate finite sequences including empty up to remaining budget B, a vector of caps on total skill calls, recall calls, new views, translated metres and questions set before evaluation from development routes. Every call consumes a turn. Charge new views for Observe and Explore, and count the length of graph walks for Explore and Navigate. Use shortest walks on the observed graph, updating the simulated pose only for physical calls. For each d reserve an affordable Ask if ambiguity remains and the question budget permits, plus a final Navigate from the resulting pose through the pause point to each possible exit for d, checking alternatives separately. Keep all first calls tied under the sequence ranking. An empty winning sequence or infeasible problem supplies no first view.",
+            "consumes": [
+              "W_d, G, B in ℝ⁵, m, Ask availability"
+            ],
+            "produces": [
+              "Per-d optimal first-call sets F_d"
+            ],
+            "note": "Enumerate distinct viewpoints. Check every possible exit separately with a return and Navigate. For |I|>1 test reserving an enabled Ask before fitting p versus charging only if it still fits. Compare sorted capped coverage, negative length, negative travel with and without the return leg.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S5",
+            "verbatim_step_quote": "5. If the exit is settled, issue Navigate subject to actual remaining budget. Otherwise intersect best first-view sets across I and break ties by fixed tool name then pose, heading and frame order. On empty intersection with multiple descriptions, Ask which named description was meant if affordable, map the scripted response to its sole d and replan. A refusal leaves I intact and disables further questions. With no common view and no usable question, stop unresolved. Use the same rule for a singleton I with Ask disabled.",
+            "consumes": [
+              "S_d, E, F_d, B, intent answer or refusal"
+            ],
+            "produces": [
+              "Navigate, visual call, Ask with updated I or unresolved"
+            ],
+            "note": "Test the singleton union first. Otherwise choose the first sorted member of the intersection, or use the prescribed fallback.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S6",
+            "verbatim_step_quote": "6. Execute the chosen visual call, debit actual costs and request a box or unknown for each detailed description from that single image with the frozen model. Use the horizontal box-center bearing in the actual camera frame. Retain points within ε of that bearing for the corresponding description, preserving coincident points as unknown. Missing, multiple or invalid boxes for a description leave its support intact. Refresh pose and map after motion, then return to the exit test. Replan on blocked motion with the attempted call spent and failed segment disabled.",
+            "consumes": [
+              "Actual pose, charged visual result, bearing β, S_d, ε, G, B"
+            ],
+            "produces": [
+              "Updated S_d, pose, G, retired viewpoints, B → S5 exit test then S3 if needed"
+            ],
+            "note": "Test circular distance ≤ ε and < ε separately. Retire silence without deleting. Failed motion spends its call and removes the failed segment.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S7",
+            "verbatim_step_quote": "7. Execute the chosen exit by following the graph back to the pause and moving to its waypoint with the shared turn-and-forward controller. Continue the remaining route clause with the same greedy image-to-floor-waypoint or stop policy and remaining B in every arm. Log actual poses, stops and charges for independent scoring. Budget exhaustion before completion fails.",
+            "consumes": [
+              "Unique exit, shortest path via pause, B, fixed continuation outputs"
+            ],
+            "produces": [
+              "Actual ordered crossing, Stop, costs and completion indicator"
+            ],
+            "note": "The synthetic exit waypoint lies in the terminal region. A separate scripted Stop consumes the last call.",
+            "status": "instantiated"
+          }
+        ],
+        "parameter_check": "ε, m and B have selection rules. The factor two is geometric. The cap m+1 counts the first opportunity plus backups. No unbound behavioral number.",
+        "estimand_match": "S7 supplies ordered completion and S5 supplies questions including unresolved starts. Within a fixed stratum, average paired indicator and count differences over variants within fork, then forks equally. With one synthetic variant in one fork these differences are +1 and −1 versus the independent baseline. No population estimate.",
+        "untested_premises": [
+          "Coarse support validity, calibrated positive readings and expected visibility under occlusion",
+          "Whether projected separation predicts useful views in real scenes, frozen outputs, route following and paired effect sizes"
+        ],
+        "dry_run": {
+          "instance": "All values illustrative. The camera centres (0,y) have y=3.9,3,1,0 m for A,B,C,P. Archive headings are −30°,90°,30°, current 30°. FOV 90°, snap 30°, ε=4°, m=1, B=(4,1,1,15,1) for calls, recalls, new views, metres and questions. Order Retrieve, Observe, Explore then increasing y, heading and frame. Two named alternatives share coarse floor supports {(4,0),(6,0)}. Both true targets initially project at (4,0). Openings are (4,1),(6,1). Free image unknown, first recall forced unknown, question selects first description. New measured bearings are inputs. R/O/E and final letter identify skill and pose. No learned model or simulator was run.",
+          "execution": {
+            "mode": "executed",
+            "script": "from itertools import permutations\ndef spend(b,*costs):\n    return tuple(r-sum(c) for r,*c in zip(b,*costs))\ndef fits(b,*costs):\n    return min(spend(b,*costs))>=0\nB=(4,1,1,5,1)\nA,Q,R,O,N=(1,0,1,2,0),(1,0,0,0,1),(1,1,0,0,0),(1,0,1,0,0),(1,0,0,3,0)\n# S4/S5: A common physical first call, two distinct remaining archived cameras R and T.\n# (Columns for the two directed rivals in each description.)\nfor d,t in enumerate(['R','T']):\n    rows={'A':(1,0),'R':(0,int(d==0)),'T':(0,int(d==1))}\n    cost={'A':A,'R':R,'T':R}\n    choices=[]\n    for k in range(3):\n        for p in permutations(rows,k):\n            if fits(B,*(cost[i] for i in p),Q,N):\n                score=sorted(min(1,sum(rows[i][j] for i in p)) for j in range(2))\n                choices.append(((score,-len(p),-sum(cost[i][3] for i in p)),p))\n    top=max(s for s,p in choices)\n    print(d,[p for s,p in choices if s==top],spend(B,A),spend(B,A,Q,cost[t],N))\nprint('extra view feasible',fits(B,A,Q,O,N),'ask after common',fits(B,A,Q,N))\nfrom itertools import product\nfrom random import Random\nfrom math import *\nP=(0,0)\nD={'A':3.9,'B':3,'C':1,'P':0}\nexitxy=[(4,1),(6,1)]\npoints={(4,0),(6,0)}\neps,m=4,1\n# Synthetic pinhole detections (normalized horizontal coordinate, optical depth).\ndef project(z,h,u,t):\n    a=radians(h)\n    return (round(t*(cos(a)-u*sin(a)),8),round(z+t*(sin(a)+u*cos(a)),8))\ndef pixels(z,h,xy):\n    a=radians(h)\n    for x,y in xy:\n        t=x*cos(a)+(y-z)*sin(a)\n        yield ((-x*sin(a)+(y-z)*cos(a))/t,t)\ndef back(z,h,xy):\n    return [project(z,h,u,t) for u,t in pixels(z,h,xy)]\nexitxy=back(0,30,exitxy)\npoints=set(back(D['A'],-30,sorted(points)))\ndef exits(x):\n    ds=[dist(x,y) for y in exitxy]\n    return {i for i,r in enumerate(ds) if r==min(ds)}\ndef rivals(S):\n    return [(x,y) for x in sorted(S) for y in sorted(S) if len(exits(x)|exits(y))>1]\ndef gap(a,b): return abs((a-b+180)%360-180)\ndef angle(v,x): return degrees(atan2(x[1]-D[v],x[0]))\ndef visible(v,h,x): return x!=(0,D[v]) and gap(angle(v,x),h)<=45\ndef row(v,h,S):\n    return tuple(int(visible(v,h,x) and y!=(0,D[v]) and gap(angle(v,x),angle(v,y))>2*eps) for x,y in rivals(S))\ndef keep(S,v,t,closed=True):\n    if not isinstance(t,(int,float)) or not isfinite(t): return S\n    return {x for x in S if x==(0,D[v]) or gap(angle(v,x),t)<eps or (closed and gap(angle(v,x),t)==eps)}\nsnap=round\ndef actions(S,seen):\n    a=[('R','A',-30),('R','B',90),('R','C',30)]\n    a+=list({('O' if v=='P' else 'E',v,30*snap(angle(v,x)/30)) for v in D for x in S if x!=(0,D[v])})\n    return sorted(i for i in a if i[1:] not in seen)\ndef table(a,S,control):\n    w={i:row(*i[1:],S) for i in a}\n    if control:\n        for j,seed in [('R',4),('O',2),('E',0)]:\n            ix=[i for i in a if i[0]==j]\n            r=[w[i] for i in ix]\n            Random(seed).shuffle(r)\n            w.update(zip(ix,r))\n    return w\ndef order(i): return ('ROE'.index(i[0]),D[i[1]],i[2])\ndef plan(a,S,b,u,ask,control,return_tie,reserve):\n    w=table(a,S,control)\n    best=None\n    first=set()\n    n=0\n    for k in range(min(b[0],b[1]+b[2])+1):\n        for p in permutations(a,k):\n            if len(set(i[1:] for i in p))<k: continue\n            z=u\n            travel=0\n            for tool,v,h in p:\n                if tool!='R':\n                    travel+=abs(z-D[v])\n                    z=D[v]\n            nr=sum(i[0]=='R' for i in p)\n            charge=int(ask and b[4]>0 and (reserve or b[0]>=k+2))\n            if not all(fits(b,(k+1+charge,nr,k-nr,travel+z+dist(P,exitxy[e]),charge)) for x in S for e in exits(x)): continue\n            n+=1\n            score=tuple(sorted(min(m+1,sum(w[i][j] for i in p)) for j in range(len(rivals(S)))))\n            rank=(score,-k,-(travel+return_tie*z))\n            if best is None or rank>best: best,first=rank,set()\n            if rank==best: first.update(p[:1])\n    return n,best,first\ndef names(a): return sorted(''.join(i[:2]) for i in a)\ndef fmt(b): return tuple(round(t,3) for t in b)\ndef run(mode='full',closed=True,ret=True,res=True,detail=False,xtruth=4):\n    b=(4,1,1,15,1)\n    supports=[keep(points,'P',None,closed) for _ in range(2)]\n    seen={('P',30)}\n    z=q=0\n    log=[]\n    def finish(ok): return (log,ok,q,fmt(b))\n    while b[0]>0:\n        if not all(supports): return finish(0)\n        targets=set.union(*(exits(x) for s in supports for x in s))\n        if len(targets)==1:\n            e=min(targets)\n            cost=(1,0,0,z+dist(P,exitxy[e]),0)\n            if not fits(b,cost): return finish(0)\n            b=spend(b,cost)\n            log.append('N'+str(e))\n            if b[0]<1: return finish(0)\n            b=spend(b,(1,0,0,0,0))\n            log.append('Stop')\n            return finish(int(e in exits((xtruth,0))))\n        a=actions(set.union(*supports),seen)\n        if mode in ('full','perm'):\n            plans=[plan(a,s,b,z,len(supports)>1,mode=='perm',ret,res) for s in supports]\n            f=set.intersection(*(i[2] for i in plans))\n            if detail: print(mode,'plans',[(n,r,names(fs)) for n,r,fs in plans],fmt(b))\n        else:\n            f=set() if mode=='decl' and len(supports)>1 else {i for i in a if fits(b,(2,int(i[0]=='R'),int(i[0]!='R'),(z if i[0]=='R' else abs(z-D[i[1]])+D[i[1]])+sqrt(37),0))}\n            if f:\n                cnt={i:sum(visible(*i[1:],x) for s in supports for x in s) for i in f}\n                f={i for i in f if cnt[i]==max(cnt.values())}\n        if not f:\n            if len(supports)<2 or not b[4]: return finish(0)\n            b=spend(b,(1,0,0,0,1))\n            q+=1\n            supports=supports[:1]\n            log.append('Q')\n            continue\n        i=min(f,key=order)\n        j,v,h=i\n        seen.add((v,h))\n        z1=z if j=='R' else D[v]\n        b=spend(b,(1,int(j=='R'),int(j!='R'),abs(z1-z),0))\n        z=z1\n        # Synthetic recorded returns. First recall always misses. C reports the arc midpoint.\n        t=None if j=='R' else {'C':-11.75,'P':0,'B':{4:-36.87,6:-26.57}[xtruth],'A':-45}[v]\n        supports=[keep(s,v,t,closed) for s in supports]\n        log.append(j+v+str([len(s) for s in supports]))\n    return finish(0)\nprint('exits and rivals',exitxy,rivals(points))\na=actions(points,{('P',30)})\nw,wc=[table(a,points,c) for c in (False,True)]\nfor i in a:\n    print(i,[round(angle(i[1],x),2) for x in sorted(points)],sum(visible(*i[1:],x) for x in points),w[i],wc[i])\nprint('full',run(detail=True))\nprint('perm',run('perm',detail=True))\nprint('perturb',run(xtruth=6))\nprint('edges')\ndef verdict(Ss,b=(4,1,1,15,1),question=True):\n    if not Ss or not all(Ss) or len(exitxy)<2: return 'invalid'\n    if len(set.union(*(exits(x) for s in Ss for x in s)))==1:\n        return 'Navigate' if fits(b,(1,0,0,max(dist(P,exitxy[e]) for s in Ss for x in s for e in exits(x)),0)) else 'fail'\n    ask=len(Ss)>1 and question and b[4]>0\n    f=set.intersection(*(plan(a,s,b,0,ask,False,True,True)[2] for s in Ss))\n    return names(f) if f else 'Ask' if ask and b[0] else 'unresolved'\nx=(4,0)\ny=(6,0)\nt=(5,0)\nprint('empty/zero/single/identical/same',verdict([set()]),verdict([points],(0,0,0,0,0)),verdict([{x}]),verdict([set([x]*3)]), verdict([{x,(4,2)}]))\nprint('tie',rivals({t}),row('A',-30,{t}),verdict([{t}]))\nprint('opposite/after yes/refusal',verdict([{x},{y}]),verdict([{y}]),verdict([{x},{y}],question=False))\nprint('fail closed',verdict([keep(points,'P',60)]),[len(keep(points,'P',u)) for u in [None,[1,2],nan]])\nprint('coincident',row('P',0,{P,y}),P in keep({P,y},'P',180))\nprint('ties',[(a0,gap(a0,0)>2*eps) for a0 in [7.99,8,8.01]],gap(179,-179),[len(keep(points,'P',4,c)) for c in [True,False]])\nprint('W endpoint test',all(y not in keep(points,'B',angle('B',x)+r) for r in [-eps,0,eps]),'wrong box',keep(points,'B',angle('B',y)))\nprint('failure debit, no path',spend((4,1,1,15,1),(1,0,1,1,0)),fits((3,1,0,14,1),(1,0,0,inf,0)))\nprint('m=1 cap',min(m+1,1+1+1),'m=0')\nm=0\nprint(run())\nm=1\nprint('readings at B=2', [names(plan(a,points,(2,1,1,15,1),0,True,False,True,r)[2]) for r in (True,False)])\nprint('tied snap A=4')\nD['A']=4\nfor snap in (round,lambda x:floor(x+0.5)):\n    print(run(),run('perm'),run('naive'),run('decl'))\nsnap=round\nD['A']=3.9\nprint('asymmetric',row('B',-80,points))\nprint('wrong positives',int(keep(points,'B',angle('B',y))=={y}))\nexitxy.pop()\nprint('one opening',verdict([points]))\nexitxy.append((6,1))\nprint('no camera B',verdict([points],(3,0,0,15,1)))\nprint('paired diff (full - naive)',[run()[i]-run('naive')[i] for i in (1,2)])\nprint('T5')\nfor mode in ['full','perm','naive','decl']:\n    print(mode, set(str(run(mode,c,t,r)) for c,t,r in product([True,False],repeat=3)))",
+            "output": "0 [('A', 'R'), ('R', 'A')] (3, 1, 0, 3, 1) (0, 0, 0, 0, 0)\n1 [('A', 'T'), ('T', 'A')] (3, 1, 0, 3, 1) (0, 0, 0, 0, 0)\nextra view feasible False ask after common True\nexits and rivals [(4.0, 1.0), (6.0, 1.0)] [((4.0, -0.0), (6.0, 0.0)), ((6.0, 0.0), (4.0, -0.0))]\n('E', 'A', -30) [-44.27, -33.02] 2 (1, 1) (1, 1)\n('E', 'B', -30) [-36.87, -26.57] 2 (1, 1) (0, 0)\n('E', 'C', 0) [-14.04, -9.46] 2 (0, 0) (1, 1)\n('O', 'P', 0) [-0.0, 0.0] 2 (0, 0) (0, 0)\n('R', 'A', -30) [-44.27, -33.02] 2 (1, 1) (0, 0)\n('R', 'B', 90) [-36.87, -26.57] 0 (0, 0) (0, 0)\n('R', 'C', 30) [-14.04, -9.46] 2 (0, 0) (1, 1)\nfull plans [(30, ((2, 2), -2, -6), ['EB', 'RA']), (30, ((2, 2), -2, -6), ['EB', 'RA'])] (4, 1, 1, 15, 1)\nfull plans [(4, ((1, 1), -1, -6), ['EB']), (4, ((1, 1), -1, -6), ['EB'])] (3, 0, 1, 15, 1)\nfull (['RA[2, 2]', 'EB[1, 1]', 'N0', 'Stop'], 1, 0, (0, 0, 0, 4.877, 1))\nperm plans [(30, ((2, 2), -2, -2), ['EC', 'RC']), (30, ((2, 2), -2, -2), ['EC', 'RC'])] (4, 1, 1, 15, 1)\nperm plans [(5, ((1, 1), -1, -2), ['EC']), (5, ((1, 1), -1, -2), ['EC'])] (3, 0, 1, 15, 1)\nperm plans [(1, ((0, 0), 0, -1), []), (1, ((0, 0), 0, -1), [])] (2, 0, 0, 14, 1)\nperm plans [(1, ((0, 0), 0, -1), [])] (1, 0, 0, 14, 0)\nperm (['RC[2, 2]', 'EC[2, 2]', 'Q'], 0, 1, (1, 0, 0, 14, 0))\nperturb (['RA[2, 2]', 'EB[1, 1]', 'N1', 'Stop'], 1, 0, (0, 0, 0, 2.917, 1))\nedges\nempty/zero/single/identical/same invalid unresolved Navigate Navigate Navigate\ntie [((5, 0), (5, 0))] (0,) unresolved\nopposite/after yes/refusal Ask Navigate unresolved\nfail closed invalid [2, 2, 2]\ncoincident (0, 0) True\nties [(7.99, False), (8, False), (8.01, True)] 2 [2, 0]\nW endpoint test True wrong box {(6.0, 0.0)}\nfailure debit, no path (3, 1, 0, 14, 1) False\nm=1 cap 2 m=0\n(['RA[2, 2]', 'EB[1, 1]', 'N0', 'Stop'], 1, 0, (0, 0, 0, 4.877, 1))\nreadings at B=2 [[], ['RA']]\ntied snap A=4\n(['RA[2, 2]', 'EB[1, 1]', 'N0', 'Stop'], 1, 0, (0, 0, 0, 4.877, 1)) (['RC[2, 2]', 'EB[1, 1]', 'N0', 'Stop'], 1, 0, (0, 0, 0, 4.877, 1)) (['RC[2, 2]', 'OP[2, 2]', 'Q'], 0, 1, (1, 0, 0, 15, 0)) (['Q', 'RC[2]', 'OP[2]'], 0, 1, (1, 0, 0, 15, 0))\n(['RA[2, 2]', 'EB[1, 1]', 'N0', 'Stop'], 1, 0, (0, 0, 0, 4.877, 1)) (['RC[2, 2]', 'EC[2, 2]', 'Q'], 0, 1, (1, 0, 0, 14, 0)) (['RC[2, 2]', 'OP[2, 2]', 'Q'], 0, 1, (1, 0, 0, 15, 0)) (['Q', 'RC[2]', 'OP[2]'], 0, 1, (1, 0, 0, 15, 0))\nasymmetric (1, 0)\nwrong positives 1\none opening invalid\nno camera B unresolved\npaired diff (full - naive) [1, -1]\nT5\nfull {\"(['RA[2, 2]', 'EB[1, 1]', 'N0', 'Stop'], 1, 0, (0, 0, 0, 4.877, 1))\"}\nperm {\"(['RC[2, 2]', 'EC[2, 2]', 'Q'], 0, 1, (1, 0, 0, 14, 0))\"}\nnaive {\"(['RC[2, 2]', 'OP[2, 2]', 'Q'], 0, 1, (1, 0, 0, 15, 0))\"}\ndecl {\"(['Q', 'RC[2]', 'OP[2]'], 0, 1, (1, 0, 0, 15, 0))\"}\n"
+          },
+          "computed_quantities": [
+            {
+              "quantity": "Directed geometry",
+              "value": "Two rivals per description",
+              "arithmetic": "Distances are (1,√5) and (√5,1). A and B separate bearings by 11.25° and 10.30° > 8°. C and P separate by 4.58° and 0°."
+            },
+            {
+              "quantity": "Winning first calls and update",
+              "value": "{RA, EB} then {EB} for both",
+              "arithmetic": "30 feasible sequences each. Both orders score (2,2) with travel 6 including return. RA leaves (3,0,1,15,1) and both supports intact. Four remaining sequences each. EB gives −36.87° and both supports shrink to x=4."
+            },
+            {
+              "quantity": "Route and perturbation",
+              "value": "Exit 0 then Stop. Perturbation selects exit 1.",
+              "arithmetic": "Travel = 3+3+√17, leaving 4.877 m. Changing the true return to −26.57° yields 3+3+√37 and 2.917 m left. Exit agreement for identical supports and readings is forced, so this checks the decision rule only."
+            }
+          ],
+          "anomalies": [
+            {
+              "anomaly": "Shuffling leaves completion 1→1 at A=4 with round-to-even snapping, versus 1→0 at A=3.9.",
+              "kind": "instance_contingent",
+              "why": "A second snapped heading changes the permutation domain. The informative EB retains its row in this realization.",
+              "contradicts_claim": null,
+              "reading_dependence": "reading_dependent: halfway snap at −45°"
+            }
+          ]
+        },
+        "negative_control": {
+          "executed": true,
+          "moved_outcome": true,
+          "evidence": "With fixed within-type shuffles (R seed 4, O 2, E 0) on sorted available rows at each replan, first recall still misses. RC then EC replaces RA then EB. EC reports −11.75°, keeping both locations. Ask leaves one ambiguous description and no visual budget. Completion falls 1→0, questions rise 0→1. This is one synthetic contrast. The tied-heading perturbation above also yields a no-change case."
+        },
+        "degenerate_probes": [
+          {
+            "probe": "Empty support, contradictory positive, one opening",
+            "behavior": "All terminate unresolved. Unknown, multiple and invalid detail returns retain two points.",
+            "finding": null
+          },
+          {
+            "probe": "Zero turns or zero camera capacity, singleton I",
+            "behavior": "Unresolved without looping. Every executed call decreases the first cap.",
+            "finding": null
+          },
+          {
+            "probe": "One point, all identical, distinct points sharing one exit",
+            "behavior": "Navigate in each case.",
+            "finding": null
+          },
+          {
+            "probe": "Equal nearest exits at (5,0)",
+            "behavior": "One self-pair, W=0, empty best sequence. Stops unresolved.",
+            "finding": null
+          },
+          {
+            "probe": "Different singleton exits",
+            "behavior": "Ask, then Navigate on reply. Refusal disables Ask, then unresolved.",
+            "finding": null
+          },
+          {
+            "probe": "Coincident camera, asymmetric visibility",
+            "behavior": "Coincident point retained, both weights zero. One-sided B visibility gives (1,0).",
+            "finding": null
+          },
+          {
+            "probe": "Angular boundaries",
+            "behavior": "7.99°, 8°, 8.01° give 0,0,1 at ε=4°. Wraparound gap 2°. At exactly ε closed retains two true-compatible points, open retains zero.",
+            "finding": "reading_dependent: strict exclusion loses a point at the bound."
+          },
+          {
+            "probe": "Misidentified box, bounded endpoint errors",
+            "behavior": "A wrong positive retains only y. At B all tested errors −ε,0,+ε from x exclude y. Calibration and identity remain assumptions.",
+            "finding": null
+          },
+          {
+            "probe": "B=2 turns with one question left",
+            "behavior": "Mandatory reservation permits no first view, opportunistic reservation allows RA. At B=4 both readings coincide.",
+            "finding": "reading_dependent: Ask reservation timing changes the first action."
+          },
+          {
+            "probe": "Maximum counts and m=0",
+            "behavior": "One recall plus one new view and the final Navigate and Stop use all four calls. With m=1 three hits clip to two. With m=0 replanning after silence still finds EB. No universal maximum B is declared.",
+            "finding": null
+          },
+          {
+            "probe": "Blocked edge",
+            "behavior": "Spending one call and one metre leaves (3,1,0,14,1). An infinite return cost is infeasible.",
+            "finding": null
+          }
+        ],
+        "claim_step_map": [
+          {
+            "claim": "Nearest exits preserve ties and need unanimity across populated supports",
+            "established_by": "S2, S3, S5",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Positive bounded-error readings exclude separated rivals, while silence alone deletes nothing. If both points survived, circular triangle inequality would give gap ≤2ε, contradicting W=1.",
+            "established_by": "S3, S6",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Directed sightlines cover cross-exit rivals and reward backups up to m+1 for the weakest counts first.",
+            "established_by": "S3, S4",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Separate return reserves protect the planned fork exit for each possible preference on the current graph.",
+            "established_by": "S4",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Intersection defers questions when an optimal first call is shared. Empty intersection triggers the preference fallback when available, even if no view remains for any answer.",
+            "established_by": "S4, S5",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "The reply supplies a description only and an observed return drives replanning.",
+            "established_by": "S5, S6",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Fewer questions without lost completion, better recovery than visibility ranking and selective response to changed answers.",
+            "established_by": "S5, S6, S7",
+            "strength_grade": "empirical",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          }
+        ],
+        "naive_comparison": {
+          "declared_branch": "(i) false-premise",
+          "naive_version": "Choose the affordable camera with most visible (description, point) pairs, then ask only after cameras run out if intent remains ambiguous.",
+          "naive_fairness": "Same graph, sensors, timing, order, cost caps, missed recall, bearing updates and intent-only response. Greedy counts omit rival construction and sequence search.",
+          "declared_naive": {
+            "version": "Ask first, then greedily maximize visible candidate count for the selected description.",
+            "instance_behavior": "Q, RC unknown, OP sees two indistinguishable points. Completion 0, questions 1.",
+            "agrees_with_constructed": "yes"
+          },
+          "instance_behavior": {
+            "naive": "RC forced miss, OP bearing 0° keeps both, Q leaves two positions. Completion 0, questions 1.",
+            "mechanism": "RA forced miss, EB isolates the correct exit for both, N0 and Stop. Completion 1, questions 0.",
+            "divergence": "Completion +1 and questions −1 under all eight combinations of travel, reserve and update readings on this instance.",
+            "kind": "instance_contingent"
+          },
+          "naive_kind": "alternative_design",
+          "identity": "differs",
+          "verdict": "confronts_obstacle",
+          "reasoning": "OP and EB both see both points, but only EB separates their bearings. Directed coverage breaks this visibility tie. The chosen geometry, returns and tie order determine this example."
+        }
+      },
+      "contract_version": 2,
+      "base_candidate_sha256": "f307c8857b7c78513bcb29dd6f5513af5ac6366f875b5f289706b00e6d4b41a8",
+      "verdict": "findings",
+      "unrepaired": [],
+      "previous_findings_status": [],
+      "suggested_repairs": [
+        {
+          "kind": "wording",
+          "op": "append_sentence",
+          "field": "core_mechanism_steps",
+          "value": "In step 4, while several descriptions remain and Ask is enabled with question capacity, reserve its turn before fitting each sequence and include the return to the pause in the travel tie-break.",
+          "delta_summary": "T1/T3 reading-dependent ambiguity about the Ask turn changes the feasible set at two turns. Specify the travel convention in the same reservation rule."
+        },
+        {
+          "kind": "wording",
+          "op": "append_sentence",
+          "field": "core_mechanism_steps",
+          "value": "In step 3 round halfway heading ties toward the increasing heading modulo a full turn. In step 6 include points at circular bearing distance exactly ε.",
+          "delta_summary": "T3 reading-dependent boundary cases change the available headings and whether a point at the calibrated error bound survives."
+        }
+      ],
+      "applied_revisions": []
+    }
+  }
+}

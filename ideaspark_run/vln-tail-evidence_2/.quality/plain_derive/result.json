@@ -1,0 +1,180 @@
+{
+  "request_id": "a6297e5f-3737-44e3-bf15-acd6903f492a",
+  "artifacts": {
+    "phase4/work/derive_map.json": {
+      "title_zh": "导航岔路口的视角选择与澄清提问时机",
+      "plain_core_claim_en": "When the named landmarks lead to the same exit, Shared First View (SFV) may reduce questions without lowering the share of routes completed in order. It first tries a view if, for every possible answer, at least one top-ranked plan within budget starts with that view.",
+      "plain_core_claim_zh": "当几个地标都指向同一出口时，共享首个视角的方法（SFV）有望减少提问，同时维持按顺序走完全程的成功率。具体做法是分别假设用户会给出每种回答。如果每种回答下都至少有一个预算内的最优方案从同一视角开始，就先看这个视角。",
+      "plain_motivation_en": "A navigator can finish a route cheaply even if it would ignore an answer that should change its next turn. For example, imagine an instruction to pass a landmark, take the opening nearest whichever the user prefers, a picture or a vase, and continue to a specified stopping place. An earlier image might show both beside the same opening. If they are beside different openings, the user can name the preferred object, and the navigator still needs to locate it. A failed lookup leaves both possibilities open.\n\nAgenticNav can retrieve an image by decision point and direction. ST-VLN lets the navigator look around in place. With camera positions, directions and calibrated depth, we can compare earlier views with views the navigator could take next. We can keep the visual model and approach fixed and change only the scripted preference. This includes cases where the current image cannot uniquely identify a landmark, which LandMarkVLN excludes from its intervention.\n\nESearch-R1 weighs the costs of recall, movement and questions against success. Seeing that it often checks memory first leaves a choice open. Which image would be worth checking for every possible reply? NavProbe can revise a subgoal while some questions remain open, but its navigation actions give the user no way to name a preference. TANDEM allows route or layout hints. Here the user can only name a landmark. ProCompNav narrows down object identities, though even distinct objects may justify the same turn.\n\nThe navigator could check whether one more look would help whichever object the user prefers, while saving enough resources to move. We propose testing this by forcing the first lookup to return no information. The navigator keeps all plausible locations after a miss and can ask when the best searches no longer share a first view.",
+      "plain_motivation_zh": "导航系统即使走完全程、花费很少，也可能忽略了本该让它改道的回答。举个例子，指令要求先经过一个地标，再根据用户更喜欢画还是花瓶，走离所选物品最近的出口，最后到指定地点停下。旧照片可能显示画和花瓶就在同一个出口旁。如果它们分属两个出口，用户可以说出自己喜欢哪件物品，系统还得自己找出它在哪里。查不到图像信息时，两种情况都有可能。\n\nAgenticNav 能按决策地点和朝向调取旧照片，ST-VLN 允许原地环视。借助相机位置、朝向和校准过的深度信息，可以把旧照片和接下来能拍到的画面放在一起比较。固定视觉模型和来路，只改变脚本预设的用户偏好，就能研究更多岔路口。例如，当前画面可能无法唯一确定地标，LandMarkVLN 在干预实验中排除了这类情况。\n\nESearch-R1 把查图、移动和提问的花费都计入任务得分。即使系统常常先查图，仍有个问题没解决。无论用户会怎么回答，先查哪张图都值得？NavProbe 查完记忆后，即使还有疑问，也能调整下一步目标，但它的导航动作没有给用户表达偏好的渠道。TANDEM 允许用户提示路线或布局，这里用户只能说出地标。ProCompNav 会逐步排除物品，然而几件不同的物品也可能指向同一出口。\n\n系统可以先判断，无论用户偏好哪件物品，再看一眼能否帮助选路，同时留足移动所需的资源。为检验这一点，实验会让第一次查图强制返回未知。系统仍保留所有可能的位置。等各种回答下的最优方案找不到共同的首个视角时，再考虑提问。",
+      "plain_falsification_en": "In Habitat-Sim, use approaches from Room-to-Room in continuous environments (R2R-CE), keeping scenes separate across splits. Hand-check a small set of reachable continuations. Include clear instructions and ambiguous ones whose alternatives lead to the same or different exits. Give every policy the same frozen Qwen2.5-VL-7B-Instruct model, sensors, tools and resource limits B. Compare free tool choice, a record of facts, a record that also tracks unresolved conditions, immediate clarification followed by the unused affordable view showing the most candidates, and SFV.\n\nCopy each approach exactly. Vary only the hidden preference until asked, then reveal only the chosen description. Match changes that require switching exits with identically formatted changes that leave the exit unchanged. In a separate test, force each policy’s first retrieval to return unknown if it makes one. Independent annotators privately verify landmarks, crossings, ordered checkpoints and stopping regions using simulator geometry. Count success only for actual crossings in order and a stop in the required region within budget. Include all starts. Compare paired completion and questions per start within each predeclared held-out group, averaging variants within each fork and giving forks equal weight.\n\nSFV should ask fewer questions than immediate clarification on same-exit forks with no loss in completion. After a forced miss it should beat visibility ranking on completion. Compared with free choice, it should complete more pairs in which both runs finish and take the correct exit, switching or keeping it as required. Each prediction needs its stated comparison to hold.\n\nAt each decision, use a fixed shared random order to shuffle the predicted rows of W among available cameras of the same tool type. Keep actual bearings, feasible plans and updates intact. Reject the sightline explanation if completion fails to fall on missed lookups where view geometry varies. Separately, accept a first view that is best for any reply by replacing the intersection with the union. Hold W, tie rules, reservations, exit and fallback rules, observations, paired starts and B fixed. Compare completion and questions per start on the same forks, especially where each initial set is nonempty and the sets share no view. A tie on both measures leaves the benefit of agreement unproven.",
+      "plain_falsification_zh": "在 Habitat-Sim 中选用 R2R-CE 的前段路线，各数据划分之间不共用场景。人工核查少量备选后续路线是否可走。指令分为三类，分别是意图明确、多个选项对应同一出口、多个选项对应不同出口。所有组使用同一套冻结权重的 Qwen2.5-VL-7B-Instruct、传感器、工具接口和资源上限 B。比较五种策略，即自由选择工具、记录事实、同时记录事实和未决条件、立即提问后每次选预算内能看到最多候选点的未用视角，以及 SFV。\n\n逐一复制相同的来路，提问前只改变隐藏偏好，提问后脚本只说出所选描述。将需要换出口的回答与格式相同、只改偏好而无需换出口的回答配对。另做一轮测试，各组只要调用查图工具，首次就强制返回未知。独立标注员依据模拟器几何信息核实地标、出口穿越情况、沿途检查点顺序和终点区域，评分信息对系统保密。只有在预算内实际依次通过规定位置并在指定区域停下才算成功。纳入全部起点，在预先划分的各类留出岔路口内，成对比较完成率和每次出发的提问数。先对同一岔路口的不同版本取平均，再给各岔路口相同权重。\n\n在同出口组，预计 SFV 比立即澄清少问问题，且完成率不下降。首次查图无结果时，预计完成率超过按可见点数排序的策略。与自由选工具相比，预计有更多配对能两次都走完全程，并在该换出口时换、该保持时保持。各项比较须分别达到相应预期，才能支持对应预测。\n\n每次规划时，按一套固定、共用的随机顺序，在同类工具的可用视角之间打乱预测表 W 的各行，保持实际方位角、方案可行性和更新规则不变。若首次查图失败且视角几何关系有差异，打乱后完成率没有下降，就否定视线几何带来收益的解释。另设一组只把首选视角集合的交集换成并集，任一回答下最优的首个视角都可选。保持 W、并列裁决、预算预留、出口判断、后备规则、观测、配对起点和 B 不变。在相同岔路口比较完成率与每次出发的提问数，重点看首次调用前各集合都非空却没有共同视角的情况。两项都打平，就无法确认要求各回答一致有益。",
+      "plain_resource_summary_en": "Both the original and current estimates leave total graphics processing unit (GPU) days unknown. The frozen model runs locally with no paid application programming interface (API) calls. The revised test adds the union comparison. The planning ceiling is about 150 GPU-days over five months on one node with up to eight concurrent 80 GB A100 or H100 GPUs, plus about \\$10,000 for inference and APIs. As an illustration, a million calls at 1 or 10 GPU-seconds each would take about 12 or 116 GPU-days. Neither call counts nor speeds have been measured.\n\nFeasibility is tight and the compute fit is unknown. Time image indexing, calibration, paired runs, both controls, forced misses, continuations and repeats on the intended hardware. Track simulator time and processor time for ordered search separately. Longer plans can multiply search work. Access to hardware and Matterport3D scenes is unconfirmed. The pilot also needs people to write continuations, check visibility and independently annotate routes.",
+      "plain_resource_summary_zh": "最初和本次估算都还无法确定总共需要多少 GPU 天。模型在本地运行，无付费 API 调用，本次新增了取并集的对照组。规划上限为五个月约 150 GPU 天，单节点最多同时使用 8 张 80 GB 级 A100 或 H100，另有约 1 万美元的推理和 API 预算。仅作量级示例，若调用 100 万次，每次平均耗费 1 或 10 GPU 秒，分别约需 12 或 116 GPU 天。调用次数和速度均未实测。\n\n整体实施余量有限，算力预算是否够用仍未知。需在目标硬件上实测图像索引、校准、配对运行、两项对照、强制查图失败、后续导航和重复实验的耗时。模拟器耗时与 CPU 搜索耗时分开统计，方案变长可能使搜索工作量成倍增长。硬件和 Matterport3D 场景的使用权限尚未确认。试验还需安排人员编写后续路线、检查可见性并独立标注路线。",
+      "plain_open_questions_en": "On development walks, fix the pixel and depth conventions, clearance and rejection tests, model prompts and response formats. Test a malformed response separately from an unusable box. Decide how to match readings to known landmarks for calibration and report how often errors exceed ε. Define when two tools or frames refer to the same viewpoint, including the free first look. After a simulated move, check that visibility, cost and duplicate checks all use the resulting pose. Time the full search at the chosen limits.\n\nSpecify what each policy sees and records, how visibility ties are broken, and how to log and charge an interrupted trip with no image. Fix the shared controller, stop costs and independent scoring checks. Verify that copied approaches conceal the answer. Define held-out groups and paired denominators in advance. Keep all starts and report whether a miss occurred, how often first choices disagree initially and how much views differ within each tool.\n\nThe local exclusion argument assumes correct projections and bounded error. The arithmetic example used supplied readings and a supplied path. It leaves open whether the true landmark survives detection and filtering, whether its nearest opening is correct and whether enough forks distinguish the controls. The gains in completion and question use require paired tests. Selected forks cannot establish how common such cases are.",
+      "plain_open_questions_zh": "开发阶段要定好像素和深度的取值方式、通路净空检查和剔除规则，固定模型提示词和输出格式。分别测试整份输出格式错误和单个检测框无效的情况。校准时如何把读数对应到已知地标，误差超过 ε 的比例有多大？还需统一各工具和图像的视角判重规则，纳入首次免费观察。模拟移动后，检查可见性、计费和判重是否都采用移动后的位姿，并在选定上限下实测完整搜索耗时。\n\n还需明确各策略能看到和记录什么、可见点数并列时怎么选，以及途中受阻且未取得图像时如何记录停下的位置和扣费。固定共用控制器、停止动作的费用和独立评分办法，核实复制的来路不会泄露答案。事先划分留出组并确定配对统计的分母。保留全部起点，报告是否触发强制查图失败、各描述的首选视角起初有多常出现分歧，以及同类工具下各视角的差异。\n\n排除候选点的几何推理以投影正确、误差在界内为前提。算例采用预先给定的读数和路径。实际检测和筛选能否保留真实地标，最近出口是否正确，有多少岔路口能区分各对照策略，都有待核实。完成率和提问次数能否改善，还要靠配对实验检验。选取特定岔路口无法估计这类情况有多常见。",
+      "plain_method_steps_en": [
+        {
+          "step_id": "S1",
+          "what_to_do": "Replay the same R2R-CE approach in Habitat-Sim with calibrated front color and depth images and measured camera positions and orientations. Index the frames and connect visited positions along the actual path. At pause P, use frozen Qwen2.5-VL-7B-Instruct, choosing the most likely token each time, to mark floor pixels at visible walkable openings and read the alternative landmark descriptions I and their general nouns. Use valid pixels and depth to locate opening centers E. Connect each to P by a straight path observed to be clear. Keep the coordinate system fixed.",
+          "why_this_makes_sense": "Each preference starts with the same observations. Return paths use observed connections. Hidden maps, route hints and scoring labels stay private."
+        },
+        {
+          "step_id": "S2",
+          "what_to_do": "Search earlier frames with the same model using only the general nouns. Use depth, camera calibration and measured pose to map each valid detection box center to a floor position. Collect the matching points in `S_d` for each description d. Apply the S6 detail check to the current view at no charge. For each point keep every opening center tied for shortest straight-line distance. Collect these exits as `E_d` per description and combine them into U. Record unresolved failure for an invalid overall response format, fewer than two usable openings, any empty candidate set or a contradictory update. If U contains one exit, go to S5.",
+          "why_this_makes_sense": "Several objects can justify one turn. A correct decision still relies on retaining a candidate for the true landmark with the right nearest exit and projections consistent with valid readings."
+        },
+        {
+          "step_id": "S3",
+          "what_to_do": "For each d, list ordered pairs of points that together allow more than one nearest exit. Pair a point with itself if exits tie. Consider recalling frame i with `Retrieve(i)`, looking here in direction h with `Observe(h)` or returning to visited pose v facing h with `Explore(v,h)`. Aim new views at remaining points. Round to the nearest simulator turn step, rounding halfway cases toward increasing heading around the circle. Exclude tried views and never repeat a position and heading in a plan. Use measured poses for old images and planned poses for new ones. Predict x is visible if it falls in the horizontal field of view and no observed obstacle at camera height blocks its sightline. Treat unknown space as clear for now. In table W for d, give a call credit for (x, y) only if x is predicted visible, neither point is at the camera and their directions differ by more than 2ε along the shorter arc. Set the angular allowance ε on separate calibration walks.",
+          "why_this_makes_sense": "Two visible points may line up. Seeing x could exclude even a hidden y, so the reverse order can score differently. A point paired with itself always scores zero."
+        },
+        {
+          "step_id": "S4",
+          "what_to_do": "On development routes set a nonnegative integer m for allowed missed views and limits B on calls, recalls, new views, metres moved and questions. For each d try every order of distinct views, including doing nothing. If several descriptions remain and questions are enabled with quota left, reserve one call and one question for `Ask`. Every tool uses a call. Recall uses one recall without moving. Looking and revisiting each use a new view. Simulate only physical pose changes. Charge revisits and `Navigate` by shortest known paths. Check the plan, reservation and final move from the resulting pose via P to each possible exit separately. All must fit. Count each pair’s opportunities in W up to m + 1. Sort counts from low to high and prefer the larger count at the first difference. Break ties by fewer calls, then less travel including the return to P. Keep all tied best plans `P_d*` and their first calls `F_d`. An empty plan or no feasible plan offers no call.",
+          "why_this_makes_sense": "This gives backups first to pairs with the fewest chances and leaves room to return and exit on the known map. A blocked path or the rest of the route can still exhaust resources."
+        },
+        {
+          "step_id": "S5",
+          "what_to_do": "If one exit is settled, check the actual remaining B and call `Navigate` for S7 if affordable. Otherwise record failure. If undecided, find the views common to all `F_d` in I. Pick one for S6 in fixed order by tool name, pose, heading and frame. If none is shared, even if no view remains, pay for `Ask` when multiple descriptions remain and asking is enabled and affordable. The script names only the preselected description. Keep only that description. A refusal keeps I unchanged and disables further questions. Check the exit again and replan. With one description disable questions. Stop unresolved if neither a shared view nor a question is available and the exit is still uncertain.",
+          "why_this_makes_sense": "The first view can start a best affordable plan for every answer even if later views differ. The hidden preference cannot affect this choice before a reply."
+        },
+        {
+          "step_id": "S6",
+          "what_to_do": "Run the selected call, charge actual costs and retire the view even if it yields nothing. For each detailed description ask the frozen model for a box or unknown from that image alone. For exactly one valid box, convert its horizontal center to direction z using the actual camera pose. Keep points within ε of z along the shorter arc, including equality. Keep points at the camera as unknown. Missing, multiple or invalid boxes leave that description’s set intact. Update pose and map after motion. If blocked, charge the attempt, disable the failed segment and replan. After each return repeat the S2 checks and rebuild the search if needed.",
+          "why_this_makes_sense": "With correct projections, a reading within ε of x must lie more than ε from y if their actual directions differ by more than 2ε. A planned view may miss. Pose errors and false detections can break this inference."
+        },
+        {
+          "step_id": "S7",
+          "what_to_do": "Return along known paths to P and use the shared turn-and-forward controller to reach the chosen waypoint. With remaining B, every policy follows the remaining instruction by choosing the most likely floor waypoint or stop from the image. Log actual poses, stops and costs. Independent annotators use simulator geometry to check landmarks, openings crossed, ordered checkpoints and stopping regions. Only the evaluator sees these labels. Score one for crossing in order and stopping in the required region within budget. Count unresolved starts and early exhaustion as failures.",
+          "why_this_makes_sense": "A chosen waypoint alone cannot establish a crossing or correct stop. Record completion and questions per start and check changed and unchanged exits in pairs. Within each prespecified held-out group average paired differences across variants of each fork, then weight forks equally."
+        }
+      ],
+      "plain_method_modules_en": [
+        {
+          "module_id": "M0_setup",
+          "module_title": "Background",
+          "purpose_oneline": "Build a map and image archive from the shared approach.",
+          "step_ids": [
+            "S1"
+          ]
+        },
+        {
+          "module_id": "M1_exit",
+          "module_title": "Possible exits",
+          "purpose_oneline": "Check whether the remaining locations already settle the turn.",
+          "step_ids": [
+            "S2"
+          ]
+        },
+        {
+          "module_id": "M2_search",
+          "module_title": "View selection under a budget",
+          "purpose_oneline": "Rank affordable views in sequence by how well they can separate competing locations.",
+          "step_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "module_id": "M3_choice",
+          "module_title": "Shared views and clarification",
+          "purpose_oneline": "Try a common first view or ask when possible, then update the decision.",
+          "step_ids": [
+            "S5",
+            "S6"
+          ]
+        },
+        {
+          "module_id": "M4_validation",
+          "module_title": "Route execution and evaluation",
+          "purpose_oneline": "Check actual crossings and stops and compare question counts.",
+          "step_ids": [
+            "S7"
+          ]
+        }
+      ],
+      "plain_method_steps_zh": [
+        {
+          "step_id": "S1",
+          "what_to_do": "在 Habitat-Sim 中重放相同的 R2R-CE 前段路线。给前置相机的彩色图和深度图建立索引，记录相机标定参数、实测位置和朝向，沿实际走过的路连起各点。在暂停点 P，用冻结权重的 Qwen2.5-VL-7B-Instruct 每次选概率最高的词元，标出可见且可通行的开口处地面像素，从指令读出备选地标描述 I 和类别名。用有效像素和深度定位出口中心 E，沿已观测到的畅通直线连接各出口与 P。检查期间固定坐标系。",
+          "why_this_makes_sense": "各偏好版本从相同观测出发。返程只沿已知连接规划，系统看不到隐藏地图、路线提示或评分标签。"
+        },
+        {
+          "step_id": "S2",
+          "what_to_do": "用同一模型只按类别名查旧图。结合深度、相机标定参数和实测位姿，把每个有效检测框的中心映射到地面。按描述 d 汇集匹配点，记作 `S_d`。按 S6 免费检查当前图像中的细节。对每个点按直线距离找最近的出口中心，并列时全部保留。每种描述对应的出口组成 `E_d`，再合并为 U。若整体回复格式错误、可用出口少于两个、任一候选集合为空或更新产生矛盾，记为未解决并判失败。若 U 里只有一个出口，直接到 S5。",
+          "why_this_makes_sense": "不同物品可能指向同一出口。要选对路，仍需保留真实地标的候选点，其最近出口要正确，投影也要与有效读数相符。"
+        },
+        {
+          "step_id": "S3",
+          "what_to_do": "按描述 d 列出有序点对。两点合起来只要有多个可能的最近出口，就列入表中。若一点与几个最近出口等距，也与自身配对。可用 `Retrieve(i)` 查第 i 帧，`Observe(h)` 在原地朝 h 看，或 `Explore(v,h)` 回到走过的位置 v 并朝向 h。新视角瞄准剩余候选点，按模拟器转角步长就近取整，恰好居中则向角度增大的方向取，转满一圈后回绕。排除试过的视角，方案内同一位置和朝向的组合只用一次。旧图用实测位姿，新图用计划位姿。若 x 落在水平视野内，且相机高度上没有已知障碍挡住视线，就预计能看到 x。未知空间暂按畅通处理。用独立的校准路线确定角度容差 ε。为每种描述建立表 W，每行代表一次可选调用，每列代表一个有序点对。只有预计能看到 x、两点均不与相机重合，且沿较短圆弧计算的方位角差严格大于 2ε，才给 (x, y) 记分。",
+          "why_this_makes_sense": "两点都可见，也可能看起来几乎重合。看到 x 有机会排除被遮挡的 y，反过来未必成立。自身配对始终得零分。"
+        },
+        {
+          "step_id": "S4",
+          "what_to_do": "在开发路线上设定允许漏看的次数 m，取非负整数。同时定好预算 B，限制总调用数、查图数、新视角数、移动米数和提问数。对每种描述 d，枚举不同视角的所有排列方案，包括空方案。若还剩多种描述、允许提问且有提问额度，就为 `Ask` 预留一次调用和一次提问。每用一次工具都占一次调用。查旧图扣一次查图额度，位置不变。原地观察和回访各扣一个新视角。只有实际动作才模拟位姿变化，回访和 `Navigate` 都按已知最短路径计路程。从计划结束位置经 P 前往每个可能出口，分别检查整套方案连同预留提问和最后移动是否都在预算内。按 W 统计各点对有几次区分机会，每对最多计 m + 1 次。将次数从小到大排列，逐项比较，第一处不同以数值较大者胜。并列时先选调用少的，再选含返回 P 在内路程短的。保留所有并列最优方案 `P_d*` 和它们的首个调用 `F_d`。空方案和无可行方案都不提供首个调用。",
+          "why_this_makes_sense": "优先给最难区分的点对留备用机会，并按已知地图留足返回和出岔路口的预算。途中受阻或后续路程仍可能耗尽资源。"
+        },
+        {
+          "step_id": "S5",
+          "what_to_do": "若出口已定，按实际剩余预算 B 检查能否调用 `Navigate`。够用就进入 S7，否则判失败。出口未定时，对 I 中所有描述的 `F_d` 取交集，依次按固定的工具名、位姿、朝向和帧序选一项交给 S6。若交集为空，包括已无视角可选的情况，只要还有多种描述、允许提问且预算足够，就调用 `Ask` 并扣费。脚本只说出预选描述，I 中只保留这一项。若拒答，保留 I 并关闭提问。重新检查出口并规划。只剩一种描述时也关闭提问。出口仍未定，且既无共同视角又不能提问时，停止并记为未解决。",
+          "why_this_makes_sense": "各种回答下的最优可行方案可以从同一视角开始，后续各看各的。收到回答前，隐藏偏好不会影响这次选择。"
+        },
+        {
+          "step_id": "S6",
+          "what_to_do": "执行选中的调用，按实际消耗扣费，即使没有结果也不再用该视角。只给冻结模型看这张图，请它针对每种详细描述返回检测框或未知。若恰有一个有效框，按实际相机位姿把框中心的横坐标换算成方位角 z。按较短圆弧计算角距，保留与 z 相差不超过 ε 的点，包括恰好等于 ε 的点。与相机重合的点记作未知并保留。缺框、多框或框无效时，该描述的候选点全部保留。移动后更新位姿和地图。若受阻，扣除本次调用，禁用受阻路段并重新规划。每次返回结果后重复 S2 的检查，必要时重新搜索。",
+          "why_this_makes_sense": "投影正确时，若读数与 x 的方向相差不超过 ε，而 x 和 y 的实际方向相差超过 2ε，读数与 y 就必然相差超过 ε。实际观察可能一无所获，位姿误差或误检也可能使推断失效。"
+        },
+        {
+          "step_id": "S7",
+          "what_to_do": "沿已知路径回到 P，用各组共用的转向和前进控制器走到所选路点。各组用剩余预算 B 继续执行后半段指令，每次根据图像选概率最高的地面路点或停止动作。记录实际位姿、停止位置和消耗。独立标注员依据模拟器几何信息核实地标、出口穿越、检查点顺序和终点区域，只有评估方能看到标签。预算内按顺序实际通过规定位置并在指定区域停下才记为成功。未解决或提前耗尽预算都判失败。",
+          "why_this_makes_sense": "选好路点仍可能错过出口或停错地方。逐次记录是否完成和提问数，配对核查出口是否按要求改变或保持。各类预先划定的留出组内，先在同一岔路口的不同版本间平均配对差值，再按岔路口等权平均。"
+        }
+      ],
+      "plain_method_modules_zh": [
+        {
+          "module_id": "M0_setup",
+          "module_title": "背景",
+          "purpose_oneline": "沿相同来路建图，保存图像。",
+          "step_ids": [
+            "S1"
+          ]
+        },
+        {
+          "module_id": "M1_exit",
+          "module_title": "可能的出口",
+          "purpose_oneline": "检查剩余候选位置能否确定走哪边。",
+          "step_ids": [
+            "S2"
+          ]
+        },
+        {
+          "module_id": "M2_search",
+          "module_title": "预算内的视角规划",
+          "purpose_oneline": "按区分候选位置的机会给可行的视角序列排序。",
+          "step_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "module_id": "M3_choice",
+          "module_title": "共同视角与提问",
+          "purpose_oneline": "先看共同的首选视角，找不到时考虑提问，随后更新判断。",
+          "step_ids": [
+            "S5",
+            "S6"
+          ]
+        },
+        {
+          "module_id": "M4_validation",
+          "module_title": "路线执行与评估",
+          "purpose_oneline": "核查实际通过的位置和终点，比较提问次数。",
+          "step_ids": [
+            "S7"
+          ]
+        }
+      ]
+    }
+  }
+}

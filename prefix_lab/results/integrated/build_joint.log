@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\prefix_lab\construct_select.py", line 211, in <module>
+    main()
+  File "C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\prefix_lab\construct_select.py", line 207, in main
+    compile(d,f)
+  File "C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\prefix_lab\construct_select.py", line 148, in compile
+    add('locked%02d'%j,b.fit(Prices(miss=m,width=w,resident=price),fixed=b.ref))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\prefix_lab\construct_fit.py", line 165, in fit
+    a = self.family(c,p,fixed,lock)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\prefix_lab\construct_fit.py", line 133, in family
+    raise ValueError("Fixed comparator does not fit the same hard constraints")
+ValueError: Fixed comparator does not fit the same hard constraints

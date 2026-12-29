@@ -1,0 +1,7 @@
+joint columns 4777 nodes 45 seconds 15.7 global gap <= 4.944 pool gap 1.975770974594839e-16 copies 7 extra 82
+strict_scope columns 776 nodes 43 seconds 0.95 global gap <= 2.642 pool gap 0.0 copies 31 extra 0
+no_affinity columns 2970 nodes 43 seconds 3.08 global gap <= 4.674 pool gap 0.0 copies 6 extra 95
+no_sequence columns 5814 nodes 47 seconds 35.88 global gap <= 6.094 pool gap 0.0 copies 10 extra 60
+nocopy columns 4635 nodes 46 seconds 17.49 global gap <= 7.662 pool gap 1.9258851459901523e-16 copies 0 extra 122
+replicate columns 3541 nodes 43 seconds 9.44 global gap <= 1.053 pool gap 0.0 copies 18 extra 35
+no_resident columns 4993 nodes 44 seconds 14.37 global gap <= 2.421 pool gap 0.0 copies 4 extra 149

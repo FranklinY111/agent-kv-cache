@@ -1,0 +1,167 @@
+{
+  "source": "314159/context_v2 scoped fixed trace",
+  "calls": {
+    "导航": 297,
+    "温控": 288,
+    "照明": 71,
+    "车身": 19,
+    "能源": 42,
+    "通信日程": 21
+  },
+  "configs": {
+    "active": {
+      "导航": {
+        "skills": [],
+        "tokens": 1
+      },
+      "温控": {
+        "skills": [],
+        "tokens": 1
+      },
+      "照明": {
+        "skills": [],
+        "tokens": 1
+      },
+      "能源": {
+        "skills": [],
+        "tokens": 1
+      },
+      "车身": {
+        "skills": [],
+        "tokens": 1
+      },
+      "通信日程": {
+        "skills": [],
+        "tokens": 1
+      }
+    },
+    "core2048": {
+      "导航": {
+        "skills": [
+          "navigation-remove-waypoint",
+          "navigation-start"
+        ],
+        "tokens": 2048
+      },
+      "温控": {
+        "skills": [
+          "climate-fan-speed",
+          "climate-temperature",
+          "climate-window-defrost"
+        ],
+        "tokens": 2008
+      },
+      "照明": {
+        "skills": [
+          "ambient-light-color",
+          "exterior-lights-control",
+          "reading-lights-control"
+        ],
+        "tokens": 1969
+      },
+      "能源": {
+        "skills": [],
+        "tokens": 1
+      },
+      "车身": {
+        "skills": [
+          "sunroof",
+          "trunk-door",
+          "windows-open-and-position"
+        ],
+        "tokens": 1884
+      },
+      "通信日程": {
+        "skills": [
+          "calendar-read",
+          "contacts-lookup",
+          "send-email"
+        ],
+        "tokens": 1998
+      }
+    },
+    "domain": {
+      "导航": {
+        "skills": [
+          "navigation-add-waypoint",
+          "navigation-change-destination",
+          "navigation-conditional-by-weather",
+          "navigation-remove-destination",
+          "navigation-remove-waypoint",
+          "navigation-replace-waypoint",
+          "navigation-start",
+          "navigation-status",
+          "poi-search"
+        ],
+        "tokens": 6134
+      },
+      "温控": {
+        "skills": [
+          "climate-air-circulation",
+          "climate-air-conditioning",
+          "climate-airflow-direction",
+          "climate-fan-speed",
+          "climate-seat-heating",
+          "climate-steering-wheel-heating",
+          "climate-temperature",
+          "climate-window-defrost"
+        ],
+        "tokens": 3166
+      },
+      "照明": {
+        "skills": [
+          "ambient-light-color",
+          "exterior-lights-control",
+          "reading-lights-control"
+        ],
+        "tokens": 1969
+      },
+      "能源": {
+        "skills": [
+          "ev-range-feasibility",
+          "ev-trip-plan"
+        ],
+        "tokens": 4721
+      },
+      "车身": {
+        "skills": [
+          "sunroof",
+          "sunshade",
+          "trunk-door",
+          "windows-open-and-position"
+        ],
+        "tokens": 2094
+      },
+      "通信日程": {
+        "skills": [
+          "calendar-read",
+          "contacts-lookup",
+          "place-phone-call",
+          "send-email"
+        ],
+        "tokens": 2211
+      }
+    }
+  },
+  "totals": {
+    "active": {
+      "calls": 738,
+      "input_n": 1207229,
+      "cold_prompt_n": 1170587,
+      "warm_prompt_n": 825929
+    },
+    "core2048": {
+      "calls": 738,
+      "input_n": 1772139,
+      "cold_prompt_n": 1453647,
+      "warm_prompt_n": 312482
+    },
+    "domain": {
+      "calls": 738,
+      "input_n": 3283545,
+      "cold_prompt_n": 2560100,
+      "warm_prompt_n": 137014
+    }
+  },
+  "note": "Token LCP only, no inference. Cold resets per conversation. Warm caps cross-session reuse at the static directory boundary, no eviction. One slot per domain. 2048 is a development-selected directory budget per role."
+}

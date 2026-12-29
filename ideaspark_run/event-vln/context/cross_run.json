@@ -1,0 +1,16 @@
+{
+  "purpose": "CROSS-RUN DEDUP: soft context, never literature or veto",
+  "entries": [
+    {
+      "source": "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json",
+      "source_sha256": "d74ea83586974150d5d28af2c46c29a5b650ac8b46e2827869d91834938e5925",
+      "title": "Choosing Views Before Asking for Clarification at Navigation Forks",
+      "signature_terms": [
+        "VLN branch selective visual recall",
+        "projected bearing separation for exit selection",
+        "deferred intent clarification at forks",
+        "shared first views across route interpretations"
+      ]
+    }
+  ]
+}

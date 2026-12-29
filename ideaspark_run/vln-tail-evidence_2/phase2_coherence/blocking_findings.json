@@ -1,0 +1,25 @@
+{
+  "findings": [],
+  "suggested_repairs": [
+    {
+      "kind": "wording",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "In step 4, while several descriptions remain and Ask is enabled with question capacity, reserve its turn before fitting each sequence and include the return to the pause in the travel tie-break.",
+      "delta_summary": "T1/T3 reading-dependent ambiguity about the Ask turn changes the feasible set at two turns. Specify the travel convention in the same reservation rule.",
+      "id": "W1"
+    },
+    {
+      "kind": "wording",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "In step 3 round halfway heading ties toward the increasing heading modulo a full turn. In step 6 include points at circular bearing distance exactly ε.",
+      "delta_summary": "T3 reading-dependent boundary cases change the available headings and whether a point at the calibrated error bound survives.",
+      "id": "W2"
+    }
+  ],
+  "regime": [],
+  "parameter_notes": [],
+  "t5_notes": [],
+  "demoted_to_notes": []
+}

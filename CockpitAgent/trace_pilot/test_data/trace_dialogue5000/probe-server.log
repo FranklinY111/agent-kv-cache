@@ -1,0 +1,19 @@
+0.00.122.082 I srv  llama_server: initializing ...
+0.00.122.089 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.122.217 I srv  init_listene: The UI is disabled
+0.00.122.217 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.122.298 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.136.705 I srv    load_model: loading model 'C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\CockpitAgent\trace_pilot\models\Qwen3-1.7B-Q4_K_M.gguf'
+0.00.594.423 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.141.308 I cmn          init: llama threadpool init, n_threads = 24
+0.01.216.982 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.01.226.087 I srv  llama_server: model loaded
+0.01.226.097 I srv  llama_server: listening on http://127.0.0.1:18191
+0.01.319.802 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.01.320.137 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.01.452.555 I slot print_timing: id  0 | task 0 | prompt eval time =      40.41 ms /    41 tokens (    0.99 ms per token,  1014.65 tokens per second)
+0.01.452.561 I slot print_timing: id  0 | task 0 |        eval time =      91.75 ms /    30 tokens (    3.16 ms per token,   316.09 tokens per second)
+0.01.452.562 I slot print_timing: id  0 | task 0 |       total time =     132.15 ms /    71 tokens
+0.01.452.563 I slot print_timing: id  0 | task 0 |    graphs reused =         29
+0.01.452.564 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.01.453.865 I slot      release: id  0 | task 0 | stop processing: n_tokens = 70, truncated = 0

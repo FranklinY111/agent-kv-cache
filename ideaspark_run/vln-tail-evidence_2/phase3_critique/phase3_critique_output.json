@@ -1,0 +1,154 @@
+{
+  "paper_pointed_threat": {
+    "threat_paper_id": "arxiv:2512.18571",
+    "threat_source": "lit_table",
+    "threat_channel": null,
+    "subsumption_argument": "ESearch-R1 reports a learned tendency to consult memory before interrupting the user. This already explains why a controller could save questions against immediate clarification. The proposed extra decision is to require a first camera that maximizes affordable directed coverage under every possible reply. The retrieved paper does not establish that rule. An illustrative case uses two descriptions with the same two coarse candidates on different exits, ε = 3°, m = 0 and B = (5 calls, 2 recalls, 0 new views, 6 m, 1 question), with both exits reachable within 6 m. If the only two archived views show both points at separations of 12° and 3°, their directed scores are (1,1) and (0,0) respectively. Both descriptions select the 12° view, but a policy choosing a best view for any one description would do so too. The informative comparison is where the best first calls disagree. A missing arXiv, OpenAlex and OpenReview search weakens coverage of recent VLN controllers over ten months. A Semantic Scholar rate limit on adaptive decision region determination weakens the four-year search for earlier decision-based test selection. Priority remains open.",
+    "addressable_via": "Add a matched camera-first comparison to `falsification_prediction` that changes only whether every possible reply must favor the first call.",
+    "parametric_family_concern": "Check equivalence class determination in active learning under the terms “edge cutting active learning” and “cost-sensitive equivalence class determination”."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "predicted W rows",
+    "negative_control_target": "outcome_metric",
+    "numeric_bar_provenance": "none",
+    "verdict": "sound",
+    "reasoning": "Paired Habitat-Sim continuations compare questions and ordered route completion under common budgets. Permuting the camera assignments within skill type keeps observed bearings and updates intact and predicts lower completion on missed lookups with varying geometry."
+  },
+  "blocking_findings_disposition": [],
+  "verdict": "revise",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "C1–C7 are supported, but the gap’s added attribution C8 goes beyond NavProbe’s statement that questions can remain unresolved. ESearch-R1 already reports recall before asking, and the sound camera permutation tests geometry while leaving the rule for agreement across replies in place. A matched comparison can isolate that decision without reconstructing ESearch-R1 or changing the proposed controller.",
+  "prior_method_grounding": [
+    {
+      "claim_id": "C1",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "arxiv:2512.18571",
+          "predicate": "Includes Navigate, Ask and GetMemory actions with a trajectory reward combining sparse task success and accumulated costs.",
+          "status": "holds",
+          "quote": "R(\\tau)=R_{\\text{task}}-\\lambda\\sum_{t=0}^{T}C(a_{t})\n(2)\nHere,\nR\ntask\nR_{\\text{task}}\nis a sparse success reward,",
+          "note": "Section III-A2 lists Navigate, Ask and GetMemory. Equation 1 prices those actions and Equation 2 subtracts the weighted sum from sparse success."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C2",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "arxiv:2609.27526",
+          "predicate": "Finalizes task-state updates at the retrieval limit even with unresolved questions and selects among waypoint motion, vertical motion, backtracking and stopping.",
+          "status": "holds",
+          "quote": "At the budget limit, the final batch is interpreted before the task-state\nupdates are finalized, even if some questions remain unresolved.",
+          "note": "Section III-C2 allows unresolved questions at handoff. Section III-D, Equation 4 and the following action definition map that assessment to GoToWaypoint, VerticalMove, Backtrack or Stop."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C3",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+          "predicate": "Includes a route or layout answer derived from a shortest-path clip and occupancy metadata.",
+          "status": "holds",
+          "quote": "a front-view clip rendered over the first\n4\n4\nm of the shortest path from the current pose toward the target and occupancy-map metadata",
+          "note": "Section 3.3 identifies both sources for Type 3 and says the oracle turns them into a route or layout hint. The repeated numeral in the cache represents four metres."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C4",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "arxiv:2605.06223",
+          "predicate": "Splits a candidate pool into nonempty groups using an attribute-value pair and prunes until the target remains.",
+          "status": "holds",
+          "quote": "prunes it with an attribute-value pair that splits the pool into two non-empty groups, until only\nT\n∗\nT^{*}\nremains.",
+          "note": "The method specifies both the nonempty partition and the target as the sole remaining instance."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C5",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+          "predicate": "Its high-level intent can select a waypoint or an in-place panoramic preview using memory.",
+          "status": "holds",
+          "quote": "either selects a target waypoint or requests a panoramic preview.",
+          "note": "Section 3.4, Equation 13 computes the intent from task, temporal and spatial memory. The following paragraph specifies rotation in place for PREVIEW."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C6",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+          "predicate": "Indexes recall by a previous decision point and view and adds the requested RGB image to the prompt.",
+          "status": "holds",
+          "quote": "R_{t}(p,k)=C_{t}[p,k].\n(9)\nThe requested image is appended to the current prompt.",
+          "note": "Section III-D defines the RGB cache and the two indices immediately before Equation 9. They select an earlier decision point and one of its views."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C7",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "arxiv:2611.36423",
+          "predicate": "Requires a singular resolvable phrase and unique visible grounding in the current frame.",
+          "status": "holds",
+          "quote": "The text-only stage selects singular physical\nintervention targets. The current-view stage verifies visible, unique, and\ngeometrically usable grounding.",
+          "note": "Table 1 separates the language and image filters. Section 3.1 explicitly rejects phrases with alternative referents and Section 3.2 requires one identifiable current instance."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C8",
+      "declared": false,
+      "rows": [
+        {
+          "paper_id": "arxiv:2609.27526",
+          "predicate": "recall returns no useful evidence, as can happen at NavProbe's retrieval limit",
+          "status": "not_in_fulltext",
+          "quote": "",
+          "note": "Section III-C2 allows open questions after interpreting the last batch. A useful partial answer can still leave a question open. The text does not establish a wholly uninformative return at that limit."
+        }
+      ],
+      "verdict": "unsupported"
+    }
+  ],
+  "revision_targets": [
+    {
+      "target_id": "R1",
+      "claim_ref": "C8",
+      "scope": "tactical",
+      "field": "gap_closure[0].how_closed",
+      "issue": "The fixed gap wording associates a wholly uninformative return with NavProbe’s retrieval limit. C2 establishes only that unresolved questions may persist.",
+      "fix_direction": "Keep the selected gap verbatim and delimit the attribution in its answer. Identify unresolved questions at the limit as the documented C2 premise and the forced unknown return as the proposed experiment’s stronger stress condition. Keep C2 as the sole NavProbe predicate in `prior_method_claims`."
+    },
+    {
+      "target_id": "R2",
+      "scope": "falsification",
+      "field": "falsification_prediction",
+      "issue": "The ESearch-R1 threat leaves open whether an agent can obtain the same results by deferring questions for a view useful under just one intent. The naive arm changes both timing and camera ranking.",
+      "fix_direction": "Append only a matched control that replaces the intersection of best first-view sets by their union, retaining the same tie-break, reservations, exit test, W, fallback, observations, paired starts and budget. Compare ordered completion and questions on the same forks, highlighting starts with disjoint nonempty first-view sets before any call. A tie there leaves the benefit of requiring agreement across replies unestablished. Keep the full existing experiment and predictions verbatim."
+    }
+  ]
+}

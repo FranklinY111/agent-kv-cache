@@ -1,0 +1,209 @@
+{
+  "new_requests": 65,
+  "groups": {
+    "all": {
+      "n": 114,
+      "users": 74,
+      "top1": {
+        "target_offered": 80,
+        "name_match": 80,
+        "exact": 47,
+        "valid": 111,
+        "abstain": 1,
+        "budget_hit": 0,
+        "expand": 12
+      },
+      "gated": {
+        "target_offered": 108,
+        "name_match": 80,
+        "exact": 51,
+        "valid": 107,
+        "abstain": 3,
+        "budget_hit": 0,
+        "expand": 8
+      },
+      "gated_minus_top1_name_match": {
+        "wins": 12,
+        "losses": 12,
+        "delta": 0.0,
+        "ci95": [
+          -0.06863590263691684,
+          0.06666666666666667
+        ]
+      },
+      "gated_minus_top1_exact": {
+        "wins": 8,
+        "losses": 4,
+        "delta": 0.03508771929824561,
+        "ci95": [
+          -0.021052631578947368,
+          0.09090909090909091
+        ]
+      }
+    },
+    "retail": {
+      "n": 64,
+      "users": 40,
+      "top1": {
+        "target_offered": 51,
+        "name_match": 51,
+        "exact": 33,
+        "valid": 64,
+        "abstain": 0,
+        "budget_hit": 0,
+        "expand": 4
+      },
+      "gated": {
+        "target_offered": 58,
+        "name_match": 51,
+        "exact": 36,
+        "valid": 62,
+        "abstain": 2,
+        "budget_hit": 0,
+        "expand": 8
+      },
+      "gated_minus_top1_name_match": {
+        "wins": 5,
+        "losses": 5,
+        "delta": 0.0,
+        "ci95": [
+          -0.06557377049180328,
+          0.06557377049180328
+        ]
+      },
+      "gated_minus_top1_exact": {
+        "wins": 4,
+        "losses": 1,
+        "delta": 0.046875,
+        "ci95": [
+          -0.017241379310344827,
+          0.1111111111111111
+        ]
+      }
+    },
+    "airline": {
+      "n": 50,
+      "users": 34,
+      "top1": {
+        "target_offered": 29,
+        "name_match": 29,
+        "exact": 14,
+        "valid": 47,
+        "abstain": 1,
+        "budget_hit": 0,
+        "expand": 8
+      },
+      "gated": {
+        "target_offered": 50,
+        "name_match": 29,
+        "exact": 15,
+        "valid": 45,
+        "abstain": 1,
+        "budget_hit": 0,
+        "expand": 0
+      },
+      "gated_minus_top1_name_match": {
+        "wins": 7,
+        "losses": 7,
+        "delta": 0.0,
+        "ci95": [
+          -0.1346153846153846,
+          0.13043478260869565
+        ]
+      },
+      "gated_minus_top1_exact": {
+        "wins": 4,
+        "losses": 3,
+        "delta": 0.02,
+        "ci95": [
+          -0.08333333333333333,
+          0.12
+        ]
+      }
+    },
+    "focus": {
+      "n": 49,
+      "users": 39,
+      "top1": {
+        "target_offered": 45,
+        "name_match": 45,
+        "exact": 36,
+        "valid": 49,
+        "abstain": 0,
+        "budget_hit": 0,
+        "expand": 1
+      },
+      "gated": {
+        "target_offered": 48,
+        "name_match": 45,
+        "exact": 35,
+        "valid": 49,
+        "abstain": 0,
+        "budget_hit": 0,
+        "expand": 0
+      },
+      "gated_minus_top1_name_match": {
+        "wins": 1,
+        "losses": 1,
+        "delta": 0.0,
+        "ci95": [
+          -0.06,
+          0.06
+        ]
+      },
+      "gated_minus_top1_exact": {
+        "wins": 0,
+        "losses": 1,
+        "delta": -0.02040816326530612,
+        "ci95": [
+          -0.06669491525423728,
+          0.0
+        ]
+      }
+    },
+    "open": {
+      "n": 65,
+      "users": 47,
+      "top1": {
+        "target_offered": 35,
+        "name_match": 35,
+        "exact": 11,
+        "valid": 62,
+        "abstain": 1,
+        "budget_hit": 0,
+        "expand": 11
+      },
+      "gated": {
+        "target_offered": 60,
+        "name_match": 35,
+        "exact": 16,
+        "valid": 58,
+        "abstain": 3,
+        "budget_hit": 0,
+        "expand": 8
+      },
+      "gated_minus_top1_name_match": {
+        "wins": 11,
+        "losses": 11,
+        "delta": 0.0,
+        "ci95": [
+          -0.11864406779661017,
+          0.109375
+        ]
+      },
+      "gated_minus_top1_exact": {
+        "wins": 8,
+        "losses": 3,
+        "delta": 0.07692307692307693,
+        "ci95": [
+          -0.016129032258064516,
+          0.16666666666666666
+        ]
+      }
+    }
+  },
+  "script_sha256": "d9dca6f6c27923786b918414e95c1be6687bac21fbb9895b30f2e3e1d964f938",
+  "rows_sha256": "d900e4b2c45f8dd28b792ebd9492ec4a7177050d89862a27be72067702696cf9",
+  "paired_report_sha256": "6cf443464f841a00a498587a641f56c3f4d7893bf981e17e49be21a7479a735c",
+  "note": "Post-hoc comparison. Same prompt as single, applied regardless of entropy."
+}

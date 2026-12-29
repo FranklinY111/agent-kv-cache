@@ -1,0 +1,80 @@
+{
+  "actual_model_identity": {
+    "observable_identity": "Codex，开发者指令描述为基于 GPT-6",
+    "exact_served_model": null,
+    "note": "当前上下文未暴露精确后端型号，不能确认 gpt-6-astra 或其他具体变体。"
+  },
+  "undeclared": [
+    {
+      "site": "CockpitAgent/trace_pilot/simulator/scenarios.py:234",
+      "decision": "每次候选菜单由脚本已知的正确工具生成：仅从同一 category、同一 read/write kind 中取前三个干扰项，再按请求序号轮换正确答案的位置；历史 assistant 消息写入脚本正确答案，而非模型实际输出。",
+      "why_it_matters": "A-03 已声明动作由脚本决定，A-10 已声明短输出菜单，但尚未声明菜单使用正确答案所属类别进行预筛选，以及历史使用标准答案。因此模型选择一致性对应带类别提示、标准答案历史的受限选择回放，不能解释为从完整工具集规划，也不测量模型错误在后续任务中的传播。",
+      "class": "semantic"
+    },
+    {
+      "site": "CockpitAgent/trace_pilot/simulator/scenarios.py:182; CockpitAgent/trace_pilot/simulator/prefix.py:26; 依赖路径 CockpitAgent/trace_pilot/context_engine.py:build",
+      "decision": "规划观察删除 geometry、point、position、hours、waypoints 等字段，主要结果列表只保留前两项，其他列表只保留前三项，最终字符串硬截断到 240 字符。Qwen3 路径把完整输入、4 个输出 token 和 32 个余量限制在 1024 token 内并删除最旧轮次；字节回退路径使用不同模板和约 4096 字节预算。",
+      "why_it_matters": "这些规则直接决定模型能看到的信息、长任务保留的历史及连续前缀长度。字节回退与 tokenizer 路径的差异不只是计量单位。实际读取并运行现有 meeting 回放时，字节路径从第 8 个请求开始删历史，最后一个请求删去 14 条消息；导航回执确实在字段中途被截断。A-04 未声明这些工作负载变化。",
+      "class": "semantic"
+    },
+    {
+      "site": "CockpitAgent/trace_pilot/simulator/prefix.py:89; CockpitAgent/trace_pilot/simulator/prefix.py:71; 依赖路径 CockpitAgent/trace_pilot/context_engine.py:plan",
+      "decision": "缓存命中率使用所有请求的 cached_n 总和除以 input_n 总和；TTFT 为两场景全部有效请求的合并中位数；时间总量按请求相加。请求耗时统计模型上下文构建、槽操作和推理，不含预先完成的仿真工具执行、场景构造或比较结束后的 reset；公共快照建设单列，不计入 candidate.elapsed_ms。",
+      "why_it_matters": "A-04 声明了分项统计，但没有定义汇总方式和时间边界。输出衡量模型请求路径，不能直接读作完整座舱任务的端到端加速；长提示对命中率的权重更大。",
+      "class": "semantic"
+    },
+    {
+      "site": "CockpitAgent/trace_pilot/simulator/world.py:13; CockpitAgent/trace_pilot/simulator/world.py:177; CockpitAgent/trace_pilot/simulator/navigation.py:198",
+      "decision": "车辆采用固定 72 kWh 纯电模型，续航与行驶耗电固定为每 1% SOC 对应 4 km；充电功率封顶为 DC 150 kW、AC 11 kW，DC 在 80% 后耗时翻倍。充电工具只估算，不增加当前 SOC 或推进时钟；时钟固定从 2026-12-17 17:20 开始，仅手动导航推进使其前进。",
+      "why_it_matters": "A-05 的“简化模型”未交代这些数值与状态转移边界。它们决定补能可行性、到达时间和时间约束任务的含义。meeting 的补能时间被加入预测 ETA，但场景执行本身没有发生充电或等待。",
+      "class": "semantic"
+    },
+    {
+      "site": "CockpitAgent/trace_pilot/simulator/city.py:132",
+      "decision": "周边检索采用 2.5 km 直线距离范围；沿途检索采用距路线折线不超过 650 m，并在指定里程点前后 1.2 km 内筛选；最多返回 12 项。沿途默认按线路投影进度排序，sort_by_distance 按距折线的距离排序；这些距离均不是驾车绕行距离。",
+      "why_it_matters": "这些规则定义“附近”“沿途”和“顺路”的实际含义，并决定脚本选中的首个充电站或设施。A-01/A-09 仅声明仿真设施和路网吸附，未声明检索几何与截断规则。",
+      "class": "semantic"
+    },
+    {
+      "site": "CockpitAgent/trace_pilot/simulator/navigation.py:111; CockpitAgent/trace_pilot/simulator/navigation.py:119; CockpitAgent/trace_pilot/simulator/navigation.py:152",
+      "decision": "一次导航最多 12 段，所有站点 ID 必须唯一，包括起点；即使路段有向连通，也禁止返程到起点或再次经过已访问站点。",
+      "why_it_matters": "A-05 声明连通性约束，A-08 声明已开始路段不可编辑，但都没有声明禁止重复站点。此约束排除了接送后返家、重复补给等复杂座舱任务，不能把相关拒绝解释为路网不连通。",
+      "class": "semantic"
+    },
+    {
+      "site": "CockpitAgent/trace_pilot/simulator/navigation.py:130",
+      "decision": "取消途中导航会把连续车辆位置重置到最近到达站点的坐标，同时保留已经消耗的 SOC、累计里程和时钟。",
+      "why_it_matters": "A-08 只声明 HERE 使用站点锚点，没有声明取消导航会改变车辆实际显示位置。对现有 rain 场景进行了只读内存验证：推进 600 m 后取消，坐标从 [116.37413724913438,39.99276724715412] 回到起点 [116.3724,39.9935]，SOC 仍为 61.85%，里程仍为 0.6 km。这会改变后续导航和车控任务的初始条件。",
+      "class": "semantic"
+    },
+    {
+      "site": "CockpitAgent/trace_pilot/simulator/city.py:167; CockpitAgent/trace_pilot/simulator/city.py:176; CockpitAgent/trace_pilot/simulator/service.py:84; CockpitAgent/trace_pilot/simulator/navigation.py:61; CockpitAgent/trace_pilot/simulator/navigation.py:198",
+      "decision": "交通是 normal/peak 两种静态配置，peak 对固定区域内符合条件的边乘以 2.15。交通配置写入 route_id，切换交通不会重算当前导航保存的路线或时长。时间距离换算及行程推进按整条路段的平均速度线性计算，而非沿各道路边的速度推进。",
+      "why_it_matters": "A-01 声明交通来自仿真，但没有声明交通冻结在路线生成时，也没有声明路段内使用平均速度。切换交通显示后当前 ETA 可以保持原值；局部拥堵的空间位置不会影响路段内的时间推进，这限制了动态改道和时间约束试验的解释。",
+      "class": "semantic"
+    }
+  ],
+  "stale_rows": [
+    {
+      "id": "A-07",
+      "site": "CockpitAgent/trace_pilot/simulator/prefix.py:13; CockpitAgent/trace_pilot/simulator/scenarios.py:234",
+      "declared": "公共段只含固定规则与工具分组；车况、用户指令、动作参数与工具回执进入私有段。",
+      "actual": "公共输入为 PUBLIC_SYSTEM 固定说明，没有注入工具目录或分组定义。私有输入包含任务名、站点名称、用户指令、阶段标题、压缩的上个回执和当前中文候选菜单；没有序列化工具动作参数，也没有完整车况。args 仅用于脚本执行与展示回执。",
+      "why_it_matters": "该行高估了实际提示包含的工具契约、动作参数与状态信息，也会使读者误解公共前缀大小及复用结果对应的规划负载。"
+    },
+    {
+      "id": "A-06",
+      "site": "CockpitAgent/trace_pilot/simulator/service.py:64; CockpitAgent/trace_pilot/simulator/prefix.py:37",
+      "declared": "任务、导航、车控和实验共用同一会话 API。",
+      "actual": "/api/compare 不接收或查找 session，只接收场景、策略和测量方式；workload() 新建所选场景及搭配场景。当前会话的手动车控、交通切换、导航编辑和已行驶状态都不会进入实验。",
+      "why_it_matters": "若“共用同一会话”表示共享当前仿真状态，该描述不成立。当前对照测量预设初始场景，不能解释为对正在前端操作的会话进行复用实验。"
+    }
+  ],
+  "semantic_undeclared": 8,
+  "verdict": "gaps",
+  "scope_notes": [
+    "未修改文件，未使用浏览器；运行的验证仅在内存中构建场景和读取状态。",
+    "A-02 的 58 项参考工具加扩展工具、A-03 的脚本执行边界、A-09 的强连通核心吸附和 A-10 的固定对照顺序均已有声明，不重复作为缺口报告。",
+    "指定检查的 open_map.py 数字限速捕获组与 callable 边权支持未发现额外契约矛盾。"
+  ]
+}

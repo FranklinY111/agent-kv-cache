@@ -1,0 +1,223 @@
+{
+  "families": 26,
+  "passed": 26,
+  "cases": [
+    {
+      "family": "雾灯与车内环境",
+      "case_id": "TRACE-DIALOGUE-0375-V1",
+      "turns": 3,
+      "tool_calls": 9,
+      "matched": true
+    },
+    {
+      "family": "导航和拨号",
+      "case_id": "TRACE-DIALOGUE-0910-V1",
+      "turns": 2,
+      "tool_calls": 7,
+      "matched": true
+    },
+    {
+      "family": "导航直达",
+      "case_id": "TRACE-DIALOGUE-0818-V1",
+      "turns": 3,
+      "tool_calls": 10,
+      "matched": true
+    },
+    {
+      "family": "开窗确认",
+      "case_id": "TRACE-DIALOGUE-0371-V1",
+      "turns": 2,
+      "tool_calls": 4,
+      "matched": true
+    },
+    {
+      "family": "补能后导航",
+      "case_id": "TRACE-DIALOGUE-0074-V1",
+      "turns": 2,
+      "tool_calls": 12,
+      "matched": true
+    },
+    {
+      "family": "导航删除中途",
+      "case_id": "TRACE-DIALOGUE-0952-V1",
+      "turns": 2,
+      "tool_calls": 9,
+      "matched": true
+    },
+    {
+      "family": "电量和充电估算",
+      "case_id": "TRACE-DIALOGUE-0489-V1",
+      "turns": 3,
+      "tool_calls": 10,
+      "matched": true
+    },
+    {
+      "family": "空调联动",
+      "case_id": "TRACE-DIALOGUE-0833-V1",
+      "turns": 2,
+      "tool_calls": 9,
+      "matched": true
+    },
+    {
+      "family": "日历天气邮件确认",
+      "case_id": "TRACE-DIALOGUE-0753-V1",
+      "turns": 2,
+      "tool_calls": 8,
+      "matched": true
+    },
+    {
+      "family": "周边兴趣点",
+      "case_id": "TRACE-DIALOGUE-0618-V1",
+      "turns": 2,
+      "tool_calls": 6,
+      "matched": true
+    },
+    {
+      "family": "天气分支导航",
+      "case_id": "TRACE-DIALOGUE-0851-V1",
+      "turns": 2,
+      "tool_calls": 9,
+      "matched": true
+    },
+    {
+      "family": "天窗遮阳帘",
+      "case_id": "TRACE-DIALOGUE-0451-V1",
+      "turns": 2,
+      "tool_calls": 6,
+      "matched": true
+    },
+    {
+      "family": "导航连续删除",
+      "case_id": "TRACE-DIALOGUE-0798-V1",
+      "turns": 2,
+      "tool_calls": 13,
+      "matched": true
+    },
+    {
+      "family": "常用温控",
+      "case_id": "TRACE-DIALOGUE-0708-V1",
+      "turns": 2,
+      "tool_calls": 8,
+      "matched": true
+    },
+    {
+      "family": "前挡除雾",
+      "case_id": "TRACE-DIALOGUE-0782-V1",
+      "turns": 2,
+      "tool_calls": 12,
+      "matched": true
+    },
+    {
+      "family": "日程导航和联系人",
+      "case_id": "TRACE-DIALOGUE-0934-V1",
+      "turns": 2,
+      "tool_calls": 7,
+      "matched": true
+    },
+    {
+      "family": "风量与侧窗通风",
+      "case_id": "TRACE-DIALOGUE-0914-V1",
+      "turns": 2,
+      "tool_calls": 7,
+      "matched": true
+    },
+    {
+      "family": "相对温度同步",
+      "case_id": "TRACE-DIALOGUE-0835-V1",
+      "turns": 2,
+      "tool_calls": 7,
+      "matched": true
+    },
+    {
+      "family": "沿途兴趣点",
+      "case_id": "TRACE-DIALOGUE-0595-V1",
+      "turns": 2,
+      "tool_calls": 7,
+      "matched": true
+    },
+    {
+      "family": "座椅与方向盘",
+      "case_id": "TRACE-DIALOGUE-0161-V1",
+      "turns": 2,
+      "tool_calls": 6,
+      "matched": true
+    },
+    {
+      "family": "后备厢与车内照明",
+      "case_id": "TRACE-DIALOGUE-0764-V1",
+      "turns": 2,
+      "tool_calls": 8,
+      "matched": true
+    },
+    {
+      "family": "导航插入",
+      "case_id": "TRACE-DIALOGUE-0871-V1",
+      "turns": 3,
+      "tool_calls": 12,
+      "matched": true
+    },
+    {
+      "family": "导航删除终点",
+      "case_id": "TRACE-DIALOGUE-0095-V1",
+      "turns": 2,
+      "tool_calls": 9,
+      "matched": true
+    },
+    {
+      "family": "导航替换中途",
+      "case_id": "TRACE-DIALOGUE-0352-V1",
+      "turns": 3,
+      "tool_calls": 14,
+      "matched": true
+    },
+    {
+      "family": "导航更改终点",
+      "case_id": "TRACE-DIALOGUE-0327-V1",
+      "turns": 2,
+      "tool_calls": 10,
+      "matched": true
+    },
+    {
+      "family": "氛围与阅读灯",
+      "case_id": "TRACE-DIALOGUE-0450-V1",
+      "turns": 2,
+      "tool_calls": 9,
+      "matched": true
+    }
+  ],
+  "independent_harness": {
+    "case_id": "TRACE-DIALOGUE-0833-V1",
+    "tool_calls": 9,
+    "checks": {
+      "complete": true,
+      "final_state_match": true,
+      "all_turn_goal_states_match": true,
+      "all_turn_reference_states_match": true,
+      "exact_tool_sequence": true,
+      "all_tools_succeeded": true,
+      "turns": [
+        {
+          "exact_tool_sequence": true,
+          "goal_state_match": true,
+          "reference_state_match": true,
+          "all_tools_succeeded": true
+        },
+        {
+          "exact_tool_sequence": true,
+          "goal_state_match": true,
+          "reference_state_match": true,
+          "all_tools_succeeded": true
+        }
+      ]
+    }
+  },
+  "portable_rebuild": {
+    "records": 1000,
+    "record_differences": 0,
+    "dialogues": 5000,
+    "dialogue_sha256_match": true
+  },
+  "http_bridge": "passed",
+  "cli_runner": "passed",
+  "openai_adapter_transport": "passed (mock endpoint)"
+}

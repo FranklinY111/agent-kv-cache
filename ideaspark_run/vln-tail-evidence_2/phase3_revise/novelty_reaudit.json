@@ -1,0 +1,36 @@
+{
+  "verdict": "pass",
+  "reason": "No exact mechanism is established by the refreshed records. Keep the contribution narrow and conditional on this search. The priority of the combination and its effect on route completion remain open.",
+  "checks": {
+    "novelty": {
+      "status": "conditional",
+      "executed": true,
+      "evidence": "I screened 134 distinct Semantic Scholar titles and supplied abstract excerpts (14 signature, 120 alias). Of these, 129 abstracts have exactly 1,000 characters. The added queries did not resolve the prior-art gap. I found no occurrence of ‘edge cutting’, ‘equivalence class’, ‘decision region’ or ‘test cover’, including hyphen variants. With a unique nearest exit per point, collapsing the two directions of each rival pair gives exactly the cross-class edges of the exit partition. That reduction is a clear overlap with equivalence class determination. The direction still matters because only the source of a predicted positive needs to be visible, and silence removes neither endpoint.\n\nScoutNav’s Scout ‘queries depth and recalls past observations’. EvoLife lets an agent ‘seek clarification or assistance’ and retains spatial memory. LIME predicts a relative camera pose conditioned on stated intent. Value of Information: A Framework for Human-Agent Communication weighs question utility against user cost. A Convex-Hull and Robust Expected-Optimization Framework for Bearing-Only Localization and Source Removal intersects bearing sectors and ranks diameter loss. The supplied descriptions leave open the specific combination of capped, directed cross-exit coverage and the intersection of all per-reply optimal first calls after reserving Ask and return through the pause to each possible exit.\n\nThe risk-averse virtual power plant scheduling abstract describes nonanticipativity as relying ‘only on the information available up to that point’. I executed a Python counterexample to equating that constraint with step 5. My illustrative choices in metres were pause (0,0), exits (±1,1), two supports (±0.25,−3) and (±0.25,−6), archived A at (0,−2) facing south and B at (0,−7) facing north, clear 90° fields, ε=4°, m=1, and caps of 3 turns, 1 recall, 0 new views, 2 m and 1 question. After the Ask and Navigate reservations either single recall fits. Both see every point. A separates the pairs by 28.07° and 7.15° respectively, B reverses these angles. The 8° cutoff gives best first sets {A} and {B}. Choosing A regardless of hidden reply satisfies nonanticipativity. The candidate asks because the sets are disjoint. Rotating A to heading 135° clockwise from north gives directed W=(0,1) for the first support. These calculations distinguish rules on an example. The excerpts cannot establish priority over full methods or the missing edge-cutting literature."
+    }
+  },
+  "confirmed_terms": {
+    "signature_terms": [
+      "VLN branch selective visual recall",
+      "projected bearing separation for exit selection",
+      "deferred intent clarification at forks",
+      "shared first views across route interpretations",
+      "navigation recovery after failed retrieval"
+    ],
+    "alias_terms": [
+      "decision theoretic value of information",
+      "active perception sensor placement",
+      "GUS frame based dialogue slot filling",
+      "end to end memory networks",
+      "VQA complementary image pairs",
+      "HANNA interactive assistance requests",
+      "fault tolerant test cover",
+      "adaptive decision region determination",
+      "bearing only target localization",
+      "nonanticipativity constraints multistage stochastic programming",
+      "edge cutting active learning",
+      "cost-sensitive equivalence class determination"
+    ]
+  },
+  "removal_tests": [],
+  "consistency_patch": []
+}

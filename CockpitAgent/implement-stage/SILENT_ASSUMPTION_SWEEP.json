@@ -1,0 +1,28 @@
+{
+  "route": {"backend": "codex", "source": "host-default", "model": "gpt-6-astra", "effort": "xhigh"},
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "first_reply": {
+    "undeclared": [
+      {
+        "site": "trace_pilot/agent_cache.py:24; trace_pilot/agent_experiment.py:_condition, _replay_pass",
+        "decision": "所有模型请求、用户轮和会话顺序执行，评测器独占所配置的 llama.cpp 槽；多槽只用于驻留不同角色的缓存。",
+        "why_it_matters": "测得的是串行工作流中的缓存保留与请求延迟，不包含并发 Agent、会话交错、服务排队或吞吐表现。代码明确采用该条件，但 SPEC 与假设表未声明这个实验范围。",
+        "class": "semantic"
+      }
+    ],
+    "stale_rows": [
+      {
+        "id": "A-005",
+        "site": "trace_pilot/agent_experiment.py:_condition, _compare_trajectories, run_agent_benchmark; trace_pilot/results/agent-flow-20261217-refined/summary.json",
+        "stated": "领域提示加无缓存、LRU、按步数淘汰做同提示比较。",
+        "actual": "完整题集按各策略的模型输出独立推进，后续提示可以不同；汇总指标仍纳入全部请求，并未限定为提示一致的会话。refined 结果中，LRU 和 kvflow 对 none 均只有 27/30 个会话提示完全一致，none 为 92 次请求，两个缓存策略均为 94 次。受控 replay 才逐请求强制核对源提示哈希。",
+        "why_it_matters": "完整题集的汇总延迟、prefill 与命中率差异可能同时包含执行路径差异，不能统一描述成严格的同提示比较。A-009 已充分声明受控重放的构造；需要限定的是 A-005 对自然任务评测的表述。"
+      }
+    ],
+    "semantic_undeclared": 1,
+    "verdict": "gaps"
+  },
+  "resolution": {"undeclared": "A-011", "stale_rows": "A-005"},
+  "second_reply": {"undeclared": [], "stale_rows": [], "semantic_undeclared": 0, "verdict": "clean"}
+}

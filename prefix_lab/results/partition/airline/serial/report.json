@@ -1,0 +1,390 @@
+{
+  "2560": {
+    "methods": {
+      "serial": {
+        "sizes": [
+          1882,
+          1565,
+          1583,
+          1497,
+          1760,
+          1589
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 1640.38,
+        "total_tokens": 82019,
+        "switches": 33,
+        "mean_switches": 0.66,
+        "ideal_fork_tokens": 1610.34,
+        "score": 1978.3
+      },
+      "balanced_k": {
+        "sizes": [
+          1882,
+          1594,
+          1589,
+          1626,
+          1575,
+          1610
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 1684.74,
+        "total_tokens": 84237,
+        "switches": 45,
+        "mean_switches": 0.9,
+        "ideal_fork_tokens": 1672.82,
+        "score": 2145.54
+      },
+      "balanced": {
+        "sizes": [
+          2315,
+          2349
+        ],
+        "max_tokens": 2349,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 2503.14,
+        "total_tokens": 125157,
+        "switches": 24,
+        "mean_switches": 0.48,
+        "ideal_fork_tokens": 2380.18,
+        "score": 2748.9
+      },
+      "auto": {
+        "sizes": [
+          2468,
+          2196
+        ],
+        "max_tokens": 2468,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 2755.84,
+        "total_tokens": 137792,
+        "switches": 37,
+        "mean_switches": 0.74,
+        "ideal_fork_tokens": 2564.96,
+        "score": 3134.72
+      }
+    },
+    "serial_minus_control": {
+      "balanced_k": {
+        "tokens": [
+          -44.36,
+          -115.2825,
+          23.0
+        ],
+        "switches": [
+          -0.24,
+          -0.44049999999999984,
+          -0.04
+        ]
+      },
+      "balanced": {
+        "tokens": [
+          -862.76,
+          -1104.4160000000002,
+          -630.9965000000001
+        ],
+        "switches": [
+          0.18,
+          -0.12,
+          0.48
+        ]
+      },
+      "auto": {
+        "tokens": [
+          -1115.46,
+          -1342.422,
+          -889.6305000000001
+        ],
+        "switches": [
+          -0.08,
+          -0.34,
+          0.18
+        ]
+      }
+    }
+  },
+  "2048": {
+    "methods": {
+      "serial": {
+        "sizes": [
+          1882,
+          1565,
+          1583,
+          1497,
+          1669,
+          1680
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 1631.46,
+        "total_tokens": 81573,
+        "switches": 34,
+        "mean_switches": 0.68,
+        "ideal_fork_tokens": 1619.98,
+        "score": 1979.62
+      },
+      "balanced_k": {
+        "sizes": [
+          1882,
+          1594,
+          1589,
+          1626,
+          1575,
+          1610
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 1684.74,
+        "total_tokens": 84237,
+        "switches": 45,
+        "mean_switches": 0.9,
+        "ideal_fork_tokens": 1672.82,
+        "score": 2145.54
+      },
+      "balanced": {
+        "sizes": [
+          1959,
+          2012,
+          1996
+        ],
+        "max_tokens": 2012,
+        "num_slots": 3,
+        "physical": 1,
+        "mean_tokens": 2310.82,
+        "total_tokens": 115541,
+        "switches": 42,
+        "mean_switches": 0.84,
+        "ideal_fork_tokens": 2154.9,
+        "score": 2740.9
+      },
+      "auto": {
+        "sizes": [
+          2041,
+          1889,
+          2037
+        ],
+        "max_tokens": 2041,
+        "num_slots": 3,
+        "physical": 1,
+        "mean_tokens": 2225.06,
+        "total_tokens": 111253,
+        "switches": 38,
+        "mean_switches": 0.76,
+        "ideal_fork_tokens": 2141.82,
+        "score": 2614.18
+      }
+    },
+    "serial_minus_control": {
+      "balanced_k": {
+        "tokens": [
+          -53.28,
+          -124.67249999999999,
+          13.503999999999941
+        ],
+        "switches": [
+          -0.22,
+          -0.44,
+          -0.02
+        ]
+      },
+      "balanced": {
+        "tokens": [
+          -679.36,
+          -834.742,
+          -529.1795
+        ],
+        "switches": [
+          -0.16,
+          -0.32,
+          -0.02
+        ]
+      },
+      "auto": {
+        "tokens": [
+          -593.6,
+          -742.549,
+          -452.3595
+        ],
+        "switches": [
+          -0.08,
+          -0.34,
+          0.18
+        ]
+      }
+    }
+  },
+  "3072": {
+    "methods": {
+      "serial": {
+        "sizes": [
+          1882,
+          1565,
+          1583,
+          1497,
+          1669,
+          1680
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 1631.46,
+        "total_tokens": 81573,
+        "switches": 34,
+        "mean_switches": 0.68,
+        "ideal_fork_tokens": 1619.98,
+        "score": 1979.62
+      },
+      "balanced_k": {
+        "sizes": [
+          1882,
+          1594,
+          1589,
+          1626,
+          1575,
+          1610
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 1684.74,
+        "total_tokens": 84237,
+        "switches": 45,
+        "mean_switches": 0.9,
+        "ideal_fork_tokens": 1672.82,
+        "score": 2145.54
+      },
+      "balanced": {
+        "sizes": [
+          2315,
+          2349
+        ],
+        "max_tokens": 2349,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 2503.14,
+        "total_tokens": 125157,
+        "switches": 24,
+        "mean_switches": 0.48,
+        "ideal_fork_tokens": 2380.18,
+        "score": 2748.9
+      }
+    },
+    "serial_minus_control": {
+      "balanced_k": {
+        "tokens": [
+          -53.28,
+          -124.67249999999999,
+          13.503999999999941
+        ],
+        "switches": [
+          -0.22,
+          -0.44,
+          -0.02
+        ]
+      },
+      "balanced": {
+        "tokens": [
+          -871.68,
+          -1112.33,
+          -636.8055000000003
+        ],
+        "switches": [
+          0.2,
+          -0.1,
+          0.5004999999999927
+        ]
+      }
+    }
+  },
+  "4096": {
+    "methods": {
+      "serial": {
+        "sizes": [
+          1882,
+          1565,
+          1583,
+          1497,
+          1669,
+          1680
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 1631.46,
+        "total_tokens": 81573,
+        "switches": 34,
+        "mean_switches": 0.68,
+        "ideal_fork_tokens": 1619.98,
+        "score": 1979.62
+      },
+      "balanced_k": {
+        "sizes": [
+          1882,
+          1594,
+          1589,
+          1626,
+          1575,
+          1610
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 1684.74,
+        "total_tokens": 84237,
+        "switches": 45,
+        "mean_switches": 0.9,
+        "ideal_fork_tokens": 1672.82,
+        "score": 2145.54
+      },
+      "balanced": {
+        "sizes": [
+          2315,
+          2349
+        ],
+        "max_tokens": 2349,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 2503.14,
+        "total_tokens": 125157,
+        "switches": 24,
+        "mean_switches": 0.48,
+        "ideal_fork_tokens": 2380.18,
+        "score": 2748.9
+      }
+    },
+    "serial_minus_control": {
+      "balanced_k": {
+        "tokens": [
+          -53.28,
+          -124.67249999999999,
+          13.503999999999941
+        ],
+        "switches": [
+          -0.22,
+          -0.44,
+          -0.02
+        ]
+      },
+      "balanced": {
+        "tokens": [
+          -871.68,
+          -1112.33,
+          -636.8055000000003
+        ],
+        "switches": [
+          0.2,
+          -0.1,
+          0.5004999999999927
+        ]
+      }
+    }
+  }
+}

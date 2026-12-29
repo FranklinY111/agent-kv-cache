@@ -1,0 +1,19 @@
+{
+  "shard_id": "agent-partition",
+  "assigned_unit_ids": [
+    "2106.08696",
+    "2607.25718",
+    "2608.22708",
+    "2608.25523"
+  ],
+  "covered_unit_ids": [
+    "2106.08696",
+    "2607.25718",
+    "2608.22708",
+    "2608.25523"
+  ],
+  "status": "complete",
+  "failed": [],
+  "unprocessed": [],
+  "scope": "arXiv abstract pages, four selected comparisons, not a novelty certification. No local paper library or connected Zotero/Obsidian."
+}

@@ -1,0 +1,48 @@
+{
+  "schema": {
+    "leaves": 45,
+    "tools": 70,
+    "copies": 0,
+    "zones": 6,
+    "peak": 544,
+    "held": {
+      "episodes": 700,
+      "calls": 6323,
+      "tokens": 1113106,
+      "tokens_per_episode": 1590.1514285714286,
+      "switches": 4744,
+      "visible": 1.6449470188201802
+    },
+    "early": {
+      "episodes": 700,
+      "calls": 6323,
+      "tokens": 1113106,
+      "tokens_per_episode": 1590.1514285714286,
+      "switches": 4744,
+      "visible": 1.6449470188201802
+    }
+  },
+  "dev": {
+    "leaves": 29,
+    "tools": 70,
+    "copies": 0,
+    "zones": 6,
+    "peak": 728,
+    "held": {
+      "episodes": 700,
+      "calls": 6323,
+      "tokens": 1040884,
+      "tokens_per_episode": 1486.9771428571428,
+      "switches": 2660,
+      "visible": 2.7630871421793453
+    },
+    "early": {
+      "episodes": 700,
+      "calls": 6323,
+      "tokens": 1040884,
+      "tokens_per_episode": 1486.9771428571428,
+      "switches": 2660,
+      "visible": 2.7630871421793453
+    }
+  }
+}

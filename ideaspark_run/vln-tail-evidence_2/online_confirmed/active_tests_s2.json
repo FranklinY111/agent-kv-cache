@@ -1,0 +1,199 @@
+[
+ {
+  "title": "Near-Optimal Bayesian Active Learning with Noisy Observations",
+  "title_norm": "near optimal bayesian active learning with noisy observations",
+  "abstract": "We tackle the fundamental problem of Bayesian active learning with noise, where we need to adaptively select from a number of expensive tests in order to identify an unknown hypothesis sampled from a known prior distribution. In the case of noise-free observations, a greedy algorithm called generalized binary search (GBS) is known to perform near-optimally. We show that if the observations are noisy, perhaps surprisingly, GBS can perform very poorly. We develop EC2, a novel, greedy active learning algorithm and prove that it is competitive with the optimal policy, thus obtaining the first competitiveness guarantees for Bayesian active learning with noisy observations. Our bounds rely on a recently discovered diminishing returns property called adaptive submodularity, generalizing the classical notion of submodular set functions to adaptive policies. Our results hold even if the tests have non-uniform cost and their noise is correlated. We also propose EFFECX-TIVE, a particularly fast approximation of EC2, and evaluate it on a Bayesian experimental design problem involving human subjects, intended to tease apart competing economic theories of how people make decisions under uncertainty.",
+  "tldr": "",
+  "year": 2010,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Daniel Golovin",
+   "Andreas Krause",
+   "Debajyoti Ray"
+  ],
+  "citations": 230,
+  "source": "semanticscholar",
+  "source_id": "97dd45ab283e4c6e6868364aa02b355bf3033821",
+  "paper_id": "dblp:journals/corr/abs-1010-3091",
+  "doi": "10.48550/arXiv.1010.3091",
+  "arxiv_id": "1010.3091",
+  "dblp_key": "journals/corr/abs-1010-3091",
+  "paper_url": "https://www.semanticscholar.org/paper/97dd45ab283e4c6e6868364aa02b355bf3033821",
+  "published_iso": "2010-10-15",
+  "from_query": [
+   "((\"Bayesian active learning\" \"noisy observations\") | (\"adaptive submodularity\" (\"test selection\" | \"equivalence classes\" | \"decision regions\" | \"edge cutting\")) | (\"equivalence classes\" \"decision regions\" \"active learning\"))"
+  ]
+ },
+ {
+  "title": "Noisy Bayesian active learning",
+  "title_norm": "noisy bayesian active learning",
+  "abstract": "Consider the problem of noisy Bayesian active learning given a sample space, a finite label set, and a finite set of label generating functions from the sample space to the label set, also known as the function class. The objective is to identify the function in the function class that generates the labels using as few label queries as possible and with low probability of error despite possible corruption by independent noise. The key to achieving this objective relies on the selection of queries in a strategic and adaptive manner. The problem generalizes the problem of noisy generalized binary search [1]. This paper explores the connection between the above Bayesian active learning problem and the problem of information acquisition in which a Bayesian decision maker is responsible for dynamically collecting noisy observations so as to enhance her/his information in a speedy manner about an underlying phenomena of interest with a constraint on the probability of error. This view of the problem allows for developing a general lower bound on the expected number of queries to identify the function that generates the labels in terms of the observation noise statistics, the desired probability of error, and the cardinality of the function class. Furthermore, viewing the problem as an information acquisition problem enables a deterministic and Markov heuristic policy based on greedy maximization of Extrinsic Jensen-Shannon divergence [2]. The performance of this heuristic is compared with the state of the art strategies for noisy generalized binary search. In the case where the function class is sample-rich, it is shown that this heuristic is better than previous results and, in particular, matches the earlier proposed lower bound asymptotically.",
+  "tldr": "",
+  "year": 2013,
+  "venue": "Allerton Conference on Communication, Control, and Computing",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Mohammad Naghshvar",
+   "T. Javidi",
+   "K. Chaudhuri"
+  ],
+  "citations": 24,
+  "source": "semanticscholar",
+  "source_id": "e3228e9bae9f85e3cd90275edcf96f19844cd241",
+  "paper_id": "dblp:journals/corr/NaghshvarJC13",
+  "doi": "10.1109/Allerton.2012.6483415",
+  "arxiv_id": "1312.2315",
+  "dblp_key": "journals/corr/NaghshvarJC13",
+  "paper_url": "https://arxiv.org/pdf/1312.2315",
+  "published_iso": "2013-12-09",
+  "from_query": [
+   "((\"Bayesian active learning\" \"noisy observations\") | (\"adaptive submodularity\" (\"test selection\" | \"equivalence classes\" | \"decision regions\" | \"edge cutting\")) | (\"equivalence classes\" \"decision regions\" \"active learning\"))"
+  ]
+ },
+ {
+  "title": "Bayesian Rapid Optimal Adaptive Design (BROAD): Method and application distinguishing models of risky choice",
+  "title_norm": "bayesian rapid optimal adaptive design broad method and application distinguishi",
+  "abstract": "Economic surveys and experiments usually present fixed questions to respondents. Rapid computation now allows adaptively optimized questions, based on previous responses, to maximize expected information. We describe a novel method of this type introduced in computer science, and apply it experimentally to six theories of risky choice. The EC2 method creates equivalence classes, each consisting of a true theory and its noisy-response perturbations, and chooses questions with the goal of distinguishing between equivalence classes by cutting edges connecting them. The edge-cutting information measure is adaptively submodular, which enables a provable performance bound and “lazy” evaluation which saves computation. The experimental data show that most subjects, making only 30 choices, can be reliably classified as choosing according to EV or two variants of prospect theory. We also show that it is difficult for subjects to manipulate by misreporting preferences, and find no evidence of manipulation.",
+  "tldr": "",
+  "year": 2019,
+  "venue": "",
+  "publication_types": [
+   "Review"
+  ],
+  "authors": [
+   "Debajyoti Ray",
+   "Daniel Golovin",
+   "Andreas Krause",
+   "Colin Camerer"
+  ],
+  "citations": 12,
+  "source": "semanticscholar",
+  "source_id": "bdb32fcd92413000f784fa2b8566268c56b74511",
+  "paper_id": "doi:10.31219/osf.io/utvbz",
+  "doi": "10.31219/osf.io/utvbz",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.31219/osf.io/utvbz",
+  "published_iso": "2019-11-18",
+  "from_query": [
+   "((\"Bayesian active learning\" \"noisy observations\") | (\"adaptive submodularity\" (\"test selection\" | \"equivalence classes\" | \"decision regions\" | \"edge cutting\")) | (\"equivalence classes\" \"decision regions\" \"active learning\"))"
+  ]
+ },
+ {
+  "title": "Adaptive Submodular Ranking",
+  "title_norm": "adaptive submodular ranking",
+  "abstract": "We study a general adaptive ranking problem where an algorithm needs to perform a sequence of actions on a random user, drawn from a known distribution, so as to \"satisfy\" the user as early as possible. The satisfaction of each user is captured by an individual submodular function, where the user is said to be satisfied when the function value goes above some threshold. We obtain a logarithmic factor approximation algorithm for this adaptive ranking problem, which is the best possible. The adaptive ranking problem has many applications in active learning and ranking: it significantly generalizes previously-studied problems such as optimal decision trees, equivalence class determination, decision region determination and submodular cover. We also present some preliminary experimental results based on our algorithm.",
+  "tldr": "",
+  "year": 2016,
+  "venue": "Conference on Integer Programming and Combinatorial Optimization",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "P. Kambadur",
+   "V. Nagarajan",
+   "Fatemeh Navidi"
+  ],
+  "citations": 9,
+  "source": "semanticscholar",
+  "source_id": "e0a7a437833f620fc6c6c8cfe2a8e8b81cf553f3",
+  "paper_id": "dblp:conf/ipco/KambadurNN17",
+  "doi": "10.1007/978-3-319-59250-3_26",
+  "arxiv_id": "1606.01530",
+  "dblp_key": "conf/ipco/KambadurNN17",
+  "paper_url": "https://www.semanticscholar.org/paper/e0a7a437833f620fc6c6c8cfe2a8e8b81cf553f3",
+  "published_iso": "2016-06-05",
+  "from_query": [
+   "((\"Bayesian active learning\" \"noisy observations\") | (\"adaptive submodularity\" (\"test selection\" | \"equivalence classes\" | \"decision regions\" | \"edge cutting\")) | (\"equivalence classes\" \"decision regions\" \"active learning\"))"
+  ]
+ },
+ {
+  "title": "Near-Optimal Experiment Design in Linear non-Gaussian Cyclic Models",
+  "title_norm": "near optimal experiment design in linear non gaussian cyclic models",
+  "abstract": "We study the problem of causal structure learning from a combination of observational and interventional data generated by a linear non-Gaussian structural equation model that might contain cycles. Recent results show that using mere observational data identifies the causal graph only up to a permutation-equivalence class. We obtain a combinatorial characterization of this class by showing that each graph in an equivalence class corresponds to a perfect matching in a bipartite graph. This bipartite representation allows us to analyze how interventions modify or constrain the matchings. Specifically, we show that each atomic intervention reveals one edge of the true matching and eliminates all incompatible causal graphs. Consequently, we formalize the optimal experiment design task as an adaptive stochastic optimization problem over the set of equivalence classes with a natural reward function that quantifies how many graphs are eliminated from the equivalence class by an intervention. We show that this reward function is adaptive submodular and provide a greedy policy with a provable near-optimal performance guarantee. A key technical challenge is to efficiently estimate the reward function without having to explicitly enumerate all the graphs in the equivalence class. We propose a sampling-based estimator using random matchings and analyze its bias and concentration behavior. Our simulation results show that performing a small number of interventions guided by our stochastic optimization framework recovers the true underlying causal structure.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ehsan Sharifian",
+   "Saber Salehkaleybar",
+   "N. Kiyavash"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "627aee54b3a69adfe5b0be7d6c62cee8d746562b",
+  "paper_id": "dblp:conf/nips/SharifianSK25",
+  "doi": "10.48550/arXiv.2509.21423",
+  "arxiv_id": "2509.21423",
+  "dblp_key": "conf/nips/SharifianSK25",
+  "paper_url": "https://www.semanticscholar.org/paper/627aee54b3a69adfe5b0be7d6c62cee8d746562b",
+  "published_iso": "2025-09-25",
+  "from_query": [
+   "((\"Bayesian active learning\" \"noisy observations\") | (\"adaptive submodularity\" (\"test selection\" | \"equivalence classes\" | \"decision regions\" | \"edge cutting\")) | (\"equivalence classes\" \"decision regions\" \"active learning\"))"
+  ]
+ },
+ {
+  "title": "Lecture 15 : Binary Classification : Pool-based , Greedy Methods",
+  "title_norm": "lecture 15 binary classification pool based greedy methods",
+  "abstract": "",
+  "tldr": "",
+  "year": 2018,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Gabriel Erion-Barner",
+   "S. Fatehi",
+   "Kiana Ehsani",
+   "E. Barzegary",
+   "O. Rafieian",
+   "N. Cano"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "49ba3e94a251b4b7c73353defd50409714a54d59",
+  "paper_id": "semanticscholar:49ba3e94a251b4b7c73353defd50409714a54d59",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/49ba3e94a251b4b7c73353defd50409714a54d59",
+  "published_iso": null,
+  "from_query": [
+   "((\"Bayesian active learning\" \"noisy observations\") | (\"adaptive submodularity\" (\"test selection\" | \"equivalence classes\" | \"decision regions\" | \"edge cutting\")) | (\"equivalence classes\" \"decision regions\" \"active learning\"))"
+  ]
+ },
+ {
+  "title": "Efficient Methods for Empirical Tests of Behavioral Economics Theories in Laboratory and Field Experiments",
+  "title_norm": "efficient methods for empirical tests of behavioral economics theories in labora",
+  "abstract": "",
+  "tldr": "",
+  "year": 2014,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Debajyoti Ray"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "26b865ff0c75024358e92c0a43b0d370bfff28a8",
+  "paper_id": "dblp:phd/us/Ray14",
+  "doi": "10.7907/V184-1318.",
+  "arxiv_id": "",
+  "dblp_key": "phd/us/Ray14",
+  "paper_url": "https://www.semanticscholar.org/paper/26b865ff0c75024358e92c0a43b0d370bfff28a8",
+  "published_iso": null,
+  "from_query": [
+   "((\"Bayesian active learning\" \"noisy observations\") | (\"adaptive submodularity\" (\"test selection\" | \"equivalence classes\" | \"decision regions\" | \"edge cutting\")) | (\"equivalence classes\" \"decision regions\" \"active learning\"))"
+  ]
+ }
+]

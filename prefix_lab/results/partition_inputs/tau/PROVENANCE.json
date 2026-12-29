@@ -1,0 +1,173 @@
+{
+  "source": "https://github.com/sierra-research/tau-bench",
+  "revision": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "raw_url_prefix": "https://raw.githubusercontent.com/sierra-research/tau-bench/59a200c6d575d595120f1cb70fea53cef0632f6b/",
+  "license": "MIT Copyright (c) 2024 Sierra, see LICENSE",
+  "scope": "Original tau-bench for offline comparison. The upstream README marks airline and retail tasks outdated. Source files here are inert data. Parse with ast, do not import or execute. Retail supports train/dev/test. Airline has test only.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1063
+    },
+    {
+      "path": "tau_bench/envs/airline/rules.py",
+      "size": 31
+    },
+    {
+      "path": "tau_bench/envs/airline/tasks_test.py",
+      "size": 67250
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/__init__.py",
+      "size": 1088
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/book_reservation.py",
+      "size": 10282
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/calculate.py",
+      "size": 1266
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/cancel_reservation.py",
+      "size": 1528
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/get_reservation_details.py",
+      "size": 1082
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/get_user_details.py",
+      "size": 1028
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/list_all_airports.py",
+      "size": 1633
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/search_direct_flight.py",
+      "size": 2014
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/search_onestop_flight.py",
+      "size": 3240
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/send_certificate.py",
+      "size": 1765
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/think.py",
+      "size": 980
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/transfer_to_human_agents.py",
+      "size": 1144
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/update_reservation_baggages.py",
+      "size": 3268
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/update_reservation_flights.py",
+      "size": 6070
+    },
+    {
+      "path": "tau_bench/envs/airline/tools/update_reservation_passengers.py",
+      "size": 2712
+    },
+    {
+      "path": "tau_bench/envs/airline/wiki.md",
+      "size": 6155
+    },
+    {
+      "path": "tau_bench/envs/retail/rules.py",
+      "size": 970
+    },
+    {
+      "path": "tau_bench/envs/retail/tasks_dev.py",
+      "size": 19326
+    },
+    {
+      "path": "tau_bench/envs/retail/tasks_test.py",
+      "size": 169476
+    },
+    {
+      "path": "tau_bench/envs/retail/tasks_train.py",
+      "size": 471974
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/__init__.py",
+      "size": 1302
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/calculate.py",
+      "size": 1324
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/cancel_pending_order.py",
+      "size": 3320
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/exchange_delivered_order_items.py",
+      "size": 5370
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/find_user_id_by_email.py",
+      "size": 1132
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/find_user_id_by_name_zip.py",
+      "size": 2013
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/get_order_details.py",
+      "size": 1087
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/get_product_details.py",
+      "size": 1104
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/get_user_details.py",
+      "size": 1021
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/list_all_product_types.py",
+      "size": 1035
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/modify_pending_order_address.py",
+      "size": 3212
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/modify_pending_order_items.py",
+      "size": 5707
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/modify_pending_order_payment.py",
+      "size": 4364
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/modify_user_address.py",
+      "size": 2920
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/return_delivered_order_items.py",
+      "size": 3632
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/think.py",
+      "size": 1160
+    },
+    {
+      "path": "tau_bench/envs/retail/tools/transfer_to_human_agents.py",
+      "size": 1200
+    },
+    {
+      "path": "tau_bench/envs/retail/wiki.md",
+      "size": 5718
+    }
+  ]
+}

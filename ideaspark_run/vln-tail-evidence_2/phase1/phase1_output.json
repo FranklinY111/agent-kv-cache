@@ -1,0 +1,317 @@
+{
+  "intake": {
+    "domain": "Embodied AI, interactive vision-and-language navigation (VLN) in continuous indoor environments under partial observability",
+    "venue": "No venue specified. Use the empirical standards of an embodied AI or computer vision research paper.",
+    "time": "No submission deadline specified. Five months is a planning assumption only.",
+    "data": [
+      "InfoSeek-VLN is a design brief. The proposed pilot of 100 information-limited episodes and 20 clear controls has no confirmed data release or results. A balanced challenge set measures conditional ability, not natural prevalence.",
+      "R2R-CE and RxR-CE are candidate sources of indoor route contexts. Interactive intent variants, valid alternative branches, and answerable questions would need separate construction and validation. Preserve route constraints and intermediate decisions so that this remains VLN.",
+      "The agent sees a single front RGB-D view, measured pose, online map and accessible past observations. A user may clarify intent or a target description. Hidden targets, unobserved maps, shortest paths, action advice and evaluation labels stay outside the agent context."
+    ],
+    "compute": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+    "expertise": "The brief supports a pilot using a frozen VLM, a fixed navigation controller and simulated interaction. Access to hardware, annotations and training infrastructure is unconfirmed.",
+    "preference": "empirical",
+    "baseline": "Use the same frozen agent, controller, initial observations, budgets and five candidate skills (Navigate, Retrieve, Observe, Explore, Ask) for free tool choice, a structured fact record, and that record with explicit unresolved conditions. Charge in-place viewing separately from translation. These are proposed controls with no established ranking.",
+    "user_direction": "方法部分采用agent架构，可以思考不同的tools和skills来去解决这个问题",
+    "excluded_direction": "n_a",
+    "limitation": "A missing landmark, an off-screen relation and an underspecified referent may look alike at a decision point. The agent can waste turns, travel or user attention on an irrelevant fact, or commit while a material ambiguity remains. Study these candidate tail conditions without assuming their frequency.",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "venue",
+      "time",
+      "data (proposed pilot from context, public route sources inferred)",
+      "compute (canonical default, no user budget or standing default supplied, not confirmed capacity)",
+      "expertise",
+      "preference",
+      "baseline (from intake context)",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "In partially observed instruction following, the same visible history can support several intended destinations and several layouts. At a fork, an old view may establish which door is beside a lamp but cannot establish that the user meant the lamp-side door. Conversely, the user's preference alone may leave the side unknown. Before any distinguishing observation, such histories cannot justify different first calls. After a return, a fact can settle the next turn, leave it open, or matter only together with a second fact. Confusing those cases causes premature commitments and needless questions. In the closest interactive search example, ESearch-R1 (arxiv:2512.18571) already trades off recall, asking and movement, but two policies can obtain identical success and cost on the observed trajectory while reacting differently if the returned fact changes. NavProbe (arxiv:2609.27526) can reopen subgoals from retrieved evidence, yet its skill interface cannot elicit a missing user preference. TANDEM (semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813) can also obtain route hints. These results leave open whether an agent restricted to intent clarification can reliably distinguish, after evidence arrives, when to commit, change course or keep seeking information at a fixed budget.",
+  "closest_adjacent": [
+    {
+      "paper_id": "arxiv:2512.18571",
+      "is_anchor": true,
+      "summary_and_residue": "ESearch-R1 gives an MLLM Navigate, Ask, GetMemory and Found, then compares trajectories per instruction using sparse success minus distance, escalating question cost and a small recall charge. This reward can favor useful calls in expectation, but equal success and costs on a realized trace cannot tell whether its branch choice depended on the retrieved detail or on a default that would persist if the detail changed."
+    },
+    {
+      "paper_id": "arxiv:2609.27526",
+      "is_anchor": false,
+      "summary_and_residue": "NavProbe checks explicit predicates against indexed images and geometry, reopens subgoals and passes revised conclusions to a navigation skill policy. At the retrieval limit the executive finalizes its update even with unresolved questions, and none of the four navigation actions can clarify which of two visually consistent goals the user intended."
+    },
+    {
+      "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+      "is_anchor": false,
+      "summary_and_residue": "TANDEM combines an eight-view panorama, spatial memory and an oracle fact base with four priced question types, including route hints sourced from the initial segment of a shortest path. The per-type weights reflect corpus-level cue statistics, so the same type incurs the same charge whether its answer is redundant with an earlier sighting or essential to choosing a branch, and the route oracle exceeds the intended user role."
+    },
+    {
+      "paper_id": "arxiv:2605.06223",
+      "is_anchor": false,
+      "summary_and_residue": "ProCompNav accumulates object candidates and asks binary questions about attributes that split the pool, eliminating inconsistent candidates. A split can identify different instances that still require the same next turn, and the rule presupposes an observed contrast even when the discriminating relation is outside the current view."
+    },
+    {
+      "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+      "is_anchor": false,
+      "summary_and_residue": "ST-VLN integrates pose-anchored summaries with recent observations, allows an in-place preview and reports that identifying missing evidence corrects some premature completions in replay. Its fixed subgoal list and waypoint or preview interface leave open how the agent should proceed when additional views cannot determine the speaker's intent."
+    },
+    {
+      "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+      "is_anchor": false,
+      "summary_and_residue": "AgenticNav exposes past RGB views by map node and heading, and permits multiple depth and recall queries before motion. These tools can recover an observed spatial relation but cannot separate two user intentions consistent with the same imagery."
+    },
+    {
+      "paper_id": "arxiv:2611.36423",
+      "is_anchor": false,
+      "summary_and_residue": "LandMarkVLN already compares edits to a named landmark and matched control regions across current and historical frames at fixed decisions. Its selection requires a unique landmark visible in the current frame and filters ambiguous phrases, leaving out the missing-view and ambiguous-intent cases in which the next decision may itself be an information request."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "In interactive navigation with observationally identical prefixes, can an agent respond appropriately once the first distinguishing fact arrives, changing a consequential route choice when warranted while preserving it when an equally salient return is irrelevant, as required of ESearch-R1's recall and dialogue decisions? — stakes: A household navigator may take the wrong corridor despite having obtained the answer, or reverse course over irrelevant visual detail.",
+    "When a spatial relation and a user preference jointly determine the next branch, can the navigator obtain enough information to commit within budget without asking the user to supply a route, even when recall returns no useful evidence, as can happen at NavProbe's retrieval limit? — stakes: Treating a failed lookup as evidence of absence can eliminate the correct route, while repeated requests for a fact the user cannot supply consume the interaction budget.",
+    "Is a successful, inexpensive trajectory under the actually observed tool responses sufficient evidence that the agent used their decision-relevant content, as is often inferred from episode-level comparisons such as those for ESearch-R1? — stakes: If a default route and genuine evidence use look equally good on the observed episodes, rankings can fail to transfer when scene layouts or user preferences change."
+  ],
+  "method_lineage": {
+    "line": "Closed-loop navigation from language and partial observations, with additional evidence acquired during an episode and performance judged over the realized route.",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "Finite-horizon partially observable Markov decision processes",
+        "move": "Map observation histories or equivalent beliefs to actions under uncertainty about the hidden state.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "The formulation does not itself ground a speaker's route description in a visual environment.",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n1",
+        "method": "Room-to-Room instruction-conditioned navigation",
+        "move": "Ground natural route descriptions in sequences of observations and score the realized path and destination.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "A fixed connectivity graph omits the consequences of choosing where to look and how to move in continuous space.",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n2",
+        "method": "VLN in Continuous Environments (VLN-CE)",
+        "move": "Make egocentric perception and motion part of executing a route and retain evaluation on completed trajectories.",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "The task alone does not expose how a high-level policy should combine observations, language and callable skills.",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n3",
+        "method": "Language-model navigation agents such as NavGPT",
+        "move": "Use an explicit observation and action history for repeated language-mediated decisions and evaluate the resulting route. This is a conceptual ancestry shared across graph and continuous settings.",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "A realized route alone gives weak evidence for how a different observation would have changed a decision. Access to omitted past details and user intent remains limited.",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n4",
+        "method": "ESearch-R1",
+        "move": "Jointly optimize asking, recall and physical search using relative returns including distance and fatigue costs.",
+        "parent": "n3",
+        "provenance": "retrieved:arxiv:2512.18571",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Policies agreeing on the observed route can receive the same reward while making different commitments under a changed memory or user response.",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n5",
+        "method": "TANDEM",
+        "move": "Retain oracle answers and spatial memory, price typed questions and separate semantic choices from metric execution.",
+        "parent": "n3",
+        "provenance": "retrieved:semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Weighted episode success with route hints does not establish selective use of an intent-only answer when the other needed fact must come from the agent's observations.",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n6",
+        "method": "NavProbe",
+        "move": "Verify agenda predicates against selected episodic evidence and reconsider earlier subgoal decisions.",
+        "parent": "n3",
+        "provenance": "retrieved:arxiv:2609.27526",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "At the end of retrieval, an unresolved relation and an unresolved preference can both leave the branch open, but the available skills cannot ask about preference.",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n7",
+        "method": "AgenticNav",
+        "move": "Allow multi-turn visual recall and pixel depth queries before moving or stopping.",
+        "parent": "n3",
+        "provenance": "retrieved:semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "A successful lookup can settle the scene geometry while leaving the intended branch uncertain.",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n8",
+        "method": "ST-VLN",
+        "move": "Support progress judgments with temporal and spatial memory and an optional panoramic preview.",
+        "parent": "n2",
+        "provenance": "retrieved:semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "A missing-evidence judgment does not determine whether further observation can settle the next choice or clarification of intent is necessary.",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n9",
+        "method": "ProCompNav",
+        "move": "Choose binary questions that partition a pool of candidate instances using contrasts among observed attributes.",
+        "parent": "n3",
+        "provenance": "retrieved:arxiv:2605.06223",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "A reduction in candidate count need not affect an imminent turn and a useful contrast can require evidence beyond the pool.",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "c1",
+        "method": "Howard's decision-theoretic value of information",
+        "move": "Measure how much an observation improves expected utility after the best available decision is reconsidered.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "The formal criterion requires a model of possible evidence and its consequences.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "Bajcsy's active perception",
+        "move": "Control sensing as part of the task to expose otherwise hidden visual information.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Sensing alone cannot identify a private preference among visually consistent goals.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "GUS frame-based dialogue",
+        "move": "Track supplied values and ask for missing details to complete a task description.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "An incomplete description may already suffice for the next navigation action.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c4",
+        "method": "End-to-End Memory Networks",
+        "move": "Use repeated content-addressed reads to combine observations needed to answer a query.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Retrieval relevance is distinct from whether a read settles a physical decision.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c5",
+        "method": "VQA v2 complementary image pairs",
+        "move": "Pair a common question with visually related scenes requiring different answers to expose language shortcuts.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "A static answer does not establish whether a sequential policy uses evidence from an earlier call.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c6",
+        "method": "Help, Anna! (HANNA) interactive navigation",
+        "move": "Permit a navigator to request assistance during execution of an underspecified task.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "medium",
+        "residual_problem": "Assistance that guides navigation differs from clarification confined to what the speaker meant.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "Edges describe functional ancestry, without asserting direct citation or code reuse. The shared question from n1 concerns the evidentiary sufficiency of realized-route scores for inferring use of a fact. Individual papers can also inspect traces or perform ablations. LandMarkVLN is an adjacent intervention study outside this policy lineage and already challenges reliance on endpoint performance for visible, unique landmarks. Six collateral families cover decision value, sensing, dialogue, memory, matched visual tests and navigation assistance. Collateral nodes are independent of ancestry and cannot supply gap sites. Only retrieved nodes are grounded here. Parametric examples and approximate dates are awareness aids, especially in the 2–4 year band. A regression judgment requires a named method and matching move."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 35,
+    "n_on_topic": 34,
+    "patterns": [
+      {"pattern_id":"decompose_and_delegate","count":17,"share":0.50,"saturation_band":"saturated"},
+      {"pattern_id":"heterogeneous_decomposition","count":11,"share":0.32,"saturation_band":"mid_frequency"},
+      {"pattern_id":"structural_prior_encoding","count":9,"share":0.26,"saturation_band":"mid_frequency"},
+      {"pattern_id":"reframe_as_solvable_object","count":7,"share":0.21,"saturation_band":"mid_frequency"},
+      {"pattern_id":"architectural_operator_substitution","count":6,"share":0.18,"saturation_band":"mid_frequency"},
+      {"pattern_id":"adapt_via_conditioning","count":6,"share":0.18,"saturation_band":"mid_frequency"},
+      {"pattern_id":"unify_into_shared_representation","count":5,"share":0.15,"saturation_band":"mid_frequency"},
+      {"pattern_id":"generative_process_redesign","count":3,"share":0.09,"saturation_band":"mid_frequency"},
+      {"pattern_id":"assumption_audit_and_pivot","count":3,"share":0.09,"saturation_band":"mid_frequency"},
+      {"pattern_id":"self_supervised_signal_engineering","count":2,"share":0.06,"saturation_band":"mid_frequency"},
+      {"pattern_id":"controlled_diagnostic_design","count":1,"share":0.03,"saturation_band":"untested"},
+      {"pattern_id":"algebraic_equivalence_unification","count":0,"share":0.00,"saturation_band":"untested"},
+      {"pattern_id":"relax_discrete_search_to_continuous","count":0,"share":0.00,"saturation_band":"untested"},
+      {"pattern_id":"characterize_limit_then_surpass","count":0,"share":0.00,"saturation_band":"untested"},
+      {"pattern_id":"targeted_self_supervised_objective","count":0,"share":0.00,"saturation_band":"untested"}
+    ],
+    "saturation_threshold_saturated": 0.50,
+    "saturation_threshold_untested_count": 1,
+    "notes": "Decompose and delegate is most common in the tagged corpus, and nearby examples such as NavProbe and AgenticNav expose useful evidence while leaving the user's private preference outside the tool interface."
+  },
+  "anchor_rule_pinning": {
+    "paper_id": "arxiv:2512.18571",
+    "method_chars": 5059,
+    "pinned": [
+      "The agent operates in a closed perception-action loop to progressively reduce target uncertainty.",
+      "GetMemory(key)\n: A cognitive action retrieving past experiences, incurring negligible cost.",
+      "Found(target)\n: A terminal action to conclude the task.",
+      "R(\\tau)=R_{\\text{task}}-\\lambda\\sum_{t=0}^{T}C(a_{t})",
+      "c_{\\text{nav}}>c_{\\text{ask}}\\gg c_{\\text{mem}}",
+      "For each instruction\nq\nq\n, the policy generates a group of\nG\nG\noutputs",
+      "A_{i}=\\frac{r_{i}-\\mu_{R}}{\\sigma_{R}+\\epsilon}",
+      "The policy is optimized to maximize the surrogate objective subject to a KL-divergence constraint."
+    ],
+    "unpinned": [
+      "The exact inference-time action and argument selection rule, treatment of invalid requests, decoding and tie-breaking.",
+      "Memory contents, retrieval failure semantics, admissible user answers, and the precise predicate that validates Found.",
+      "Numerical group size G, training batch size, iteration count and inference horizon.",
+      "Numerical cost and fatigue coefficients, success reward scale, optimization constants and update schedule."
+    ],
+    "sufficient_for_faithful_generator": false,
+    "why": "The cached method fixes the main action semantics and trajectory objective but leaves the listed rules unspecified. ESearch-R1 is a conceptual comparator for the user's agent. An exact simulator or training reproduction would require further evidence."
+  },
+  "phase2_hard_constraint": "Do not present a local agent as a faithful ESearch-R1 reproduction. Any claim depending on a reconstruction of ESearch-R1 must hold across an explicit grid over the relevant unpinned parameters, including discrete rule variants, never a single assumed setting. A comparison using only the specified InfoSeek-VLN controls concerns those agents alone. Identical observable prefixes warrant identical decision distributions until distinguishing evidence appears. A retrieval miss cannot establish nonexistence. Keep privileged labels outside the policy and separate conditional ability from natural tail frequency.",
+  "retrieval_gaps": [
+    "0–6 months: OpenReview was unavailable. Semantic Scholar returned records, but recent submissions and unreleased interactive VLN methods may be missing, so no priority claim about post-return decisions is warranted.",
+    "Both windows: the arXiv query API was rate-limited. Verified arXiv title nominations and indexed records supply specific comparisons but cannot rule out unindexed preprints on combined memory and clarification.",
+    "Both windows: OpenAlex was rate-limited. Semantic Scholar public bulk retrieval carried both windows, limiting independent coverage of published dialogue, active perception and robotics work. The pattern shares describe only the tagged table."
+  ],
+  "fulltext_degraded": false,
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

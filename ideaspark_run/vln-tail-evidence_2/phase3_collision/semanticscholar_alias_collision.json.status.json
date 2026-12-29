@@ -1,0 +1,7 @@
+{
+ "queries": 10,
+ "failed_queries": 1,
+ "errors": [
+  "'adaptive decision region determination': HTTP Error 429: "
+ ]
+}

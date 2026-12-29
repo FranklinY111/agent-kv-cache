@@ -1,0 +1,8 @@
+{
+  "导航": {"history_turns": 2, "history_tokens": 256, "prompt_tokens": 1536},
+  "温控": {"history_turns": 1, "history_tokens": 96, "prompt_tokens": 1024},
+  "能源": {"history_turns": 1, "history_tokens": 128, "prompt_tokens": 1024},
+  "通信日程": {"history_turns": 1, "history_tokens": 128, "prompt_tokens": 1024},
+  "车身": {"history_turns": 1, "history_tokens": 96, "prompt_tokens": 1024},
+  "照明": {"history_turns": 0, "history_tokens": 0, "prompt_tokens": 1024}
+}

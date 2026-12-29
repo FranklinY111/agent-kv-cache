@@ -1,0 +1,384 @@
+{
+  "retail": {
+    "betas": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "methods": {
+      "fixed": {
+        "steps": 19188,
+        "calls": 10360,
+        "replies": 8828,
+        "episodes": 1380,
+        "mode_ok": 14424,
+        "slot_ok": 6538,
+        "false_calls": 1861,
+        "tool_top1": 8218,
+        "tool_top3": 9680,
+        "missed_call": 2903,
+        "route_tokens": 3195409,
+        "switches": 2171,
+        "repair_tokens": 4042165,
+        "repair_switches": 4283,
+        "oracle_tokens": 3651500,
+        "shown": 32872,
+        "dispatched": 9318,
+        "episode_ok": 22,
+        "warm": 5767,
+        "slot_wrong": 919,
+        "mode_accuracy": 0.7517198248905566,
+        "step_accuracy": 0.7038253074838441,
+        "call_group_hit": 0.6310810810810811,
+        "call_recall": 0.7197876447876448,
+        "false_call_rate": 0.21080652469415495,
+        "tool_accuracy_given_call": 0.7932432432432432,
+        "top3_given_call": 0.9343629343629344,
+        "all_steps_match": 0.015942028985507246,
+        "kv_per_episode": 2315.513768115942,
+        "repair_per_episode": 2929.105072463768,
+        "oracle_per_episode": 2646.014492753623,
+        "switches_per_episode": 1.5731884057971015,
+        "tools_per_dispatch": 3.527795664305645,
+        "warm_fraction": 0.6189096372612148,
+        "macro_slot_ok": 0.45840950385009804,
+        "macro_tool_top1": 0.5397687522219538
+      },
+      "transition": {
+        "steps": 19188,
+        "calls": 10360,
+        "replies": 8828,
+        "episodes": 1380,
+        "mode_ok": 14424,
+        "slot_ok": 6651,
+        "false_calls": 1861,
+        "tool_top1": 8218,
+        "tool_top3": 9680,
+        "missed_call": 2903,
+        "route_tokens": 3137448,
+        "switches": 1819,
+        "repair_tokens": 3931428,
+        "repair_switches": 3494,
+        "oracle_tokens": 3617758,
+        "shown": 34678,
+        "dispatched": 9318,
+        "episode_ok": 25,
+        "warm": 6119,
+        "slot_wrong": 806,
+        "mode_accuracy": 0.7517198248905566,
+        "step_accuracy": 0.7097144048363561,
+        "call_group_hit": 0.641988416988417,
+        "call_recall": 0.7197876447876448,
+        "false_call_rate": 0.21080652469415495,
+        "tool_accuracy_given_call": 0.7932432432432432,
+        "top3_given_call": 0.9343629343629344,
+        "all_steps_match": 0.018115942028985508,
+        "kv_per_episode": 2273.513043478261,
+        "repair_per_episode": 2848.8608695652174,
+        "oracle_per_episode": 2621.563768115942,
+        "switches_per_episode": 1.3181159420289854,
+        "tools_per_dispatch": 3.7216140802747373,
+        "warm_fraction": 0.6566859841167633,
+        "macro_slot_ok": 0.48711225828692606,
+        "macro_tool_top1": 0.5397687522219538
+      },
+      "joint": {
+        "steps": 19188,
+        "calls": 10360,
+        "replies": 8828,
+        "episodes": 1380,
+        "mode_ok": 14424,
+        "slot_ok": 6875,
+        "false_calls": 1861,
+        "tool_top1": 8218,
+        "tool_top3": 9680,
+        "missed_call": 2903,
+        "route_tokens": 3286639,
+        "switches": 2615,
+        "repair_tokens": 4011393,
+        "repair_switches": 4163,
+        "oracle_tokens": 3777973,
+        "shown": 32191,
+        "dispatched": 9318,
+        "episode_ok": 52,
+        "warm": 5323,
+        "slot_wrong": 582,
+        "mode_accuracy": 0.7517198248905566,
+        "step_accuracy": 0.7213883677298312,
+        "call_group_hit": 0.6636100386100386,
+        "call_recall": 0.7197876447876448,
+        "false_call_rate": 0.21080652469415495,
+        "tool_accuracy_given_call": 0.7932432432432432,
+        "top3_given_call": 0.9343629343629344,
+        "all_steps_match": 0.03768115942028986,
+        "kv_per_episode": 2381.6224637681157,
+        "repair_per_episode": 2906.8065217391304,
+        "oracle_per_episode": 2737.6615942028984,
+        "switches_per_episode": 1.894927536231884,
+        "tools_per_dispatch": 3.454711311440223,
+        "warm_fraction": 0.5712599270229664,
+        "macro_slot_ok": 0.5090582304829292,
+        "macro_tool_top1": 0.5397687522219538
+      }
+    },
+    "paired_vs_fixed_tuned": {
+      "transition": {
+        "slot_ok": [
+          0.010907335907335907,
+          0.005654414624659666,
+          0.01618452224740546
+        ],
+        "tool_top1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "route_tokens": [
+          -42.00072463768116,
+          -82.8921138337469,
+          -0.2530900672603332
+        ],
+        "repair_tokens": [
+          -80.24420289855072,
+          -152.56215351129887,
+          -3.8850001249937796
+        ],
+        "switches": [
+          -0.25507246376811593,
+          -0.32851717936945213,
+          -0.18786021767381425
+        ],
+        "episode_ok": [
+          0.002173913043478261,
+          0.0,
+          0.006198347107438017
+        ]
+      },
+      "joint": {
+        "slot_ok": [
+          0.03252895752895753,
+          0.021641764015849763,
+          0.044460687749388425
+        ],
+        "tool_top1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "route_tokens": [
+          66.1086956521739,
+          34.53735014124293,
+          98.38042026120294
+        ],
+        "repair_tokens": [
+          -22.298550724637682,
+          -69.74008505351682,
+          27.452257846861247
+        ],
+        "switches": [
+          0.3217391304347826,
+          0.19632651631881215,
+          0.4442311898512685
+        ],
+        "episode_ok": [
+          0.021739130434782608,
+          0.010508164414414416,
+          0.035949443336656665
+        ]
+      }
+    }
+  },
+  "airline": {
+    "betas": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "methods": {
+      "fixed": {
+        "steps": 7128,
+        "calls": 3925,
+        "replies": 3203,
+        "episodes": 600,
+        "mode_ok": 4555,
+        "slot_ok": 1684,
+        "false_calls": 770,
+        "tool_top1": 2498,
+        "tool_top3": 3276,
+        "missed_call": 1803,
+        "route_tokens": 1086346,
+        "switches": 561,
+        "repair_tokens": 1464254,
+        "repair_switches": 1634,
+        "oracle_tokens": 1305382,
+        "shown": 9619,
+        "dispatched": 2892,
+        "episode_ok": 20,
+        "warm": 1768,
+        "slot_wrong": 438,
+        "mode_accuracy": 0.6390291806958474,
+        "step_accuracy": 0.5775813692480359,
+        "call_group_hit": 0.42904458598726114,
+        "call_recall": 0.5406369426751592,
+        "false_call_rate": 0.24039962535123321,
+        "tool_accuracy_given_call": 0.6364331210191083,
+        "top3_given_call": 0.8346496815286624,
+        "all_steps_match": 0.03333333333333333,
+        "kv_per_episode": 1810.5766666666666,
+        "repair_per_episode": 2440.423333333333,
+        "oracle_per_episode": 2175.6366666666668,
+        "switches_per_episode": 0.935,
+        "tools_per_dispatch": 3.3260719225449518,
+        "warm_fraction": 0.6113416320885201,
+        "macro_slot_ok": 0.301150555351067,
+        "macro_tool_top1": 0.4007324283366102
+      },
+      "transition": {
+        "steps": 7128,
+        "calls": 3925,
+        "replies": 3203,
+        "episodes": 600,
+        "mode_ok": 4555,
+        "slot_ok": 1706,
+        "false_calls": 770,
+        "tool_top1": 2498,
+        "tool_top3": 3276,
+        "missed_call": 1803,
+        "route_tokens": 1073199,
+        "switches": 503,
+        "repair_tokens": 1454049,
+        "repair_switches": 1562,
+        "oracle_tokens": 1304079,
+        "shown": 9899,
+        "dispatched": 2892,
+        "episode_ok": 20,
+        "warm": 1826,
+        "slot_wrong": 416,
+        "mode_accuracy": 0.6390291806958474,
+        "step_accuracy": 0.5806677890011224,
+        "call_group_hit": 0.4346496815286624,
+        "call_recall": 0.5406369426751592,
+        "false_call_rate": 0.24039962535123321,
+        "tool_accuracy_given_call": 0.6364331210191083,
+        "top3_given_call": 0.8346496815286624,
+        "all_steps_match": 0.03333333333333333,
+        "kv_per_episode": 1788.665,
+        "repair_per_episode": 2423.415,
+        "oracle_per_episode": 2173.465,
+        "switches_per_episode": 0.8383333333333334,
+        "tools_per_dispatch": 3.422890733056708,
+        "warm_fraction": 0.6313969571230982,
+        "macro_slot_ok": 0.2780215002093126,
+        "macro_tool_top1": 0.4007324283366102
+      },
+      "joint": {
+        "steps": 7128,
+        "calls": 3925,
+        "replies": 3203,
+        "episodes": 600,
+        "mode_ok": 4555,
+        "slot_ok": 1756,
+        "false_calls": 770,
+        "tool_top1": 2498,
+        "tool_top3": 3276,
+        "missed_call": 1803,
+        "route_tokens": 1158194,
+        "switches": 468,
+        "repair_tokens": 1677423,
+        "repair_switches": 1528,
+        "oracle_tokens": 1491860,
+        "shown": 11041,
+        "dispatched": 2892,
+        "episode_ok": 21,
+        "warm": 1861,
+        "slot_wrong": 366,
+        "mode_accuracy": 0.6390291806958474,
+        "step_accuracy": 0.587682379349046,
+        "call_group_hit": 0.4473885350318471,
+        "call_recall": 0.5406369426751592,
+        "false_call_rate": 0.24039962535123321,
+        "tool_accuracy_given_call": 0.6364331210191083,
+        "top3_given_call": 0.8346496815286624,
+        "all_steps_match": 0.035,
+        "kv_per_episode": 1930.3233333333333,
+        "repair_per_episode": 2795.705,
+        "oracle_per_episode": 2486.4333333333334,
+        "switches_per_episode": 0.78,
+        "tools_per_dispatch": 3.81777316735823,
+        "warm_fraction": 0.6434993084370678,
+        "macro_slot_ok": 0.2978087672461416,
+        "macro_tool_top1": 0.4007324283366102
+      }
+    },
+    "paired_vs_fixed_tuned": {
+      "transition": {
+        "slot_ok": [
+          0.005605095541401274,
+          -0.003924976991115349,
+          0.017284114123570553
+        ],
+        "tool_top1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "route_tokens": [
+          -21.911666666666665,
+          -53.191252294981645,
+          13.85360449735449
+        ],
+        "repair_tokens": [
+          -17.008333333333333,
+          -73.17660590277778,
+          46.77673190235689
+        ],
+        "switches": [
+          -0.09666666666666666,
+          -0.2434944722569879,
+          0.03431372549019608
+        ],
+        "episode_ok": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "joint": {
+        "slot_ok": [
+          0.018343949044585986,
+          0.007959506281548453,
+          0.029887792056220653
+        ],
+        "tool_top1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "route_tokens": [
+          119.74666666666667,
+          77.873375,
+          167.8360506318306
+        ],
+        "repair_tokens": [
+          355.2816666666667,
+          251.79585231106614,
+          473.6793171296296
+        ],
+        "switches": [
+          -0.155,
+          -0.3292707123499807,
+          0.0020325203252032522
+        ],
+        "episode_ok": [
+          0.0016666666666666668,
+          0.0,
+          0.0047169811320754715
+        ]
+      }
+    }
+  }
+}

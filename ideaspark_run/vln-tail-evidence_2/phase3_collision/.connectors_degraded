@@ -1,0 +1,18 @@
+{
+  "phase": "phase3_collision",
+  "used": [
+    "semanticscholar"
+  ],
+  "skipped": [
+    "arxiv",
+    "openalex",
+    "openreview"
+  ],
+  "missing_jobs": [
+    "0-10mo: arxiv (unavailable)",
+    "0-10mo: openalex (unavailable)",
+    "0-10mo: openreview (unavailable)",
+    "0-48mo: semanticscholar_alias_collision (1/10 queries failed: 'adaptive decision region determination': HTTP Error 429: )"
+  ],
+  "empty_windows": []
+}

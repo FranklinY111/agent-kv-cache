@@ -1,0 +1,313 @@
+{
+  "users": 53,
+  "tasks": 115,
+  "methods": {
+    "serial": {
+      "sizes": [
+        1636,
+        1468,
+        1811,
+        1699,
+        1805,
+        1591
+      ],
+      "max_tokens": 1811,
+      "num_slots": 6,
+      "physical": 1,
+      "mean_tokens": 2333.2521739130434,
+      "total_tokens": 268324,
+      "switches": 174,
+      "mean_switches": 1.5130434782608695,
+      "ideal_fork_tokens": 2220.4086956521737,
+      "score": 3107.9304347826087
+    },
+    "balanced_k": {
+      "sizes": [
+        1640,
+        1707,
+        1706,
+        1644,
+        1652,
+        1661
+      ],
+      "max_tokens": 1707,
+      "num_slots": 6,
+      "physical": 1,
+      "mean_tokens": 2763.1391304347826,
+      "total_tokens": 317761,
+      "switches": 291,
+      "mean_switches": 2.5304347826086957,
+      "ideal_fork_tokens": 2493.034782608696,
+      "score": 4058.721739130435
+    },
+    "balanced": {
+      "sizes": [
+        2519,
+        2523
+      ],
+      "max_tokens": 2523,
+      "num_slots": 2,
+      "physical": 1,
+      "mean_tokens": 4881.347826086957,
+      "total_tokens": 561355,
+      "switches": 215,
+      "mean_switches": 1.8695652173913044,
+      "ideal_fork_tokens": 3282.5304347826086,
+      "score": 5838.565217391304
+    },
+    "auto": {
+      "sizes": [
+        2519,
+        2523
+      ],
+      "max_tokens": 2523,
+      "num_slots": 2,
+      "physical": 1,
+      "mean_tokens": 3528.095652173913,
+      "total_tokens": 405731,
+      "switches": 94,
+      "mean_switches": 0.8173913043478261,
+      "ideal_fork_tokens": 3248.478260869565,
+      "score": 3946.6
+    },
+    "uncapped": {
+      "sizes": [
+        1319,
+        1465,
+        1561,
+        1636,
+        1391,
+        1492,
+        1556,
+        1414,
+        1476,
+        1491,
+        1325,
+        1336
+      ],
+      "max_tokens": 1636,
+      "num_slots": 12,
+      "physical": 1,
+      "mean_tokens": 1946.9304347826087,
+      "total_tokens": 223897,
+      "switches": 183,
+      "mean_switches": 1.5913043478260869,
+      "ideal_fork_tokens": 1868.1565217391305,
+      "score": 2761.6782608695653
+    },
+    "switch_only": {
+      "sizes": [
+        2541,
+        2501
+      ],
+      "max_tokens": 2541,
+      "num_slots": 2,
+      "physical": 1,
+      "mean_tokens": 3664.426086956522,
+      "total_tokens": 421409,
+      "switches": 106,
+      "mean_switches": 0.9217391304347826,
+      "ideal_fork_tokens": 3237.7478260869566,
+      "score": 4136.356521739131
+    },
+    "lexical": {
+      "sizes": [
+        1319,
+        1312,
+        2199,
+        2519,
+        1325,
+        1336
+      ],
+      "max_tokens": 2519,
+      "num_slots": 6,
+      "physical": 1,
+      "mean_tokens": 3280.9478260869564,
+      "total_tokens": 377309,
+      "switches": 119,
+      "mean_switches": 1.0347826086956522,
+      "ideal_fork_tokens": 3022.5478260869563,
+      "score": 3810.75652173913
+    },
+    "per_tool": {
+      "sizes": [
+        1319,
+        1465,
+        1561,
+        1318,
+        1410,
+        1323,
+        1321,
+        1311,
+        1312,
+        1492,
+        1556,
+        1414,
+        1476,
+        1491,
+        1325,
+        1336
+      ],
+      "max_tokens": 1561,
+      "num_slots": 16,
+      "physical": 1,
+      "mean_tokens": 1832.4347826086957,
+      "total_tokens": 210730,
+      "switches": 315,
+      "mean_switches": 2.739130434782609,
+      "ideal_fork_tokens": 1801.2782608695652,
+      "score": 3234.8695652173915
+    },
+    "balanced_open": {
+      "sizes": [
+        1465,
+        1561,
+        1410,
+        1399,
+        1398,
+        1492,
+        1556,
+        1414,
+        1476,
+        1491,
+        1395,
+        1405
+      ],
+      "max_tokens": 1561,
+      "num_slots": 12,
+      "physical": 1,
+      "mean_tokens": 1977.2260869565218,
+      "total_tokens": 227381,
+      "switches": 308,
+      "mean_switches": 2.6782608695652175,
+      "ideal_fork_tokens": 1909.5478260869565,
+      "score": 3348.495652173913
+    }
+  },
+  "stress": {
+    "reverse": {
+      "serial": {
+        "sizes": [
+          1636,
+          1468,
+          1811,
+          1699,
+          1805,
+          1591
+        ],
+        "max_tokens": 1811,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2333.2521739130434,
+        "total_tokens": 268324,
+        "switches": 174,
+        "mean_switches": 1.5130434782608695,
+        "ideal_fork_tokens": 2220.4086956521737,
+        "score": 3107.9304347826087
+      },
+      "balanced_k": {
+        "sizes": [
+          1640,
+          1707,
+          1706,
+          1644,
+          1652,
+          1661
+        ],
+        "max_tokens": 1707,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2763.1391304347826,
+        "total_tokens": 317761,
+        "switches": 291,
+        "mean_switches": 2.5304347826086957,
+        "ideal_fork_tokens": 2493.034782608696,
+        "score": 4058.721739130435
+      }
+    },
+    "shuffle": {
+      "serial": {
+        "sizes": [
+          1636,
+          1468,
+          1811,
+          1699,
+          1805,
+          1591
+        ],
+        "max_tokens": 1811,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2684.3217391304347,
+        "total_tokens": 308697,
+        "switches": 281,
+        "mean_switches": 2.4434782608695653,
+        "ideal_fork_tokens": 2220.4086956521737,
+        "score": 3935.3826086956524
+      },
+      "balanced_k": {
+        "sizes": [
+          1640,
+          1707,
+          1706,
+          1644,
+          1652,
+          1661
+        ],
+        "max_tokens": 1707,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 3031.608695652174,
+        "total_tokens": 348635,
+        "switches": 361,
+        "mean_switches": 3.139130434782609,
+        "ideal_fork_tokens": 2493.034782608696,
+        "score": 4638.843478260869
+      }
+    }
+  },
+  "paired_by_user": {
+    "tokens": [
+      -429.88695652173914,
+      -580.5723214285714,
+      -266.66184210526325
+    ],
+    "switches": [
+      -1.017391304347826,
+      -1.278263110712685,
+      -0.7311640953716693
+    ],
+    "score": [
+      -950.7913043478261,
+      -1237.5741593567252,
+      -642.2607481060605
+    ],
+    "request_wall_ms": [
+      -14.349738261080347,
+      -21.497918563946946,
+      -6.898229690153533
+    ]
+  },
+  "original_pinned_by_user": [
+    -66.16521739130435,
+    -302.441,
+    177.78784927879587
+  ],
+  "random_p05_p50_p95": {
+    "mean_tokens": [
+      2627.0782608695654,
+      2931.6391304347826,
+      3465.305652173913
+    ],
+    "switches": [
+      223.35,
+      276.0,
+      299.0
+    ],
+    "score": [
+      3675.978695652174,
+      4161.017391304347,
+      4741.42347826087
+    ]
+  }
+}

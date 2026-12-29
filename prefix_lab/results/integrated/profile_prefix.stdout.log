@@ -1,0 +1,14 @@
+profile -2 0
+profile -1 0
+profile 0 10
+profile 1 20
+profile 2 30
+profile 3 40
+profile 4 50
+profile 5 60
+profile 6 70
+profile 7 80
+profile 8 90
+profile 9 100
+profile 10 110
+{"cold":0.06912161458316746,"tail":0.0008642159598742134,"forced":0.010333048930838709,"warm":0.011199776785732394} 0.16203002278334758

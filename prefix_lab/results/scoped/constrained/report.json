@@ -1,0 +1,230 @@
+{
+  "seed": 42,
+  "model": "Qwen3-1.7B-Q4_K_M.gguf",
+  "model_sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "server_sha256": "86acb3118f9b8ebe206c73a16a8112200388b39fed1355aa6c8ff9e9fb266f20",
+  "matched_prompts": 342,
+  "grammar": "root ::= \" \"? (<one exact visible name>)",
+  "scope": "Conditional tool choice. Invalid names impossible by construction.",
+  "domains": {
+    "retail": {
+      "n": 64,
+      "users": 40,
+      "direct": 54,
+      "methods": {
+        "full": {
+          "correct": 23,
+          "other_shown": 41,
+          "accuracy": 0.359375,
+          "covered": 64,
+          "accuracy_if_covered": 0.359375,
+          "vs_direct": {
+            "difference": -0.484375,
+            "ci95": [
+              -0.6229508196721312,
+              -0.34328358208955223
+            ],
+            "gained": 0,
+            "lost": 31
+          }
+        },
+        "routed": {
+          "correct": 43,
+          "other_shown": 21,
+          "accuracy": 0.671875,
+          "covered": 54,
+          "accuracy_if_covered": 0.7962962962962963,
+          "vs_direct": {
+            "difference": -0.171875,
+            "ci95": [
+              -0.2698412698412698,
+              -0.0847457627118644
+            ],
+            "gained": 0,
+            "lost": 11
+          }
+        },
+        "random_routed": {
+          "correct": 45,
+          "other_shown": 19,
+          "accuracy": 0.703125,
+          "covered": 54,
+          "accuracy_if_covered": 0.8333333333333334,
+          "vs_direct": {
+            "difference": -0.140625,
+            "ci95": [
+              -0.2187607020547945,
+              -0.06557377049180328
+            ],
+            "gained": 0,
+            "lost": 9
+          }
+        }
+      },
+      "routed_minus_full": {
+        "difference": 0.3125,
+        "ci95": [
+          0.1791044776119403,
+          0.45208154965753383
+        ],
+        "gained": 22,
+        "lost": 2
+      },
+      "routed_minus_random_routed": {
+        "difference": -0.03125,
+        "ci95": [
+          -0.109375,
+          0.045454545454545456
+        ],
+        "gained": 3,
+        "lost": 5
+      }
+    },
+    "airline": {
+      "n": 50,
+      "users": 34,
+      "direct": 33,
+      "methods": {
+        "full": {
+          "correct": 15,
+          "other_shown": 35,
+          "accuracy": 0.3,
+          "covered": 50,
+          "accuracy_if_covered": 0.3,
+          "vs_direct": {
+            "difference": -0.36,
+            "ci95": [
+              -0.5,
+              -0.23076923076923078
+            ],
+            "gained": 3,
+            "lost": 21
+          }
+        },
+        "routed": {
+          "correct": 33,
+          "other_shown": 17,
+          "accuracy": 0.66,
+          "covered": 39,
+          "accuracy_if_covered": 0.8461538461538461,
+          "vs_direct": {
+            "difference": 0.0,
+            "ci95": [
+              -0.08163265306122448,
+              0.0833686440677961
+            ],
+            "gained": 4,
+            "lost": 4
+          }
+        },
+        "random_routed": {
+          "correct": 29,
+          "other_shown": 21,
+          "accuracy": 0.58,
+          "covered": 38,
+          "accuracy_if_covered": 0.7631578947368421,
+          "vs_direct": {
+            "difference": -0.08,
+            "ci95": [
+              -0.18186456400742115,
+              0.024405487804877828
+            ],
+            "gained": 2,
+            "lost": 6
+          }
+        }
+      },
+      "routed_minus_full": {
+        "difference": 0.36,
+        "ci95": [
+          0.22916666666666666,
+          0.5
+        ],
+        "gained": 19,
+        "lost": 1
+      },
+      "routed_minus_random_routed": {
+        "difference": 0.08,
+        "ci95": [
+          -0.024390243902439025,
+          0.18181818181818182
+        ],
+        "gained": 7,
+        "lost": 3
+      }
+    },
+    "pooled": {
+      "n": 114,
+      "users": 74,
+      "direct": 87,
+      "methods": {
+        "full": {
+          "correct": 38,
+          "other_shown": 76,
+          "accuracy": 0.3333333333333333,
+          "covered": 114,
+          "accuracy_if_covered": 0.3333333333333333,
+          "vs_direct": {
+            "difference": -0.4298245614035088,
+            "ci95": [
+              -0.528860294117647,
+              -0.3305785123966942
+            ],
+            "gained": 3,
+            "lost": 52
+          }
+        },
+        "routed": {
+          "correct": 76,
+          "other_shown": 38,
+          "accuracy": 0.6666666666666666,
+          "covered": 93,
+          "accuracy_if_covered": 0.8172043010752689,
+          "vs_direct": {
+            "difference": -0.09649122807017543,
+            "ci95": [
+              -0.16521739130434782,
+              -0.03418803418803419
+            ],
+            "gained": 4,
+            "lost": 15
+          }
+        },
+        "random_routed": {
+          "correct": 74,
+          "other_shown": 40,
+          "accuracy": 0.6491228070175439,
+          "covered": 92,
+          "accuracy_if_covered": 0.8043478260869565,
+          "vs_direct": {
+            "difference": -0.11403508771929824,
+            "ci95": [
+              -0.17857142857142858,
+              -0.05309734513274336
+            ],
+            "gained": 2,
+            "lost": 15
+          }
+        }
+      },
+      "routed_minus_full": {
+        "difference": 0.3333333333333333,
+        "ci95": [
+          0.23437148085585585,
+          0.42990654205607476
+        ],
+        "gained": 41,
+        "lost": 3
+      },
+      "routed_minus_random_routed": {
+        "difference": 0.017543859649122806,
+        "ci95": [
+          -0.05,
+          0.08131374722838118
+        ],
+        "gained": 10,
+        "lost": 8
+      }
+    }
+  }
+}

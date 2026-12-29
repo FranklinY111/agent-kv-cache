@@ -1,0 +1,44 @@
+[
+  {
+    "paper_id": "arxiv:2609.02350",
+    "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+    "retrieved_via": "host_web",
+    "why": "2026-09，直接将语言预判与事件驱动记忆用于 VLN，是判断何时写入导航记忆的首要对照。"
+  },
+  {
+    "paper_id": "arxiv:2608.28279",
+    "title": "STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation",
+    "retrieved_via": "host_web",
+    "why": "2026-08，时空事件图直接对应导航记忆中事件、地点与时间关系的组织和推理。"
+  },
+  {
+    "paper_id": "arxiv:2611.19912",
+    "title": "AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification",
+    "retrieved_via": "host_web",
+    "why": "2026-11，可对照智能体在搜索过程中选择何时触发验证、何时继续导航。"
+  },
+  {
+    "paper_id": "arxiv:2610.15362",
+    "title": "LERR-Nav: Learning to Coordinate Exploration, Recovery, and Reminiscing for Object Navigation",
+    "retrieved_via": "host_web",
+    "why": "2026-10，直接研究探索、纠错与回忆的协调，可用于检验加入询问动作后能解决哪些额外决策难题。"
+  },
+  {
+    "paper_id": "arxiv:2604.07392",
+    "title": "Event-Centric World Modeling with Memory-Augmented Retrieval for Embodied Decision-Making",
+    "retrieved_via": "host_web",
+    "why": "2026-04，可对照具身决策如何从事件表征中检索与当下行动有关的历史证据。"
+  },
+  {
+    "paper_id": "arxiv:2609.14561",
+    "title": "GLAM: Training a latent world model over global spatiotemporal memory for active exploration and navigation",
+    "retrieved_via": "host_web",
+    "why": "2026-09，将全局时空记忆用于主动探索和导航，可作为选择下一处探索地点时的规划机制对照。"
+  },
+  {
+    "paper_id": "arxiv:2411.05831",
+    "title": "To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation",
+    "retrieved_via": "host_web",
+    "why": "2024-11，直接面向 VLN 的信息缺失检测，是检验按需询问能否优于单独检测指令缺失的基础对照。"
+  }
+]

@@ -1,0 +1,47 @@
+---
+config:
+  theme: base
+  htmlLabels: false
+  themeVariables:
+    fontFamily: 'Microsoft YaHei, Segoe UI, sans-serif'
+    fontSize: '17px'
+    lineColor: '#475569'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    curve: basis
+    nodeSpacing: 24
+    rankSpacing: 32
+    wrappingWidth: 300
+    subGraphTitleMargin: {top: 8, bottom: 12}
+---
+flowchart TB
+    request([Agent 请求<br/>token IDs、静态边界、未来执行步数])
+
+    subgraph scheduler["C++ 调度层"]
+        direction TB
+        lookup["Radix 树 · 边存 token 片段<br/>查找已缓存的最长静态前缀<br/>返回长度 L 和锚序列"]
+        register["登记新静态前缀<br/>分裂边，为新分支保留锚序列"]
+        evict["淘汰空闲叶<br/>共享路径取 Agent 的最小步数<br/>先淘汰步数最大者，同分用 LRU<br/>用 seq_rm 释放被淘汰的锚序列"]
+    end
+
+    subgraph native["llama.cpp · unified KV"]
+        direction TB
+        fork["seq_cp 共享前缀 KV<br/>让请求序列引用位置 [0, L)"]
+        suffix["llama_decode 计算后缀<br/>从位置 L 继续，随后生成"]
+        release["seq_rm 解除序列引用<br/>最后一个引用消失时归还 cell"]
+    end
+
+    request --> lookup --> fork --> suffix
+    suffix -->|静态片段计算成功| register
+    register -. 更新前缀索引 .-> lookup
+    lookup -. 空间不足 .-> evict
+    suffix -->|请求结束时释放请求序列| release
+
+    classDef input fill:#EAF1FF,stroke:#4268A7,color:#18335A,stroke-width:1.5px
+    classDef control fill:#EFF0FF,stroke:#6B63A6,color:#332B63,stroke-width:1.5px
+    classDef engine fill:#E7F6EF,stroke:#2D7461,color:#113B32,stroke-width:1.5px
+    class request input
+    class lookup,register,evict control
+    class fork,suffix,release engine
+    style scheduler fill:#F8F8FD,stroke:#B1A9CF,color:#332B63
+    style native fill:#F7FCF9,stroke:#A7C6BC,color:#113B32

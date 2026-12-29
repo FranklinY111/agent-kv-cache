@@ -1,0 +1,77 @@
+{
+  "phase": "phase3_collision",
+  "mode": "real",
+  "empty_windows": [],
+  "missing_jobs": [
+    "0-10mo: arxiv (unavailable)",
+    "0-10mo: openalex (unavailable)",
+    "0-10mo: openreview (unavailable)"
+  ],
+  "windows": [
+    {
+      "window": "0-10mo",
+      "records": 14,
+      "ok": [
+        "semanticscholar_collision"
+      ],
+      "missing": [
+        "arxiv (unavailable)",
+        "openalex (unavailable)",
+        "openreview (unavailable)"
+      ]
+    },
+    {
+      "window": "0-48mo",
+      "records": 302,
+      "ok": [
+        "semanticscholar_alias_collision"
+      ],
+      "missing": []
+    }
+  ],
+  "jobs": [
+    {
+      "job": "arxiv",
+      "connector": "arxiv",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "openalex",
+      "connector": "openalex",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "openreview",
+      "connector": "openreview",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "semanticscholar_collision",
+      "connector": "semanticscholar",
+      "window": "0-10mo",
+      "status": "ok",
+      "records": 14,
+      "role": "primary"
+    },
+    {
+      "job": "semanticscholar_alias_collision",
+      "connector": "semanticscholar",
+      "window": "0-48mo",
+      "status": "ok",
+      "records": 302,
+      "role": "primary",
+      "queries": 12,
+      "failed_queries": 0,
+      "errors": []
+    }
+  ]
+}

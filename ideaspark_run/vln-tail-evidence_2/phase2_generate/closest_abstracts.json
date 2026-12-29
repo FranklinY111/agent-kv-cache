@@ -1,0 +1,205 @@
+[
+  {
+    "title": "Ask When It Pays: Cost-Aware Open-Ended Interaction for Instance Goal Navigation",
+    "title_norm": "ask when it pays cost aware open ended interaction for instance goal navigation",
+    "abstract": "Instance Goal Navigation (IGN) requires an embodied agent to find a specific object instance among distractors from an under-specified natural-language description. Such ambiguity often cannot be resolved from perception and language alone, making interaction with an oracle a natural mechanism for disambiguation. Prior interactive methods allow oracle queries but treat lightweight clarification and route-level guidance alike, letting agents boost success rate through repeated high-information questions rather than by resolving the underlying ambiguity efficiently. We recast interactive IGN as a cost-sensitive uncertainty-reduction problem, where the agent should ask the question whose answer provides the largest reduction in navigation uncertainty relative to its penalty. To this end, we apply an information-gain analysis on existing navigation corpora to identify which cues reduce navigation uncertainty, yielding a compact set of question types and data-derived weights. However, existing interactive navigation benchmarks do not model the cost of different question types or evaluate how efficiently agents use interaction, making them unsuitable for studying cost-sensitive interaction. Based on this taxonomy, we construct a benchmark for diagnosing interaction behavior and efficiency, together with a Weighted Success Rate metric that penalizes each query by its derived cost. We further propose a zero-shot MLLM navigator that selectively queries at each decision step only when the expected uncertainty reduction justifies the interaction cost.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Xun-Yi Zhao",
+      "Si-Hao Lin",
+      "Geng-Ze Zhou",
+      "Ze-Rui Li",
+      "Shi-Jie Li",
+      "Weizhi Tao"
+    ],
+    "citations": 4,
+    "source": "semanticscholar",
+    "source_id": "5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "doi": "10.48550/arXiv.2606.03175",
+    "arxiv_id": "2606.03175",
+    "dblp_key": "journals/corr/abs-2606-03175",
+    "paper_url": "https://www.semanticscholar.org/paper/5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "published_iso": "2026-06-02",
+    "from_query": [
+      "asking clarification questions embodied navigation"
+    ],
+    "year_month": "2026-06",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "AgenticNav: Zero-Shot Vision-and-Language Navigation as a Tool-Calling Harness",
+    "title_norm": "agenticnav zero shot vision and language navigation as a tool calling harness",
+    "abstract": "Zero-shot vision-and-language navigation in continuous environments (VLN-CE) has recently become feasible with large vision-language models (VLMs). Existing methods typically rely on learned waypoint predictors to propose navigable actions. This limits the model's action space and fails to leverage depth inputs effectively. Moreover, memory is commonly handled by accumulating long textual or visual histories, which overwhelms the prompt context. In this paper, we rethink zero-shot VLN-CE as an agentic interface between the VLM and the environment, and present AgenticNav, a lightweight navigation harness that exposes action, depth, and memory as callable tools. Instead of choosing from predicted waypoints, the action tool allows the VLM to directly select a target pixel in RGB observations, converting it into executable motion. Depth is exposed through an on-demand pixel-depth tool, enabling the VLM to request precise metric distances only where they matter. For memory, AgenticNav uses an agentic memory architecture combining reasoning text history and a compact map image, paired with a recall tool that allows the VLM to selectively revisit past visual observations. On R2R-CE, AgenticNav achieves state-of-the-art (SOTA) zero-shot performance under same VLM comparison, reaching 76% success rate and 66.50% SPL. Ablation experiments validate the effectiveness of our tool and memory designs, while backbone evaluations demonstrate more consistent navigation gains as VLMs improve, highlighting the harness's potential to benefit from future VLM advances. Real-world experiments on two distinct robotic platforms further demonstrate its zero-shot generalization and adaptability.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Yi-Jiang Li",
+      "Chang-Ze Li",
+      "Han Shi",
+      "Jiayi Luo",
+      "Ji-Yuan Cai",
+      "Ming Yang"
+    ],
+    "citations": 28,
+    "source": "semanticscholar",
+    "source_id": "34593867c84d9e075bfdf14a04b253f143543ce0",
+    "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+    "doi": "10.48550/arXiv.2606.10577",
+    "arxiv_id": "2606.10577",
+    "dblp_key": "journals/corr/abs-2606-10577",
+    "paper_url": "https://www.semanticscholar.org/paper/34593867c84d9e075bfdf14a04b253f143543ce0",
+    "published_iso": "2026-06-09",
+    "from_query": [
+      "tool use vision language navigation"
+    ],
+    "year_month": "2026-06",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "What Should a Navigator Remember? Spatiotemporal Memory for Zero-Shot Vision-Language Navigation",
+    "title_norm": "what should a navigator remember spatiotemporal memory for zero shot vision lang",
+    "abstract": "In long-horizon vision-and-language navigation, premature subgoal completion can propagate errors by conditioning subsequent actions on an incorrect estimate of instruction progress. We investigate which aspects of the observation history an 8B zero-shot navigator should retain to estimate that progress. ST-VLN separates instruction-independent observation summarization from instruction-conditioned decision-making. The observer preserves recent visual detail and hierarchically compresses earlier observations into pose-anchored summaries. The decision model integrates this history with measured motion and the current view to assess subgoal completion and select the next waypoint. On R2R-CE val-unseen, hierarchical summaries yield 26.3% success, compared with 19.0% for the last eight observations and 16.7% for token-limited full history. Retaining event descriptions improves success, and explicitly identifying missing evidence corrects premature completion decisions in replay. Relative to a fixed pipeline, autonomous module selection reduces success with a JoyAI observer and a Qwen3-VL-8B navigator but improves it with GPT-6.2-sol in both roles. Real-world trials on a quadruped robot provide evidence of zero-shot transfer to physical environments.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Yu-Hang Peng",
+      "Zhi-Kai Wang",
+      "Zi-Yi Wang",
+      "Jia-Ru Zhong",
+      "Xiao-Ji Zheng",
+      "Jing-Zhi Huang"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "326859d7521c131d54271859d7fa3cee5f85b5a6",
+    "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+    "doi": "10.48550/arXiv.2610.38318",
+    "arxiv_id": "2610.38318",
+    "dblp_key": "journals/corr/abs-2610-38318",
+    "paper_url": "https://www.semanticscholar.org/paper/326859d7521c131d54271859d7fa3cee5f85b5a6",
+    "published_iso": "2026-10-28",
+    "from_query": [
+      "vision language navigation history memory"
+    ],
+    "year_month": "2026-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+    "title_norm": "esearch r1 learning cost aware mllm agents for interactive embodied search via r",
+    "year": 2025,
+    "published_iso": "2025-12-21",
+    "authors": [
+      "Zhou, Weijie",
+      "Xiong, Xuangtang",
+      "Tian, Ye",
+      "Yue, Lijun",
+      "Wu, Xinyu",
+      "Li, Wei"
+    ],
+    "source": "arxiv",
+    "source_id": "2512.18571",
+    "arxiv_id": "2512.18571",
+    "venue": "arXiv",
+    "abstract": "Multimodal Large Language Models (MLLMs) have empowered embodied agents with remarkable capabilities in planning and reasoning. However, when facing ambiguous natural language instructions (e.g., \"fetch the tool\" in a cluttered room), current agents often fail to balance the high cost of physical exploration against the cognitive cost of human interaction. They typically treat disambiguation as a passive perception problem, lacking the strategic reasoning to minimize total task execution costs. To bridge this gap, we propose ESearch-R1, a cost-aware embodied reasoning framework that unifies interactive dialogue (Ask), episodic memory retrieval (GetMemory), and physical navigation (Navigate) into a single decision process. We introduce HC-GRPO (Heterogeneous Cost-Aware Group Relative Policy Optimization). Unlike traditional PPO which relies on a separate value critic, HC-GRPO optimizes the MLLM by sampling groups of reasoning trajectories and reinforcing those that achieve the optimal trade-off between information gain and heterogeneous costs (e.g., navigate time, and human attention). Extensive experiments in AI2-THOR demonstrate that ESearch-R1 significantly outperforms standard ReAct-based agents. It improves task success rates while reducing total operational costs by approximately 50\\%, validating the effectiveness of GRPO in aligning MLLM agents with physical world constraints.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2512.18571",
+    "retrieved_via": "host_web",
+    "host_why": "December 2025. Check whether a cost-aware policy over Ask, GetMemory and Navigate already learns when history can replace a user query. This is the closest potential overlap across all three actions.",
+    "relevance": "core",
+    "paper_id": "arxiv:2512.18571"
+  },
+  {
+    "title": "NavProbe: Evidence-Grounded Reasoning with Active Memory Retrieval for Zero-Shot Navigation",
+    "title_norm": "navprobe evidence grounded reasoning with active memory retrieval for zero shot ",
+    "year": 2026,
+    "published_iso": "2026-09-23",
+    "authors": [
+      "Liu, Jingyang",
+      "Yao, Sujia",
+      "Gu, Jiayuan",
+      "Xu, Lan"
+    ],
+    "source": "arxiv",
+    "source_id": "2609.27526",
+    "arxiv_id": "2609.27526",
+    "venue": "arXiv",
+    "abstract": "Long-horizon navigation requires an agent to revise its intermediate objectives as evidence accumulates. Full visual histories are costly to process, while compact summaries may omit details needed to reconsider earlier decisions. We introduce NavProbe, a hierarchical zero-shot navigation agent that couples a dynamic subgoal agenda with active evidence retrieval. A compact index links summaries of visited places, transitions, and landmarks to their visual and geometric records. When the current context is insufficient, a task executive retrieves targeted evidence to generate, revise, or resolve subgoals. Reusable conclusions are used to update the index, and a skill policy converts the revised task state into parameterized navigation actions. NavProbe achieves 71.7% SR and 55.8% SPL on R2R-CE and 55.3% SR and 38.6% SPL on RxR-CE, outperforming strong zero-shot baselines. It also achieves 79.3% SR on HM3D-v2 ObjectNav, with qualitative real-robot demonstrations illustrating physical deployment. Code is available at this https URL .",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2609.27526",
+    "retrieved_via": "host_web",
+    "host_why": "September 2026. Check how a navigator identifies an unresolved subgoal and retrieves the particular past view or geometric observation needed to resolve it.",
+    "relevance": "core",
+    "paper_id": "arxiv:2609.27526"
+  },
+  {
+    "title": "ProCompNav: Proactive Instance Navigation with Comparative Judgment for Ambiguous User Queries",
+    "title_norm": "procompnav proactive instance navigation with comparative judgment for ambiguous",
+    "year": 2026,
+    "published_iso": "2026-05-07",
+    "authors": [
+      "Kwon, Junhyuk",
+      "Lee, Seungjoon",
+      "Park, Hyejin",
+      "Min, Kyle",
+      "Ok, Jungseul"
+    ],
+    "source": "arxiv",
+    "source_id": "2605.06223",
+    "arxiv_id": "2605.06223",
+    "venue": "arXiv",
+    "abstract": "In human-robot interaction, agentic robots should resolve ambiguous user requests through proactive clarification while keeping user burden low. We study this challenge in interactive instance navigation, where an agent must identify and reach the user-intended target among similar objects. Existing approaches ask open-ended questions and select a candidate that strongly matches the accumulated user-provided information. However, this process can require lengthy user responses and lead the agent to make premature decisions without distinguishing the target from distractors. To address these limitations, we propose Proactive Instance Navigation with Comparative Judgment (ProCompNav), a two-stage framework that first constructs a candidate pool and then identifies the target through Recursive Comparative Judgment (RCJ). RCJ iteratively narrows the pool by selecting an attribute-value pair that divides the candidates, asking the user a binary question, and removing inconsistent candidates, without requiring an attribute unique to the target. ProCompNav substantially improves Success Rate and reduces Response Length on an interactive navigation benchmark, and achieves the highest Success Rate among evaluated methods on a non-interactive benchmark. In two human studies, participants preferred ProCompNav's binary questions to open-ended questions and its batched delivery to interleaved interaction. Our results highlight the need to jointly consider task performance and user-friendly interaction strategies when designing agentic robots.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2605.06223",
+    "retrieved_via": "host_web",
+    "host_why": "May 2026. Check how a navigator decides that multiple instances still match the request and chooses a question that distinguishes them.",
+    "relevance": "core",
+    "paper_id": "arxiv:2605.06223"
+  },
+  {
+    "title": "Do Navigation VLA Models Ground What They Are Told? An Empirical Audit of Landmark-Vision Alignment in VLN",
+    "title_norm": "do navigation vla models ground what they are told an empirical audit of landmar",
+    "year": 2026,
+    "published_iso": "2026-11-26",
+    "authors": [
+      "Sun, Josh Qixuan",
+      "Xing, Xiaoying",
+      "Chen, Yurun",
+      "Weng, Huaiyuan",
+      "Zhu, Wentao",
+      "Crowley, Mark"
+    ],
+    "source": "arxiv",
+    "source_id": "2611.36423",
+    "arxiv_id": "2611.36423",
+    "venue": "arXiv",
+    "abstract": "Vision-and-language navigation (VLN) requires models to connect route instructions with visual observations when selecting actions, but standard navigation metrics do not reveal which visual evidence supports those actions. We introduce LandMarkVLN, a 7,228-sample evaluation dataset constructed from VLN benchmarks. Each sample contains a navigation instruction, a landmark phrase naming one physical object, current and historical observations, same-instance landmark masks, and local reference actions. Using LandMarkVLN, we audit eight released navigation VLA models with two complementary analyses. First, attribution-based vision-action (VxA) analysis measures whether visual attribution localizes the named landmark and whether such localization is more frequent for acceptable local actions. Only two of 60 VxA evaluations support a positive vision-action association. Second, matched visual intervention compares the output change caused by editing the landmark region with that caused by applying the same edit to a comparable non-landmark region. To distinguish landmark-specific effects from general visual responsiveness, we also apply a full-frame edit that removes image structure from all observations in the evaluated temporal scope. All 23 configurations show a positive mean response to the full-frame edit, but only six support a larger response to the landmark than to the matched control. These results show that acceptable local actions and broad visual sensitivity are not, by themselves, reliable evidence that navigation VLA models rely on the instructed landmarks.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2611.36423",
+    "retrieved_via": "host_web",
+    "host_why": "November 2026. Inspect landmark interventions that could test whether the selected historical view actually supplies the evidence behind a navigation decision.",
+    "relevance": "core",
+    "paper_id": "arxiv:2611.36423"
+  }
+]

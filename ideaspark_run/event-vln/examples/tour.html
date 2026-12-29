@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>留下哪条记忆 · 联合补看</title><style>
+
+:root{--ink:#173533;--muted:#536965;--paper:#f6f6f0;--line:#d7e0d9;--teal:#006d63;--wine:#984c2b;--soft:#e3f0eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1250px;margin:auto;padding:26px 36px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #c4d3cb;padding-bottom:12px;color:var(--muted);font-size:13px}
+header b{letter-spacing:2px;color:var(--teal)}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4;margin-top:21px;letter-spacing:-.5px}h2{font-size:18px}
+.intro{font-size:16px;margin:8px 0 20px;color:var(--muted)}.stage{display:grid;grid-template-columns:1.42fr 1fr;gap:19px;align-items:start}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);padding:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#f2f6f3;border:1px solid transparent;cursor:pointer;border-radius:8px;padding:7px 12px;transition:background .12s}
+button[aria-pressed=true],button.primary{background:var(--teal);color:white}button:hover{box-shadow:0 0 0 2px #80b5aa}button:focus-visible{outline:3px solid #df9338;outline-offset:3px}button:disabled{opacity:.45;cursor:default;box-shadow:none}.choices{display:flex;gap:5px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted)}.map{display:block;width:100%;margin:9px auto}svg text{font:16px "Microsoft YaHei UI",sans-serif;fill:var(--ink)}svg text.tag{font-weight:bold;fill:white;font-size:16px;text-anchor:middle}
+.mapnote{border-top:1px solid var(--line);padding-top:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 7px}.legend i{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:50%;margin-right:5px}
+#evidence{margin:16px 0;font-size:15px;min-height:111px}#evidence p{margin-bottom:7px}#evidence b{color:var(--teal)}
+.outcome{background:var(--soft);padding:13px 16px;border-radius:10px;margin-top:16px}.outcome b{display:block;color:var(--teal);font-size:18px;margin-bottom:3px}
+#source{margin:12px 0 3px;font-size:14px;color:var(--muted)}.lower{padding:17px 0;border-top:1px solid var(--line);margin-top:19px}.lower h2{font-size:16px;margin-bottom:7px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px;padding:13px 0 0}code{font-family:Consolas,monospace;color:var(--teal);font-size:.96em}
+@media(max-width:890px){main{padding:18px 16px}.stage{grid-template-columns:1fr}#evidence{min-height:0}.panel{padding:14px}.intro{font-size:15px}.choices button{font-size:13px;padding:7px 9px}}
+
+a{color:var(--teal);text-underline-offset:4px}nav{display:flex;gap:15px;flex-wrap:wrap}
+.stage{grid-template-columns:1.06fr 1fr}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:13px;padding:14px 17px;margin-bottom:17px}
+label{display:flex;gap:13px;align-items:center;flex-wrap:wrap}input[type=range]{accent-color:#00796b;width:clamp(140px,19vw,270px)}output{font-size:23px;font-weight:700;color:#006b60;min-width:70px}
+.svgbox{background:#edf3f0;border-radius:9px;margin:14px 0 8px;display:block;width:100%}svg text{font-size:16.5px}svg .caption{font-size:14px;fill:#506560}svg .label{font-size:19px;font-weight:bold}
+.stats{display:flex;margin-top:13px;border-top:1px solid var(--line);padding-top:11px}.stats div{flex:1;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}.stats b{font-size:23px;font-weight:700;color:#006b60}.stats span{font-size:13px;display:block;color:var(--muted)}
+.compare{padding:16px 0;border-bottom:1px solid var(--line)}.compare h2{font-size:16px}.compare p{font-size:14px;color:var(--muted)}.compare strong{font-size:18px;color:var(--teal)}
+.track{height:18px;border-radius:5px;display:flex;background:#edf3f0;margin:12px 0;position:relative}
+.track i{display:block;height:100%;background:#00796b}.track i:first-child{background:#c99242}.track em{height:28px;border-left:2px solid #162f32;position:absolute;top:-5px}.warn strong{color:#984321}.warn .track i{background:#b86540}
+.item{color:var(--muted);font-size:14px}#detail{background:#f8f8f3;padding:12px 15px;border-radius:9px;margin-top:14px;font-size:14px}#explain{font-size:14px}
+@media(max-width:890px){.stage{grid-template-columns:1fr}.choices{gap:4px}.bar{padding:12px}.bar button{font-size:12px;padding:7px 8px}}
+</style></head><body><main><header><b>VLN  /  MEMORY MAP</b><nav><a href="demo.html">穿门次序 ↗</a><a href="sideview.html">侧牌与提问 ↗</a><a href="joint_revisit.py">计算脚本 ↗</a></nav></header>
+<h1>留不留这条记忆，取决于以后能否一起补看</h1>
+<p class="intro">机器人准备从 x 走到 y。沿路有三个已经登记的位置，a 和 b 的细节没看清，c 已经留存且无法回看。最多能保留两份记录。用户稍后会说明想查哪一组。</p>
+<div class="bar"><div class="choices"><button data-mode="together">两处都要查</button><button data-mode="sameview">同一视角可读两处</button><button data-mode="one">只需查其中一处</button></div><label>检查预算<input aria-label="检查预算" id="budget" type="range" min="6" max="16" value="12"><output id="value" for="budget"></output></label></div>
+<section class="stage"><div class="panel"><div class="row"><h2>局部 BEV 与观察位姿</h2><button id="reset">恢复算例</button></div>
+<svg class="svgbox" viewBox="0 0 540 302" role="img" aria-label="x 的北向视角读 a，向东一格到 y，往北两格读 b。初始与每次检查结束均朝东。">
+<defs><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" stroke="#769d94" stroke-opacity=".14" fill="none"/></pattern></defs>
+<rect width="540" height="302" fill="url(#grid)"/>
+<path d="M119 226H329V72" fill="none" stroke="#54726e" stroke-width="64" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M119 226H329V72" fill="none" stroke="#fcfcf9" stroke-width="58" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 226H329V72" fill="none" stroke="#93aaa4" stroke-width="2" stroke-dasharray="5 5"/>
+<g fill="#426963"><circle cx="329" cy="149" r="6"/><circle cx="329" cy="72" r="6"/><circle cx="329" cy="226" r="6"/></g>
+<path d="M119 226L87 162H151Z M329 72L299 12H359Z" fill="#47857d" opacity=".17"/>
+<g id="early"></g><g id="late"></g>
+<path d="M329 72V37M322 47L329 37 336 47" stroke="#05786f" stroke-width="3.5" fill="none"/>
+<g transform="translate(119 226)"><circle r="16" stroke="white" stroke-width="3" fill="#316db2"/><path d="M10 0L-7 -7 -4 0 -7 7Z" fill="white"/></g>
+<g><text x="119" y="280" text-anchor="middle" class="label">x　当前位置</text><text x="348" y="280" text-anchor="middle" class="label">y　离开后</text>
+<text id="a" x="119" y="150" text-anchor="middle" class="label">读 a</text><text id="b" x="378" y="48" class="label">读 b</text><text class="caption" x="378" y="76">向北观察</text>
+<text x="380" y="153" class="caption">中间格</text><text x="219" y="191" class="caption" text-anchor="middle">主路线向东一格</text></g>
+<rect x="21" y="21" width="220" height="75" rx="8" fill="white"/><text x="35" y="49" class="caption">离开前建议保留</text><text x="35" y="78" id="saved" class="label"></text>
+</svg>
+<p id="clue" class="item"></p>
+<div class="stats"><div><span>从 y 单查 a</span><b>7 步</b></div><div><span>从 y 单查 b</span><b>9 步</b></div><div><span id="jointlabel">从 y 一起查</span><b id="jointcost">14 步</b></div></div>
+</div>
+<div class="panel"><h2>同预算下的两种决定</h2><div class="small">色条为实际需要的检查步数。竖线为预算，金色为出发前检查。</div>
+<div class="compare" id="p0"></div><div class="compare" id="p1"></div>
+<div class="outcome" aria-live="polite"><b id="answer"></b><span id="explain"></span></div><div id="detail"></div>
+</div></section>
+<footer>这是由 Python 广度优先搜索预先计算的 33 种条件，每种比较两条规则。每转 90°、前进一步或扫描一次均计 1 步。每次补查都必须返回出发位置和朝向。x 到 y 是相同的主路线动作，另行计费。仅在图中标出的观察位姿允许读牌。图示不按比例。结果依赖静态环境、准确读牌和后续能收到用户回复等假设，不代表真实导航成功率。</footer></main>
+<script>
+const data={"together":{"6":[null,null],"7":[null,null],"8":[null,null],"9":[null,[0,9,14,"c"]],"10":[null,[0,9,14,"c"]],"11":[null,[0,9,14,"c"]],"12":[[3,9,9,"ac"],[0,9,14,"c"]],"13":[[3,9,9,"ac"],[0,9,14,"c"]],"14":[[0,14,14,"c"],[0,9,14,"c"]],"15":[[0,14,14,"c"],[0,9,14,"c"]],"16":[[0,14,14,"c"],[0,9,14,"c"]]},"sameview":{"6":[null,null],"7":[null,null],"8":[null,null],"9":[[0,9,9,"c"],[0,9,9,"c"]],"10":[[0,9,9,"c"],[0,9,9,"c"]],"11":[[0,9,9,"c"],[0,9,9,"c"]],"12":[[0,9,9,"c"],[0,9,9,"c"]],"13":[[0,9,9,"c"],[0,9,9,"c"]],"14":[[0,9,9,"c"],[0,9,9,"c"]],"15":[[0,9,9,"c"],[0,9,9,"c"]],"16":[[0,9,9,"c"],[0,9,9,"c"]]},"one":{"6":[null,null],"7":[null,null],"8":[null,null],"9":[[0,9,9,"c"],[0,9,9,"c"]],"10":[[0,9,9,"c"],[0,9,9,"c"]],"11":[[0,9,9,"c"],[0,9,9,"c"]],"12":[[0,9,9,"c"],[0,9,9,"c"]],"13":[[0,9,9,"c"],[0,9,9,"c"]],"14":[[0,9,9,"c"],[0,9,9,"c"]],"15":[[0,9,9,"c"],[0,9,9,"c"]],"16":[[0,9,9,"c"],[0,9,9,"c"]]}},$=id=>document.getElementById(id);
+let mode='together';
+function render(){
+ const r=+$('budget').value,[plan,naive]=data[mode][r],both=mode==='together',shared=mode==='sameview';$('value').textContent=r+' 步';
+ document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===mode));
+ $('b').textContent=shared?'同时读 a、b':'读 b';
+ $('saved').textContent=!plan?'需澄清或承担风险':plan[0]?'a 与 c　·　两份':'c　·　一份';
+ $('early').innerHTML=(plan&&plan[0])?'<path d="M119 207V168M112 177L119 168 126 177" stroke="#be822e" fill="none" stroke-width="4"/>':'';
+ $('late').innerHTML=plan?'<path d="M315 216V80 M343 80V238H331" stroke="#00796b" fill="none" stroke-width="3"/><path d="M308 94L315 81 322 94 M336 196L343 209 350 196" stroke="#00796b" fill="none" stroke-width="3"/>'
+ +(both&&!plan[0]?'<path d="M320 239H139V214H301 M204 233L191 239 204 245M265 208L278 214 265 220" stroke="#00796b" fill="none" stroke-width="3"/>':''):'';
+ $('clue').textContent=mode==='one'?'用户会选择 a、b、c 之一。图上绿色路径展示最费步的 b。':'用户会选择核实 a 和 b，或者只核实 c。'+(shared?'本例在 b 的观察点可以同时看清 a、b。':'a 和 b 需要分别前往两个观察点。');
+ $('jointlabel').textContent=mode==='one'?'从 y 查最远一处':'从 y 一起查';$('jointcost').textContent=both?'14 步':'9 步';
+ [plan,naive].forEach((p,n)=>{
+   const root=$('p'+n),cost=p?p[0]+p[2]:0,ok=!!p&&cost<=r;root.className='compare'+(ok?'':' warn');
+   const h=n?'逐条检查是否可补看':'计算联合补看路线';
+   let title=!p?'无可行方案':p[0]?'现在读 a':'直接前进';
+   const desc=!p?'现有预算无法覆盖所有可能答复。':('预测 '+(p[0]+p[1])+' 步，实际最坏 '+cost+' 步。'+(ok?'预算够用。':'超出 '+(cost-r)+' 步。'));
+   root.innerHTML='<div class="row"><h2>'+h+'</h2><strong>'+title+'</strong></div><div class="track"><i style="width:'+((p?p[0]:0)/16*100)+'%"></i><i style="width:'+((p?p[2]:0)/16*100)+'%"></i><em style="left:'+r/16*100+'%"></em></div><p>'+desc+'</p>'
+ });
+ let a,b;
+ if(!plan){a='现在问，可能省下一段回程';b='若用户可提前确认只要 c，证据已在手里。若还不能回答，就明确记录哪些选择可能失败。没有覆盖所有回答的方案，不等于每条路线都走不通。'}
+ else if(plan[0]){a='先花 3 步，保住稍后的选择';b='在 x 左转、读 a、转回，保存 a 和 c。若用户要查 a 和 b，就释放 c，再花 9 步补看 b。若只要 c，后面无需再查。'}
+ else if(shared){a='同一视点能读两条证据';b='到 b 扫一次就可以核实 a 和 b。现在停下并不会让本来不可行的任务变得可行。'}
+ else if(both){a='预算够，允许稍后再查';b='14 步足够联合补看。规则优先避免中途打断，不以期望总路程最短为目标。'}
+ else{a='用户只会选其中一处';b='确认意图以后只需走一条检查路线。分别计算每个答复下的代价，再取最坏值即可。'}
+ $('answer').textContent=a;$('explain').textContent=b;
+ $('detail').textContent='试试看　把预算调到 12，再切换上方三种条件。地形相同，是否需要提前观察会随着用户的需求和可见性改变。';
+}
+document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;render()});
+$('budget').oninput=render;$('reset').onclick=()=>{mode='together';$('budget').value=12;render()};render()
+</script></body></html>

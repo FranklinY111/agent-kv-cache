@@ -1,0 +1,1485 @@
+{
+  "domain": "airline",
+  "calls": 3925,
+  "users": 34,
+  "names": [
+    "book_reservation",
+    "calculate",
+    "cancel_reservation",
+    "get_reservation_details",
+    "get_user_details",
+    "list_all_airports",
+    "search_direct_flight",
+    "search_onestop_flight",
+    "send_certificate",
+    "think",
+    "transfer_to_human_agents",
+    "update_reservation_baggages",
+    "update_reservation_flights",
+    "update_reservation_passengers"
+  ],
+  "read_tools": [
+    "get_reservation_details",
+    "get_user_details",
+    "list_all_airports",
+    "search_direct_flight",
+    "search_onestop_flight"
+  ],
+  "cohesion": {
+    "partition_6": {
+      "leaves": 6.0,
+      "multi_core_count": 5.0,
+      "core_intra_key_cos": 0.26985517285502697,
+      "core_intra_pol_cos": 0.08448063160795946,
+      "core_intra_func_cos": 0.2049740878271989,
+      "min_intra_key_cos": -0.2877358356049024,
+      "neg_key_pairs": 5.0,
+      "total_intra_pairs": 12.0,
+      "latent_silhouette": 0.16135155877867774,
+      "rw_mixed_cores": 2.0,
+      "shared_read_copies": 0.0
+    },
+    "scoped_auto": {
+      "leaves": 6.4,
+      "multi_core_count": 3.8,
+      "core_intra_key_cos": 0.08919930680237534,
+      "core_intra_pol_cos": 0.03286381541729119,
+      "core_intra_func_cos": 0.0694818866411204,
+      "min_intra_key_cos": -0.6491494321800937,
+      "neg_key_pairs": 8.8,
+      "total_intra_pairs": 12.8,
+      "latent_silhouette": -0.04526140989414308,
+      "rw_mixed_cores": 2.0,
+      "shared_read_copies": 1.6
+    },
+    "subagent_zero_trace": {
+      "leaves": 7.4,
+      "multi_core_count": 5.0,
+      "core_intra_key_cos": 0.5747044918510409,
+      "core_intra_pol_cos": 0.37587406336853235,
+      "core_intra_func_cos": 0.5051138459892156,
+      "min_intra_key_cos": 0.14842413317084438,
+      "neg_key_pairs": 0.0,
+      "total_intra_pairs": 8.2,
+      "latent_silhouette": 0.40785637111662815,
+      "rw_mixed_cores": 0.8,
+      "shared_read_copies": 2.0
+    },
+    "subagent_core_only": {
+      "leaves": 7.6,
+      "multi_core_count": 5.0,
+      "core_intra_key_cos": 0.59023061257111,
+      "core_intra_pol_cos": 0.40449439564972617,
+      "core_intra_func_cos": 0.5252229394465806,
+      "min_intra_key_cos": 0.17664924786232697,
+      "neg_key_pairs": 0.0,
+      "total_intra_pairs": 8.0,
+      "latent_silhouette": 0.40401638639657483,
+      "rw_mixed_cores": 0.2,
+      "shared_read_copies": 0.0
+    },
+    "subagent_compact": {
+      "leaves": 8.0,
+      "multi_core_count": 4.8,
+      "core_intra_key_cos": 0.6191039470297659,
+      "core_intra_pol_cos": 0.41083188579672303,
+      "core_intra_func_cos": 0.5462087282498809,
+      "min_intra_key_cos": 0.1971216659417625,
+      "neg_key_pairs": 0.0,
+      "total_intra_pairs": 7.2,
+      "latent_silhouette": 0.3969204387805163,
+      "rw_mixed_cores": 0.2,
+      "shared_read_copies": 2.6
+    },
+    "subagent_balanced": {
+      "leaves": 7.6,
+      "multi_core_count": 5.0,
+      "core_intra_key_cos": 0.59023061257111,
+      "core_intra_pol_cos": 0.40449439564972617,
+      "core_intra_func_cos": 0.5252229394465806,
+      "min_intra_key_cos": 0.17664924786232697,
+      "neg_key_pairs": 0.0,
+      "total_intra_pairs": 8.0,
+      "latent_silhouette": 0.40401638639657483,
+      "rw_mixed_cores": 0.2,
+      "shared_read_copies": 15.2
+    }
+  },
+  "prototype_routing": {
+    "partition_6": {
+      "coverage": 0.6318471337579618,
+      "probe_hits": 31,
+      "probe_n": 50
+    },
+    "scoped_auto": {
+      "coverage": 0.6670063694267516,
+      "probe_hits": 33,
+      "probe_n": 50
+    },
+    "subagent_core_only": {
+      "coverage": 0.6840764331210191,
+      "probe_hits": 33,
+      "probe_n": 50
+    },
+    "subagent_balanced": {
+      "coverage": 0.784968152866242,
+      "probe_hits": 36,
+      "probe_n": 50
+    }
+  },
+  "prototype_delta_vs_partition": [
+    15.312101910828025,
+    11.450735990324512,
+    18.994635876703807
+  ],
+  "dynamic_conformal_90_ref": {
+    "stream": {
+      "coverage": 1.0,
+      "fresh_per_call": 496.92152866242037,
+      "fresh_per_ep": 3357.0,
+      "mean_width": 14.0,
+      "sorted_fresh_per_call": 496.92152866242037,
+      "modeled_prompt_ms": 50.43791570460131
+    },
+    "stream_fusion": {
+      "coverage": 1.0,
+      "fresh_per_call": 496.92152866242037,
+      "fresh_per_ep": 3357.0,
+      "mean_width": 14.0,
+      "sorted_fresh_per_call": 496.92152866242037,
+      "modeled_prompt_ms": 50.43791570460131
+    }
+  },
+  "backends": {
+    "stream": {
+      "arms": {
+        "partition_6": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.695031847133758,
+          "probe_hits": 34,
+          "probe_n": 50,
+          "fresh_per_ep": 2332.209982788296,
+          "fresh_per_call": 345.2264968152866,
+          "modeled_prompt_ms": 41.68035108956563,
+          "switches": 1278,
+          "zero_switch_rate": 0.617822966507177,
+          "switch_lcp_ratio": 0.7919420636679504,
+          "mean_width": 3.0738853503184713
+        },
+        "scoped_auto": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7205095541401274,
+          "probe_hits": 35,
+          "probe_n": 50,
+          "fresh_per_ep": 2292.6867469879517,
+          "fresh_per_call": 339.37605095541403,
+          "modeled_prompt_ms": 41.27478241430113,
+          "switches": 1146,
+          "zero_switch_rate": 0.6572966507177034,
+          "switch_lcp_ratio": 0.7724622761253878,
+          "mean_width": 2.909808917197452
+        },
+        "subagent_zero_trace": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.6985987261146497,
+          "probe_hits": 34,
+          "probe_n": 50,
+          "fresh_per_ep": 2277.7659208261616,
+          "fresh_per_call": 337.1673885350318,
+          "modeled_prompt_ms": 41.23981483575299,
+          "switches": 1412,
+          "zero_switch_rate": 0.5777511961722488,
+          "switch_lcp_ratio": 0.7907355254326445,
+          "mean_width": 2.2346496815286625
+        },
+        "subagent_core_only": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.70828025477707,
+          "probe_hits": 35,
+          "probe_n": 50,
+          "fresh_per_ep": 2320.9931153184166,
+          "fresh_per_call": 343.56611464968154,
+          "modeled_prompt_ms": 41.60282859344867,
+          "switches": 1341,
+          "zero_switch_rate": 0.5989832535885168,
+          "switch_lcp_ratio": 0.7723520779370033,
+          "mean_width": 2.1393630573248408
+        },
+        "subagent_flat_order": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7864968152866242,
+          "probe_hits": 37,
+          "probe_n": 50,
+          "fresh_per_ep": 2679.8072289156626,
+          "fresh_per_call": 396.6797452229299,
+          "modeled_prompt_ms": 44.785289609944385,
+          "switches": 1204,
+          "zero_switch_rate": 0.6399521531100478,
+          "switch_lcp_ratio": 0.6994541463786538,
+          "mean_width": 3.394394904458599
+        },
+        "subagent_compact": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.6947770700636943,
+          "probe_hits": 34,
+          "probe_n": 50,
+          "fresh_per_ep": 2244.76247848537,
+          "fresh_per_call": 332.2820382165605,
+          "modeled_prompt_ms": 40.94088459574328,
+          "switches": 1408,
+          "zero_switch_rate": 0.5789473684210527,
+          "switch_lcp_ratio": 0.798084626451039,
+          "mean_width": 2.129171974522293
+        },
+        "subagent_balanced": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7864968152866242,
+          "probe_hits": 37,
+          "probe_n": 50,
+          "fresh_per_ep": 2351.1652323580033,
+          "fresh_per_call": 348.0323566878981,
+          "modeled_prompt_ms": 41.82349876755327,
+          "switches": 1204,
+          "zero_switch_rate": 0.6399521531100478,
+          "switch_lcp_ratio": 0.7845851080003692,
+          "mean_width": 3.394394904458599
+        },
+        "subagent_conformal_guard": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.9979617834394905,
+          "probe_hits": 49,
+          "probe_n": 50,
+          "fresh_per_ep": 3346.7659208261616,
+          "fresh_per_call": 495.40662420382165,
+          "modeled_prompt_ms": 50.39917573118971,
+          "switches": 143,
+          "zero_switch_rate": 0.9572368421052632,
+          "switch_lcp_ratio": 0.4461758086514945,
+          "mean_width": 13.165095541401273
+        }
+      },
+      "paired_95ci": {
+        "balanced_minus_partition": {
+          "coverage_pp": [
+            9.146496815286625,
+            6.283421609665119,
+            12.144002151466639
+          ],
+          "fresh_per_ep_delta": [
+            18.9552495697074,
+            -56.00761231281198,
+            107.64511500865201
+          ]
+        },
+        "balanced_minus_scoped": {
+          "coverage_pp": [
+            6.598726114649682,
+            3.929457969942293,
+            9.71846062765901
+          ],
+          "fresh_per_ep_delta": [
+            58.47848537005164,
+            -39.73475926990515,
+            175.08858671764455
+          ]
+        },
+        "balanced_minus_flat_order": {
+          "coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fresh_per_ep_delta": [
+            -328.6419965576592,
+            -414.34250933260495,
+            -248.17691203491052
+          ]
+        },
+        "compact_minus_partition": {
+          "coverage_pp": [
+            -0.025477707006369428,
+            -0.6508034523148132,
+            0.5822133910293431
+          ],
+          "fresh_per_ep_delta": [
+            -87.44750430292599,
+            -133.36493155991735,
+            -32.431233557309454
+          ]
+        },
+        "compact_minus_scoped": {
+          "coverage_pp": [
+            -2.573248407643312,
+            -5.509245121157065,
+            0.3569603408184974
+          ],
+          "fresh_per_ep_delta": [
+            -47.924268502581754,
+            -118.04582670131558,
+            28.766459320129705
+          ]
+        }
+      }
+    },
+    "stream_fusion": {
+      "arms": {
+        "partition_6": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7571974522292994,
+          "probe_hits": 38,
+          "probe_n": 50,
+          "fresh_per_ep": 2203.512908777969,
+          "fresh_per_call": 326.176050955414,
+          "modeled_prompt_ms": 40.45728850557229,
+          "switches": 1109,
+          "zero_switch_rate": 0.6683612440191388,
+          "switch_lcp_ratio": 0.7992817108402147,
+          "mean_width": 3.128152866242038
+        },
+        "scoped_auto": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7814012738853503,
+          "probe_hits": 38,
+          "probe_n": 50,
+          "fresh_per_ep": 2163.1721170395867,
+          "fresh_per_call": 320.20458598726117,
+          "modeled_prompt_ms": 40.06043676152967,
+          "switches": 1020,
+          "zero_switch_rate": 0.6949760765550239,
+          "switch_lcp_ratio": 0.7841306850404784,
+          "mean_width": 2.964331210191083
+        },
+        "subagent_zero_trace": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7602547770700637,
+          "probe_hits": 37,
+          "probe_n": 50,
+          "fresh_per_ep": 2137.826161790017,
+          "fresh_per_call": 316.4527388535032,
+          "modeled_prompt_ms": 39.92178996144792,
+          "switches": 1260,
+          "zero_switch_rate": 0.6232057416267942,
+          "switch_lcp_ratio": 0.8012565053638234,
+          "mean_width": 2.2850955414012737
+        },
+        "subagent_core_only": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.756687898089172,
+          "probe_hits": 38,
+          "probe_n": 50,
+          "fresh_per_ep": 2228.9259896729777,
+          "fresh_per_call": 329.9378343949045,
+          "modeled_prompt_ms": 40.74429705553334,
+          "switches": 1264,
+          "zero_switch_rate": 0.6220095693779905,
+          "switch_lcp_ratio": 0.7802247361340079,
+          "mean_width": 2.135031847133758
+        },
+        "subagent_flat_order": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.8160509554140127,
+          "probe_hits": 41,
+          "probe_n": 50,
+          "fresh_per_ep": 2565.605851979346,
+          "fresh_per_call": 379.77503184713373,
+          "modeled_prompt_ms": 43.729523947870895,
+          "switches": 1133,
+          "zero_switch_rate": 0.6611842105263158,
+          "switch_lcp_ratio": 0.7068210697265118,
+          "mean_width": 3.3643312101910827
+        },
+        "subagent_compact": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7577070063694268,
+          "probe_hits": 37,
+          "probe_n": 50,
+          "fresh_per_ep": 2096.581755593804,
+          "fresh_per_call": 310.3475159235669,
+          "modeled_prompt_ms": 39.551582963467524,
+          "switches": 1264,
+          "zero_switch_rate": 0.6220095693779905,
+          "switch_lcp_ratio": 0.8117351958463621,
+          "mean_width": 2.1549044585987263
+        },
+        "subagent_balanced": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.8160509554140127,
+          "probe_hits": 41,
+          "probe_n": 50,
+          "fresh_per_ep": 2265.456110154905,
+          "fresh_per_call": 335.3452229299363,
+          "modeled_prompt_ms": 41.024511301911886,
+          "switches": 1133,
+          "zero_switch_rate": 0.6611842105263158,
+          "switch_lcp_ratio": 0.7903139162883513,
+          "mean_width": 3.3643312101910827
+        },
+        "subagent_conformal_guard": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.9915923566878981,
+          "probe_hits": 49,
+          "probe_n": 50,
+          "fresh_per_ep": 3234.7917383821,
+          "fresh_per_call": 478.8315923566879,
+          "modeled_prompt_ms": 49.49702423590011,
+          "switches": 429,
+          "zero_switch_rate": 0.8717105263157895,
+          "switch_lcp_ratio": 0.46918067237554756,
+          "mean_width": 10.557707006369426
+        }
+      },
+      "paired_95ci": {
+        "balanced_minus_partition": {
+          "coverage_pp": [
+            5.885350318471337,
+            3.2849583146373513,
+            8.777524388999497
+          ],
+          "fresh_per_ep_delta": [
+            61.943201376936315,
+            -48.276254514894674,
+            190.77631442086232
+          ]
+        },
+        "balanced_minus_scoped": {
+          "coverage_pp": [
+            3.464968152866242,
+            0.7385083417396213,
+            6.348798826644558
+          ],
+          "fresh_per_ep_delta": [
+            102.28399311531841,
+            -39.26318689965225,
+            262.62922255266596
+          ]
+        },
+        "balanced_minus_flat_order": {
+          "coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fresh_per_ep_delta": [
+            -300.14974182444064,
+            -375.40874709237926,
+            -229.77291582052547
+          ]
+        },
+        "compact_minus_partition": {
+          "coverage_pp": [
+            0.050955414012738856,
+            -0.8577176277079225,
+            0.9934668291937796
+          ],
+          "fresh_per_ep_delta": [
+            -106.93115318416523,
+            -148.35285022635816,
+            -61.04480591038337
+          ]
+        },
+        "compact_minus_scoped": {
+          "coverage_pp": [
+            -2.3694267515923566,
+            -4.945768712865973,
+            0.15254976340385545
+          ],
+          "fresh_per_ep_delta": [
+            -66.59036144578313,
+            -144.82500833715454,
+            11.366447829995987
+          ]
+        }
+      }
+    }
+  },
+  "fold0": {
+    "fold": 0,
+    "balanced": {
+      "agents": [
+        {
+          "id": 0,
+          "owned": [
+            "book_reservation"
+          ],
+          "shared_prefix": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "order": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details",
+            "book_reservation"
+          ],
+          "order_ids": [
+            6,
+            4,
+            3,
+            0
+          ],
+          "owned_ids": [
+            0
+          ],
+          "tokens": 2139,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Airline Agent Policy / Book flight",
+          "has_write": true
+        },
+        {
+          "id": 1,
+          "owned": [
+            "calculate",
+            "list_all_airports"
+          ],
+          "shared_prefix": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "order": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details",
+            "calculate",
+            "list_all_airports"
+          ],
+          "order_ids": [
+            6,
+            4,
+            3,
+            1,
+            5
+          ],
+          "owned_ids": [
+            1,
+            5
+          ],
+          "tokens": 1675,
+          "core_key_cos": 0.146,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        },
+        {
+          "id": 2,
+          "owned": [
+            "cancel_reservation"
+          ],
+          "shared_prefix": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "order": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details",
+            "cancel_reservation"
+          ],
+          "order_ids": [
+            6,
+            4,
+            3,
+            2
+          ],
+          "owned_ids": [
+            2
+          ],
+          "tokens": 1619,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Airline Agent Policy / Cancel flight",
+          "has_write": true
+        },
+        {
+          "id": 3,
+          "owned": [
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "shared_prefix": [
+            "search_direct_flight"
+          ],
+          "order": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "order_ids": [
+            6,
+            4,
+            3
+          ],
+          "owned_ids": [
+            3,
+            4
+          ],
+          "tokens": 1560,
+          "core_key_cos": 0.7553,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": false
+        },
+        {
+          "id": 4,
+          "owned": [
+            "search_direct_flight",
+            "search_onestop_flight"
+          ],
+          "shared_prefix": [
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "order": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details",
+            "search_onestop_flight"
+          ],
+          "order_ids": [
+            6,
+            4,
+            3,
+            7
+          ],
+          "owned_ids": [
+            6,
+            7
+          ],
+          "tokens": 1692,
+          "core_key_cos": 0.8405,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": false
+        },
+        {
+          "id": 5,
+          "owned": [
+            "transfer_to_human_agents",
+            "send_certificate"
+          ],
+          "shared_prefix": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "order": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details",
+            "transfer_to_human_agents",
+            "send_certificate"
+          ],
+          "order_ids": [
+            6,
+            4,
+            3,
+            10,
+            8
+          ],
+          "owned_ids": [
+            8,
+            10
+          ],
+          "tokens": 1744,
+          "core_key_cos": 0.4549,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        },
+        {
+          "id": 6,
+          "owned": [
+            "think"
+          ],
+          "shared_prefix": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "order": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details",
+            "think"
+          ],
+          "order_ids": [
+            6,
+            4,
+            3,
+            9
+          ],
+          "owned_ids": [
+            9
+          ],
+          "tokens": 1639,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        },
+        {
+          "id": 7,
+          "owned": [
+            "update_reservation_flights",
+            "update_reservation_passengers",
+            "update_reservation_baggages"
+          ],
+          "shared_prefix": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details"
+          ],
+          "order": [
+            "search_direct_flight",
+            "get_user_details",
+            "get_reservation_details",
+            "update_reservation_flights",
+            "update_reservation_passengers",
+            "update_reservation_baggages"
+          ],
+          "order_ids": [
+            6,
+            4,
+            3,
+            12,
+            13,
+            11
+          ],
+          "owned_ids": [
+            11,
+            12,
+            13
+          ],
+          "tokens": 2209,
+          "core_key_cos": 0.8757,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        }
+      ],
+      "forest": [
+        {
+          "shared": [
+            6,
+            4,
+            3
+          ],
+          "children": [
+            {
+              "shared": [],
+              "children": [
+                {
+                  "shared": [
+                    2
+                  ],
+                  "leaf": 2
+                },
+                {
+                  "shared": [],
+                  "children": [
+                    {
+                      "shared": [],
+                      "leaf": 3
+                    },
+                    {
+                      "shared": [],
+                      "children": [
+                        {
+                          "shared": [],
+                          "children": [
+                            {
+                              "shared": [
+                                0
+                              ],
+                              "leaf": 0
+                            },
+                            {
+                              "shared": [
+                                10,
+                                8
+                              ],
+                              "leaf": 5
+                            }
+                          ]
+                        },
+                        {
+                          "shared": [],
+                          "children": [
+                            {
+                              "shared": [],
+                              "children": [
+                                {
+                                  "shared": [
+                                    1,
+                                    5
+                                  ],
+                                  "leaf": 1
+                                },
+                                {
+                                  "shared": [
+                                    7
+                                  ],
+                                  "leaf": 4
+                                }
+                              ]
+                            },
+                            {
+                              "shared": [
+                                9
+                              ],
+                              "leaf": 6
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shared": [
+                12,
+                13,
+                11
+              ],
+              "leaf": 7
+            }
+          ]
+        }
+      ],
+      "cohesion": {
+        "leaves": 8,
+        "multi_core_count": 5,
+        "core_intra_key_cos": 0.6382391112653298,
+        "core_intra_pol_cos": 0.5230084478091611,
+        "core_intra_func_cos": 0.5979083845666067,
+        "min_intra_key_cos": 0.1460136360794442,
+        "neg_key_pairs": 0,
+        "total_intra_pairs": 7,
+        "latent_silhouette": 0.42760662344296174,
+        "rw_mixed_cores": 1,
+        "shared_read_copies": 21
+      },
+      "proof": {
+        "solver": "exact_milp",
+        "candidates": 143,
+        "objective": 276.98175767521815,
+        "dual_bound": 276.98175767521815,
+        "gap": 0.0
+      },
+      "seconds": 1.223
+    },
+    "compact": {
+      "agents": [
+        {
+          "id": 0,
+          "owned": [
+            "book_reservation"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "book_reservation"
+          ],
+          "order_ids": [
+            0
+          ],
+          "owned_ids": [
+            0
+          ],
+          "tokens": 1878,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Airline Agent Policy / Book flight",
+          "has_write": true
+        },
+        {
+          "id": 1,
+          "owned": [
+            "calculate",
+            "list_all_airports"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "calculate",
+            "list_all_airports"
+          ],
+          "order_ids": [
+            1,
+            5
+          ],
+          "owned_ids": [
+            1,
+            5
+          ],
+          "tokens": 1414,
+          "core_key_cos": 0.146,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        },
+        {
+          "id": 2,
+          "owned": [
+            "cancel_reservation"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "cancel_reservation"
+          ],
+          "order_ids": [
+            2
+          ],
+          "owned_ids": [
+            2
+          ],
+          "tokens": 1358,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Airline Agent Policy / Cancel flight",
+          "has_write": true
+        },
+        {
+          "id": 3,
+          "owned": [
+            "get_reservation_details",
+            "get_user_details"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "get_reservation_details",
+            "get_user_details"
+          ],
+          "order_ids": [
+            3,
+            4
+          ],
+          "owned_ids": [
+            3,
+            4
+          ],
+          "tokens": 1430,
+          "core_key_cos": 0.7553,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": false
+        },
+        {
+          "id": 4,
+          "owned": [
+            "search_onestop_flight",
+            "search_direct_flight"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "search_onestop_flight",
+            "search_direct_flight"
+          ],
+          "order_ids": [
+            7,
+            6
+          ],
+          "owned_ids": [
+            6,
+            7
+          ],
+          "tokens": 1561,
+          "core_key_cos": 0.8405,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": false
+        },
+        {
+          "id": 5,
+          "owned": [
+            "transfer_to_human_agents",
+            "send_certificate"
+          ],
+          "shared_prefix": [
+            "get_reservation_details"
+          ],
+          "order": [
+            "get_reservation_details",
+            "transfer_to_human_agents",
+            "send_certificate"
+          ],
+          "order_ids": [
+            3,
+            10,
+            8
+          ],
+          "owned_ids": [
+            8,
+            10
+          ],
+          "tokens": 1545,
+          "core_key_cos": 0.4549,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        },
+        {
+          "id": 6,
+          "owned": [
+            "think"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "think"
+          ],
+          "order_ids": [
+            9
+          ],
+          "owned_ids": [
+            9
+          ],
+          "tokens": 1378,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        },
+        {
+          "id": 7,
+          "owned": [
+            "update_reservation_flights",
+            "update_reservation_passengers",
+            "update_reservation_baggages"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "update_reservation_flights",
+            "update_reservation_passengers",
+            "update_reservation_baggages"
+          ],
+          "order_ids": [
+            12,
+            13,
+            11
+          ],
+          "owned_ids": [
+            11,
+            12,
+            13
+          ],
+          "tokens": 1948,
+          "core_key_cos": 0.8757,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        }
+      ],
+      "forest": [
+        {
+          "shared": [
+            0
+          ],
+          "leaf": 0
+        },
+        {
+          "shared": [
+            1,
+            5
+          ],
+          "leaf": 1
+        },
+        {
+          "shared": [
+            2
+          ],
+          "leaf": 2
+        },
+        {
+          "shared": [
+            3
+          ],
+          "children": [
+            {
+              "shared": [
+                4
+              ],
+              "leaf": 3
+            },
+            {
+              "shared": [
+                10,
+                8
+              ],
+              "leaf": 5
+            }
+          ]
+        },
+        {
+          "shared": [
+            7,
+            6
+          ],
+          "leaf": 4
+        },
+        {
+          "shared": [
+            9
+          ],
+          "leaf": 6
+        },
+        {
+          "shared": [
+            12,
+            13,
+            11
+          ],
+          "leaf": 7
+        }
+      ],
+      "cohesion": {
+        "leaves": 8,
+        "multi_core_count": 5,
+        "core_intra_key_cos": 0.6382391112653298,
+        "core_intra_pol_cos": 0.5230084478091611,
+        "core_intra_func_cos": 0.5979083845666067,
+        "min_intra_key_cos": 0.1460136360794442,
+        "neg_key_pairs": 0,
+        "total_intra_pairs": 7,
+        "latent_silhouette": 0.42760662344296174,
+        "rw_mixed_cores": 1,
+        "shared_read_copies": 1
+      }
+    },
+    "zero_trace": {
+      "agents": [
+        {
+          "id": 0,
+          "owned": [
+            "book_reservation"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "book_reservation"
+          ],
+          "order_ids": [
+            0
+          ],
+          "owned_ids": [
+            0
+          ],
+          "tokens": 1878,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Airline Agent Policy / Book flight",
+          "has_write": true
+        },
+        {
+          "id": 1,
+          "owned": [
+            "calculate",
+            "list_all_airports"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "calculate",
+            "list_all_airports"
+          ],
+          "order_ids": [
+            1,
+            5
+          ],
+          "owned_ids": [
+            1,
+            5
+          ],
+          "tokens": 1414,
+          "core_key_cos": 0.146,
+          "top_policy_section": "Airline Agent Policy / Refund",
+          "has_write": true
+        },
+        {
+          "id": 2,
+          "owned": [
+            "cancel_reservation"
+          ],
+          "shared_prefix": [
+            "get_reservation_details"
+          ],
+          "order": [
+            "get_reservation_details",
+            "cancel_reservation"
+          ],
+          "order_ids": [
+            3,
+            2
+          ],
+          "owned_ids": [
+            2
+          ],
+          "tokens": 1420,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Airline Agent Policy / Cancel flight",
+          "has_write": true
+        },
+        {
+          "id": 3,
+          "owned": [
+            "get_reservation_details",
+            "get_user_details"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "get_reservation_details",
+            "get_user_details"
+          ],
+          "order_ids": [
+            3,
+            4
+          ],
+          "owned_ids": [
+            3,
+            4
+          ],
+          "tokens": 1430,
+          "core_key_cos": 0.7553,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": false
+        },
+        {
+          "id": 4,
+          "owned": [
+            "search_onestop_flight",
+            "search_direct_flight"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "search_onestop_flight",
+            "search_direct_flight"
+          ],
+          "order_ids": [
+            7,
+            6
+          ],
+          "owned_ids": [
+            6,
+            7
+          ],
+          "tokens": 1561,
+          "core_key_cos": 0.8405,
+          "top_policy_section": "Airline Agent Policy / Book flight",
+          "has_write": false
+        },
+        {
+          "id": 5,
+          "owned": [
+            "transfer_to_human_agents",
+            "send_certificate",
+            "think"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "transfer_to_human_agents",
+            "send_certificate",
+            "think"
+          ],
+          "order_ids": [
+            10,
+            8,
+            9
+          ],
+          "owned_ids": [
+            8,
+            9,
+            10
+          ],
+          "tokens": 1562,
+          "core_key_cos": 0.2412,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        },
+        {
+          "id": 6,
+          "owned": [
+            "update_reservation_flights",
+            "update_reservation_passengers",
+            "update_reservation_baggages"
+          ],
+          "shared_prefix": [
+            "get_reservation_details"
+          ],
+          "order": [
+            "get_reservation_details",
+            "update_reservation_flights",
+            "update_reservation_passengers",
+            "update_reservation_baggages"
+          ],
+          "order_ids": [
+            3,
+            12,
+            13,
+            11
+          ],
+          "owned_ids": [
+            11,
+            12,
+            13
+          ],
+          "tokens": 2010,
+          "core_key_cos": 0.8757,
+          "top_policy_section": "Airline Agent Policy / Modify flight",
+          "has_write": true
+        }
+      ],
+      "forest": [
+        {
+          "shared": [
+            0
+          ],
+          "leaf": 0
+        },
+        {
+          "shared": [
+            1,
+            5
+          ],
+          "leaf": 1
+        },
+        {
+          "shared": [
+            3
+          ],
+          "children": [
+            {
+              "shared": [],
+              "children": [
+                {
+                  "shared": [
+                    2
+                  ],
+                  "leaf": 2
+                },
+                {
+                  "shared": [
+                    4
+                  ],
+                  "leaf": 3
+                }
+              ]
+            },
+            {
+              "shared": [
+                12,
+                13,
+                11
+              ],
+              "leaf": 6
+            }
+          ]
+        },
+        {
+          "shared": [
+            7,
+            6
+          ],
+          "leaf": 4
+        },
+        {
+          "shared": [
+            10,
+            8,
+            9
+          ],
+          "leaf": 5
+        }
+      ],
+      "cohesion": {
+        "leaves": 7,
+        "multi_core_count": 5,
+        "core_intra_key_cos": 0.5695245367681286,
+        "core_intra_pol_cos": 0.35388370020552323,
+        "core_intra_func_cos": 0.4940502503506164,
+        "min_intra_key_cos": 0.03345783772479952,
+        "neg_key_pairs": 0,
+        "total_intra_pairs": 9,
+        "latent_silhouette": 0.413566406399231,
+        "rw_mixed_cores": 1,
+        "shared_read_copies": 2
+      }
+    },
+    "partition_6": [
+      {
+        "id": 0,
+        "owned": [
+          "book_reservation"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "book_reservation"
+        ]
+      },
+      {
+        "id": 1,
+        "owned": [
+          "search_direct_flight",
+          "search_onestop_flight"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "search_direct_flight",
+          "search_onestop_flight"
+        ]
+      },
+      {
+        "id": 2,
+        "owned": [
+          "cancel_reservation",
+          "get_reservation_details",
+          "get_user_details",
+          "send_certificate"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "cancel_reservation",
+          "get_reservation_details",
+          "get_user_details",
+          "send_certificate"
+        ]
+      },
+      {
+        "id": 3,
+        "owned": [
+          "calculate",
+          "list_all_airports",
+          "think"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "calculate",
+          "list_all_airports",
+          "think"
+        ]
+      },
+      {
+        "id": 4,
+        "owned": [
+          "update_reservation_baggages",
+          "update_reservation_flights"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "update_reservation_baggages",
+          "update_reservation_flights"
+        ]
+      },
+      {
+        "id": 5,
+        "owned": [
+          "transfer_to_human_agents",
+          "update_reservation_passengers"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "transfer_to_human_agents",
+          "update_reservation_passengers"
+        ]
+      }
+    ]
+  }
+}

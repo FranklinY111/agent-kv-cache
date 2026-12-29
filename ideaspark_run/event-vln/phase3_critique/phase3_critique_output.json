@@ -1,0 +1,159 @@
+{
+  "paper_pointed_threat": {
+    "threat_paper_id": "semanticscholar:5bd32fc6a39ef4648012f6e0fbc6532b162abc8d",
+    "threat_source": "collision_hits",
+    "threat_channel": "signature",
+    "subsumption_argument": "EvoLife already lets an agent move, seek clarification and reuse place-linked observations and dialogue. Its retrieved abstract leaves open whether deleting a record triggers a joint inspection plan for each later answer before the next step. That is the candidate’s testable distinction. STEGNav already connects recent decisions to spatial costs, and the older alias hits on overlapping neighborhoods and two-stage orienteering cover shared visits and recourse separately. None of these excerpts establishes the same retention and departure rule. Semantic Scholar supplied both windows. Unavailable arXiv, OpenAlex and OpenReview searches weaken the recent ten-month check for concurrent work on delayed clarification and eviction. Coverage cannot establish priority.",
+    "addressable_via": "not_needed",
+    "parametric_family_concern": "Check recoverable robust optimization and covering tours under uncertain demand using “recoverable robust covering tour” and “two-stage robust set cover with routing”."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "D_h",
+    "negative_control_target": "outcome_metric",
+    "numeric_bar_provenance": "none",
+    "verdict": "sound",
+    "reasoning": "On matched Habitat-Sim prefixes the replacement of `D_h` by the largest individual trip keeps execution fixed and predicts fewer independently scored correct stops on separate detours than the joint planner achieves, with a smaller difference for shared views. Define those groups on the common prefix before policies diverge, and reject the explanation if the split vanishes or direct tool choice with explicit tests matches it."
+  },
+  "blocking_findings_disposition": [],
+  "verdict": "advance",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "EvoLife challenges the broad integration claim, while the proposed search supplies `D_h` to retention and departure at inference and the executed gate reports no blocking findings. For my illustrative `M = 2`, `R = 10` and quarter turns, let the proposed turn face along a corridor at its midpoint, with one intent requiring two missing outward-facing scans two steps away on opposite sides and another already covered. Each solo return costs 4 moves + 4 turns + 1 scan = 9, yet the joint return costs 8 + 4 + 2 = 14, so the solo control accepts deferral and the joint test rejects it, leaving the predicted correct-stop advantage for the paired experiment to decide.",
+  "prior_method_grounding": [
+    {
+      "claim_id": "C1",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+          "predicate": "Adds each physical step's view and pose to route history",
+          "status": "holds",
+          "quote": "Each physical step adds a view and its camera pose to the route history.",
+          "note": "Section 3.2.2 distinguishes per-step storage from the smaller selection shown during a model call."
+        },
+        {
+          "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+          "predicate": "Supports querying earlier events or frames",
+          "status": "holds",
+          "quote": "Retrieve past events, evidence, or a selected frame.",
+          "note": "Table 1 gives this function to the history query tool."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C2",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "arxiv:2609.02350",
+          "predicate": "Predicts memory write and role labels",
+          "status": "holds",
+          "quote": "model-generated memory write decisions and semantic memory roles.",
+          "note": "Sections 3.4–3.5 include both labels in the supervised autoregressive target."
+        },
+        {
+          "paper_id": "arxiv:2609.02350",
+          "predicate": "Evicts oldest entries on overflow",
+          "status": "holds",
+          "quote": "When the memory exceeds its capacity, the earliest entries are removed",
+          "note": "Section 3.2 specifies FIFO for entries selected for memory."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C3",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "arxiv:2608.28279",
+          "predicate": "Keeps repeated decisions as distinct short-term events",
+          "status": "holds",
+          "quote": "Repeated decisions involving the same object or spatial region remain as distinct events",
+          "note": "The short-term window keeps separate decisions in sequence until expiry or subtask completion."
+        },
+        {
+          "paper_id": "arxiv:2608.28279",
+          "predicate": "Stores positively verified outcomes as long-term anchors",
+          "status": "holds",
+          "quote": "The long-term window stores outcomes that receive positive VLM verification.",
+          "note": "Equation 7 and Algorithm 1 also require terminal instance agreement and proximity before creating an anchor."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C4",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+          "predicate": "Budgets map-token positions for geometry, object and region nodes",
+          "status": "holds",
+          "quote": "The map interface reserves 80 geometric, 32 object,\nand 32 region slots.",
+          "note": "The allocation limits the map input. Section 3.4.3 excludes visual inputs and persistent storage from this limit."
+        },
+        {
+          "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+          "predicate": "Conditions the policy on visual history alongside the map",
+          "status": "holds",
+          "quote": "map-token positions and condition the frozen Qwen3-VL-4B policy with visual history",
+          "note": "Section 3.4.3 gives the policy both inputs. Equation 9 represents them separately."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C5",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+          "predicate": "Uses action-dependent costs for Navigate, Ask and GetMemory",
+          "status": "holds",
+          "quote": "dialogue, memory, and navigation are unified actions with distinct cost profiles.",
+          "note": "Section III-A names Ask, GetMemory and Navigate. Equation 1 charges by question history, a fixed recall cost and distance, respectively."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C6",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+          "predicate": "The direction oracle draws on a shortest-path clip and occupancy metadata",
+          "status": "holds",
+          "quote": "front-view clip rendered over the first\n4\n4\nm of the shortest path from the current pose toward the target and occupancy-map metadata",
+          "note": "Section 3.3 uses both sources internally for Type 3. The planner receives a language hint. The duplicate numeral comes from the text extraction."
+        }
+      ],
+      "verdict": "supported"
+    },
+    {
+      "claim_id": "C7",
+      "declared": true,
+      "rows": [
+        {
+          "paper_id": "arxiv:2610.15362",
+          "predicate": "Keeps textual summaries of completed strategies",
+          "status": "holds",
+          "quote": "textual summaries of all\ncompleted strategy executions",
+          "note": "Section 3.5 retains summaries even after the corresponding visual records leave the window."
+        },
+        {
+          "paper_id": "arxiv:2610.15362",
+          "predicate": "Applies an age-dependent retention budget to RGB and map pairs",
+          "status": "holds",
+          "quote": "and assign\nit a non-increasing visual retention budget",
+          "note": "Section 3.5 bounds the retained sequence of timestamped RGB–map pairs by the budget for segment age k − j."
+        }
+      ],
+      "verdict": "supported"
+    }
+  ],
+  "revision_targets": []
+}

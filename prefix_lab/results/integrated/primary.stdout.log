@@ -1,0 +1,36 @@
+ready 660 0 2043
+warm 3127
+1 660 retail 6 0 balanced 30 max_steps 0 7337 7
+2 660 retail 6 0 full 30 max_steps 0 9166 17
+3 660 retail 6 0 fullhard 30 max_steps 0 9668 26
+4 660 retail 6 0 hard 30 max_steps 0 6721 33
+5 660 retail 83 0 full 30 max_steps 0 7550 40
+6 660 retail 83 0 balanced 30 max_steps 0 6188 47
+7 660 retail 83 0 fullhard 13 stop 1 4626 51
+8 660 retail 83 0 hard 30 max_steps 0 6158 57
+9 660 retail 86 0 balanced 30 max_steps 0 6915 64
+10 660 retail 86 0 fullhard 4 stop 0 1474 66
+11 660 retail 86 0 full 30 max_steps 0 7449 73
+12 660 retail 86 0 hard 30 max_steps 0 13113 86
+13 660 airline 6 0 hard 30 max_steps 0 7432 94
+14 660 airline 6 0 balanced 30 max_steps 0 6788 101
+15 660 airline 6 0 full 30 max_steps 0 9811 110
+16 660 airline 6 0 fullhard 30 max_steps 0 9778 120
+17 660 retail 14 0 full 8 stop 0 1639 122
+18 660 retail 14 0 fullhard 8 stop 0 2148 124
+19 660 retail 14 0 balanced 30 max_steps 0 6369 130
+20 660 retail 14 0 hard 30 max_steps 0 6494 137
+21 660 retail 15 0 balanced 1 stop 0 503 137
+22 660 retail 15 0 full 1 stop 0 723 138
+23 660 retail 15 0 hard 1 stop 0 584 139
+24 660 retail 15 0 fullhard 1 stop 0 714 139
+25 660 retail 104 0 hard 10 stop 0 3587 143
+26 660 retail 104 0 fullhard 30 max_steps 0 13645 157
+27 660 retail 104 0 balanced 30 max_steps 0 13328 170
+28 660 retail 104 0 full 30 max_steps 0 14878 185
+29 660 retail 112 0 balanced 30 max_steps 0 7555 192
+30 660 retail 112 0 hard 30 max_steps 0 7805 200
+31 660 retail 112 0 full 30 max_steps 0 9270 209
+32 660 retail 112 0 fullhard 22 transfer 0 7473 217
+33 660 retail 49 0 hard 30 max_steps 0 6338 223
+34 660 retail 49 0 full 30 max_steps 0 9406 233

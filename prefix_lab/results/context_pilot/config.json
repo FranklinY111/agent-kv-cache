@@ -1,0 +1,60 @@
+{
+  "seed": 314159,
+  "pilot": true,
+  "slots": 2,
+  "template": "<|im_start|>system\nSYSTEM_BLOCK<|im_end|>\n<|im_start|>user\nUSER_BLOCK<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "budgets": {
+    "导航": {
+      "history_turns": 2,
+      "history_tokens": 256,
+      "prompt_tokens": 1536
+    },
+    "温控": {
+      "history_turns": 1,
+      "history_tokens": 96,
+      "prompt_tokens": 1024
+    },
+    "能源": {
+      "history_turns": 1,
+      "history_tokens": 128,
+      "prompt_tokens": 1024
+    },
+    "通信日程": {
+      "history_turns": 1,
+      "history_tokens": 128,
+      "prompt_tokens": 1024
+    },
+    "车身": {
+      "history_turns": 1,
+      "history_tokens": 96,
+      "prompt_tokens": 1024
+    },
+    "照明": {
+      "history_turns": 0,
+      "history_tokens": 0,
+      "prompt_tokens": 1024
+    }
+  },
+  "ids": [
+    "TRACE-DIALOGUE-0529-V1",
+    "TRACE-DIALOGUE-0763-V2",
+    "TRACE-DIALOGUE-0679-V3",
+    "TRACE-DIALOGUE-0822-V4",
+    "TRACE-DIALOGUE-0661-V5",
+    "TRACE-DIALOGUE-0539-V1",
+    "TRACE-DIALOGUE-0866-V2",
+    "TRACE-DIALOGUE-0463-V3",
+    "TRACE-DIALOGUE-0580-V4",
+    "TRACE-DIALOGUE-0755-V5",
+    "TRACE-DIALOGUE-0686-V1",
+    "TRACE-DIALOGUE-0972-V2",
+    "TRACE-DIALOGUE-0851-V3",
+    "TRACE-DIALOGUE-0461-V4",
+    "TRACE-DIALOGUE-0091-V5",
+    "TRACE-DIALOGUE-0108-V1",
+    "TRACE-DIALOGUE-0904-V2",
+    "TRACE-DIALOGUE-0906-V3",
+    "TRACE-DIALOGUE-0769-V4",
+    "TRACE-DIALOGUE-0429-V5"
+  ]
+}

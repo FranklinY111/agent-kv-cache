@@ -1,0 +1,758 @@
+{
+  "scope": "Conditional on historical tool steps. Zero target fitting. Fixed six groups.",
+  "l2": 0.001,
+  "directions": {
+    "retail_to_airline": {
+      "source_steps": 10360,
+      "target_users": 34,
+      "shared_names": [
+        "calculate",
+        "get_user_details",
+        "think",
+        "transfer_to_human_agents"
+      ],
+      "target_tool_to_slot": {
+        "book_reservation": 0,
+        "calculate": 3,
+        "cancel_reservation": 2,
+        "get_reservation_details": 2,
+        "get_user_details": 2,
+        "list_all_airports": 3,
+        "search_direct_flight": 1,
+        "search_onestop_flight": 1,
+        "send_certificate": 2,
+        "think": 3,
+        "transfer_to_human_agents": 5,
+        "update_reservation_baggages": 4,
+        "update_reservation_flights": 4,
+        "update_reservation_passengers": 5
+      },
+      "source_fit": {
+        "train_loss": 1.264697687959464,
+        "iterations": 64
+      },
+      "feature_weights": {
+        "title_user": 0.4307952727646601,
+        "title_reply": -0.8281606486427915,
+        "title_intent": -0.06713202767531239,
+        "title_obs": -3.1847424074888666,
+        "title_prev": 0.6392354091172394,
+        "title_prev_doc": 5.233351741552585,
+        "params_user": 1.1599975984327597,
+        "params_reply": 0.7473794509304205,
+        "params_intent": 1.2095844842997827,
+        "params_obs": 0.9542569813216236,
+        "doc_user": 2.419675171302436,
+        "doc_reply": 1.76635208626157,
+        "doc_intent": 0.12340454249374778,
+        "doc_obs": 1.4611073020698544,
+        "coverage": -2.1305995975261447,
+        "received": -0.3390255530482176,
+        "seen_fields": -0.28541918444221104,
+        "previous_fields": -0.19337502863973216,
+        "verb_user": 0.4679558315017391,
+        "verb_reply": 0.8618559387117601,
+        "verb_intent": 0.5931908680589285,
+        "verb_repeated": -1.2501582286350814,
+        "repeated": 0.4231660190943699,
+        "same": 0.8110884676523199,
+        "multiuse": 0.4952469913962101,
+        "same_after_error": 1.6639170079070262,
+        "same_after_user": -1.4850976413821102,
+        "read": 2.5474610512598876,
+        "first_read": 2.5631286796556845,
+        "read_after_user": -0.9926126905665279,
+        "read_after_read": 0.7578218837024393,
+        "read_after_confirmation": -1.6250206642500498,
+        "read_done": -2.67924543407471,
+        "same_read": -0.1593648180440133,
+        "read_filled": 1.6501822454901427,
+        "read_title": -1.7199268470213172,
+        "field_query": 5.73073805595786,
+        "title_query": 1.8924987354887455,
+        "title_confirm": 2.749094989832346,
+        "field_after_call": 4.554783775698994,
+        "new_read_obs": -0.41262663194980675,
+        "new_read_arg": 3.1013800002372642,
+        "fresh_title": -0.42038566208073613,
+        "fresh_desc": 1.7165772342400716
+      },
+      "results": {
+        "all": {
+          "steps": 3925,
+          "lexical": {
+            "top1": 0.17961783439490445,
+            "top3": 0.5729936305732484,
+            "slot_top1": 0.5638216560509555,
+            "slot_of_top1": 0.3819108280254777
+          },
+          "previous": {
+            "top1": 0.36942675159235666,
+            "top3": 0.5189808917197453,
+            "slot_top1": 0.6945222929936306,
+            "slot_of_top1": 0.6109554140127389
+          },
+          "learned": {
+            "top1": 0.5587261146496816,
+            "top3": 0.7737579617834395,
+            "slot_top1": 0.7215286624203822,
+            "slot_of_top1": 0.7210191082802547
+          },
+          "uniform_expected": {
+            "top1": 0.07142857142857142,
+            "top3": 0.21428571428571427,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "first": {
+          "steps": 581,
+          "lexical": {
+            "top1": 0.16523235800344235,
+            "top3": 0.8141135972461274,
+            "slot_top1": 0.9535283993115319,
+            "slot_of_top1": 0.3889845094664372
+          },
+          "previous": {
+            "top1": 0.16523235800344235,
+            "top3": 0.8141135972461274,
+            "slot_top1": 0.9535283993115319,
+            "slot_of_top1": 0.3889845094664372
+          },
+          "learned": {
+            "top1": 0.6419965576592083,
+            "top3": 0.9655765920826161,
+            "slot_top1": 0.8950086058519794,
+            "slot_of_top1": 0.8967297762478486
+          },
+          "uniform_expected": {
+            "top1": 0.07142857142857142,
+            "top3": 0.21428571428571427,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "shared_name": {
+          "steps": 998,
+          "lexical": {
+            "top1": 0.156312625250501,
+            "top3": 0.4168336673346693,
+            "slot_top1": 0.49498997995991983,
+            "slot_of_top1": 0.26753507014028055
+          },
+          "previous": {
+            "top1": 0.1683366733466934,
+            "top3": 0.45190380761523047,
+            "slot_top1": 0.5370741482965932,
+            "slot_of_top1": 0.36472945891783565
+          },
+          "learned": {
+            "top1": 0.3456913827655311,
+            "top3": 0.56312625250501,
+            "slot_top1": 0.5581162324649298,
+            "slot_of_top1": 0.5470941883767535
+          },
+          "uniform_expected": {
+            "top1": 0.07142857142857142,
+            "top3": 0.21428571428571427,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "target_only": {
+          "steps": 2927,
+          "lexical": {
+            "top1": 0.1875640587632388,
+            "top3": 0.626238469422617,
+            "slot_top1": 0.5872907413734199,
+            "slot_of_top1": 0.4209087803211479
+          },
+          "previous": {
+            "top1": 0.43799111718483086,
+            "top3": 0.5418517253160232,
+            "slot_top1": 0.7482063546293133,
+            "slot_of_top1": 0.6949094636146225
+          },
+          "learned": {
+            "top1": 0.6313631704817219,
+            "top3": 0.8455756747523061,
+            "slot_top1": 0.7772463272975743,
+            "slot_of_top1": 0.7803211479330372
+          },
+          "uniform_expected": {
+            "top1": 0.07142857142857142,
+            "top3": 0.21428571428571427,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "gpt-4o": {
+          "steps": 1164,
+          "lexical": {
+            "top1": 0.19415807560137457,
+            "top3": 0.5609965635738832,
+            "slot_top1": 0.5223367697594502,
+            "slot_of_top1": 0.40034364261168387
+          },
+          "previous": {
+            "top1": 0.35051546391752575,
+            "top3": 0.5378006872852233,
+            "slot_top1": 0.6520618556701031,
+            "slot_of_top1": 0.5756013745704467
+          },
+          "learned": {
+            "top1": 0.5171821305841925,
+            "top3": 0.7242268041237113,
+            "slot_top1": 0.6924398625429553,
+            "slot_of_top1": 0.6958762886597938
+          },
+          "uniform_expected": {
+            "top1": 0.07142857142857142,
+            "top3": 0.21428571428571427,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "sonnet-35-new": {
+          "steps": 2761,
+          "lexical": {
+            "top1": 0.17348786671495836,
+            "top3": 0.5780514306410721,
+            "slot_top1": 0.5813111191597248,
+            "slot_of_top1": 0.3741398044186889
+          },
+          "previous": {
+            "top1": 0.37739949293734154,
+            "top3": 0.5110467222021007,
+            "slot_top1": 0.7124230351321985,
+            "slot_of_top1": 0.6258601955813111
+          },
+          "learned": {
+            "top1": 0.576240492575154,
+            "top3": 0.7946396233248822,
+            "slot_top1": 0.7337921043100326,
+            "slot_of_top1": 0.7316189786309308
+          },
+          "uniform_expected": {
+            "top1": 0.07142857142857142,
+            "top3": 0.21428571428571427,
+            "slot_top1": 0.16666666666666666
+          }
+        }
+      },
+      "per_tool_top1": {
+        "book_reservation": {
+          "steps": 149,
+          "lexical": 0.16778523489932887,
+          "previous": 0.19463087248322147,
+          "learned": 0.5100671140939598
+        },
+        "calculate": {
+          "steps": 140,
+          "lexical": 0.02142857142857143,
+          "previous": 0.4,
+          "learned": 0.3357142857142857
+        },
+        "cancel_reservation": {
+          "steps": 188,
+          "lexical": 0.5319148936170213,
+          "previous": 0.2978723404255319,
+          "learned": 0.601063829787234
+        },
+        "get_reservation_details": {
+          "steps": 1419,
+          "lexical": 0.07822410147991543,
+          "previous": 0.5926708949964764,
+          "learned": 0.8724453840732911
+        },
+        "get_user_details": {
+          "steps": 486,
+          "lexical": 0.1728395061728395,
+          "previous": 0.1831275720164609,
+          "learned": 0.5329218106995884
+        },
+        "list_all_airports": {
+          "steps": 18,
+          "lexical": 0.05555555555555555,
+          "previous": 0.05555555555555555,
+          "learned": 0.0
+        },
+        "search_direct_flight": {
+          "steps": 538,
+          "lexical": 0.22862453531598512,
+          "previous": 0.44052044609665425,
+          "learned": 0.30855018587360594
+        },
+        "search_onestop_flight": {
+          "steps": 208,
+          "lexical": 0.0,
+          "previous": 0.10576923076923077,
+          "learned": 0.39903846153846156
+        },
+        "send_certificate": {
+          "steps": 30,
+          "lexical": 0.0,
+          "previous": 0.0,
+          "learned": 0.0
+        },
+        "think": {
+          "steps": 193,
+          "lexical": 0.015544041450777202,
+          "previous": 0.10362694300518134,
+          "learned": 0.015544041450777202
+        },
+        "transfer_to_human_agents": {
+          "steps": 179,
+          "lexical": 0.3687150837988827,
+          "previous": 0.01675977653631285,
+          "learned": 0.2011173184357542
+        },
+        "update_reservation_baggages": {
+          "steps": 66,
+          "lexical": 0.2878787878787879,
+          "previous": 0.09090909090909091,
+          "learned": 0.13636363636363635
+        },
+        "update_reservation_flights": {
+          "steps": 287,
+          "lexical": 0.5435540069686411,
+          "previous": 0.313588850174216,
+          "learned": 0.5331010452961672
+        },
+        "update_reservation_passengers": {
+          "steps": 24,
+          "lexical": 0.5833333333333334,
+          "previous": 0.0,
+          "learned": 0.4166666666666667
+        }
+      },
+      "macro_recall": {
+        "lexical": 0.21824268942140285,
+        "previous": 0.19964511235485233,
+        "learned": 0.34732812714238775
+      },
+      "learned_minus_lexical_user_ci95": {
+        "top1": [
+          0.37910828025477705,
+          0.29762678159926587,
+          0.4525840702265672
+        ],
+        "top3": [
+          0.20076433121019108,
+          0.1530129484883166,
+          0.242668085027851
+        ],
+        "slot_top1": [
+          0.15770700636942675,
+          0.10038035280068196,
+          0.2113436363783093
+        ],
+        "slot_of_top1": [
+          0.3391082802547771,
+          0.2675813088011687,
+          0.4097106854657132
+        ]
+      },
+      "learned_minus_previous_user_ci95": {
+        "top1": [
+          0.18929936305732484,
+          0.13905915768581784,
+          0.23893895061283965
+        ],
+        "top3": [
+          0.25477707006369427,
+          0.206698698961683,
+          0.30862113149438736
+        ],
+        "slot_top1": [
+          0.02700636942675159,
+          0.006770082603317039,
+          0.0485649537087225
+        ],
+        "slot_of_top1": [
+          0.11006369426751593,
+          0.0834590686133836,
+          0.13803498116309715
+        ]
+      }
+    },
+    "airline_to_retail": {
+      "source_steps": 3925,
+      "target_users": 53,
+      "shared_names": [
+        "calculate",
+        "get_user_details",
+        "think",
+        "transfer_to_human_agents"
+      ],
+      "target_tool_to_slot": {
+        "calculate": 1,
+        "cancel_pending_order": 3,
+        "exchange_delivered_order_items": 2,
+        "find_user_id_by_email": 0,
+        "find_user_id_by_name_zip": 0,
+        "get_order_details": 0,
+        "get_product_details": 1,
+        "get_user_details": 0,
+        "list_all_product_types": 1,
+        "modify_pending_order_address": 2,
+        "modify_pending_order_items": 4,
+        "modify_pending_order_payment": 5,
+        "modify_user_address": 3,
+        "return_delivered_order_items": 4,
+        "think": 5,
+        "transfer_to_human_agents": 5
+      },
+      "source_fit": {
+        "train_loss": 1.3450615578652678,
+        "iterations": 57
+      },
+      "feature_weights": {
+        "title_user": 0.7942383802769666,
+        "title_reply": 1.048513115601027,
+        "title_intent": -0.8665150227060263,
+        "title_obs": 0.30775719243559624,
+        "title_prev": -1.3145537212648928,
+        "title_prev_doc": 1.4542972024868996,
+        "params_user": 0.22435398055813,
+        "params_reply": 1.9236254591349418,
+        "params_intent": -0.39029665304285727,
+        "params_obs": -0.4992702078612675,
+        "doc_user": 1.2610299975891934,
+        "doc_reply": 0.9130701205225089,
+        "doc_intent": -0.38678038098353845,
+        "doc_obs": -1.1403412562314716,
+        "coverage": -0.836455274029033,
+        "received": -0.5006847348551757,
+        "seen_fields": -1.435358357990387,
+        "previous_fields": 1.2216019814425543,
+        "verb_user": -0.21132068921513397,
+        "verb_reply": 1.3154803247922158,
+        "verb_intent": 0.7666624467462831,
+        "verb_repeated": 1.4428892277274628,
+        "repeated": 2.1211665189128173,
+        "same": -0.7223564305520708,
+        "multiuse": 0.7940720725700836,
+        "same_after_error": 0.7793083679726319,
+        "same_after_user": -1.8506868434260093,
+        "read": 0.3066284273492644,
+        "first_read": 3.26574757573935,
+        "read_after_user": -0.707737017018159,
+        "read_after_read": 0.5939985750135555,
+        "read_after_confirmation": -1.455277078843238,
+        "read_done": -2.7649798931729053,
+        "same_read": 1.7660799659970332,
+        "read_filled": 1.9988064914618575,
+        "read_title": 0.82588219426706,
+        "field_query": 3.3646057994097616,
+        "title_query": 1.4913057416894262,
+        "title_confirm": 2.276967226860004,
+        "field_after_call": 2.548148959970038,
+        "new_read_obs": -0.3876724729328011,
+        "new_read_arg": 2.8579333497875505,
+        "fresh_title": 0.44073900985205366,
+        "fresh_desc": 1.950229533169445
+      },
+      "results": {
+        "all": {
+          "steps": 10360,
+          "lexical": {
+            "top1": 0.2717181467181467,
+            "top3": 0.4554054054054054,
+            "slot_top1": 0.6434362934362934,
+            "slot_of_top1": 0.47982625482625485
+          },
+          "previous": {
+            "top1": 0.3274131274131274,
+            "top3": 0.39575289575289574,
+            "slot_top1": 0.6794401544401545,
+            "slot_of_top1": 0.6388030888030888
+          },
+          "learned": {
+            "top1": 0.5910231660231661,
+            "top3": 0.7765444015444015,
+            "slot_top1": 0.7688223938223938,
+            "slot_of_top1": 0.7628378378378379
+          },
+          "uniform_expected": {
+            "top1": 0.0625,
+            "top3": 0.1875,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "first": {
+          "steps": 1379,
+          "lexical": {
+            "top1": 0.5315445975344453,
+            "top3": 0.7846265409717187,
+            "slot_top1": 0.9680928208846991,
+            "slot_of_top1": 0.662799129804206
+          },
+          "previous": {
+            "top1": 0.5315445975344453,
+            "top3": 0.7846265409717187,
+            "slot_top1": 0.9680928208846991,
+            "slot_of_top1": 0.662799129804206
+          },
+          "learned": {
+            "top1": 0.8426395939086294,
+            "top3": 0.9854967367657723,
+            "slot_top1": 0.9782451051486585,
+            "slot_of_top1": 0.9956490210297317
+          },
+          "uniform_expected": {
+            "top1": 0.0625,
+            "top3": 0.1875,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "shared_name": {
+          "steps": 1636,
+          "lexical": {
+            "top1": 0.01650366748166259,
+            "top3": 0.0488997555012225,
+            "slot_top1": 0.7555012224938875,
+            "slot_of_top1": 0.46882640586797064
+          },
+          "previous": {
+            "top1": 0.017726161369193152,
+            "top3": 0.07579462102689487,
+            "slot_top1": 0.7634474327628362,
+            "slot_of_top1": 0.7628361858190709
+          },
+          "learned": {
+            "top1": 0.014058679706601468,
+            "top3": 0.14547677261613692,
+            "slot_top1": 0.7035452322738386,
+            "slot_of_top1": 0.6833740831295844
+          },
+          "uniform_expected": {
+            "top1": 0.0625,
+            "top3": 0.1875,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "target_only": {
+          "steps": 8724,
+          "lexical": {
+            "top1": 0.3195781751490142,
+            "top3": 0.5316368638239339,
+            "slot_top1": 0.6224209078404401,
+            "slot_of_top1": 0.48188904172397984
+          },
+          "previous": {
+            "top1": 0.38548830811554335,
+            "top3": 0.4557542411737735,
+            "slot_top1": 0.6636863823933975,
+            "slot_of_top1": 0.6155433287482807
+          },
+          "learned": {
+            "top1": 0.6992205410362219,
+            "top3": 0.8948876662081614,
+            "slot_top1": 0.7810637322329207,
+            "slot_of_top1": 0.7777395690050436
+          },
+          "uniform_expected": {
+            "top1": 0.0625,
+            "top3": 0.1875,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "gpt-4o": {
+          "steps": 3274,
+          "lexical": {
+            "top1": 0.33567501527183874,
+            "top3": 0.5226023213194869,
+            "slot_top1": 0.6389737324373854,
+            "slot_of_top1": 0.45051924251679903
+          },
+          "previous": {
+            "top1": 0.32162492364080636,
+            "top3": 0.38943188759926695,
+            "slot_top1": 0.6698228466707391,
+            "slot_of_top1": 0.659132559560171
+          },
+          "learned": {
+            "top1": 0.579108124618204,
+            "top3": 0.7806963958460599,
+            "slot_top1": 0.740989615149664,
+            "slot_of_top1": 0.726634086744044
+          },
+          "uniform_expected": {
+            "top1": 0.0625,
+            "top3": 0.1875,
+            "slot_top1": 0.16666666666666666
+          }
+        },
+        "sonnet-35-new": {
+          "steps": 7086,
+          "lexical": {
+            "top1": 0.24216765453005928,
+            "top3": 0.4243578887948067,
+            "slot_top1": 0.6454981653965566,
+            "slot_of_top1": 0.4933672029353655
+          },
+          "previous": {
+            "top1": 0.33008749647191643,
+            "top3": 0.3986734405870731,
+            "slot_top1": 0.6838837143663562,
+            "slot_of_top1": 0.629410104431273
+          },
+          "learned": {
+            "top1": 0.596528365791702,
+            "top3": 0.774626023144228,
+            "slot_top1": 0.7816821902342648,
+            "slot_of_top1": 0.7795653401072538
+          },
+          "uniform_expected": {
+            "top1": 0.0625,
+            "top3": 0.1875,
+            "slot_top1": 0.16666666666666666
+          }
+        }
+      },
+      "per_tool_top1": {
+        "calculate": {
+          "steps": 103,
+          "lexical": 0.0,
+          "previous": 0.08737864077669903,
+          "learned": 0.019417475728155338
+        },
+        "cancel_pending_order": {
+          "steps": 291,
+          "lexical": 0.8247422680412371,
+          "previous": 0.13402061855670103,
+          "learned": 0.7353951890034365
+        },
+        "exchange_delivered_order_items": {
+          "steps": 416,
+          "lexical": 0.7956730769230769,
+          "previous": 0.08413461538461539,
+          "learned": 0.8701923076923077
+        },
+        "find_user_id_by_email": {
+          "steps": 695,
+          "lexical": 0.17553956834532375,
+          "previous": 0.27050359712230215,
+          "learned": 0.7971223021582734
+        },
+        "find_user_id_by_name_zip": {
+          "steps": 1159,
+          "lexical": 0.808455565142364,
+          "previous": 0.5591026747195859,
+          "learned": 0.8446937014667817
+        },
+        "get_order_details": {
+          "steps": 3455,
+          "lexical": 0.10969609261939219,
+          "previous": 0.5643994211287988,
+          "learned": 0.8217076700434154
+        },
+        "get_product_details": {
+          "steps": 1207,
+          "lexical": 0.0033140016570008283,
+          "previous": 0.24937862468931235,
+          "learned": 0.3487986743993372
+        },
+        "get_user_details": {
+          "steps": 1233,
+          "lexical": 0.0008110300081103001,
+          "previous": 0.0016220600162206002,
+          "learned": 0.004866180048661801
+        },
+        "list_all_product_types": {
+          "steps": 190,
+          "lexical": 0.13157894736842105,
+          "previous": 0.13157894736842105,
+          "learned": 0.12631578947368421
+        },
+        "modify_pending_order_address": {
+          "steps": 227,
+          "lexical": 0.6872246696035242,
+          "previous": 0.11894273127753303,
+          "learned": 0.4889867841409692
+        },
+        "modify_pending_order_items": {
+          "steps": 458,
+          "lexical": 0.32532751091703055,
+          "previous": 0.0611353711790393,
+          "learned": 0.32751091703056767
+        },
+        "modify_pending_order_payment": {
+          "steps": 18,
+          "lexical": 0.8333333333333334,
+          "previous": 0.2222222222222222,
+          "learned": 0.6111111111111112
+        },
+        "modify_user_address": {
+          "steps": 119,
+          "lexical": 0.35294117647058826,
+          "previous": 0.04201680672268908,
+          "learned": 0.17647058823529413
+        },
+        "return_delivered_order_items": {
+          "steps": 489,
+          "lexical": 0.7934560327198364,
+          "previous": 0.2310838445807771,
+          "learned": 0.8466257668711656
+        },
+        "think": {
+          "steps": 196,
+          "lexical": 0.015306122448979591,
+          "previous": 0.08163265306122448,
+          "learned": 0.015306122448979591
+        },
+        "transfer_to_human_agents": {
+          "steps": 104,
+          "lexical": 0.22115384615384615,
+          "previous": 0.019230769230769232,
+          "learned": 0.11538461538461539
+        }
+      },
+      "macro_recall": {
+        "lexical": 0.37990957760950406,
+        "previous": 0.1786489748773069,
+        "learned": 0.4468690747022972
+      },
+      "learned_minus_lexical_user_ci95": {
+        "top1": [
+          0.3193050193050193,
+          0.28858507378518683,
+          0.3487461055900161
+        ],
+        "top3": [
+          0.32113899613899616,
+          0.29320398329381914,
+          0.3504527982175036
+        ],
+        "slot_top1": [
+          0.12538610038610037,
+          0.10076872785784317,
+          0.15495849309273285
+        ],
+        "slot_of_top1": [
+          0.283011583011583,
+          0.25089886507664205,
+          0.31522613001830535
+        ]
+      },
+      "learned_minus_previous_user_ci95": {
+        "top1": [
+          0.2636100386100386,
+          0.24018122608935022,
+          0.28837992582917177
+        ],
+        "top3": [
+          0.3807915057915058,
+          0.36034574668108926,
+          0.40243807014817773
+        ],
+        "slot_top1": [
+          0.08938223938223938,
+          0.0748092462477658,
+          0.10470219917469528
+        ],
+        "slot_of_top1": [
+          0.12403474903474904,
+          0.10850492884224212,
+          0.1405758497345848
+        ]
+      }
+    }
+  }
+}

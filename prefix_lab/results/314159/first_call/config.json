@@ -1,0 +1,7 @@
+{
+  "template": "<|im_start|>system\nSYSTEM_BLOCK<|im_end|>\n<|im_start|>user\nUSER_BLOCK<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "seed": 314159,
+  "menu": "top5 TRACE tool-name union",
+  "selection": "single function name or ASK",
+  "includes_kwargs": false
+}

@@ -1,0 +1,90 @@
+{
+  "exploratory": true,
+  "device": "cpu",
+  "torch": "2.9.1+cu130",
+  "seed": 42,
+  "epochs": 10,
+  "inner_fits": 5,
+  "folds": [
+    {
+      "test": 0,
+      "train": [
+        3,
+        4
+      ],
+      "calibration": [
+        1,
+        2
+      ],
+      "users": {
+        "train": 15,
+        "cal": 13,
+        "test": 6
+      }
+    },
+    {
+      "test": 1,
+      "train": [
+        4,
+        0
+      ],
+      "calibration": [
+        2,
+        3
+      ],
+      "users": {
+        "train": 14,
+        "cal": 14,
+        "test": 6
+      }
+    },
+    {
+      "test": 2,
+      "train": [
+        0,
+        1
+      ],
+      "calibration": [
+        3,
+        4
+      ],
+      "users": {
+        "train": 12,
+        "cal": 15,
+        "test": 7
+      }
+    },
+    {
+      "test": 3,
+      "train": [
+        1,
+        2
+      ],
+      "calibration": [
+        4,
+        0
+      ],
+      "users": {
+        "train": 13,
+        "cal": 14,
+        "test": 7
+      }
+    },
+    {
+      "test": 4,
+      "train": [
+        2,
+        3
+      ],
+      "calibration": [
+        0,
+        1
+      ],
+      "users": {
+        "train": 14,
+        "cal": 12,
+        "test": 8
+      }
+    }
+  ]
+}

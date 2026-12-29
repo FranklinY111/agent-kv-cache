@@ -1,0 +1,9 @@
+{
+  "device": "cuda",
+  "torch": "2.9.1+cu130",
+  "epochs": 10,
+  "seed": 42,
+  "parameters": 393506,
+  "seconds": 21.42565239999749,
+  "inner_fits": 10
+}

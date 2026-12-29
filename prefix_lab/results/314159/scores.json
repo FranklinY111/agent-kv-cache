@@ -1,0 +1,484 @@
+{
+  "episodes": 500,
+  "turns": 1152,
+  "unique_titles": 26,
+  "calls": 4544,
+  "skill_count": 30,
+  "used_tools": 47,
+  "cross_domain": 477,
+  "retrieval_p50_ms": 0.8331999997608364,
+  "retrieval_p95_ms": 1.2471000009099953,
+  "excluded_duplicate_turns": 0,
+  "top3_set_oracle": 0.9435763888888888,
+  "router_truncated": 56,
+  "native": {
+    "frequency": {
+      "prompt_n": 836341,
+      "input_n": 1285518,
+      "cache_n": 449177,
+      "predicted_n": 33614,
+      "prompt_ms": 162318.221,
+      "predicted_ms": 267282.273,
+      "wall_ms": 445057.084300086,
+      "prep_ms": 1743.8951000331144,
+      "truncated": 967,
+      "hit_rate": 0.34941323264240565,
+      "ttft_p50_ms": 160.54280000025756,
+      "ttft_p95_ms": 205.74990000022808,
+      "ttft_total_ms": 177642.72600003824,
+      "first_correct": 92,
+      "exact_correct": 0,
+      "bag_correct": 0,
+      "episode_correct": 0
+    },
+    "joint": {
+      "prompt_n": 809625,
+      "input_n": 1285518,
+      "cache_n": 475893,
+      "predicted_n": 33506,
+      "prompt_ms": 162300.756,
+      "predicted_ms": 267502.889,
+      "wall_ms": 445941.51369995234,
+      "prep_ms": 1791.6389000201889,
+      "truncated": 961,
+      "hit_rate": 0.37019551651552135,
+      "ttft_p50_ms": 161.3063000004331,
+      "ttft_p95_ms": 208.95820000077947,
+      "ttft_total_ms": 178308.6825999235,
+      "first_correct": 100,
+      "exact_correct": 0,
+      "bag_correct": 0,
+      "episode_correct": 0
+    },
+    "rerank": {
+      "prompt_n": 125442,
+      "input_n": 145575,
+      "cache_n": 20133,
+      "predicted_n": 2304,
+      "prompt_ms": 21602.128,
+      "predicted_ms": 17517.225,
+      "wall_ms": 55023.55029991668,
+      "prep_ms": 336.1072001098364,
+      "truncated": 0,
+      "hit_rate": 0.1382998454404946,
+      "ttft_p50_ms": 30.470200003037462,
+      "ttft_p95_ms": 54.70129999957862,
+      "ttft_total_ms": 37336.06089993191
+    }
+  },
+  "pair": {
+    "changed_order": 210,
+    "changed_output": 218,
+    "changed_prompt": 210,
+    "reduction_ci95": {
+      "prompt_n": [
+        0.02633377287120897,
+        0.037703425215763975
+      ],
+      "prompt_ms": [
+        -0.00817369986980232,
+        0.008192293426373287
+      ],
+      "ttft_ms": [
+        -0.01257019013288141,
+        0.004707306657651733
+      ],
+      "total": [
+        -0.0072331145376871575,
+        0.0028173477576445283
+      ]
+    }
+  },
+  "routing": {
+    "hard1": {
+      "n": 1152,
+      "exact": 0.4713541666666667,
+      "all_required": 0.4869791666666667,
+      "episode_coverage": 0.272,
+      "declared_tool_reach": 0.5798611111111112,
+      "skill_recall": 0.6601683650863979,
+      "precision": 0.8847980997624703,
+      "macro_recall": 0.666146506297864,
+      "selected": 1.4618055555555556,
+      "top_misses": [
+        [
+          "climate-fan-speed",
+          114
+        ],
+        [
+          "ev-range-feasibility",
+          99
+        ],
+        [
+          "climate-temperature",
+          88
+        ],
+        [
+          "navigation-status",
+          66
+        ],
+        [
+          "windows-open-and-position",
+          59
+        ],
+        [
+          "navigation-start",
+          55
+        ]
+      ]
+    },
+    "flat": {
+      "n": 1152,
+      "exact": 0.7873263888888888,
+      "all_required": 0.8081597222222222,
+      "episode_coverage": 0.62,
+      "declared_tool_reach": 0.8394097222222222,
+      "skill_recall": 0.874612317235268,
+      "precision": 0.887191011235955,
+      "macro_recall": 0.810086384516475,
+      "selected": 1.9314236111111112,
+      "top_misses": [
+        [
+          "navigation-status",
+          33
+        ],
+        [
+          "navigation-remove-destination",
+          31
+        ],
+        [
+          "ev-range-feasibility",
+          29
+        ],
+        [
+          "climate-fan-speed",
+          22
+        ],
+        [
+          "climate-temperature",
+          18
+        ],
+        [
+          "climate-air-conditioning",
+          18
+        ]
+      ]
+    },
+    "soft": {
+      "n": 1152,
+      "exact": 0.7873263888888888,
+      "all_required": 0.8081597222222222,
+      "episode_coverage": 0.62,
+      "declared_tool_reach": 0.8394097222222222,
+      "skill_recall": 0.874612317235268,
+      "precision": 0.887191011235955,
+      "macro_recall": 0.810086384516475,
+      "selected": 1.9314236111111112,
+      "top_misses": [
+        [
+          "navigation-status",
+          33
+        ],
+        [
+          "navigation-remove-destination",
+          31
+        ],
+        [
+          "ev-range-feasibility",
+          29
+        ],
+        [
+          "climate-fan-speed",
+          22
+        ],
+        [
+          "climate-temperature",
+          18
+        ],
+        [
+          "climate-air-conditioning",
+          18
+        ]
+      ]
+    },
+    "top3": {
+      "n": 1152,
+      "exact": 0.21614583333333334,
+      "all_required": 0.9097222222222222,
+      "episode_coverage": 0.8,
+      "declared_tool_reach": 0.9366319444444444,
+      "skill_recall": 0.9521488701816571,
+      "precision": 0.6218171296296297,
+      "macro_recall": 0.9152868939499937,
+      "selected": 3,
+      "top_misses": [
+        [
+          "navigation-remove-destination",
+          13
+        ],
+        [
+          "navigation-add-waypoint",
+          13
+        ],
+        [
+          "climate-air-conditioning",
+          13
+        ],
+        [
+          "climate-temperature",
+          9
+        ],
+        [
+          "windows-open-and-position",
+          9
+        ],
+        [
+          "navigation-status",
+          9
+        ]
+      ]
+    },
+    "top5": {
+      "n": 1152,
+      "exact": 0.0,
+      "all_required": 0.9809027777777778,
+      "episode_coverage": 0.956,
+      "declared_tool_reach": 0.9852430555555556,
+      "skill_recall": 0.9902525476295968,
+      "precision": 0.3880208333333333,
+      "macro_recall": 0.9705999289238977,
+      "selected": 5,
+      "top_misses": [
+        [
+          "navigation-add-waypoint",
+          7
+        ],
+        [
+          "climate-temperature",
+          4
+        ],
+        [
+          "navigation-replace-waypoint",
+          4
+        ],
+        [
+          "navigation-remove-destination",
+          4
+        ],
+        [
+          "navigation-change-destination",
+          2
+        ],
+        [
+          "exterior-lights-control",
+          1
+        ]
+      ]
+    },
+    "union3": {
+      "n": 1152,
+      "exact": 0.012152777777777778,
+      "all_required": 0.9565972222222222,
+      "episode_coverage": 0.9,
+      "declared_tool_reach": 0.9748263888888888,
+      "skill_recall": 0.9756313690739921,
+      "precision": 0.4714193962748876,
+      "macro_recall": 0.9383682010822515,
+      "selected": 4.0546875,
+      "top_misses": [
+        [
+          "navigation-remove-destination",
+          13
+        ],
+        [
+          "navigation-add-waypoint",
+          11
+        ],
+        [
+          "climate-air-conditioning",
+          10
+        ],
+        [
+          "climate-temperature",
+          7
+        ],
+        [
+          "navigation-replace-waypoint",
+          6
+        ],
+        [
+          "navigation-change-destination",
+          5
+        ]
+      ]
+    },
+    "gold": {
+      "n": 1152,
+      "exact": 1.0,
+      "all_required": 1.0,
+      "episode_coverage": 1.0,
+      "declared_tool_reach": 1.0,
+      "skill_recall": 1.0,
+      "precision": 1.0,
+      "macro_recall": 1.0,
+      "selected": 1.9592013888888888,
+      "top_misses": []
+    },
+    "exclude_family_stress": {
+      "n": 1152,
+      "exact": 0.2230902777777778,
+      "all_required": 0.3663194444444444,
+      "episode_coverage": 0.124,
+      "declared_tool_reach": 0.4079861111111111,
+      "skill_recall": 0.5782011519716438,
+      "precision": 0.5651797314854916,
+      "macro_recall": 0.3254762835364513,
+      "selected": 2.0043402777777777,
+      "top_misses": [
+        [
+          "ev-range-feasibility",
+          76
+        ],
+        [
+          "climate-fan-speed",
+          63
+        ],
+        [
+          "windows-open-and-position",
+          56
+        ],
+        [
+          "contacts-lookup",
+          52
+        ],
+        [
+          "climate-window-defrost",
+          50
+        ],
+        [
+          "navigation-start",
+          47
+        ]
+      ]
+    },
+    "exclude_family_top5": {
+      "n": 1152,
+      "exact": 0.0,
+      "all_required": 0.6875,
+      "episode_coverage": 0.45199999999999996,
+      "declared_tool_reach": 0.7482638888888888,
+      "skill_recall": 0.8325210456357998,
+      "precision": 0.32621527777777776,
+      "macro_recall": 0.6460747547930282,
+      "selected": 5,
+      "top_misses": [
+        [
+          "climate-window-defrost",
+          48
+        ],
+        [
+          "send-email",
+          40
+        ],
+        [
+          "exterior-lights-control",
+          38
+        ],
+        [
+          "sunroof",
+          26
+        ],
+        [
+          "navigation-change-destination",
+          21
+        ],
+        [
+          "navigation-remove-destination",
+          20
+        ]
+      ]
+    },
+    "qwen_direct": {
+      "n": 1152,
+      "exact": 0.06163194444444445,
+      "all_required": 0.2986111111111111,
+      "episode_coverage": 0.10199999999999998,
+      "declared_tool_reach": 0.5538194444444444,
+      "skill_recall": 0.534780682321666,
+      "precision": 0.29576084293065424,
+      "macro_recall": 0.4802082646928192,
+      "selected": 3.5425347222222223,
+      "top_misses": [
+        [
+          "windows-open-and-position",
+          145
+        ],
+        [
+          "navigation-start",
+          144
+        ],
+        [
+          "climate-temperature",
+          109
+        ],
+        [
+          "poi-search",
+          73
+        ],
+        [
+          "climate-air-circulation",
+          70
+        ],
+        [
+          "navigation-status",
+          48
+        ]
+      ]
+    },
+    "rag_qwen": {
+      "n": 1152,
+      "exact": 0.19010416666666666,
+      "all_required": 0.4470486111111111,
+      "episode_coverage": 0.17600000000000005,
+      "declared_tool_reach": 0.5911458333333334,
+      "skill_recall": 0.6796632698272043,
+      "precision": 0.5808405906853464,
+      "macro_recall": 0.5800353927181131,
+      "selected": 2.2925347222222223,
+      "top_misses": [
+        [
+          "climate-temperature",
+          119
+        ],
+        [
+          "navigation-start",
+          92
+        ],
+        [
+          "navigation-status",
+          58
+        ],
+        [
+          "climate-fan-speed",
+          55
+        ],
+        [
+          "ev-range-feasibility",
+          53
+        ],
+        [
+          "windows-open-and-position",
+          30
+        ]
+      ]
+    }
+  },
+  "soft_flat_disagreements": 0,
+  "multi_domain_ceiling_top1": 0.5859375,
+  "group_histogram": {
+    "1": 675,
+    "2": 437,
+    "3": 40
+  },
+  "candidate_top5_avg_domains": 2.2543402777777777
+}

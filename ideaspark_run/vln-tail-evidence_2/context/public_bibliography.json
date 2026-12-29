@@ -1,0 +1,242 @@
+[
+  {
+    "title": "AgenticNav: Zero-Shot Vision-and-Language Navigation as a Tool-Calling Harness",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2606.10577v3"
+  },
+  {
+    "title": "MapNav: A Novel Memory Representation via Annotated Semantic Maps for VLM-based Vision-and-Language Navigation",
+    "year": "2025",
+    "url": "https://aclanthology.org/2025.acl-long.638/"
+  },
+  {
+    "title": "Ground Slow, Move Fast: A Dual-System Foundation Model for Generalizable Vision-and-Language Navigation",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2512.08186"
+  },
+  {
+    "title": "JanusVLN: Decoupling Semantics and Spatiality with Dual Implicit Memory for Vision-Language Navigation",
+    "year": "2026",
+    "url": "https://openreview.net/pdf?id=RnuB0Nlbd5"
+  },
+  {
+    "title": "MemVLN: Streaming Episodic Memory for Vision-Language Navigation",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2610.35066"
+  },
+  {
+    "title": "AgentVLN: Towards Agentic Vision-and-Language Navigation",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2603.17670"
+  },
+  {
+    "title": "Collaborative Instance Object Navigation: Leveraging Uncertainty-Awareness to Minimize Human-Agent Dialogues",
+    "year": "2025",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Taioli_Collaborative_Instance_Object_Navigation_Leveraging_Uncertainty-Awareness_to_Minimize_Human-Agent_Dialogues_ICCV_2025_paper.pdf"
+  },
+  {
+    "title": "Breaking Down and Building Up: Mixture of Skill-Based Vision-and-Language Navigation Agents",
+    "year": "2026",
+    "url": "https://aclanthology.org/2026.acl-long.595/"
+  },
+  {
+    "title": "SC²-WM: A Self-Correcting World Model with Closed-Loop Feedback for Vision-and-Language Navigation in Continuous Environments",
+    "year": "2026",
+    "url": "https://proceedings.mlr.press/v306/yao26u.html"
+  },
+  {
+    "title": "MapDream: Task-Driven Map Learning for Vision-Language Navigation",
+    "year": "2026",
+    "url": "https://proceedings.mlr.press/v306/lian26c.html"
+  },
+  {
+    "title": "Iterative Vision-and-Language Navigation",
+    "year": "2023",
+    "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Krantz_Iterative_Vision-and-Language_Navigation_CVPR_2023_paper.html"
+  },
+  {
+    "title": "CityNavAgent: Aerial Vision-and-Language Navigation with Hierarchical Semantic Planning and Global Memory",
+    "year": "2025",
+    "url": "https://aclanthology.org/2025.acl-long.1511/"
+  },
+  {
+    "title": "3D-Mem: 3D Scene Memory for Embodied Exploration and Reasoning",
+    "year": "2025",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Yang_3D-Mem_3D_Scene_Memory_for_Embodied_Exploration_and_Reasoning_CVPR_2025_paper.pdf"
+  },
+  {
+    "title": "AceVLN: Asynchronous Cloud Edge Deployment of VLNs via Latent Scheduling and Compensation",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2611.27255v2"
+  },
+  {
+    "title": "ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2612.02981v1#S4"
+  },
+  {
+    "title": "To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation",
+    "year": "2025",
+    "url": "https://openaccess.thecvf.com/content/WACV2025/papers/Abraham_To_Ask_or_Not_to_Ask_Detecting_Absence_of_Information_WACV_2025_paper.pdf"
+  },
+  {
+    "title": "Automotive-ENV: Benchmarking Multimodal Models in Automotive Cockpit Environments",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2509.21143v3"
+  },
+  {
+    "title": "AutoVLA: A Vision-Language-Action Model for End-to-End Autonomous Driving with Adaptive Reasoning and Reinforcement Fine-Tuning",
+    "year": "2025",
+    "url": "https://arxiv.org/abs/2506.13757"
+  },
+  {
+    "title": "BEVBert: Multimodal Map Pre-training for Language-guided Navigation",
+    "year": "2023",
+    "url": "https://arxiv.org/abs/2212.04385"
+  },
+  {
+    "title": "CAR-bench: Evaluating the Consistency and Limit-Awareness of LLM Agents under Real-World Uncertainty",
+    "year": "2026",
+    "url": "https://aclanthology.org/2026.acl-long.1886.pdf"
+  },
+  {
+    "title": "Direction-Aware Token Credit Assignment with Reward-Model Gradients",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2610.32772"
+  },
+  {
+    "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+    "year": "2025",
+    "url": "https://arxiv.org/abs/2512.18571"
+  },
+  {
+    "title": "FARM: Find Anything using Relational Spatial Memory",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2606.15476v3#A6.SS7"
+  },
+  {
+    "title": "Fast-dDrive: Efficient Block-Diffusion VLM for Autonomous Driving",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2605.23163v1"
+  },
+  {
+    "title": "From Language to Driving: A Dual-Loop SLM-Enhanced Framework for Multi-Planner Scheduling via a Domain-Specific Language",
+    "year": "2026",
+    "url": "https://aclanthology.org/2026.acl-long.1381/"
+  },
+  {
+    "title": "HA-VLN 2.0: An Open Benchmark and Leaderboard for Human-Aware Navigation in Discrete and Continuous Environments with Dynamic Multi-Human Interactions",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2503.14229"
+  },
+  {
+    "title": "Instance-Enriched Semantic Maps for Visual Language Navigation",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2607.12630v2"
+  },
+  {
+    "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+    "year": "2024",
+    "url": "https://proceedings.mlr.press/v235/liu24bz.html"
+  },
+  {
+    "title": "Unifying Language-Action Understanding and Generation for Autonomous Driving",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2603.01441v1"
+  },
+  {
+    "title": "Remember Where It Was: Language-Indexed Spatial Memory for Embodied Instruction Following",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2612.08462v1"
+  },
+  {
+    "title": "Mem-X: A Memory-Dependent Cross-Episode Benchmark for Vision-and-Language Navigation",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2611.27166v2"
+  },
+  {
+    "title": "Enter the Mind Palace: Reasoning and Planning for Long-term Active Embodied Question Answering",
+    "year": "2025",
+    "url": "https://proceedings.mlr.press/v305/ginting25a.html"
+  },
+  {
+    "title": "Trajectory-Diversity-Driven Robust Vision-and-Language Navigation",
+    "year": "2026",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026F/papers/Li_Trajectory-Diversity-Driven_Robust_Vision-and-Language_Navigation_CVPRF_2026_paper.pdf"
+  },
+  {
+    "title": "NavProbe: Evidence-Grounded Reasoning with Active Memory Retrieval for Zero-Shot Navigation",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2609.27526v2"
+  },
+  {
+    "title": "NavVerse: Benchmarking Indoor-to-Outdoor Embodied Navigation in Continuous Robot Simulation",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2607.19695v1"
+  },
+  {
+    "title": "Bird's-eye-view Informed Reasoning Driver",
+    "year": "2026",
+    "url": "https://openreview.net/pdf?id=TuU95FWkyH"
+  },
+  {
+    "title": "LMDrive: Closed-Loop End-to-End Driving with Large Language Models",
+    "year": "2024",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Shao_LMDrive_Closed-Loop_End-to-End_Driving_with_Large_Language_Models_CVPR_2024_paper.pdf"
+  },
+  {
+    "title": "TRACE: A Self-Evolving Skill Bank for Consistent, Limit-Aware LLM Agents",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2608.22793"
+  },
+  {
+    "title": "Qwen3-VL Technical Report",
+    "year": "2025",
+    "url": "https://arxiv.org/abs/2511.21631"
+  },
+  {
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "year": "2023",
+    "url": "https://arxiv.org/abs/2210.03629"
+  },
+  {
+    "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2611.39306v1#S3"
+  },
+  {
+    "title": "SafeVantage: Vantage-Aware Memory for Reliable Embodied Decisions",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2609.36906v2#S4.SS3"
+  },
+  {
+    "title": "SimLingo: Vision-Only Closed-Loop Autonomous Driving with Language-Action Alignment",
+    "year": "2025",
+    "url": "https://arxiv.org/html/2503.09594v1"
+  },
+  {
+    "title": "Ask When It Pays: Cost-Aware Open-Ended Interaction for Instance Goal Navigation",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2606.03175v2"
+  },
+  {
+    "title": "Distractor-Robust Reinforcement Learning via Variational Bisimulation",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2611.34641v1"
+  },
+  {
+    "title": "VLN-AVP: Zero-Shot Vision-Language Navigation with Hybrid Long-Short-Term Memory for Autonomous Valet Parking",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2607.17767v1"
+  },
+  {
+    "title": "VLN-NF: Feasibility-Aware Vision-and-Language Navigation with False-Premise Instructions",
+    "year": "2026",
+    "url": "https://aclanthology.org/2026.acl-long.1152/"
+  },
+  {
+    "title": "World as Interface: Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds",
+    "year": "2026",
+    "url": "https://arxiv.org/html/2612.05553v1#S3.SS1"
+  }
+]

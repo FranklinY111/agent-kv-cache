@@ -1,0 +1,20 @@
+full-policy airline 3 {'joint': 'option14', 'traffic': 'option14', 'accuracy': 'option05', 'matched': 'balanced'} 3.4
+frozen airline 3 6.1 94 32
+full-policy airline 0 {'joint': 'option46', 'traffic': 'option02', 'accuracy': 'option03', 'matched': 'balanced'} 2.8
+frozen airline 0 5.6 94 32
+full-policy airline 1 {'joint': 'option16', 'traffic': 'option16', 'accuracy': 'option16', 'matched': 'balanced'} 2.7
+frozen airline 1 5.0 94 32
+full-policy airline 2 {'joint': 'option30', 'traffic': 'option30', 'accuracy': 'option31', 'matched': 'balanced'} 2.8
+frozen airline 2 5.4 94 32
+full-policy airline 4 {'joint': 'option46', 'traffic': 'option03', 'accuracy': 'option03', 'matched': 'option02'} 2.8
+frozen airline 4 5.4 94 32
+full-policy retail 3 {'joint': 'option18', 'traffic': 'option17', 'accuracy': 'option17', 'matched': 'locked00'} 39.0
+frozen retail 3 107.7 94 32
+full-policy retail 0 {'joint': 'option42', 'traffic': 'option42', 'accuracy': 'option44', 'matched': 'option42'} 43.0
+frozen retail 0 113.5 94 32
+full-policy retail 1 {'joint': 'option31', 'traffic': 'option19', 'accuracy': 'option24', 'matched': 'option23'} 42.3
+frozen retail 1 114.6 94 32
+full-policy retail 2 {'joint': 'option16', 'traffic': 'option31', 'accuracy': 'option18', 'matched': 'option31'} 45.1
+frozen retail 2 114.9 94 32
+full-policy retail 4 {'joint': 'option18', 'traffic': 'option18', 'accuracy': 'option18', 'matched': 'option31'} 43.5
+frozen retail 4 105.0 94 32

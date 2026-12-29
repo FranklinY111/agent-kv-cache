@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双塔路由的前向计算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#162f38;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1090px;margin:32px auto 60px;padding:0 18px}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em;line-height:1.2}h1,h2,p{margin:.4em 0}h2{font-size:18px}small,.dim{color:#49606b}a{color:#126461}nav,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav{justify-content:space-between;color:#13655a;letter-spacing:.04em;font-weight:650}
+article,.card{border:1px solid #dbe2df;background:white;border-radius:14px;padding:18px 22px}
+article{margin-top:20px}select,button{max-width:100%;font:inherit;color:inherit;padding:6px 12px;border-radius:8px;border:1px solid #c1d1cf;background:#fff;cursor:pointer}button:hover{background:#edf6ee}input{accent-color:#0e766e;min-width:155px;flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.card{min-width:0}.teal{background:#e5f4ef;color:#134c47}.blue{background:#e9effa;color:#233f62}
+code{font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.flow{background:#153947;color:white}.flow code{font-size:16px}.flow span{color:#ffe2a1}
+#examples{padding-top:12px}#hint{margin:12px 0 0}.sl{padding:14px;background:#f0f6f4;border-radius:10px;margin:15px 0}output{font-size:20px;font-weight:700;color:#105f58}
+.item{margin:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;align-items:center}.meter{grid-column:1/3;height:6px;border-radius:5px;background:#eff2f5}.meter i{display:block;height:100%;background:#337d80;border-radius:5px}
+#policy i{background:#577cb7}#result{border-top:1px solid #dbe2df;padding-top:14px}.good{color:#086756}.bad{color:#9a481a}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:630px;text-align:right}th,td{padding:9px;border-bottom:1px solid #e0e6e3}th{font-size:13px}td:first-child,th:first-child{text-align:left}
+@media(max-width:680px){.grid{grid-template-columns:1fr}article,.card{padding:14px}main{padding:0 12px}input{flex-basis:100%}}
+</style></head><body><main>
+<nav><span>τ-BENCH　 /　 QWEN3-1.7B　 /　 393,506 可训练参数</span><a href="joint.html">另看六组分类实验 ↗</a></nav>
+<h1>双塔如何把对话与业务规则匹配起来？</h1>
+<p>选择折外样本，观察规则向量如何改变工具排序。图中展示原始双塔，未混合词法分类器。所有计算在本地完成。</p>
+<article>
+<div class="flex"><label for="sample">历史样本</label><select id="sample"></select></div>
+<div id="examples" class="flex"><button id="gain">改对示例 · 航空 6229</button><button id="loss">改错示例 · 航空 153</button></div>
+<p id="hint"></p>
+</article>
+<div class="grid">
+<div class="card teal"><small>01　在线查询塔</small><h2>当前决策前的可见对话</h2><p>冻结主干取 assistant 开始标记的末位隐向量。训练集标准化、裁剪，再作线性投影。</p><code>h [2048] → Wq h + b → q [96]</code><p id="mode"></p></div>
+<div class="card blue"><small>02　离线文档塔</small><h2>工具定义 + 规则条款</h2><p>每条独立读取同一冻结主干的向量。分类型中心化与缩放，共用无偏置投影 Wk，逐行归一化。</p><code id="docs"></code><p>原文单独保存，路由时只查向量。</p></div>
+</div>
+<div class="card flow" style="margin-top:14px"><h2>03　用规则修正查询，再为工具打分</h2>
+<code>a = softmax(10 Pq)　→　q′ = normalize(q + <span>β</span> Pᵀa)　→　z = 12 Tq′</code></div>
+<article>
+<div class="sl flex"><label for="beta">规则向量系数 β</label><output id="amount"></output><input type="range" min="0" max="1" value=".25" step=".01" id="beta"><button id="zero">设为 0</button><button id="reset">训练时的 0.25</button></div>
+<div class="grid">
+<div><h2>规则块注意力</h2><small>前四项，百分比按全部条款归一化。条款编号从 0 开始。</small><div id="policy"></div></div>
+<div><h2>工具原始分数</h2><small>前四项，条形统一映射 −12 至 +12。分数未作概率校准。</small><div id="tools"></div></div>
+<div id="result"></div><p class="dim">此处已知参考步需要调用工具。滑块只改变查询修正项，模式头与条款注意力保持固定。工具对应组由已有互斥分组查表得到，双塔没有直接输出组分数。</p>
+</article>
+<article><h2>固定已训练权重，关闭推断时的条款修正会怎样？</h2>
+<div class="scroll"><table><thead><tr><th>域</th><th>调用步</th><th>β = 0 命中</th><th>β = 0.25 命中</th><th>改对</th><th>改错</th><th>首选发生变化</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p>该表覆盖全部 14,285 个历史调用步。滑块只作用于上方 114 个可选案例之一。模型训练时包含条款辅助损失，关闭修正项不能替代从头重新训练的消融。没有执行任何工具。</p>
+<a href="latent_train.py">模型与损失</a>　<a href="tower_view.py">回放代码</a>　<a href="LATENT.md">训练与校准说明</a>　<a href="DELEGATION.md">选组实验</a>
+</article></main>
+<script>
+const data=/*DATA*/null
+const $=id=>document.getElementById(id), titles={retail:'零售',airline:'航空'}, pct=x=>(100*x).toFixed(2)+'%'
+function entry(s,v,f){return '<div class="item"><code>'+s+'</code><strong>'+v+'</strong><div class="meter"><i style="width:'+pct(f)+'"></i></div></div>'}
+function show(){
+ const [k,id]=$('sample').value.split('/'), b=data[k], r=b.rows.find(x=>x.id==Number(id)), beta=Number($('beta').value)
+ $('amount').textContent=beta.toFixed(2)
+ $('hint').textContent=(k=='airline'&&id=='6229'?'此例用户在核对后确认修改已有航班。':'')+'参考动作　'+b.names[r.truth]+'　·　参考组 '+b.agents[r.truth]+'　·　测试折 '+r.fold
+ $('docs').textContent='P ['+b.summary.shapes[1][0]+', 96]　 T ['+b.names.length+', 96]'
+ $('mode').textContent='模式头调用分数 '+pct(r.mode)+'　·　预测'+(r.mode>=.5?'调用':'回复')
+ $('policy').innerHTML=r.policy.map(([i,t,p])=>entry('#'+i+' '+(t||'通用条款'),pct(p),p)).join('')
+ const [a,c,e]=r.dots, den=Math.sqrt(a+2*beta*c+beta*beta*e)
+ const rank=r.raw.map((x,i)=>[i,(x+beta*r.delta[i])/den]).sort((x,y)=>y[1]-x[1])
+ const first=rank[0][0]
+ $('tools').innerHTML=rank.slice(0,4).map(([i,v])=>entry(b.names[i]+(i==r.truth?' ✓':''),v.toFixed(3),(v+12)/24)).join('')
+ $('result').innerHTML='首选工具　<strong class="'+(first===r.truth?'good':'bad')+'">'+b.names[first]+'　'+(first===r.truth?'与示范一致':'与示范不同')+'</strong>　·　映射到组 '+b.agents[first]+'　·　独立六分类头选择组 '+r.separate
+ return first
+}
+function choose(id){$('sample').value=id;$('beta').value='0.25';show()}
+$('sample').innerHTML=Object.entries(data).map(([k,b])=>b.rows.map(r=>'<option value="'+k+'/'+r.id+'">'+titles[k]+' '+r.id+' · '+b.names[r.truth]+'</option>').join('')).join('')
+$('sample').onchange=show
+$('gain').onclick=()=>choose('airline/6229')
+$('loss').onclick=()=>choose('airline/153')
+$('beta').oninput=show
+$('zero').onclick=()=>{$('beta').value='0';show()}
+$('reset').onclick=()=>{$('beta').value='0.25';show()}
+$('totals').innerHTML=Object.entries(data).map(([k,b])=>{const a=b.summary;return '<tr><td>'+titles[k]+'</td><td>'+[a.calls,a.plain,a.correct,a.gained,a.lost,a.changed].join('</td><td>')+'</td></tr>'}).join('')
+choose('airline/6229')
+</script></body></html>

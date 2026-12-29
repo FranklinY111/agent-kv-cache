@@ -1,0 +1,41 @@
+{
+  "route": {
+    "backend": "codex",
+    "host": "codex",
+    "source": "host-default",
+    "model": "gpt-6-astra",
+    "effort": "xhigh",
+    "transport": "native",
+    "fresh_tool": "spawn_agent"
+  },
+  "working_directory": "C:/Users/FranklinY/Documents/ChatGPT/agent KV Cache",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "rounds": [
+    {
+      "agent": "/root/sweep1",
+      "identity": "Codex based on GPT-6, exact runtime ID not exposed",
+      "undeclared": [
+        {
+          "site": "partition_tau.dependency_prior",
+          "class": "interface",
+          "decision": "Explicit parameters.properties assumed",
+          "why_it_matters": "No-argument functions may omit properties",
+          "resolution": "Fixed, added T21 and no-argument test"
+        }
+      ],
+      "semantic_undeclared": 0,
+      "stale_rows": [],
+      "verdict": "gaps"
+    },
+    {
+      "agent": "/root/sweep2",
+      "identity": "Codex, based on GPT-6 (per runtime instructions)",
+      "undeclared": [],
+      "stale_rows": [],
+      "semantic_undeclared": 0,
+      "verdict": "clean"
+    }
+  ],
+  "scope_note": "Display-only partition_view.py and T23 were added after the second audit started. Executor checked display logic separately."
+}

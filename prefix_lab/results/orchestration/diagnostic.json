@@ -1,0 +1,84 @@
+{
+  "retail": {
+    "thresholds": [
+      0.97,
+      0.89,
+      0.88,
+      0.92,
+      0.99
+    ],
+    "decisions": 19188,
+    "exact_path": true,
+    "tokens": 3136272,
+    "cpu_ms_p50_p95_p99": [
+      0.5649,
+      0.6910649999999998,
+      0.8037390000000003
+    ],
+    "all": {
+      "total": 19188,
+      "accepted": 5093,
+      "coverage": 0.26542630810923495,
+      "accuracy": 0.889063420380915
+    },
+    "actual_calls": {
+      "total": 10360,
+      "accepted": 2189,
+      "coverage": 0.2112934362934363,
+      "accuracy": 0.7788944723618091
+    },
+    "predicted_routes": {
+      "total": 9318,
+      "accepted": 1791,
+      "coverage": 0.19220862846104314,
+      "accuracy": 0.9519821328866555
+    },
+    "predicted_replies": {
+      "total": 9870,
+      "accepted": 3302,
+      "coverage": 0.33454913880445797,
+      "accuracy": 0.8549364021804967
+    }
+  },
+  "airline": {
+    "thresholds": [
+      1.01,
+      1.01,
+      1.01,
+      1.01,
+      1.01
+    ],
+    "decisions": 7128,
+    "exact_path": true,
+    "tokens": 1085726,
+    "cpu_ms_p50_p95_p99": [
+      0.2481,
+      0.330165,
+      0.5305
+    ],
+    "all": {
+      "total": 7128,
+      "accepted": 0,
+      "coverage": 0.0,
+      "accuracy": null
+    },
+    "actual_calls": {
+      "total": 3925,
+      "accepted": 0,
+      "coverage": 0.0,
+      "accuracy": null
+    },
+    "predicted_routes": {
+      "total": 2892,
+      "accepted": 0,
+      "coverage": 0.0,
+      "accuracy": null
+    },
+    "predicted_replies": {
+      "total": 4236,
+      "accepted": 0,
+      "coverage": 0.0,
+      "accuracy": null
+    }
+  }
+}

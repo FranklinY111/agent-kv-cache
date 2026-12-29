@@ -1,0 +1,28 @@
+{
+  "planned_shard_ids": [
+    "P",
+    "D"
+  ],
+  "completed_shard_ids": [
+    "P",
+    "D"
+  ],
+  "failed_shard_ids": [],
+  "planned_unit_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "D1",
+    "D2"
+  ],
+  "covered_unit_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "D1",
+    "D2"
+  ],
+  "uncovered_unit_ids": [],
+  "coverage_complete": true,
+  "separate_generator": "G1-G8, /root/possibilities; native inherited model (no additional model selected)"
+}

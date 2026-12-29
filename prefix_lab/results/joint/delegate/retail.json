@@ -1,0 +1,3901 @@
+{
+  "groups": {
+    "A": [
+      "find_user_id_by_email",
+      "find_user_id_by_name_zip",
+      "get_order_details",
+      "get_user_details"
+    ],
+    "B": [
+      "calculate",
+      "get_product_details",
+      "list_all_product_types"
+    ],
+    "C": [
+      "exchange_delivered_order_items",
+      "modify_pending_order_address"
+    ],
+    "D": [
+      "cancel_pending_order",
+      "modify_user_address"
+    ],
+    "E": [
+      "modify_pending_order_items",
+      "return_delivered_order_items"
+    ],
+    "F": [
+      "modify_pending_order_payment",
+      "think",
+      "transfer_to_human_agents"
+    ]
+  },
+  "static": 1938,
+  "pool": [
+    16259,
+    2607,
+    246,
+    13827,
+    5296,
+    10217,
+    13160,
+    1584,
+    2855,
+    3235,
+    2171,
+    16890,
+    16537,
+    6895,
+    8344,
+    17956,
+    5900,
+    7407,
+    1871,
+    13147,
+    13204,
+    14732,
+    11806,
+    5325,
+    1551,
+    8471,
+    3628,
+    3514,
+    6963,
+    8923,
+    9624,
+    8652,
+    15246,
+    15985,
+    13064,
+    9645,
+    10662,
+    15276,
+    3666,
+    16919,
+    14811,
+    13185,
+    18648,
+    14361,
+    7384,
+    15983,
+    2154,
+    8457,
+    8975,
+    16393,
+    14716,
+    18565,
+    9107,
+    13821,
+    3612,
+    13158,
+    4505,
+    10080,
+    3640,
+    14930,
+    14817,
+    529,
+    15957,
+    10009,
+    8481,
+    17995,
+    13045,
+    10663,
+    1576,
+    13067,
+    14349,
+    14713,
+    13355,
+    16913,
+    13986,
+    6540,
+    15964,
+    15234,
+    2015,
+    4931,
+    18012,
+    14346,
+    8478,
+    9996,
+    10209,
+    15257,
+    14743,
+    17937,
+    11791,
+    2500,
+    15601,
+    8954,
+    11231,
+    15262,
+    8470,
+    5471,
+    11657,
+    14957,
+    6939,
+    12116,
+    982,
+    938,
+    8422,
+    13360,
+    4144,
+    18638,
+    13116,
+    8915,
+    17062,
+    6948,
+    14819,
+    8056,
+    1937,
+    1874,
+    6520,
+    2497,
+    550,
+    4165,
+    13048,
+    6935,
+    10555,
+    9558,
+    9984,
+    17890,
+    18299,
+    12939,
+    3169,
+    11842,
+    3374,
+    18496,
+    9266,
+    15573,
+    11149,
+    18758,
+    7142,
+    5609,
+    10831,
+    9747,
+    14704,
+    3548,
+    17720,
+    9256,
+    16087,
+    4449,
+    6813,
+    6682,
+    1914,
+    18218,
+    8758,
+    10556,
+    10851,
+    6647,
+    882,
+    8756,
+    3517,
+    12890,
+    10968,
+    10283,
+    6248,
+    6271,
+    18763,
+    17322,
+    15561,
+    11891,
+    3562,
+    7685,
+    17180,
+    10354,
+    12238,
+    10671,
+    16703,
+    5825,
+    8754,
+    18776,
+    14700,
+    292,
+    253,
+    18308,
+    6837,
+    11368,
+    2299,
+    14086,
+    3943,
+    5593,
+    2819,
+    8218,
+    2241,
+    5193,
+    9557,
+    6815,
+    671,
+    684,
+    5049,
+    6087,
+    9232,
+    11932,
+    17729,
+    285,
+    13973,
+    17022,
+    3542,
+    2959,
+    15882,
+    2531,
+    7519,
+    15110,
+    6111,
+    12409,
+    2956,
+    8800,
+    6817,
+    12418,
+    1714,
+    3876,
+    1903,
+    6122,
+    18274,
+    10828,
+    11883,
+    18894,
+    14688,
+    12902,
+    5212,
+    14663,
+    6676,
+    1177,
+    12903,
+    12918,
+    9394,
+    17204,
+    10860,
+    8373,
+    17740,
+    6093,
+    3936,
+    12382,
+    10979,
+    17203,
+    18220,
+    2967,
+    3182,
+    208,
+    13764,
+    17276,
+    5695,
+    6239,
+    2392,
+    159,
+    8303,
+    4039,
+    17002,
+    12206,
+    4566,
+    5136,
+    3423,
+    2117,
+    7757,
+    9873,
+    16162,
+    5697,
+    16810,
+    977,
+    16498,
+    5685,
+    19087,
+    10440,
+    17826,
+    19084,
+    2397,
+    7492,
+    2413,
+    1837,
+    17001,
+    15376,
+    13299,
+    15384,
+    14554,
+    16929,
+    15159,
+    16805,
+    15153,
+    14981,
+    6700,
+    8593,
+    2412,
+    4841,
+    16797,
+    2106,
+    10255,
+    5093,
+    15584,
+    16991,
+    18625,
+    9824,
+    11400,
+    2119,
+    11398,
+    13977,
+    7778,
+    4839,
+    11428,
+    6192,
+    11416,
+    15158,
+    9852,
+    17514,
+    2924,
+    15896,
+    8845,
+    1005,
+    16195,
+    17770,
+    12150,
+    18888,
+    16184,
+    4610,
+    9884,
+    11421,
+    15586,
+    1009,
+    17508,
+    7277,
+    13292,
+    969,
+    4586,
+    2115,
+    9890,
+    4051,
+    18112,
+    15302,
+    13766,
+    4587,
+    8253,
+    10945,
+    1269,
+    5073,
+    6217,
+    6772,
+    15666,
+    8606,
+    5151,
+    15682,
+    3467,
+    12981,
+    9052,
+    900,
+    2917,
+    12431,
+    8275,
+    8250,
+    2953,
+    17516,
+    10432,
+    5711,
+    11175,
+    3759,
+    10962,
+    15169,
+    18380,
+    6229,
+    5867,
+    13605,
+    14328,
+    1387,
+    14132,
+    10488,
+    18982,
+    6482,
+    14129,
+    15201,
+    7894,
+    7593,
+    11216,
+    15802,
+    1335,
+    5885,
+    2586,
+    19098,
+    16950,
+    719,
+    6308,
+    9153,
+    783,
+    3133,
+    15928,
+    15133,
+    8040,
+    12685,
+    18932,
+    8989,
+    18960,
+    6413,
+    17565,
+    12630,
+    17380,
+    18973,
+    3221,
+    11013,
+    3105,
+    3016,
+    16967,
+    14102,
+    12307,
+    19042,
+    14296,
+    8995,
+    3103,
+    18354,
+    9501,
+    3001,
+    7043,
+    17465,
+    2868,
+    16954,
+    12600,
+    11189,
+    17069,
+    2438,
+    5670,
+    13539,
+    6406,
+    11016,
+    18965,
+    15927,
+    2993,
+    17478,
+    9451,
+    12661,
+    15444,
+    13863,
+    14219,
+    7873,
+    18823,
+    17347,
+    3137,
+    7955,
+    3009,
+    12058,
+    9445,
+    8830,
+    4088,
+    3047,
+    15904,
+    2440,
+    13729,
+    17440,
+    15327,
+    3085,
+    14155,
+    14147,
+    9420,
+    12581,
+    19094,
+    784,
+    9493,
+    2571,
+    1390,
+    6353,
+    3029,
+    13606,
+    1036,
+    19034,
+    10593,
+    14224,
+    13307,
+    6393,
+    5441,
+    3035,
+    11028,
+    15773,
+    4674,
+    1212,
+    9497,
+    17397,
+    13308,
+    15804,
+    18352,
+    12579,
+    4786,
+    15607,
+    10912,
+    10149,
+    8720,
+    6581,
+    6603,
+    17489,
+    12836,
+    4535,
+    9316,
+    3289,
+    6049,
+    3685,
+    7624,
+    14836,
+    458,
+    10371,
+    9715,
+    13485,
+    6059,
+    18828,
+    3906,
+    11940,
+    9688,
+    10784,
+    51,
+    6039,
+    1116,
+    11863,
+    6030,
+    7582,
+    5379,
+    18831,
+    6591,
+    11318,
+    13486,
+    1621,
+    6979,
+    12697,
+    14438,
+    14408,
+    12878,
+    16588,
+    12846,
+    3160,
+    12330,
+    9548,
+    8155,
+    14439,
+    15527,
+    1224,
+    6063,
+    10771,
+    9708,
+    2055,
+    2720,
+    10141,
+    11310,
+    18692,
+    2784,
+    1056,
+    17618,
+    9731,
+    2207,
+    15529,
+    16038,
+    10132,
+    15226,
+    13621,
+    9679,
+    14381,
+    15501,
+    7338,
+    8789,
+    13251,
+    15031,
+    11338,
+    8136,
+    4545,
+    7109,
+    13894,
+    11679,
+    3921,
+    10808,
+    18735,
+    9185,
+    5004,
+    7635,
+    8530,
+    17077,
+    10733,
+    8903,
+    10802,
+    5562,
+    8112,
+    14852,
+    10369,
+    17639,
+    2757,
+    9218,
+    15500,
+    17136,
+    14406,
+    9722,
+    7172,
+    16065,
+    9714,
+    7741,
+    1246,
+    13363,
+    13262,
+    2081,
+    6609,
+    580,
+    7622,
+    37,
+    2746,
+    18066,
+    17105,
+    4121,
+    16028
+  ],
+  "rows": [
+    {
+      "index": 12,
+      "fold": 4,
+      "user": "retail/51",
+      "domain": "retail",
+      "expected": "get_product_details",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.18859999545384198,
+          "upper_ms": 142.2165999902063,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 1.0445000007166527,
+          "upper_ms": 1.0445000007166527,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 139.3093999940902,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 213.40150000469293,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "9ebec1374933a75445315b95ae6a4704af02096741e14ee304eaa62436a1eb58"
+    },
+    {
+      "index": 57,
+      "fold": 4,
+      "user": "retail/51",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.05690000398317352,
+          "upper_ms": 135.29980000748765,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 0.636199998552911,
+          "upper_ms": 0.636199998552911,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 133.70169999689097,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 207.4064999978873,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "63e175bdf1a2dae3b4e869f0920064a6723f032596d042b87a4ef4cbb2b35fa1"
+    },
+    {
+      "index": 12883,
+      "fold": 4,
+      "user": "retail/51",
+      "domain": "retail",
+      "expected": "modify_pending_order_items",
+      "agent": "E",
+      "choices": {
+        "hidden": {
+          "agent": "E",
+          "head_ms": 0.04739999712910503,
+          "upper_ms": 148.40839999669697,
+          "generated": 0,
+          "covered": true,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 0.6833000006736256,
+          "upper_ms": 0.6833000006736256,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "calculate",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 139.80430000083288,
+          "generated": 1,
+          "selected": "E",
+          "covered": true,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 219.03890000248794,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": true,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": true
+        }
+      },
+      "history_sha256": "704976a39404213ac2b7abf1addfd6354b7c02bc8316a35a7b366dc274cd3bd5"
+    },
+    {
+      "index": 8181,
+      "fold": 1,
+      "user": "retail/34",
+      "domain": "retail",
+      "expected": "find_user_id_by_name_zip",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.17350000416627154,
+          "upper_ms": 43.14110000268556,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 1.0327999989385717,
+          "upper_ms": 1.0327999989385717,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 71.01089999923715,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 179.37269999674754,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        }
+      },
+      "history_sha256": "7948e34b9c3a8c6122a204f51d9702a3824d420338898ea5930b682cbe4db224"
+    },
+    {
+      "index": 9831,
+      "fold": 2,
+      "user": "retail/36",
+      "domain": "retail",
+      "expected": "find_user_id_by_email",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.18700000509852543,
+          "upper_ms": 20.248900007572956,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.6041999949957244,
+          "upper_ms": 0.6041999949957244,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 56.16339999687625,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 138.32850000471808,
+          "generated": 5,
+          "selected": "find_user_id_by_email",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        }
+      },
+      "history_sha256": "352f47254574c5779ba8fe26fdd64977be3c047d11313ce97c53fdaa98f1893c"
+    },
+    {
+      "index": 3419,
+      "fold": 2,
+      "user": "retail/36",
+      "domain": "retail",
+      "expected": "find_user_id_by_email",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.05850000161444768,
+          "upper_ms": 19.271800003480166,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 1.512600007117726,
+          "upper_ms": 1.512600007117726,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 57.80550000054063,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 144.2925000010291,
+          "generated": 5,
+          "selected": "find_user_id_by_email",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        }
+      },
+      "history_sha256": "57c67887bbd777b4e03e080de1fbaee844e6571f8c594bbf4fd9f3372b245c99"
+    },
+    {
+      "index": 17800,
+      "fold": 2,
+      "user": "retail/36",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.049299997044727206,
+          "upper_ms": 29.669499992451165,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.4996999996365048,
+          "upper_ms": 0.4996999996365048,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "B",
+          "upper_ms": 62.37080000573769,
+          "generated": 1,
+          "selected": "B",
+          "covered": false,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 116.7321000029915,
+          "generated": 3,
+          "selected": "get_order_details",
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        }
+      },
+      "history_sha256": "6305bea7af60aca654e35552f318cdf84fb5118a5092bbde58f3234deccbf2da"
+    },
+    {
+      "index": 8293,
+      "fold": 2,
+      "user": "retail/36",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.04400000034365803,
+          "upper_ms": 66.51449999480974,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.4885000016656704,
+          "upper_ms": 0.4885000016656704,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 85.92959999805316,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 169.87389999849256,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "b1d018b5ea192a24335f0328cffaf881aa0afa54666c5df430ec0b43e212593d"
+    },
+    {
+      "index": 3458,
+      "fold": 2,
+      "user": "retail/15",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.04060000355821103,
+          "upper_ms": 58.51560000155587,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.6176000024424866,
+          "upper_ms": 0.6176000024424866,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 83.07599999534432,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 126.83929999911925,
+          "generated": 3,
+          "selected": "get_order_details",
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "e8c248e88e4f1b9d97d56b7d6bb2c4fee06fb10f48dadb98c106ecdae4c46e56"
+    },
+    {
+      "index": 13035,
+      "fold": 2,
+      "user": "retail/15",
+      "domain": "retail",
+      "expected": "find_user_id_by_name_zip",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.07470000127796084,
+          "upper_ms": 28.410900005837902,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3851000001304783,
+          "upper_ms": 0.3851000001304783,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 63.21069999830797,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 159.25419999985024,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        }
+      },
+      "history_sha256": "819e8619c44fc1d60ac78042a7e5c5ace50feff5dbe3472f8db8d19f6b0a6ad4"
+    },
+    {
+      "index": 9911,
+      "fold": 0,
+      "user": "retail/33",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.22290000197244808,
+          "upper_ms": 76.21800000197254,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.8937999955378473,
+          "upper_ms": 0.8937999955378473,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 96.90740000223741,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 173.61579999851529,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "73f180414c38848a7334fad0367f8ae1f359c3ea085a8431bd23a7733707ba65"
+    },
+    {
+      "index": 8363,
+      "fold": 0,
+      "user": "retail/33",
+      "domain": "retail",
+      "expected": "exchange_delivered_order_items",
+      "agent": "C",
+      "choices": {
+        "hidden": {
+          "agent": "C",
+          "head_ms": 0.07069999992381781,
+          "upper_ms": 151.646600003005,
+          "generated": 0,
+          "covered": true,
+          "width": 2,
+          "final": "exchange_delivered_order_items",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "E",
+          "head_ms": 0.7397000008495525,
+          "upper_ms": 0.7397000008495525,
+          "generated": 0,
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 141.34889999695588,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 213.92079999350244,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "8c57e0787713d0c8fa29421eb1fa1036c66992283e6712f888afa33f852fe157"
+    },
+    {
+      "index": 11518,
+      "fold": 1,
+      "user": "retail/14",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.05919999966863543,
+          "upper_ms": 48.480199999175966,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5023999983677641,
+          "upper_ms": 0.5023999983677641,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 73.92200000322191,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 120.38849999953527,
+          "generated": 3,
+          "selected": "get_user_details",
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": false
+        }
+      },
+      "history_sha256": "35fa9235635780f1de1ae3513e4c2337c82f4f5acc217c281abd7cd5da77e1ad"
+    },
+    {
+      "index": 5243,
+      "fold": 0,
+      "user": "retail/41",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.051899995014537126,
+          "upper_ms": 92.9348999998183,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5616999987978488,
+          "upper_ms": 0.5616999987978488,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 102.87579999567242,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 174.20409999613184,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "36bfcbec5216538966626c50e6c970bb9219580ee2a7aa11fd2f73e40e2a99aa"
+    },
+    {
+      "index": 11596,
+      "fold": 0,
+      "user": "retail/19",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.046099994506221265,
+          "upper_ms": 31.32789998926455,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.39209999522427097,
+          "upper_ms": 0.39209999522427097,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 68.55129999894416,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 114.53600000095321,
+          "generated": 3,
+          "selected": "get_user_details",
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "3fba5107020cf773573370388444ff49aaa703ccedf5d87fec7d580546354a05"
+    },
+    {
+      "index": 8477,
+      "fold": 0,
+      "user": "retail/19",
+      "domain": "retail",
+      "expected": "find_user_id_by_name_zip",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.043199994252063334,
+          "upper_ms": 27.745799990952946,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3863000019919127,
+          "upper_ms": 0.3863000019919127,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 61.29289999807952,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 161.81759999744827,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        }
+      },
+      "history_sha256": "8625f022b60914866958c9111e5f53bed448f961c42dfbbc3397d280ccd6edea"
+    },
+    {
+      "index": 6946,
+      "fold": 0,
+      "user": "retail/19",
+      "domain": "retail",
+      "expected": "cancel_pending_order",
+      "agent": "D",
+      "choices": {
+        "hidden": {
+          "agent": "D",
+          "head_ms": 0.039200000173877925,
+          "upper_ms": 127.33689999731723,
+          "generated": 0,
+          "covered": true,
+          "width": 2,
+          "final": "cancel_pending_order",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 1.3340000004973263,
+          "upper_ms": 1.3340000004973263,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "calculate",
+          "correct": false
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 122.3279999976512,
+          "generated": 1,
+          "selected": "D",
+          "covered": true,
+          "width": 2,
+          "final": "cancel_pending_order",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "D",
+          "upper_ms": 173.31209999974817,
+          "generated": 3,
+          "selected": "cancel_pending_order",
+          "covered": true,
+          "width": 2,
+          "final": "cancel_pending_order",
+          "correct": true
+        }
+      },
+      "history_sha256": "97b301b7d2c83ffe9183ba6af81be2ad8d97d5d35aea3f550c16824976bedc85"
+    },
+    {
+      "index": 13208,
+      "fold": 0,
+      "user": "retail/19",
+      "domain": "retail",
+      "expected": "exchange_delivered_order_items",
+      "agent": "C",
+      "choices": {
+        "hidden": {
+          "agent": "E",
+          "head_ms": 0.03619999915827066,
+          "upper_ms": 150.63799999916228,
+          "generated": 0,
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "E",
+          "head_ms": 0.6809000042267144,
+          "upper_ms": 0.6809000042267144,
+          "generated": 0,
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 140.57339999999385,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 212.90210000006482,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "22529e45db5ac524715844570bac990621c5fe011631857ffa89f2eaa736df8b"
+    },
+    {
+      "index": 5363,
+      "fold": 4,
+      "user": "retail/39",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.04329999501351267,
+          "upper_ms": 99.71189999487251,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.527299998793751,
+          "upper_ms": 0.527299998793751,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 108.04479999933392,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "cancel_pending_order",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 158.7772000057157,
+          "generated": 3,
+          "selected": "get_order_details",
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "645f5288f421bce4689d0bf42d1c15aef103a28a5e3f72885f95439c8b930919"
+    },
+    {
+      "index": 2105,
+      "fold": 2,
+      "user": "retail/38",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.039200000173877925,
+          "upper_ms": 76.8988000054378,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5201000021770597,
+          "upper_ms": 0.5201000021770597,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 90.49089999462012,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 144.00609999574954,
+          "generated": 3,
+          "selected": "get_order_details",
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "a2d55042ee961f2da12ee1c54ffb1b3217ecd7ae6eae316600f828d6f4ab959c"
+    },
+    {
+      "index": 14913,
+      "fold": 3,
+      "user": "retail/2",
+      "domain": "retail",
+      "expected": "find_user_id_by_email",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.19829999655485153,
+          "upper_ms": 36.504399991827086,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.7620999967912212,
+          "upper_ms": 0.7620999967912212,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 65.56319999799598,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 165.13899999699788,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        }
+      },
+      "history_sha256": "bc795db2179891f76ae0e50660ce1a74bf8c6ae15c92e5d41810d0f20491db64"
+    },
+    {
+      "index": 5449,
+      "fold": 0,
+      "user": "retail/10",
+      "domain": "retail",
+      "expected": "find_user_id_by_name_zip",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.034199998481199145,
+          "upper_ms": 32.23399999842513,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.42690000555012375,
+          "upper_ms": 0.42690000555012375,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 61.8560000002617,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 163.5032999984105,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        }
+      },
+      "history_sha256": "27576b5d067fd04e06409f92a4ada2e89e74ed24908a345f6880c53e66ac1047"
+    },
+    {
+      "index": 16585,
+      "fold": 4,
+      "user": "retail/16",
+      "domain": "retail",
+      "expected": "find_user_id_by_name_zip",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03929999365936965,
+          "upper_ms": 23.12389999133302,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3598000039346516,
+          "upper_ms": 0.3598000039346516,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 60.04720000055386,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 158.28350000083447,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        }
+      },
+      "history_sha256": "38eb8080e282ed806b6bde854776061bae95d6010add7108e1f1ce4816c5be64"
+    },
+    {
+      "index": 16606,
+      "fold": 2,
+      "user": "retail/20",
+      "domain": "retail",
+      "expected": "modify_pending_order_payment",
+      "agent": "F",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.0360000049113296,
+          "upper_ms": 104.34820000227774,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.6421999933081679,
+          "upper_ms": 0.6421999933081679,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "F",
+          "upper_ms": 107.38140000466956,
+          "generated": 1,
+          "selected": "F",
+          "covered": true,
+          "width": 3,
+          "final": "modify_pending_order_payment",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "F",
+          "upper_ms": 185.45779999840306,
+          "generated": 4,
+          "selected": "modify_pending_order_payment",
+          "covered": true,
+          "width": 3,
+          "final": "modify_pending_order_payment",
+          "correct": true
+        }
+      },
+      "history_sha256": "ed1e5fbfa5ce3a87e533326fa3ec526d0eef4f8e95ba783cf685cfea3b303fe4"
+    },
+    {
+      "index": 8724,
+      "fold": 4,
+      "user": "retail/31",
+      "domain": "retail",
+      "expected": "think",
+      "agent": "F",
+      "choices": {
+        "hidden": {
+          "agent": "D",
+          "head_ms": 0.03809999907389283,
+          "upper_ms": 112.78580000362126,
+          "generated": 0,
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5976999964332208,
+          "upper_ms": 0.5976999964332208,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 111.96770000242395,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "D",
+          "upper_ms": 164.0923999948427,
+          "generated": 3,
+          "selected": "modify_user_address",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        }
+      },
+      "history_sha256": "35b6e8c26514b5c27b7b617dce3220a4d30436d4ef7bcb005e122147dd0807c3"
+    },
+    {
+      "index": 3919,
+      "fold": 4,
+      "user": "retail/0",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03529999958118424,
+          "upper_ms": 29.684900000575,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.37650000012945384,
+          "upper_ms": 0.37650000012945384,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 63.53490000037709,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 131.9045999989612,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "e8982cd9a4d37cc58cece3d20dfa5d7e6d83edae7e4030f7d34be7fec94bf926"
+    },
+    {
+      "index": 13442,
+      "fold": 1,
+      "user": "retail/9",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.05200000305194408,
+          "upper_ms": 112.9679000005126,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "get_product_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.6788000027881935,
+          "upper_ms": 0.6788000027881935,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 113.28340000181925,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 188.38479999976698,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "175c505db102c936f436eb02a1b5e97e8098a88f8bff7937e47187f827f1905c"
+    },
+    {
+      "index": 13474,
+      "fold": 1,
+      "user": "retail/9",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.04780000017490238,
+          "upper_ms": 33.56190000340575,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3832000002148561,
+          "upper_ms": 0.3832000002148561,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 62.755200000538025,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 116.42630000278587,
+          "generated": 3,
+          "selected": "get_user_details",
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "5ecd7c7edeaf9bddad995b937991440c5b768ec04e1aa0504424487954660fee"
+    },
+    {
+      "index": 8832,
+      "fold": 3,
+      "user": "retail/42",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.0610999995842576,
+          "upper_ms": 140.0913000034052,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.7101999945007265,
+          "upper_ms": 0.7101999945007265,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 130.30520000029355,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 212.347900000168,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "158ed0035d391c8039b378a89ad972ad08402a776742456a8ac70f83087cb1af"
+    },
+    {
+      "index": 7274,
+      "fold": 2,
+      "user": "retail/4",
+      "domain": "retail",
+      "expected": "find_user_id_by_name_zip",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.034900003811344504,
+          "upper_ms": 22.13260001008166,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3336000008857809,
+          "upper_ms": 0.3336000008857809,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 56.16300000110641,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 154.03170000354294,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        }
+      },
+      "history_sha256": "bd6b0f7ff4db535c8987a7fc3cf11a44da670dc07c07437010d8c26555c7b49d"
+    },
+    {
+      "index": 12029,
+      "fold": 2,
+      "user": "retail/4",
+      "domain": "retail",
+      "expected": "cancel_pending_order",
+      "agent": "D",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.033700001949910074,
+          "upper_ms": 149.34770000400022,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.6901000015204772,
+          "upper_ms": 0.6901000015204772,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 138.81759999640053,
+          "generated": 1,
+          "selected": "D",
+          "covered": true,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 218.37329999834765,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "f036eeebe8d440345594b758f53f7940b9170e93eb96b9fe01707a05155040ee"
+    },
+    {
+      "index": 2437,
+      "fold": 3,
+      "user": "retail/21",
+      "domain": "retail",
+      "expected": "list_all_product_types",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.049899994337465614,
+          "upper_ms": 112.6319999966654,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "get_product_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.6310000026132911,
+          "upper_ms": 0.6310000026132911,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 113.118499997654,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 186.83769999915967,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "eb9f0429e69393203e07c1927f1fba1c846c8bcde4e2910fb63b7e02e0c261c7"
+    },
+    {
+      "index": 7319,
+      "fold": 3,
+      "user": "retail/21",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.043300002289470285,
+          "upper_ms": 72.71800000307849,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "get_product_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.531600002432242,
+          "upper_ms": 0.531600002432242,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 87.62019999994664,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 158.30549999373034,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "85a7c3e7d56e846a54ef21d1977c02a4c8757dda8ac182f15bbeb2ea9f95f075"
+    },
+    {
+      "index": 805,
+      "fold": 3,
+      "user": "retail/21",
+      "domain": "retail",
+      "expected": "get_product_details",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.03880000440403819,
+          "upper_ms": 118.66469999949913,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "get_product_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5702000053133816,
+          "upper_ms": 0.5702000053133816,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 119.79360000259476,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 188.58170000021346,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "3b579cdb42d0267dc83712109af29f28b1883ccc8346b136a64ce3c7921cc8e1"
+    },
+    {
+      "index": 10553,
+      "fold": 1,
+      "user": "retail/18",
+      "domain": "retail",
+      "expected": "find_user_id_by_name_zip",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.044500004150904715,
+          "upper_ms": 35.75560000172118,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.46329999895533547,
+          "upper_ms": 0.46329999895533547,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 67.17299999581883,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 169.96559999824967,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        }
+      },
+      "history_sha256": "7f6c20c209f4ad4948f69e326559fe7bb79e808ed0f5d64270df8c9f9fbeeab9"
+    },
+    {
+      "index": 8983,
+      "fold": 2,
+      "user": "retail/1",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03339999966556206,
+          "upper_ms": 43.820500002766494,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.42269999539712444,
+          "upper_ms": 0.42269999539712444,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 73.22529999510152,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 126.96670000150334,
+          "generated": 3,
+          "selected": "get_order_details",
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "2a11d781c20543f6f876b2737c673cc326e47c9bcb8fdc38d9d0ad29d2e58d0b"
+    },
+    {
+      "index": 9021,
+      "fold": 3,
+      "user": "retail/13",
+      "domain": "retail",
+      "expected": "cancel_pending_order",
+      "agent": "D",
+      "choices": {
+        "hidden": {
+          "agent": "D",
+          "head_ms": 0.039200000173877925,
+          "upper_ms": 124.59850000595907,
+          "generated": 0,
+          "covered": true,
+          "width": 2,
+          "final": "cancel_pending_order",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 0.6390999988070689,
+          "upper_ms": 0.6390999988070689,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "get_product_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 124.51249999867287,
+          "generated": 1,
+          "selected": "D",
+          "covered": true,
+          "width": 2,
+          "final": "cancel_pending_order",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "D",
+          "upper_ms": 179.45769999641925,
+          "generated": 3,
+          "selected": "cancel_pending_order",
+          "covered": true,
+          "width": 2,
+          "final": "cancel_pending_order",
+          "correct": true
+        }
+      },
+      "history_sha256": "75f1cbfee3b46dfe09dfd8d344a13fbaddec533fac386a4ff2fbe0572a33126a"
+    },
+    {
+      "index": 2598,
+      "fold": 0,
+      "user": "retail/41",
+      "domain": "retail",
+      "expected": "find_user_id_by_name_zip",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03480000304989517,
+          "upper_ms": 24.539199999708217,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5650000020978041,
+          "upper_ms": 0.5650000020978041,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 59.612200006085914,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 158.9109000051394,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": true
+        }
+      },
+      "history_sha256": "3a5352da2bed63389cc7efc2b0a85132c0a99d987040578f8daabc8a06d139a5"
+    },
+    {
+      "index": 7476,
+      "fold": 2,
+      "user": "retail/23",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.032800002372823656,
+          "upper_ms": 54.95070000324631,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.45110000064596534,
+          "upper_ms": 0.45110000064596534,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "B",
+          "upper_ms": 82.8581000023405,
+          "generated": 1,
+          "selected": "B",
+          "covered": false,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "B",
+          "upper_ms": 143.06219999707537,
+          "generated": 4,
+          "selected": "list_all_product_types",
+          "covered": false,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        }
+      },
+      "history_sha256": "41e60aee5f5758fbf62b1603510fdc1d6f639dd8144964e6a79fbd089990be89"
+    },
+    {
+      "index": 10687,
+      "fold": 2,
+      "user": "retail/28",
+      "domain": "retail",
+      "expected": "get_product_details",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.033700001949910074,
+          "upper_ms": 55.949399997189175,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.45739999768557027,
+          "upper_ms": 0.45739999768557027,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 80.75370000005933,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 161.44310000527184,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "cc7712f5aa6f21d0ce3cf5dbbd63b41031eb9af40fc3db88cee87dce1d1e9d0e"
+    },
+    {
+      "index": 9117,
+      "fold": 3,
+      "user": "retail/22",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.0354999938281253,
+          "upper_ms": 27.816699992399663,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.37460000021383166,
+          "upper_ms": 0.37460000021383166,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 60.122700000647455,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 163.93970000353875,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "7f4288a750fd10fd76e862a4410239d0d0f565f13aa2252ccc3e53fbb797fbd4"
+    },
+    {
+      "index": 15452,
+      "fold": 4,
+      "user": "retail/46",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03560000186553225,
+          "upper_ms": 54.81980000331532,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.4383999985293485,
+          "upper_ms": 0.4383999985293485,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 78.81420000194339,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "C",
+          "upper_ms": 149.2008999994141,
+          "generated": 4,
+          "selected": "modify_pending_order_address",
+          "covered": false,
+          "width": 2,
+          "final": "modify_pending_order_address",
+          "correct": false
+        }
+      },
+      "history_sha256": "f02bd313e963e537eb9621ebcb6863dc52051b65f5a3168ae0d6c7fbf69d7f71"
+    },
+    {
+      "index": 17116,
+      "fold": 4,
+      "user": "retail/24",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03460000152699649,
+          "upper_ms": 22.275899995293003,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.312700001813937,
+          "upper_ms": 0.312700001813937,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": false
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 59.93730000045616,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 142.77749999746447,
+          "generated": 5,
+          "selected": "find_user_id_by_email",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": false
+        }
+      },
+      "history_sha256": "460325eba6127091d3003fb7c96c698f8a8f5190eb0d17f4250e277efab11f34"
+    },
+    {
+      "index": 12348,
+      "fold": 4,
+      "user": "retail/7",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03410000499570742,
+          "upper_ms": 100.021199999901,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5037000009906478,
+          "upper_ms": 0.5037000009906478,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 113.01349999848753,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "cancel_pending_order",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 186.9765000010375,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "29159fc537efdcb3f9e9ce95791be3716a96866bbac61935b7df1b19778c8f0c"
+    },
+    {
+      "index": 18728,
+      "fold": 4,
+      "user": "retail/7",
+      "domain": "retail",
+      "expected": "return_delivered_order_items",
+      "agent": "E",
+      "choices": {
+        "hidden": {
+          "agent": "E",
+          "head_ms": 0.03440000000409782,
+          "upper_ms": 159.23940000357106,
+          "generated": 0,
+          "covered": true,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "E",
+          "head_ms": 0.5760999993071891,
+          "upper_ms": 0.5760999993071891,
+          "generated": 0,
+          "covered": true,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 151.73589999903925,
+          "generated": 1,
+          "selected": "E",
+          "covered": true,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 225.18470000068191,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": true,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": true
+        }
+      },
+      "history_sha256": "cf72e0eedbf2fbbcb6b936327c437dadf4f07b432d473c2111a1299c50b7f6eb"
+    },
+    {
+      "index": 9241,
+      "fold": 1,
+      "user": "retail/49",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.04260000423528254,
+          "upper_ms": 112.96450000372715,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5638000002363697,
+          "upper_ms": 0.5638000002363697,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 116.60760000086157,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 183.53860000206623,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "a2f50b266f96efcafe86f2f1e63f28698910d382dc22664eeef6f19676e28f4f"
+    },
+    {
+      "index": 4470,
+      "fold": 1,
+      "user": "retail/49",
+      "domain": "retail",
+      "expected": "find_user_id_by_email",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.043099993490614,
+          "upper_ms": 19.09009999508271,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3391999998711981,
+          "upper_ms": 0.3391999998711981,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 57.41220000345493,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 135.0174999970477,
+          "generated": 5,
+          "selected": "find_user_id_by_email",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        }
+      },
+      "history_sha256": "310ec17e9abd544ab1c8466ac0d33973ce0a1ff88cd10ac202dbca87d560fe87"
+    },
+    {
+      "index": 9293,
+      "fold": 3,
+      "user": "retail/12",
+      "domain": "retail",
+      "expected": "find_user_id_by_email",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.035099998058285564,
+          "upper_ms": 18.033599997579586,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3192999938619323,
+          "upper_ms": 0.3192999938619323,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 53.94969999906607,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 141.28740000160178,
+          "generated": 5,
+          "selected": "find_user_id_by_email",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        }
+      },
+      "history_sha256": "82f97a87c2aeb2af3b2136da13fbc70f384e823216f02384baaace96750bc93a"
+    },
+    {
+      "index": 2898,
+      "fold": 4,
+      "user": "retail/32",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03359999391250312,
+          "upper_ms": 24.3409999893629,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3329999963170849,
+          "upper_ms": 0.3329999963170849,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 58.83009999524802,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 157.27780000452185,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "f37c833593f11e36117fd62e15b64bab787f7e74e890f6c84255e8f040f18218"
+    },
+    {
+      "index": 7770,
+      "fold": 2,
+      "user": "retail/27",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.034199998481199145,
+          "upper_ms": 99.50010000466136,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5365000033634715,
+          "upper_ms": 0.5365000033634715,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 108.56280000007246,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 180.35470000177156,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "3d4b663404f8ee214fec96876fea2b93012fc4afee8fbe5c4b0f263bc7dae16e"
+    },
+    {
+      "index": 18870,
+      "fold": 2,
+      "user": "retail/27",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03460000152699649,
+          "upper_ms": 27.901900000870228,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3575999944587238,
+          "upper_ms": 0.3575999944587238,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 58.49090000265278,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 160.0350000007893,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "d19c82b99cac000f76c9132f0abedec0dd3c7ba668849149745b81c7527cd00d"
+    },
+    {
+      "index": 14068,
+      "fold": 2,
+      "user": "retail/27",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03339999966556206,
+          "upper_ms": 68.7603999977,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.4360000020824373,
+          "upper_ms": 0.4360000020824373,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 85.35719999781577,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 159.08359999593813,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "22acdc56cceacfe8dd6d9978a1e9e5d53425d2fa2072f0e83d135806cc24f057"
+    },
+    {
+      "index": 7805,
+      "fold": 1,
+      "user": "retail/50",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03959999594371766,
+          "upper_ms": 30.619899996963795,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3788999965763651,
+          "upper_ms": 0.3788999965763651,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 63.09529999998631,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 160.22179999708897,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "get_user_details",
+          "correct": true
+        }
+      },
+      "history_sha256": "5ed08982723a974d48cedc9a6ea48c8a1cbe76960129b7b542d0e9dcc86425ae"
+    },
+    {
+      "index": 15722,
+      "fold": 3,
+      "user": "retail/42",
+      "domain": "retail",
+      "expected": "get_product_details",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.03429999924264848,
+          "upper_ms": 174.46950000157813,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 0.5976000029477291,
+          "upper_ms": 0.5976000029477291,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 153.79559999564663,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 231.41239999677055,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "b2a32ae8351d883b5a7f717f9aa8f8127bb2fdadf5e277e496eb5f1c131067ff"
+    },
+    {
+      "index": 14142,
+      "fold": 3,
+      "user": "retail/42",
+      "domain": "retail",
+      "expected": "exchange_delivered_order_items",
+      "agent": "C",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.03390000347280875,
+          "upper_ms": 134.0180000042892,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "get_product_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 0.6643000015174039,
+          "upper_ms": 0.6643000015174039,
+          "generated": 0,
+          "covered": false,
+          "width": 3,
+          "final": "get_product_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 133.04100000095787,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 205.05440000124509,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "d2f2da07e07088f592fc5336b9071498480fd0f6c22a72b36fea3aa1c31c8ab2"
+    },
+    {
+      "index": 12608,
+      "fold": 3,
+      "user": "retail/29",
+      "domain": "retail",
+      "expected": "return_delivered_order_items",
+      "agent": "E",
+      "choices": {
+        "hidden": {
+          "agent": "E",
+          "head_ms": 0.03360000118846074,
+          "upper_ms": 145.0016000017058,
+          "generated": 0,
+          "covered": true,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "E",
+          "head_ms": 0.6470999942393973,
+          "upper_ms": 0.6470999942393973,
+          "generated": 0,
+          "covered": true,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 138.6216000028071,
+          "generated": 1,
+          "selected": "E",
+          "covered": true,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 218.44980000605574,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": true,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": true
+        }
+      },
+      "history_sha256": "b73fc5baacf873b4fbccb9fad9792b6e62bb9d3fe8b03a83a76f87d0822dc973"
+    },
+    {
+      "index": 4729,
+      "fold": 3,
+      "user": "retail/37",
+      "domain": "retail",
+      "expected": "get_product_details",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.0337999954354018,
+          "upper_ms": 112.46659999596886,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "E",
+          "head_ms": 0.5729000040446408,
+          "upper_ms": 0.5729000040446408,
+          "generated": 0,
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 115.28379999799654,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 197.99170000624144,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "63f53a8749081368d895b8e6db87494f435f90b758418384e058bc9d476fa3ff"
+    },
+    {
+      "index": 6383,
+      "fold": 3,
+      "user": "retail/30",
+      "domain": "retail",
+      "expected": "find_user_id_by_email",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03399999695830047,
+          "upper_ms": 19.67069999955129,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.29830000130459666,
+          "upper_ms": 0.29830000130459666,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 54.625500000838656,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 137.13969999662368,
+          "generated": 5,
+          "selected": "find_user_id_by_email",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": true
+        }
+      },
+      "history_sha256": "55bfeaea0931a9c036261bccdb5bc47265ddff2d912a2b1a42448d787e1df140"
+    },
+    {
+      "index": 15833,
+      "fold": 3,
+      "user": "retail/30",
+      "domain": "retail",
+      "expected": "get_user_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03440000000409782,
+          "upper_ms": 28.09720000368543,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.35319999733474106,
+          "upper_ms": 0.35319999733474106,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": false
+        },
+        "letter": {
+          "agent": "D",
+          "upper_ms": 59.94099999952596,
+          "generated": 1,
+          "selected": "D",
+          "covered": false,
+          "width": 2,
+          "final": "modify_user_address",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 144.5400999946287,
+          "generated": 5,
+          "selected": "find_user_id_by_email",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_email",
+          "correct": false
+        }
+      },
+      "history_sha256": "6de017b37aabcdfb0049b9de1f2db2e7c720a076ee9dd01475601830e0e7271b"
+    },
+    {
+      "index": 17487,
+      "fold": 4,
+      "user": "retail/0",
+      "domain": "retail",
+      "expected": "get_product_details",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "C",
+          "head_ms": 0.03409999771974981,
+          "upper_ms": 89.9580999976024,
+          "generated": 0,
+          "covered": false,
+          "width": 2,
+          "final": "exchange_delivered_order_items",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.4776999994646758,
+          "upper_ms": 0.4776999994646758,
+          "generated": 0,
+          "covered": false,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 98.78110000136076,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 174.90459999680752,
+          "generated": 5,
+          "selected": "return_delivered_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "c54fd292948b0e7d5df8d2c18eadf0960f31a6d7ae79cf355e6b9814c77372bb"
+    },
+    {
+      "index": 3187,
+      "fold": 2,
+      "user": "retail/45",
+      "domain": "retail",
+      "expected": "get_order_details",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03339999966556206,
+          "upper_ms": 112.93119999754708,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.5784999957541004,
+          "upper_ms": 0.5784999957541004,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "get_order_details",
+          "correct": true
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 118.53269999846816,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "B",
+          "upper_ms": 179.17369999486255,
+          "generated": 4,
+          "selected": "list_all_product_types",
+          "covered": false,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        }
+      },
+      "history_sha256": "8b9c6d6a02dcf0970fca2843be242dec45558008d26e5247330cbe8ffb2ba239"
+    },
+    {
+      "index": 19114,
+      "fold": 3,
+      "user": "retail/44",
+      "domain": "retail",
+      "expected": "get_product_details",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "B",
+          "head_ms": 0.03599999763537198,
+          "upper_ms": 151.38670000305865,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 0.6802999996580184,
+          "upper_ms": 0.6802999996580184,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 143.12539999809815,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 208.51589999801945,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "modify_pending_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "2489b4157d7ca718838a04b52f386d651770d03f2579f18f5aca30e98fec64dc"
+    },
+    {
+      "index": 3218,
+      "fold": 3,
+      "user": "retail/44",
+      "domain": "retail",
+      "expected": "find_user_id_by_email",
+      "agent": "A",
+      "choices": {
+        "hidden": {
+          "agent": "A",
+          "head_ms": 0.03440000000409782,
+          "upper_ms": 19.748600003367756,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "A",
+          "head_ms": 0.3119999964837916,
+          "upper_ms": 0.3119999964837916,
+          "generated": 0,
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": false
+        },
+        "letter": {
+          "agent": "A",
+          "upper_ms": 55.19880000065314,
+          "generated": 1,
+          "selected": "A",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "A",
+          "upper_ms": 153.4899000034784,
+          "generated": 6,
+          "selected": "find_user_id_by_name_zip",
+          "covered": true,
+          "width": 4,
+          "final": "find_user_id_by_name_zip",
+          "correct": false
+        }
+      },
+      "history_sha256": "38e8081adafea8bae5052287f8c9a11af9154f177317faedb99914fdd3f2614d"
+    },
+    {
+      "index": 4910,
+      "fold": 0,
+      "user": "retail/47",
+      "domain": "retail",
+      "expected": "get_product_details",
+      "agent": "B",
+      "choices": {
+        "hidden": {
+          "agent": "E",
+          "head_ms": 0.03429999924264848,
+          "upper_ms": 139.8230000049807,
+          "generated": 0,
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "tfidf": {
+          "agent": "B",
+          "head_ms": 0.6423000013455749,
+          "upper_ms": 0.6423000013455749,
+          "generated": 0,
+          "covered": true,
+          "width": 3,
+          "final": "list_all_product_types",
+          "correct": false
+        },
+        "letter": {
+          "agent": "E",
+          "upper_ms": 133.45249999838416,
+          "generated": 1,
+          "selected": "E",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        },
+        "proxy": {
+          "agent": "E",
+          "upper_ms": 203.21640000474872,
+          "generated": 4,
+          "selected": "modify_pending_order_items",
+          "covered": false,
+          "width": 2,
+          "final": "return_delivered_order_items",
+          "correct": false
+        }
+      },
+      "history_sha256": "e6cad58888bbb4aa93f38e33ce5ea2c918d669b5e8a8bbcf716c132aab356499"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "map_date": "2026-12-12",
+  "places": 38550,
+  "distinct_pairs": 10000,
+  "calls": 30000,
+  "failed": 0,
+  "failure_ids": [],
+  "elapsed_seconds": 274.59
+}

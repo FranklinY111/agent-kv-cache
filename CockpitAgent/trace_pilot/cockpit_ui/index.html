@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172e69">
+  <title>座舱实验室 · Qwen3</title>
+  <link rel="icon" href="/pearl.png">
+  <link rel="preload" href="/blue-hour.png" as="image">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="landscape" aria-hidden="true"></div>
+  <svg class="definitions" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
+        <path d="M .5 .004 C .27 .004 .18 .046 .178 .161 L .175 .337 Q .117 .351 .122 .377 Q .126 .385 .175 .37 L .175 .66 Q .153 .795 .188 .91 Q .215 .997 .5 .995 Q .785 .997 .812 .91 Q .847 .795 .825 .66 L .825 .37 Q .874 .385 .878 .377 Q .883 .351 .825 .337 L .822 .161 C .82 .046 .73 .004 .5 .004Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="座舱实验室首页">
+      <svg class="brand-mark" viewBox="0 0 42 40" aria-hidden="true">
+        <path d="M4 18v5m7-12v18m7-24v30m7-23v16m7-18v20m7-13v6" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+      </svg>
+      <h1>座舱实验室</h1>
+    </a>
+    <nav class="workspace-switch glass" aria-label="工作区">
+      <button type="button" data-workspace="debug" aria-pressed="true"><i data-icon="car"></i>座舱调试</button>
+      <button type="button" data-workspace="navigation" aria-pressed="false"><i data-icon="map"></i>导航地图</button>
+      <button type="button" id="choose-case" disabled><i data-icon="cases"></i>测试用例</button>
+    </nav>
+    <div class="top-actions">
+      <span class="connection" id="connection" data-state="waiting" role="status"><i></i><span id="connection-label">正在连接</span></span>
+      <button class="button compact" id="retry" type="button" hidden>重连</button>
+      <button class="circle glass" id="export" type="button" disabled title="导出会话 JSON" aria-label="导出会话 JSON"><i data-icon="export"></i></button>
+      <button class="circle glass" id="reset" type="button" disabled title="新建自由会话" aria-label="新建自由会话"><i data-icon="compose"></i></button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace" data-mode="debug">
+    <aside class="panel vehicle-panel" id="vehicle-panel" aria-labelledby="vehicle-title">
+      <div class="panel-heading">
+        <h2 id="vehicle-title"><i data-icon="car"></i>模拟车况</h2>
+        <button class="circle" title="编辑模拟车况" aria-label="编辑模拟车况" id="edit-state" type="button" disabled><i data-icon="edit"></i></button>
+      </div>
+      <div class="battery">
+        <span class="soc-readout"><span class="battery-icon"><progress id="soc-meter" aria-label="电池电量" max="100"></progress></span><span id="soc-value">—</span>%</span>
+        <div class="location"><i data-icon="pin"></i><span id="soc-location">—</span></div>
+      </div>
+      <div class="car-scene">
+        <div class="car-halo" aria-hidden="true"></div>
+        <div class="car-shape">
+          <div id="car-fallback" class="car-fallback" aria-hidden="true"></div>
+          <img class="vehicle-image" src="/vehicle.png" alt="座舱俯视图，车头朝上">
+        </div>
+        <div class="window-labels" id="window-labels"></div>
+      </div>
+      <div class="climate">
+        <div><span>主驾温度</span><strong id="driver-temp">—</strong></div>
+        <div><span>副驾温度</span><strong id="passenger-temp">—</strong></div>
+      </div>
+      <dl class="equipment" id="equipment"></dl>
+    </aside>
+
+    <section class="panel navigation-panel" id="navigation-panel" aria-labelledby="navigation-title" hidden>
+      <div class="panel-heading">
+        <div><h2 id="navigation-title"><i data-icon="map"></i>导航地图</h2><p id="navigation-subtitle">仿真示意图</p></div>
+        <div class="navigation-actions">
+          <span id="navigation-status" class="badge" role="status">待连接</span>
+          <select id="navigation-map-source" aria-label="切换地图并新建会话" title="切换地图会新建会话" hidden disabled>
+            <option value="osm">真实地图</option><option value="sim">仿真示意图</option>
+          </select>
+          <button type="button" class="button outline small" id="navigation-example" disabled>载入路线用例</button>
+        </div>
+      </div>
+      <div class="navigation-endpoints">
+        <div><span class="endpoint-icon origin-icon" aria-hidden="true"></span><div><span>当前位置</span><strong id="navigation-origin">—</strong></div></div>
+        <span class="endpoint-arrow" aria-hidden="true">⟶</span>
+        <div><span class="endpoint-icon destination-icon" aria-hidden="true"></span><div><span>目的地</span><strong id="navigation-destination">待确定</strong></div></div>
+      </div>
+      <div class="map-frame">
+        <canvas id="navigation-canvas" role="img" aria-label="模拟导航地图">
+          可以通过下方的地点和路线列表查看导航详情。
+        </canvas>
+        <button type="button" class="button outline small map-fit" id="map-fit" hidden>查看全图</button>
+        <span class="map-compass" aria-hidden="true">N <span>↑</span></span>
+        <div class="map-key" aria-hidden="true">
+          <span><i class="key-origin"></i>当前位置</span>
+          <span><i class="key-place"></i>候选地点</span>
+          <span><i class="key-destination"></i>目的地</span>
+        </div>
+      </div>
+      <div class="map-credit" id="map-credit" hidden>
+        <span id="map-snapshot"></span>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+      </div>
+      <div class="navigation-results">
+        <section id="navigation-routes" aria-labelledby="navigation-routes-title" hidden>
+          <h3 id="navigation-routes-title">路线</h3>
+          <div class="route-options" id="route-options"></div>
+        </section>
+        <section id="navigation-places" aria-labelledby="navigation-places-title" hidden>
+          <h3 id="navigation-places-title">候选地点</h3>
+          <div class="place-options" id="place-options"></div>
+        </section>
+        <p id="navigation-hint" class="navigation-hint">载入路线用例或发送一条导航指令查看地图变化。</p>
+      </div>
+    </section>
+
+
+    <section class="conversation" aria-label="座舱对话" data-active="false">
+      <div class="dialogue-body">
+        <div class="chat-head">
+          <img src="/pearl.png" alt="" width="34" height="34">
+          <div><h2 id="chat-title">座舱助手</h2><span id="session-label">自由对话 · 模型规划</span></div>
+          <button type="button" id="inference-info" class="circle" aria-label="推理配置" title="推理配置"><i data-icon="sliders"></i></button>
+        </div>
+      <div class="scenario" id="scenario" hidden>
+        <div class="scenario-heading">
+          <div id="scenario-heading"></div>
+          <span class="badge" id="scenario-status"></span>
+        </div>
+        <p id="scenario-next"></p>
+        <div class="scenario-actions" id="scenario-actions">
+          <button class="button outline small" id="fill-next" type="button">填入下句</button>
+          <button class="button secondary small" id="run-next" type="button">运行下一轮</button>
+          <button class="button secondary small" id="run-case" type="button">运行余下轮次</button>
+        </div>
+      </div>
+
+        <div class="thread" id="thread" aria-label="用户与 Agent 的会话">
+          <div class="welcome" id="welcome">
+            <div class="greeting">
+              <div class="pearl"><img src="/pearl.png" alt=""></div>
+              <h2>你好，我是座舱助手</h2>
+            </div>
+            <div class="examples" aria-label="填入示例指令">
+              <button type="button" class="example glass" id="example-energy" data-prompt="查一下电量。" disabled><i class="green" data-icon="energy"></i><span>查询剩余电量</span><i data-icon="up-right"></i></button>
+              <button type="button" class="example glass" data-prompt="把主驾温度设为 24 度。" disabled><i class="orange" data-icon="temperature"></i><span>主驾调到 24°C</span><i data-icon="up-right"></i></button>
+              <button type="button" class="example glass" id="example-navigation" data-prompt="找江滨区的充电站，先别导航。" disabled><i class="cyan" data-icon="navigate"></i><span>查找充电站</span><i data-icon="up-right"></i></button>
+              <button type="button" class="example glass" data-prompt="空调开着吗？顺便查车窗开度。" disabled><i class="violet" data-icon="fan"></i><span>查看空调和车窗</span><i data-icon="up-right"></i></button>
+            </div>
+          </div>
+          <div id="messages" class="messages" role="log" aria-label="会话内容"></div>
+          <p class="working" id="working" role="status" hidden><span aria-hidden="true"><i></i><i></i><i></i></span><span id="working-text"></span></p>
+        </div>
+      </div>
+      <form class="composer glass" id="composer">
+        <button class="composer-add circle" id="insert" type="button" aria-label="更多对话操作" aria-haspopup="true" aria-expanded="false" aria-controls="chat-actions" disabled><i data-icon="plus"></i></button>
+        <div id="chat-actions" class="chat-actions glass" hidden>
+          <button type="button" data-click="choose-case"><i data-icon="cases"></i>载入测试用例</button>
+          <button type="button" data-click="edit-state"><i data-icon="car"></i>编辑模拟车况</button>
+          <button type="button" data-click="open-settings"><i data-icon="sliders"></i>推理配置</button>
+          <button type="button" data-click="reset"><i data-icon="compose"></i>新建会话</button>
+        </div>
+        <label class="sr-only" for="utterance">中文座舱指令</label>
+        <textarea id="utterance" rows="1" maxlength="2000" placeholder="输入座舱指令…" title="Enter 发送，Shift + Enter 换行" disabled></textarea>
+        <button class="send" id="send" type="submit" title="发送指令 (Enter)" aria-label="发送指令" disabled><i data-icon="arrow-up"></i></button>
+      </form>
+    </section>
+
+    <aside class="debug" id="debug-panel" aria-label="调试信息">
+      <section class="panel performance" aria-labelledby="perf-title">
+        <div class="panel-heading">
+          <h2 id="perf-title"><i data-icon="pulse"></i>推理监视</h2>
+          <button type="button" class="circle" id="open-settings" aria-label="推理配置" title="推理配置" disabled><i data-icon="sliders"></i></button>
+        </div>
+        <div class="perf-body">
+          <div class="ring" id="ring" title="本轮全部请求的命中 token ÷ 输入 token">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs><linearGradient id="ring-color" x1="0%" y1="0%" x2="90%" y2="100%"><stop stop-color="#7bffef"/><stop offset="1" stop-color="#8db8ff"/></linearGradient></defs>
+              <circle cx="60" cy="60" r="54" class="track"></circle>
+              <circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="0 100" id="reuse-arc"></circle>
+            </svg>
+            <strong id="reuse-value">—</strong><span>KV 复用率</span>
+          </div>
+          <dl class="perf-numbers">
+            <div title="本轮第一个模型请求的有效 TTFT"><dt>首 Token 延迟</dt><dd><span id="ttft">—</span> ms</dd></div>
+            <div title="本轮模型规划与工具执行总耗时"><dt>本轮耗时</dt><dd><span id="latency">—</span> ms</dd></div>
+          </dl>
+        </div>
+        <div class="config-summary"><span><i data-icon="memory"></i><span id="context-limit">1,024 tokens</span></span><span><i data-icon="layers"></i><span id="cache-policy">对话复用</span></span></div>
+      </section>
+      <section class="panel inspection" id="inspector" aria-labelledby="trace-title">
+        <div class="panel-heading">
+          <h2 id="trace-title"><i data-icon="trace"></i>执行轨迹</h2>
+          <label class="sr-only" for="trace-turn">查看对话轮次</label>
+          <div class="trace-buttons">
+            <select id="trace-turn" class="turn-select" disabled><option>轮次</option></select>
+            <button id="expand-trace" class="circle" title="放大执行轨迹" aria-label="放大执行轨迹" type="button" hidden><i data-icon="expand"></i></button>
+            <button class="circle" title="收起执行轨迹" aria-label="收起执行轨迹" type="button" data-close="trace-dialog"><i data-icon="x"></i></button>
+          </div>
+        </div>
+        <div class="tabs" aria-label="轨迹视图">
+          <button type="button" data-view="model" aria-pressed="true">模型</button>
+          <button type="button" data-view="tools" aria-pressed="false">工具</button>
+          <button type="button" data-view="grade" aria-pressed="false">判分</button>
+        </div>
+        <div class="trace-content" id="trace-content"></div>
+        <p id="trace-summary" hidden></p>
+      </section>
+    </aside>
+    <div class="mobile-bar">
+      <button type="button" class="glass" data-sheet="vehicle"><i data-icon="car"></i>模拟车况</button>
+      <button type="button" class="glass" data-sheet="debug"><i data-icon="pulse"></i>推理监视</button>
+    </div>
+  </main>
+  <dialog id="trace-dialog" aria-label="详细执行轨迹"></dialog>
+  <dialog id="mobile-sheet" aria-label="座舱调试面板">
+    <div class="sheet-header"><button type="button" class="button compact" data-close="mobile-sheet">完成</button></div>
+    <div id="sheet-body"></div>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header"><h2 id="settings-title">推理配置</h2><button type="button" class="circle" aria-label="关闭" data-close="settings-dialog"><i data-icon="x"></i></button></div>
+    <p id="model-context"></p>
+    <p id="settings-error" class="form-error" role="alert" hidden></p>
+        <form id="settings-form" class="settings-form">
+          <label for="profile">技能约束</label>
+          <select id="profile" name="profile" disabled>
+            <option value="guided">限定工具与技能正文</option><option value="scoped">仅限定工具</option><option value="wide">宽工具菜单</option>
+          </select>
+          <label for="layout">上下文排列</label>
+          <select id="layout" name="layout" disabled>
+            <option value="original">原始布局</option><option value="spine">按时间追加历史</option><option value="catalog">顺序历史与公共索引</option>
+          </select>
+          <label for="policy">KV Cache</label>
+          <select id="policy" name="policy" disabled>
+            <option value="dialog">对话复用</option><option value="none">关闭复用</option><option value="shared">共享前缀</option><option value="both">对话与共享前缀</option>
+          </select>
+          <button class="button secondary small settings-apply" id="apply-settings" type="submit" disabled>应用并重开当前场景</button>
+        </form>
+  </dialog>
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <dialog id="case-dialog" aria-labelledby="case-dialog-title">
+    <div class="dialog-header"><h2 id="case-dialog-title">测试用例 <span id="case-count"></span></h2><button type="button" class="circle" aria-label="关闭" data-close="case-dialog"><i data-icon="x"></i></button></div>
+    <div class="case-filter">
+      <label>搜索用例<input id="case-search" type="search" placeholder="编号、任务类型或用户原话" autocomplete="off"></label>
+      <label>数据分组<select id="case-split"><option value="">全部分组</option><option value="eval">评估集</option><option value="dev">开发集</option><option value="regression">历史回归</option></select></label>
+    </div>
+    <div class="case-domains" id="case-domains" aria-label="按功能筛选"></div>
+    <div id="case-list" class="case-list"></div>
+  </dialog>
+
+  <dialog id="state-dialog" aria-labelledby="state-dialog-title">
+    <div class="dialog-header"><h2 id="state-dialog-title">设置模拟初态</h2><button type="button" class="circle" aria-label="关闭" data-close="state-dialog"><i data-icon="x"></i></button></div>
+    <form id="state-form">
+      <div class="state-scroll">
+      <div class="state-fields">
+        <label>电量 %<input name="soc" type="number" min="0" max="100" step="1" required></label>
+        <label>模拟位置<select name="current_location" required></select></label>
+        <label>主驾温区 °C<input name="driver_c" type="number" min="16" max="28" step="0.5" required></label>
+        <label>副驾温区 °C<input name="passenger_c" type="number" min="16" max="28" step="0.5" required></label>
+        <label>空调<select name="ac_on"><option value="false">关闭</option><option value="true">开启</option></select></label>
+        <label>媒体<select name="media"><option value="playing">播放中</option><option value="paused">暂停</option></select></label>
+        <label class="span-two">导航目的地<input name="navigation_destination" maxlength="80" placeholder="留空表示无活动导航"></label>
+        <div id="window-fields" class="state-fields span-two"></div>
+      </div>
+      <fieldset class="tool-options">
+        <legend>禁用模拟工具</legend>
+        <div id="tool-options"></div>
+      </fieldset>
+      <p id="state-error" class="form-error" role="status" hidden></p>
+      </div>
+      <div class="dialog-actions"><button type="submit" class="button primary">应用并新建会话</button></div>
+    </form>
+  </dialog>
+  <noscript>请启用 JavaScript 后使用座舱调试台。</noscript>
+</body>
+</html>

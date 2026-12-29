@@ -1,0 +1,374 @@
+{
+  "request_id": "f9fec17f-7c48-4d64-86ec-aa0693a26692",
+  "artifacts": {
+    "phase2_coherence/phase2_coherence_output.json": {
+      "trace_report": {
+        "first_attack": {
+          "step": "S5",
+          "why": "A common S can already occupy every slot. A cheap tour from y is spurious if visiting the omitted keys needs more simultaneous packets than fit. I attacked this by comparing the clipped, pruned maximum with explicit post-answer eviction and occupancy on the same walks, including a full store, an oversized list, and a missing reply.",
+          "result": "The first executed check had zero mismatches across 8,448 combinations of capacity, requirement mask, stored mask and residual cost on this graph. With S=5, M=2, R′=4 the two selected-list costs are 3 each. Both an oversized list and the unresolved union give ∞. For one selected h the occupancy bound follows from |S∩Q_h|+|Q_h∖S|=|Q_h|. The identity checks accounting only and supplies no evidence that a reply arrives."
+        },
+        "formalized_procedure": [
+          {
+            "step": "S1",
+            "verbatim_step_quote": "1. In Habitat-Sim, use front RGB-D and ORB-SLAM3 RGB-D poses to build a common collision map and a semantic BEV by projecting the VLM's landmark boxes with valid depth. Use a single floor and the simulator's motion increments. Give the frozen local model the instruction, current view, public reply status, map, visit index, retrieved evidence and remaining budgets. Only the controller commits typed changes.",
+            "consumes": [
+              "RGB-D image Hpx × Wpx × 4, intrinsics, rigid camera pose, supplied landmark boxes and public state"
+            ],
+            "produces": [
+              "observed free cells, 2D patch positions, proposal context"
+            ],
+            "note": "Test the depth projection and controller dataflow only. Supplied poses, visibility flags, boxes and text stand at the interfaces. No localizer or learned model runs.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S2",
+            "verbatim_step_quote": "2. Parse the instruction into ordered clauses, H and the next waypoint or STOP. Register an encounter on entering a mapped landmark's approach region during route progress, ending it on exit. Use a radius r calibrated on training trajectories to separate consecutive landmarks. Store the clause, traversal order, entry pose, landmark patch in keyframe coordinates and approach waypoint. Mark inspection excursions separately so they cannot change route ordinals. Reproject after pose correction and suspend disputed links until rechecked.",
+            "consumes": [
+              "poses, progress flags, calibrated radius r, supplied ordered clauses, alternatives H and next action"
+            ],
+            "produces": [
+              "time-indexed visits with clause, ordinal, entry, patch and approach, key masks Q_h and proposed y"
+            ],
+            "note": "A crossing at precisely r may be inside or outside. Both are run. Excursions never advance the route cursor. Old visits stay indexed by ID even if coordinates coincide.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S3",
+            "verbatim_step_quote": "3. Allocate persistent bytes B across the semantic layer, plan, visit ledger, indexes and fixed-format evidence packets. Derive capacity M from bytes left after metadata, discarding redundant packets for the same key first. Reserve space for the active ledger and flag overflow as unresolved if even the ledger cannot fit. Remove finished keys only after their last referencing clause. The localizer exposes geometry and corrected poses only. No hidden image log is searchable.",
+            "consumes": [
+              "persistent cap B in bytes, mandatory metadata size b, packet size p, still-live visits and packet keys"
+            ],
+            "produces": [
+              "M=floor((B−b)/p) valid slots for b≤B or ledger overflow, distinct usable signed packets"
+            ],
+            "note": "A received packet is eligible alongside the old ones before committing the capped subset. A wrong or unavailable link supplies no signed result.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S4",
+            "verbatim_step_quote": "4. Build a graph of reachable pose and heading states on observed free space using legal turn and step transitions. At pose v, predict scan coverage C(v) from mapped patches projected inside the camera frustum with clear depth rays and projected area above a training-calibrated readability bound A. Exclude unknown geometry and previously failed pose-key reads until the map changes. A newly detected doorway can supply the patch even when its decoration is unreadable.",
+            "consumes": [
+              "observed geometry, headings, depth and frustum flags, projected area, bound A, failed pairs"
+            ],
+            "produces": [
+              "finite directed unit-cost motion graph G and predicted key masks C(v)"
+            ],
+            "note": "Known free moves and turns only. A scan is a unit self-transition that unions the visible keys. Test area>A and remove failed pose–key pairs.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S5",
+            "verbatim_step_quote": "5. Search by breadth first expansion over (pose, set of covered keys) with a scan adding C(v). Enumerate closed pre-departure walks from x up to R, keeping the cheapest per covered set. For each, enumerate packet subsets of size at most M, including presently visible readings, and compute D_h from y with the same search on each remaining list. Set D_h to infinity if Q_h cannot fit even after dropping irrelevant alternatives. Clip searches exceeding remaining allowance to infeasible. Use bit masks and discard states reaching the same pose with a subset of coverage at equal or greater cost. Exponential search limits the initial study to short lists of competing visits.",
+            "consumes": [
+              "G, C, x and y, nonempty Q family, valid existing and current keys, M, R"
+            ],
+            "produces": [
+              "candidate closed tours P, retained mask S, clipped vector of D_h and ordered choices"
+            ],
+            "note": "Search (pose,mask) in nondecreasing cost. Retain S from available or scanned keys. D_h=∞ if |Q_h|>M or no closed continuation fits R−|P|. After a reply, keep S∩Q_h. Covered supersets can emulate subsets on the fixed map by declining unwanted packets. Sort by full feasibility, |P|, worst cost, negative retained count, stable IDs.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S6",
+            "verbatim_step_quote": "6. For a common VLM route step, apply the ranking above. If P is empty, commit S and advance. Otherwise free slots by dropping packets outside S, execute P including its return to x, store only actual reads requested by S, debit costs and recompute before departure. On a failed scan mark the failed pose-key pair and finish the planned return without treating the forecast as evidence. If motion is blocked, interrupt the tour and replan from the actual pose. If a route waypoint is still unmapped, let the VLM select a reachable free-space frontier toward its clause and test each step of the shortest known path the same way.",
+            "consumes": [
+              "proposed common step, chosen P and S, actual scan packets and motion outcomes"
+            ],
+            "produces": [
+              "paid actions, revised packets, failed pairs and remaining counters, committed step or new search"
+            ],
+            "note": "The forecast permits a reservation only. Debit the walk and resolve again at x using actual readings. The main trace supplies successful motion and scans, with a separate failed-read perturbation.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S7",
+            "verbatim_step_quote": "7. If no common plan fits and a reply can narrow different requirement lists, ask which named attribute or reference the user intends, if available. Filter H only on an actual answer and recompute, which can trigger a scan immediately. When no answer is available, retain what fits by maximizing the number of affordable alternatives with the same tie rules and release a common step after its selected inspection, recording the risk. Do not repeat an unanswered question until availability changes.",
+            "consumes": [
+              "no full solution, availability and answer data, U, alternative masks"
+            ],
+            "produces": [
+              "filtered family and fresh plan on reply, or risk-labelled maximum feasible count choice"
+            ],
+            "note": "In risk mode rank by affordable count first. The worst-cost tie can include all alternatives (∞ whenever one fails) or only affordable ones. The reply latch is tested on repeated copies of a fork.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S8",
+            "verbatim_step_quote": "8. At a turn or stop depending on a past visit, retrieve packets by clause, order and test key. If all alternatives already imply the same grounded waypoint, pass it to the VLM. Otherwise ask for the unresolved preference when possible, then run the inspection search from x with no deferral for the required keys. With no missing keys, stop inspecting. A unique witnessed match after checking the competing visits releases the corresponding waypoint for VLM replanning or STOP upon verified arrival. Conflicting, absent or unresolved evidence never counts as a confirmed stop. Report failure when no admissible action remains.",
+            "consumes": [
+              "packet signs, visit links, available answer or unresolved alternatives, current pose and caps, verified arrival input"
+            ],
+            "produces": [
+              "required trip, waypoint for one grounded match, confirmed stop or failure"
+            ],
+            "note": "Run the actual joint search without deferral. For no reply, test both waiting for a resolved list and checking the union for consensus. Distinct test keys can refer to the same waypoint. Failure scores zero.",
+            "status": "instantiated"
+          },
+          {
+            "step": "S9",
+            "verbatim_step_quote": "9. Set B, initial R, total primitive limit L, model-call limit F and question limit U from the same deployment envelope varied on development routes and frozen for each comparison. Every turn and translation consumes L, inspection actions also consume R, every VLM invocation including scans and reads consumes F, and every attempted question consumes U. Reject over-budget executions and count exhaustion as failure.",
+            "consumes": [
+              "initial and remaining B,R,L,F,U, issued actions and calls"
+            ],
+            "produces": [
+              "debits and budget admissibility on each execution"
+            ],
+            "note": "Caps are input conditions throughout S1–S8. Cumulative debits are nonnegative, so compare totals to caps on a completed trace. Run both L conventions for stationary scans. One supplied scan invocation returns all requested signs.",
+            "status": "instantiated"
+          }
+        ],
+        "parameter_check": "The method binds r and A by calibration, M by bytes, and B, R, L, F, U through the deployment envelope. Unit actions, zero, infinity and model names add no tuning constants. All values below are illustrative.",
+        "estimand_match": "Per prefix compute the mean over its legal intent variants of full correct-stop indicator minus control indicator, including failures. Average these means equally across prefixes within each reported condition. The one-prefix example gives (1−0+1−0)/2=1. The shared-view perturbation gives 0. This matches the stated aggregation. The controller computes costs, and the held-out evaluation would supply the observations.",
+        "untested_premises": [
+          "Actual map accuracy, stable association under pose corrections, scan readability and signed judgments",
+          "VLM proposals, availability of expressible alternatives, real answer schedules, target labels, and the frequency of suitable routes",
+          "Actual success rates, resource use and whether the predicted interaction survives paired held-out deployment"
+        ],
+        "negative_control": {
+          "executed": true,
+          "moved_outcome": true,
+          "evidence": "Replace only predicted D_h by the maximum singleton cost. Each forecast becomes max(7,3)=7 and the empty walk wins. At y the unchanged execution planner needs 8>7 for either reply, so the supplied correct-stop indicators change from [1,1] to [0,0]. A supplied shared-view mask instead gives [1,1] for both. These values follow from the chosen geometry, reads and action tape."
+        },
+        "dry_run": {
+          "instance": "Illustrative residual budgets B=384 bytes (256 metadata, 64 per packet), R=7, L=16, F=12, U=2. A corridor has two free cells and four headings; x=(0,E), y=(1,E). L/R in paths are quarter-turns, F a forward step and s a scan. Use r=0.5 around approach points, A=16 pixels, focal length 20, center column 10, depth 0.4. Earlier eligible visits were at 1 then 0. The proposed next step belongs to a later clause. Tests a,b concern the first attribute at 0,1 and c,d the second at 0,1. Their bit values are 1,2,4,8. Start with zero signed packets. Replies arrive at y. Supply signs a+,b−,c−,d+, fixed approach labels 0,1, motion and STOP inputs on verified arrival. One invocation proposes the common step, one repeats it after inspection, each scan returns its requested signs in one call, and each final route primitive and STOP has one supplied call. The question is a typed action. No learned component was simulated.",
+          "execution": {
+            "mode": "executed",
+            "script": "from collections import deque\nfrom math import inf\nx,y = (0,0),(1,0)\n# key bits a,b,c,d; orientation E,N,W,S\nA,B,C,D=1,2,4,8\nQ=(A|B,C|D)\ncv={(0,1):A|C,(1,3):B|D}\ndef walks(start,vis,lim,prune=True):\n    todo=deque([(start,0,'')])\n    seen={}\n    out={}\n    while todo:\n        (i,o),k,t=todo.popleft()\n        v=i,o\n        if (v,k) in seen: continue\n        if prune and any(p==v and b&k==k for p,b in seen): continue\n        seen[v,k]=len(t)\n        if v==start: out[k]=t\n        if len(t)==lim: continue\n        todo.extend([((i,(o+1)%4),k,t+'L'),((i,(o-1)%4),k,t+'R')])\n        if (i,o) in [(0,0),(1,2)]: todo.append(((1-i,o),k,t+'F'))\n        if vis.get(v,0)&~k: todo.append((v,k|vis[v],t+'s'))\n    return out\ndef cover(tab,q,r):\n    return min(((len(t),t) for k,t in tab.items() if k&q==q and len(t)<=r),default=(inf,'-'))\ndef cost(tab,q,S,m,r,ctrl=False):\n    if q.bit_count()>m: return inf\n    missing=q&~S\n    if ctrl: return max([cover(tab,b,r)[0] for b in (1,2,4,8) if missing&b],default=0)\n    return cover(tab,missing,r)[0]\ndef attack():\n    # Enumerate all post-reply ways to discard old packets and store fresh reads.\n    ref=walks(y,cv,10,False)\n    fast=walks(y,cv,10)\n    def explicit(q,S,m,r):\n        return min((len(t) for k,t in ref.items() if len(t)<=r\n            for keep in range(16) if keep&S==keep\n            for add in range(16) if add&k==add and (keep|add).bit_count()<=m and\n            (keep|add)&q==q),default=inf)\n    n=bad=0\n    for m in range(5):\n        for q in range(16):\n            for S in range(16):\n                if S.bit_count()>m: continue\n                for r in range(11):\n                    bad+=explicit(q,S,m,r)!=cost(fast,q,S,m,r)\n                    n+=1\n    print('first, checked/mismatches',n,bad,'full', [cost(fast,q,5,2,4) for q in Q],\n          'oversized',cost(fast,7,5,2,4),'unresolved union',cost(fast,15,5,2,4))\nattack()\ndef events(rows,r,inclusive=True):\n    ledger=[]; active=set()\n    for i,progress in rows:\n        if progress:\n            current={j for j in (0,1) if abs(i-j)<r or (inclusive and abs(i-j)==r)}\n            ledger.extend((j,len(ledger)+1) for j in sorted(current-active))\n            active=current\n    return ledger\ndef project(v,u,depth):\n    i,o=v\n    if depth<=0: return None\n    f=((1,0),(0,1),(-1,0),(0,-1))[o]\n    a=depth*(u-10)/20\n    return (i+depth*f[0]+a*f[1],depth*f[1]-a*f[0])\ndef visibility(rows,area,failed=()):\n    return {v:k&~dict(failed).get(v,0) for v,k,f,clear,a in rows if f and clear and a>area}\ndef slots(b,meta=256,packet=64):\n    return None if b<meta else (b-meta)//packet\ndef subsets(k,m):\n    return [z for z in range(16) if z&k==z and z.bit_count()<=m]\ndef plan(vis=cv,h=Q,r=7,m=2,S=0,ctrl=False,tie='all'):\n    if not h or m is None: return None\n    w=walks(y,vis,r)\n    candidates=[]\n    for k,t in walks(x,vis,r).items():\n        for z in subsets(S|k,m):\n            ds=[cost(w,q,z,m,r-len(t),ctrl) for q in h]\n            ok=[d for d in ds if d<inf]\n            worst=max(ok,default=inf) if tie=='affordable' else max(ds)\n            rank=(-len(ok),len(t),worst,-z.bit_count(),z,t)\n            candidates.append((rank,t,z,ds))\n    _,t,z,ds=min(candidates)\n    return t,z,ds\ndef stop(q,z,positive,blocked=0):\n    if q&~z or q&blocked: return 0\n    matches=q&positive\n    return matches if matches.bit_count()==1 else 0\ndef trace(vis,h,ctrl=False,naive=False,scanL=1,tie='all'):\n    # Supplied tape: propose y, optional re-proposal, preference at y,\n    # signed reads a+, b-, c-, d+, last path and STOP on verified arrival.\n    P,S,forecast=('',0,[]) if naive else plan(vis,ctrl=ctrl,tie=tie)\n    used=len(P)\n    if P: assert plan(vis,r=7-used,S=S,ctrl=ctrl,tie=tie)[0]==''\n    q=Q[h]; keep=S&q\n    d,t=cover(walks(y,vis,7-used),q&~keep,7-used)\n    if d==inf: return (P,S,forecast,'no trip',(used,1+used,1+bool(P)+P.count('s'),1),0)\n    reads=next(k for k,a in walks(y,vis,7-used).items() if a==t)&q\n    match=stop(q,keep|reads,A|D)\n    # Targets are supplied independently as approach locations 0 and 1.\n    approach={A:'LLF',D:''}.get(match,'')\n    end=1-approach.count('F')\n    R=used+d\n    scans=(P+t).count('s')\n    L=R-(1-scanL)*scans+1+len(approach)\n    F=1+bool(P)+scans+len(approach)+1\n    U=1\n    ok=bool(match) and end==(0,1)[h] and R<=7 and L<=16 and F<=12 and U<=2\n    return (P,S,forecast,keep,t,reads,match,approach,(R,L,F,U),int(ok))\nrows=[((0,1),5,1,1,25),((1,3),10,1,1,25),((0,0),15,0,1,25),\n      ((1,2),15,1,0,25),((1,1),15,1,1,16)]\nprint('map',project((0,1),10,.4),project((1,3),10,.4),project(x,10,0))\nprint('ledger/slots',events([(1,1),(0,1),(1,0),(0,0)],.5),slots(384))\nprint('visibility',visibility(rows,16))\nassert cv==visibility(rows,16)\nfor start in (x,y): print('closed',start,walks(start,cv,10))\nprint('single/joint',[cover(walks(y,cv,10),q,10) for q in (A,B,A|B,C|D)])\nprint('x short plans',[(t,z,[cost(walks(y,cv,7),q,z,2,7-len(t)) for q in Q])\n    for k,t in walks(x,cv,3).items() for z in subsets(k,2)])\nfor i in (0,1):\n    print('main',i,trace(cv,i),'motion L',trace(cv,i,scanL=0))\n    print('control',i,trace(cv,i,True))\nshared={(1,3):15}\nfor v in (cv,shared):\n    print('paired',v,[[trace(v,i,flag)[-1] for i in (0,1)] for flag in (False,True)])\n    print('paired diff',sum(trace(v,i)[-1]-trace(v,i,True)[-1] for i in (0,1))/2)\nprint('shared tours',trace(shared,0),trace(shared,0,True))\nprint('empty all, no tests, unreachable',plan(h=()),plan(h=(0,)),plan(vis={}))\nprint('no ledger, no slots, zero R, no R and complete',plan(m=slots(255)),plan(m=0),plan(r=0),plan(r=0,S=15,m=4))\nprint('threshold',[(r,plan(r=r)) for r in (5,6,7,8)])\nprint('same, one, full',plan(h=(3,3)),plan(h=(1,)),plan(h=(15,),m=4))\nprint('hit and ordinal ties',events([(0,1),(1,0),(0,0),(0,1)],.5),\n    events([(0,1),(1,1),(0,1)],.5),\n    [events([(.5,1)],.5,b) for b in (False,True)])\nprint('above only',visibility([((0,1),1,1,1,a) for a in (16,)],16))\nprint('unknown, disputed, two positives, all negative, match',\n    [stop(3,*v) for v in [(1,1),(3,1,1),(3,3),(3,0),(3,1)]])\nbad=visibility(rows,16,[((0,1),1)])\nprint('failed a after P',bad,plan(bad,r=4,S=4),stop(3,6,1))\nprint('lost access to x',cover(walks(y,{(1,3):10},7),3,7))\nsplit={(0,1):1,(0,3):4,(1,3):10}\nfor tie in ('all','affordable'):\n    print('ask/risk',tie,plan(split,r=6,tie=tie),[plan(split,h=(q,),r=6,tie=tie) for q in Q])\nprint('risk tie',[(t,plan({(0,0):2,(1,3):1},r=7,m=1,h=(1,2,4),S=3,tie=t)) for t in ('all','affordable')])\nprint('S8 unresolved',cost(walks(y,cv,4),15,5,2,4),cost(walks(y,cv,4),15,5,4,4),\n    [stop(q,15,9) for q in Q],[stop(q,15,5) for q in Q])\nprint('L=9 debit',[(s,trace(cv,0,scanL=s)[-2][1]<=9) for s in (0,1)])\nprint('caps',[(t,trace(cv,0)[-2][t]<=b) for t,b in [(2,7),(3,0)]])\nprint('naive v declared v full',[(trace(cv,i,naive=True),trace(cv,i,True),trace(cv,i)) for i in (0,1)])\n# Questions are typed actions, supplied replies are data.\nawait_change=False\nhistory=[]\nfor available,answer in [(True,None),(True,None),(False,None),(True,1)]:\n    if not available: await_change=False\n    ask=available and not await_change\n    if ask:\n        await_change=answer is None\n    h=(Q[answer],) if ask and answer!=None else Q\n    history.append((ask,h,plan(split,h,6)))\nprint('reply history, independent resets to split fork',history)\n# The two still-possible intents at y share target x under a+ and c+.\ndef unresolved(policy,m):\n    if policy=='wait': return 'no action'\n    d=cost(walks(y,cv,4),15,5,m,4)\n    if d==inf: return 'no tour'\n    return d,[0 if stop(q,15,5) in (1,4) else 1 for q in Q]\nprint('no reply',[(s,m,unresolved(s,m)) for s in ('wait','union') for m in (2,4)])\ndef choices(inclusive,tie,policy,scanL):\n    assert events([(1,1),(0,1)],.5,inclusive)==[(1,1),(0,2)]\n    # Reply supplied at y, so the no-reply choice is never read here.\n    return tuple(trace(cv,i,c,n,scanL,tie)[-1] for c,n in ((False,False),(True,False),(False,True)) for i in (0,1))\nfrom itertools import product\nprint('all 16 readings',set(choices(*p) for p in product((False,True),('all','affordable'),('wait','union'),(0,1))))",
+            "output": "first, checked/mismatches 8448 0 full [3, 3] oversized inf unresolved union inf\nmap (0.0, 0.4) (1.0, -0.4) None\nledger/slots [(1, 1), (0, 2)] 2\nvisibility {(0, 1): 5, (1, 3): 10}\nclosed (0, 0) {0: '', 5: 'LsR', 10: 'FRsRFLL', 15: 'FRsRFRsR'}\nclosed (1, 0) {0: '', 10: 'RsL', 5: 'LLFRsRF', 15: 'RsRFRsRF'}\nsingle/joint [(7, 'LLFRsRF'), (3, 'RsL'), (8, 'RsRFRsRF'), (8, 'RsRFRsRF')]\nx short plans [('', 0, [inf, inf]), ('LsR', 0, [inf, inf]), ('LsR', 1, [3, inf]), ('LsR', 4, [inf, 3]), ('LsR', 5, [3, 3])]\nmain 0 ('LsR', 5, [3, 3], 1, 'RsL', 2, 1, 'LLF', (6, 10, 8, 1), 1) motion L ('LsR', 5, [3, 3], 1, 'RsL', 2, 1, 'LLF', (6, 8, 8, 1), 1)\ncontrol 0 ('', 0, [7, 7], 'no trip', (0, 1, 1, 1), 0)\nmain 1 ('LsR', 5, [3, 3], 4, 'RsL', 8, 8, '', (6, 7, 5, 1), 1) motion L ('LsR', 5, [3, 3], 4, 'RsL', 8, 8, '', (6, 5, 5, 1), 1)\ncontrol 1 ('', 0, [7, 7], 'no trip', (0, 1, 1, 1), 0)\npaired {(0, 1): 5, (1, 3): 10} [[1, 1], [0, 0]]\npaired diff 1.0\npaired {(1, 3): 15} [[1, 1], [1, 1]]\npaired diff 0.0\nshared tours ('', 0, [3, 3], 0, 'RsL', 3, 1, 'LLF', (3, 7, 6, 1), 1) ('', 0, [3, 3], 0, 'RsL', 3, 1, 'LLF', (3, 7, 6, 1), 1)\nempty all, no tests, unreachable None ('', 0, [0]) ('', 0, [inf, inf])\nno ledger, no slots, zero R, no R and complete None ('', 0, [inf, inf]) ('', 0, [inf, inf]) ('', 15, [0, 0])\nthreshold [(5, ('', 0, [inf, inf])), (6, ('LsR', 5, [3, 3])), (7, ('LsR', 5, [3, 3])), (8, ('', 0, [8, 8]))]\nsame, one, full ('LsR', 5, [3, 3]) ('', 0, [7]) ('LsR', 5, [3])\nhit and ordinal ties [(0, 1)] [(0, 1), (1, 2), (0, 3)] [[], [(0, 1), (1, 2)]]\nabove only {}\nunknown, disputed, two positives, all negative, match [0, 0, 0, 0, 1]\nfailed a after P {(0, 1): 4, (1, 3): 10} ('', 4, [inf, 3]) 0\nlost access to x (inf, '-')\nask/risk all ('LsR', 1, [3, inf]) [('LsR', 1, [3]), ('RsL', 4, [3])]\nask/risk affordable ('LsR', 1, [3, inf]) [('LsR', 1, [3]), ('RsL', 4, [3])]\nrisk tie [('all', ('', 1, [0, 7, inf])), ('affordable', ('', 2, [3, 0, inf]))]\nS8 unresolved inf 3 [1, 8] [1, 4]\nL=9 debit [(0, True), (1, False)]\ncaps [(2, False), (3, False)]\nnaive v declared v full [(('', 0, [], 'no trip', (0, 1, 1, 1), 0), ('', 0, [7, 7], 'no trip', (0, 1, 1, 1), 0), ('LsR', 5, [3, 3], 1, 'RsL', 2, 1, 'LLF', (6, 10, 8, 1), 1)), (('', 0, [], 'no trip', (0, 1, 1, 1), 0), ('', 0, [7, 7], 'no trip', (0, 1, 1, 1), 0), ('LsR', 5, [3, 3], 4, 'RsL', 8, 8, '', (6, 7, 5, 1), 1))]\nreply history, independent resets to split fork [(True, (3, 12), ('LsR', 1, [3, inf])), (False, (3, 12), ('LsR', 1, [3, inf])), (False, (3, 12), ('LsR', 1, [3, inf])), (True, (12,), ('RsL', 4, [3]))]\nno reply [('wait', 2, 'no action'), ('wait', 4, 'no action'), ('union', 2, 'no tour'), ('union', 4, (3, [0, 0]))]\nall 16 readings {(1, 1, 0, 0, 0, 0)}\n"
+          },
+          "computed_quantities": [
+            {
+              "quantity": "Projection, order and slots",
+              "value": "(0,0.4), (1,−0.4), two visits, M=2",
+              "arithmetic": "Unit viewing axes times depth. Zero depth is rejected. Only route entries at 1 and 0 count. (384−256)/64=2."
+            },
+            {
+              "quantity": "Scan masks and y return distances",
+              "value": "5 at (0,N), 10 at (1,S). Singleton 7,3. Joint 8.",
+              "arithmetic": "25>16. Closed routes LLFRsRF and RsL, or combined RsRFRsRF with one scan per viewpoint."
+            },
+            {
+              "quantity": "Pre-departure choice",
+              "value": "P=LsR and S=5, cost 3+max(3,3)=6",
+              "arithmetic": "Empty P leaves 8>7. Under LsR, S=0,1,4 each loses at least one intent. S=5 allows both. The remaining allowance is 4 and replanning accepts the empty walk."
+            },
+            {
+              "quantity": "Post-reply occupancy and results",
+              "value": "Retain 1 and add 2, or retain 4 and add 8. Correct-stop indicators [1,1].",
+              "arithmetic": "Spend 3 on RsL. The first unique match is a at 0, reached via LLF. The other is d at 1. Spent (R,L,F,U)=(6,10,8,1) or (6,7,5,1) counting stationary scans in L."
+            },
+            {
+              "quantity": "Perturbations",
+              "value": "Shared view Δ=0. Failed read yields [∞,3].",
+              "arithmetic": "Mask 15 at (1,S) lets both defer for 3. Suppressing a after LsR leaves S=4. No predicted or missing a becomes a signed packet."
+            },
+            {
+              "quantity": "Interpretation sensitivity",
+              "value": "16 readings yield (1,1,0,0,0,0)",
+              "arithmetic": "Cross radius boundary, risk tie, unresolved reply and L conventions. The main prefix has no boundary tie, full feasibility, a supplied answer and slack in L. The edge probes isolate each difference."
+            }
+          ],
+          "anomalies": [
+            {
+              "anomaly": "Choosing the worst cost across all alternatives versus only affordable ones changes risk retention from mask 1 to mask 2 on a two-of-three tie.",
+              "kind": "instance_contingent",
+              "why": "Reading dependent. The unreachable third alternative forces the all-list maximum to ∞. Whether the tie changes the chosen packet depends on mask IDs and the other costs.",
+              "contradicts_claim": null
+            }
+          ]
+        },
+        "degenerate_probes": [
+          {
+            "probe": "Empty H versus one empty Q",
+            "behavior": "An empty family has no maximum. The harness marks it outside the valid explicit-intent input. One empty Q costs 0 and permits movement but yields no unique match.",
+            "finding": null
+          },
+          {
+            "probe": "Zero resources and no access",
+            "behavior": "No ledger space returns overflow. M=0, R=0 with missing tests or empty coverage yields [∞,∞]. At R=0 a complete store yields [0,0]. No division by an empty count occurs.",
+            "finding": null
+          },
+          {
+            "probe": "Identical, singleton and maximum toy list",
+            "behavior": "Repeated list 3 shares one scan, singleton 1 defers at 7, and mask 15 at M=4 uses LsR then cost 3. The proposal sets no numerical maximum list size.",
+            "finding": null
+          },
+          {
+            "probe": "Inclusive budget and strict area",
+            "behavior": "R=5 covers neither, 6 and 7 select LsR, 8 admits immediate departure. Area exactly 16 is excluded.",
+            "finding": null
+          },
+          {
+            "probe": "Route identity and r equality",
+            "behavior": "An excursion leaves ordinal count 1. A real exit and re-entry gives ordinals 1,2,3. Exactly midway between two approaches, open and closed disks register 0 and 2 visits.",
+            "finding": "reading_dependent: radius boundary"
+          },
+          {
+            "probe": "Evidence and lost coverage",
+            "behavior": "Missing, disputed, multiple positive or all negative signs yield no match. A single witnessed match with complete negatives yields mask 1. Losing x makes the combined trip infeasible.",
+            "finding": null
+          },
+          {
+            "probe": "Pre-move clarification and silence",
+            "behavior": "At the split fork and R=6, either LsR or RsL rescues one intent. An actual reply selects its side. The repeated availability test asks, suppresses a repeat, waits during unavailability and can ask again on return.",
+            "finding": null
+          },
+          {
+            "probe": "Risk tie with one stored and one current packet",
+            "behavior": "M=1 and lists 1,2,4. A worst cost over all lists selects mask 1 with [0,7,∞]. A worst cost over affordable lists selects 2 with [3,0,∞].",
+            "finding": "reading_dependent: tie domain"
+          },
+          {
+            "probe": "No answer at the dependent action",
+            "behavior": "Waiting yields no action. A joint check of the union cannot fit at M=2. At M=4 and signs a+,c+ it costs 3 and both point to 0. Signs a+,d+ still give distinct targets.",
+            "finding": "reading_dependent: unresolved required list"
+          },
+          {
+            "probe": "Exhaustion and scan debit",
+            "behavior": "F=7 or U=0 excludes the first successful tape. L=9 permits the motion-only count 8 and rejects the scan-inclusive count 10. Both fit L=16.",
+            "finding": "reading_dependent: L accounting"
+          }
+        ],
+        "claim_step_map": [
+          {
+            "claim": "Intent alternatives retain all eligible visits, including unknown readings, and separate excursions from route order.",
+            "established_by": "S2",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "A key links a visit, semantic patch, optional signed packet and candidate viewpoints.",
+            "established_by": "S2–S4",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Mandatory metadata is charged first and retained packets fit the available storage.",
+            "established_by": "S3, S5",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Each scan covers its predicted mask once. The shortest closed trip covers all omitted keys within a selected list.",
+            "established_by": "S4–S5",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Dropping a packet exposes its joint replacement cost. At a fixed pose, an earlier superset can follow every continuation of a subset at the same or lower cost.",
+            "established_by": "S5",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Pre-reply choices must be shared, whereas the selected intent can use its own remaining trip under the stated reply premise.",
+            "established_by": "S5–S7",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "A feasible empty walk has priority. An infeasible departure can change retention, cause an inspection or prompt clarification.",
+            "established_by": "S5–S7",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "A forecast does not supply a signed read. A disputed or incomplete match cannot confirm STOP.",
+            "established_by": "S6, S8",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Budget exhaustion is charged and failed outcomes are counted.",
+            "established_by": "S9",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Lost static readings will be readable on a later visit and joint planning will improve correct stops in the predicted stratum.",
+            "established_by": "S4–S9",
+            "strength_grade": "empirical",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          }
+        ],
+        "naive_comparison": {
+          "declared_branch": "(i) false-premise",
+          "naive_version": "Keep visit-indexed signed packets in FIFO order, advance on the common proposal and search for missing tests only after the answer.",
+          "naive_fairness": "Same views, public reply point, map, storage and action caps, same final search and stop rule. FIFO omits pre-departure coverage planning.",
+          "declared_naive": {
+            "version": "Permit departure when every missing test is individually revisitable.",
+            "instance_behavior": "Singleton costs 7 and 3 both fit 7. Depart with mask 0 and fail the required 8-action tour on either answer.",
+            "agrees_with_constructed": "yes"
+          },
+          "instance_behavior": {
+            "naive": "No signed packets at departure, then 8>7 and [0,0].",
+            "mechanism": "Spend 3 before leaving, retain mask 5, then spend 3 after either answer and obtain [1,1].",
+            "divergence": "Joint planning moves inspection earlier and fits 6≤7. The two synthetic paired outcomes differ by 1 on average. Shared visibility removes this difference.",
+            "kind": "instance_contingent"
+          },
+          "naive_kind": "alternative_design",
+          "identity": "differs",
+          "verdict": "confronts_obstacle",
+          "reasoning": "Both simple policies defer past the point where the two checks fit jointly. The common scan fixes this instance under all 16 readings, with no inference about real route frequencies."
+        }
+      },
+      "contract_version": 2,
+      "base_candidate_sha256": "969da0ab4735ed065c7a361793055dfe5fb67a7e05c9896808566014ded8548e",
+      "verdict": "findings",
+      "unrepaired": [],
+      "previous_findings_status": [],
+      "suggested_repairs": [
+        {
+          "kind": "wording",
+          "op": "append_sentence",
+          "field": "core_mechanism_steps",
+          "value": "Count entry when the distance to the approach point first falls to r or below, and exit when it exceeds r.",
+          "delta_summary": "T3, reading_dependent. At distance r an open and a closed approach region assign different ordinals."
+        },
+        {
+          "kind": "wording",
+          "op": "append_sentence",
+          "field": "core_mechanism_steps",
+          "value": "For the risk fallback, break a tie in affordable count by shortest inspection, then by worst cost among affordable alternatives only, taking an empty maximum here as infinity, then by retained count and stable IDs.",
+          "delta_summary": "T3, reading_dependent. Including the unreachable list forces both maxima to infinity and changes the selected packet in the risk probe."
+        },
+        {
+          "kind": "wording",
+          "op": "append_sentence",
+          "field": "core_mechanism_steps",
+          "value": "At a reference-dependent action without an answer, take the union of the remaining lists as the required keys for immediate inspection and release a waypoint only on agreement of their verified matches.",
+          "delta_summary": "T3, reading_dependent. At M=4, inspecting all unresolved tests can establish agreement even when waiting for an answer gives no action."
+        },
+        {
+          "kind": "wording",
+          "op": "append_sentence",
+          "field": "core_mechanism_steps",
+          "value": "A stationary inspection scan consumes one unit of L and one of R, and its actual model calls count toward F.",
+          "delta_summary": "T3, reading_dependent. Scan-inclusive and motion-only primitive accounting spend 10 and 8 respectively."
+        }
+      ],
+      "applied_revisions": []
+    }
+  }
+}

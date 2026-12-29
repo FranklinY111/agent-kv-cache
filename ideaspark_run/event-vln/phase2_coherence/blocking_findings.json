@@ -1,0 +1,41 @@
+{
+  "findings": [],
+  "suggested_repairs": [
+    {
+      "kind": "wording",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "Count entry when the distance to the approach point first falls to r or below, and exit when it exceeds r.",
+      "delta_summary": "T3, reading_dependent. At distance r an open and a closed approach region assign different ordinals.",
+      "id": "W1"
+    },
+    {
+      "kind": "wording",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "For the risk fallback, break a tie in affordable count by shortest inspection, then by worst cost among affordable alternatives only, taking an empty maximum here as infinity, then by retained count and stable IDs.",
+      "delta_summary": "T3, reading_dependent. Including the unreachable list forces both maxima to infinity and changes the selected packet in the risk probe.",
+      "id": "W2"
+    },
+    {
+      "kind": "wording",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "At a reference-dependent action without an answer, take the union of the remaining lists as the required keys for immediate inspection and release a waypoint only on agreement of their verified matches.",
+      "delta_summary": "T3, reading_dependent. At M=4, inspecting all unresolved tests can establish agreement even when waiting for an answer gives no action.",
+      "id": "W3"
+    },
+    {
+      "kind": "wording",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "A stationary inspection scan consumes one unit of L and one of R, and its actual model calls count toward F.",
+      "delta_summary": "T3, reading_dependent. Scan-inclusive and motion-only primitive accounting spend 10 and 8 respectively.",
+      "id": "W4"
+    }
+  ],
+  "regime": [],
+  "parameter_notes": [],
+  "t5_notes": [],
+  "demoted_to_notes": []
+}

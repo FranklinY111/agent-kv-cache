@@ -1,0 +1,789 @@
+[
+ {
+  "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+  "title_norm": "lookstep efficient vision language navigation with linguistic foresight and even",
+  "abstract": "Vision-Language Navigation (VLN) requires an embodied agent to follow natural-language instructions in unseen environments. Recent progress has been largely driven by Multimodal Large Language Models (MLLMs). Existing methods follow a next-step action prediction paradigm, supervising only the expert action, which requires a high quantity of data for training. They also rely on cognitive maps, accumulated historical frames, or external 3D tools to maintain states, leading to high computational and memory overhead. To realize resource efficiency VLN, we propose LookStep, a unified end-to-end framework that combines Language Centric Future State Modeling and Event Driven Rolling Memory that uses language labels to generate coarse-grained navigation progress and future states for each candidate action, while autonomously deciding whether to write each observation into a bounded rolling memory with a semantic role. We validate LookStep empirically. On VLN-CE tasks, LookStep outperforms existing methods under the same training settings, achieving a 49.7\\% success rate on R2R-CE Val-Unseen with better memory efficiency and less data usage. Code and model is available at https://github.com/kunyang-YU/LookStep.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Conference on Empirical Methods in Natural Language Processing",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Kun-Yang Yu",
+   "Ying-Zhe Li",
+   "Hong-Yu Xu",
+   "Shi-Yu Tian",
+   "Zhi Zhou",
+   "Yang Chen"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "36aee748319b807ea1096300b2a383ee71ebca85",
+  "paper_id": "dblp:conf/emnlp/YuLXTZCYWYGL26",
+  "doi": "10.18653/2026.emnlp-main.239",
+  "arxiv_id": "2609.02350",
+  "dblp_key": "conf/emnlp/YuLXTZCYWYGL26",
+  "paper_url": "https://aclanthology.org/2026.emnlp-main.239.pdf",
+  "published_iso": "2026-09-02",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "CMMR-VLN: Vision-and-Language Navigation via Continual Multimodal Memory Retrieval",
+  "title_norm": "cmmr vln vision and language navigation via continual multimodal memory retrieva",
+  "abstract": "Although large language models (LLMs) are introduced into vision-and-language navigation (VLN) to improve instruction comprehension and generalization, existing LLM- based VLN lacks the ability to selectively recall and use relevant priori experiences to help navigation tasks, limiting their performance in long-horizon and unfamiliar scenarios. In this work, we propose CMMR-VLN (Continual Multimodal Memory Retrieval based VLN), a VLN framework that endows LLM agents with structured memory and reflection capabilities. Specifically, the CMMR-VLN constructs a multimodal experi- ence memory indexed by panoramic visual images and salient landmarks to retrieve relevant experiences during navigation, introduces a retrieved-augmented generation pipeline to mimick how experienced human navigators leverage priori knowledge, and incorporates a reflection-based memory update strategy that selectively stores complete successful paths and the key initial mistake in failure cases. Comprehensive tests illustrate average success rate improvements of 52.9%, 20.9% and 20.9%, and 200%, 50% and 50% over the NavGPT, the MapGPT, and the DiscussNav in simulation and real tests, respectively eluci- dating the great potential of the CMMR-VLN as a backbone VLN framework.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Hao-Zhou Li",
+   "Xiang-Yu Dong",
+   "Hui Jiang",
+   "Yao-Ming Zhou",
+   "Xiao-Guang Ma"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "1a8a539725fbaee92761ef44ce44dc9ff429eae6",
+  "paper_id": "dblp:journals/corr/abs-2603-07997",
+  "doi": "10.48550/arXiv.2603.07997",
+  "arxiv_id": "2603.07997",
+  "dblp_key": "journals/corr/abs-2603-07997",
+  "paper_url": "https://www.semanticscholar.org/paper/1a8a539725fbaee92761ef44ce44dc9ff429eae6",
+  "published_iso": "2026-03-09",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory",
+  "title_norm": "stemfly enhancing uav vision language navigation via sensor grounding temporal d",
+  "abstract": "Despite rapid progress in indoor vision-and-language navigation (VLN), its aerial counterpart remains more challenging and underexplored. Unmanned aerial vehicles (UAVs) must interpret free-form instructions and traverse kilometer-scale outdoor environments. Existing UAV-VLN methods often fail to fully exploit contextual signals across modality, time, and prior experience. This limitation manifests in three aspects: predominant reliance on RGB-only inputs, discrete-frame inputs unable to capture temporal dynamics, and lack of episodic memory. To this end, we propose STEMFly, a unified framework grounded in Sensor signals, Temporal diversity, and Episodic Memory. Our framework remedies the above shortcomings with tailored designs. We first incorporate multimodal sensor cues and embed them into semantically grounded language representations to break the reliance on pure RGB inputs. We then select informative observations based on visual diversity to construct temporally enriched sequences and capture underlying temporal dynamics. Finally, we introduce episodic memory retrieval to verify navigation results and produce more reliable termination judgments. Beyond methodological advances, we address systematic annotation inconsistencies in the OpenUAV benchmark and release an updated evaluation protocol. Evaluated on the original OpenUAV benchmark, our approach surpasses the prior state-of-the-art TravelUAV, yielding absolute gains of 7.89% in Success Rate (SR) and 6.32% in Success Weighted by Path Length (SPL), alongside a navigation error reduction of 9.25 meters on the full Test Unseen Object split. Consistent performance improvements are further validated on our rectified benchmark. These results highlight that holistic contextual grounding integrating multimodal sensing, temporal modeling, and episodic memory is essential for advancing UAV-VLN performance.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Guang-Dao Zhu",
+   "Xu Chen",
+   "Shu-Hong Hou",
+   "Wei-Li Guan",
+   "Bin Chen",
+   "Yao-Wei Wang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "915d326ed1d83227f004cbebd5a08ef73d18af73",
+  "paper_id": "arxiv:2612.11683",
+  "doi": "",
+  "arxiv_id": "2612.11683",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/915d326ed1d83227f004cbebd5a08ef73d18af73",
+  "published_iso": "2026-12-07",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "MaRSNav: Context-Aware Spatial Memory Retrieval and Revisable Task State for Continuous Vision-and-Language Navigation",
+  "title_norm": "marsnav context aware spatial memory retrieval and revisable task state for cont",
+  "abstract": "Continuous vision-and-language navigation (VLN) re- quires agents to leverage historical spatial information while accurately tracking their progress through multi- step instructions. However, directly incorporating his- torical observations into vision-language models (VLMs) increases input sequence length and self-attention cost, while errors in task-progress estimation can propagate across navigation decisions. To address these challenges, we propose MaRSNav, a unified framework that inte- grates task-conditioned spatial memory retrieval, revis- able subtask tracking, and grounded navigation predic- tion. A frozen geometry encoder constructs external spatial memory from multi-view history, which the VLM retrieves through context-conditioned decoder-level cross-attention. A persistent subtask state tracks navigation progress, with training-time perturbations encouraging correction of in- accurate estimates. Role-specific queries jointly predict image-space waypoints and local trajectories in a single forward pass, supported by auxiliary future-feature super- vision. Trained solely on R2R-CE and RxR-CE navigation demonstrations, without DAgger or additional navigation training data, MaRSNav achieves success rates of 65.4% and 66.5% on their respective val-unseen splits, outper- forming several methods trained with over 10 million ad- ditional samples.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Cheng-Hao Li",
+   "Sheng-Yin Wang",
+   "Mo-Han Ren",
+   "Zheng-Hao Li",
+   "Hu-Jun Yin",
+   "Xiao-Xiao Cheng"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "393947d258528bdd2c55c932b06b16a1fb0bf39a",
+  "paper_id": "arxiv:2611.38940",
+  "doi": "",
+  "arxiv_id": "2611.38940",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/393947d258528bdd2c55c932b06b16a1fb0bf39a",
+  "published_iso": "2026-11-28",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "MemVLN: Streaming Episodic Memory for Vision-Language Navigation",
+  "title_norm": "memvln streaming episodic memory for vision language navigation",
+  "abstract": "Vision-language navigation (VLN) requires an embodied agent to follow language instructions through 3D environments. Maintaining persistent episodic memory remains a challenge for VLM-based streaming agents in long-horizon navigation. We present MEMVLN, a streaming episodic memory framework that maintains a bounded bank of compressed perceptual features annotated with timesteps and action-derived relative poses, and produces compact memory tokens via cross-attention. We pair the proposed memory with a frozen pretrained geometry encoder. To learn the memory module, we design a masking-based trajectory summarization task with multi-granularity sub-trajectory decomposition, encouraging route reconstruction exclusively from episodic memory. Under navigation training restricted to the official R2R/RxR trajectories, MEMVLN achieves state-of-the-art performance on most reported metrics on standard VLN-CE benchmarks. Long-horizon analyses further characterize when episodic memory is useful. For physical evaluation, we collect 30 instruction-conditioned episodes in one physical scene, use 24 as demonstrations for post-training, and hold out six for testing. On the held-out episodes, MEMVLN improves success over the VLM baseline from 17% to 40%, and post-training further raises it to 47%.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yan Wang",
+   "Jiangyong Huang",
+   "Si-Yuan Huang",
+   "Baoxiong Jia"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "a743002fc38e4463698607bf6acb608fb4ea7cc0",
+  "paper_id": "dblp:journals/corr/abs-2610-35066",
+  "doi": "10.48550/arXiv.2610.35066",
+  "arxiv_id": "2610.35066",
+  "dblp_key": "journals/corr/abs-2610-35066",
+  "paper_url": "https://www.semanticscholar.org/paper/a743002fc38e4463698607bf6acb608fb4ea7cc0",
+  "published_iso": "2026-10-26",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "ReInsVLN: Revisiting Historical Evidence for Training-Free Vision-and-Language Navigation",
+  "title_norm": "reinsvln revisiting historical evidence for training free vision and language na",
+  "abstract": "Vision-and-language navigation (VLN) relies on retaining and using relevant observations. Yet growing histories introduce redundancy, and retained information may remain underused. We introduce ReInsBench, a diagnostic benchmark that examines history utilization through controlled continuation trials. Its results show that history-review reinstruction can recover navigation failures using the existing task context. Motivated by this finding, we propose ReInsVLN, a training-free framework supporting memory construction and utilization in frozen navigators. Coverage- and Instruction-Aware Compression constructs compact visual context through temporal redundancy reduction, coverage-aware protection, and instruction-guided token selection. Forgetting-Inspired History Reminders guide navigators to revisit retained observations according to a predefined schedule, without additional model calls. On R2R Val-Unseen, ReInsVLN improves success rates by 8.48 and 3.37 percentage points over the native StreamVLN and InternVLA-N1, reaching 64.27% and 64.44%, respectively. Visual compression largely preserves navigation performance while reducing prefill latency and KV cache memory by up to 21.77% and 32.25%, respectively, on matched observation workloads. Real-world trials on humanoid and quadruped robots further support the applicability of ReInsVLN to sequential instruction following and ordinal navigation.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Si-Wei Cheng",
+   "Hao Wu",
+   "Z. Qi",
+   "Xin-Ming Zhang",
+   "Hao-Yue Xi",
+   "Pei-Ran Yin"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "395ff8b0878f0a8dddaec05fe7e5e609f3e28d01",
+  "paper_id": "dblp:journals/corr/abs-2610-26545",
+  "doi": "10.48550/arXiv.2610.26545",
+  "arxiv_id": "2610.26545",
+  "dblp_key": "journals/corr/abs-2610-26545",
+  "paper_url": "https://www.semanticscholar.org/paper/395ff8b0878f0a8dddaec05fe7e5e609f3e28d01",
+  "published_iso": "2026-10-19",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Reliability-Aware Sparse Route Memory for Round-Trip Vision-Language Navigation",
+  "title_norm": "reliability aware sparse route memory for round trip vision language navigation",
+  "abstract": "Vision-language navigation (VLN) is typically evaluated as a one-way task, although deployed robots may need to return after reaching a goal. We study continuous round-trip VLN and diagnose failures in directional observability, deviation recovery, and termination stability. We propose a reliability-aware sparse route memory that records the executed Outbound trajectory as ordered geometric anchors and queries them in reverse through a structured hint, action-level arbitration, and terminal verification. On 50 reverse-paired episodes using NaVILA and a simulated Unitree Go2, language-only Return succeeds in 22.0% of episodes, while our online system reaches 55.1%. With exact route information, the same interfaces achieve 86.0%, showing that effective Return requires both accurate information and consistent action on that information. The remaining online gap arises mainly from geometric evidence that is too unreliable to authorise intervention. These results distinguish information quality, behavioural consistency, and online reliability as separate limits in long-horizon navigation.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bo-Jun Long",
+   "Ling-Fan Bao",
+   "Tian-Hu Peng",
+   "Jing-Cheng Sun",
+   "Cheng-Xu Zhou"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "3af9fe3a0f51ab80f347f0c92ed1360fd3ff1ff6",
+  "paper_id": "dblp:journals/corr/abs-2609-34163",
+  "doi": "10.48550/arXiv.2609.34163",
+  "arxiv_id": "2609.34163",
+  "dblp_key": "journals/corr/abs-2609-34163",
+  "paper_url": "https://www.semanticscholar.org/paper/3af9fe3a0f51ab80f347f0c92ed1360fd3ff1ff6",
+  "published_iso": "2026-09-28",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "MemVLN: Episodic and Procedural Memory for Vision-and-Language Navigation",
+  "title_norm": "memvln episodic and procedural memory for vision and language navigation",
+  "abstract": "Vision-and-Language Navigation in Continuous Environments (VLN-CE) requires agents to maintain long-horizon visual history for trajectory consistency while executing actions with low latency. Existing video-based VLN approaches typically struggle to satisfy both demands simultaneously. To address these challenges, we propose MemVLN, a novel VLN framework that achieves state-of-the-art performance with real-time inference efficiency (14 FPS). MemVLN utilizes a visual encoder to process continuous observations and a Large Language Model (LLM) to interpret instructions and generate actions. Central to our approach is an Episodic Memory management that applies pyramidal resolutions. This mechanism concentrates computation on immediate percepts while retaining compressed long-term history. Complementing to this design, we introduce Procedural Memory for fast action with a compact vocabulary of atomic mid-level actions to bypass auto-regressive decoding latency. Experiments on VLN-CE show that MemVLN-4B surpasses the baseline Qwen3-VL-4B architecture by 5.8\\% SR in R2R and 9.7\\% SR in RxR, while achieving a 7$\\times$ speedup in inference latency.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yu-Qi Liu",
+   "Sheng-Ju Qian",
+   "Tian-Yuan Qu",
+   "Mingxian Lin",
+   "Zixuan Wang",
+   "Xin Wang"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "1af8b9812d954832d00ab7091f9dbd028dec41d8",
+  "paper_id": "dblp:journals/corr/abs-2607-23504",
+  "doi": "10.48550/arXiv.2607.23504",
+  "arxiv_id": "2607.23504",
+  "dblp_key": "journals/corr/abs-2607-23504",
+  "paper_url": "https://www.semanticscholar.org/paper/1af8b9812d954832d00ab7091f9dbd028dec41d8",
+  "published_iso": "2026-07-26",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+  "title_norm": "recurnav a vision language navigation harness with recursively evolving spatio t",
+  "abstract": "Reliable vision-language navigation requires tracking instruction progress during execution and using past failures to improve subsequent decisions. We present RecurNav, a training-free navigation harness that combines spatio-temporal route memory with recursively evolving experience memory for a frozen vision-language model (VLM). Within an attempt, route memory organizes task progress, visual history, and local geometry around the active subgoal. Together with measured motion, this memory enables the navigator to assess progress and correct its course during waypoint execution. Across attempts, recursive self-improvement (RSI) distills failed trajectories into conditional lessons and reviews them against the same trajectory observations and event records used for distillation. The harness retrieves relevant cases and lessons to guide verification of subgoal completion and stopping. Unresolved routes are retried with the updated memory, and their latest failures inform the next round of distillation and review. With GPT-6.1-sol, RecurNav achieves 76% success on OpenNav-100 and 67% on a 100-route RxR-CE subset, using 37% fewer tokens than MIP Minimal on RxR-CE. With Qwen3.8-27B, experience-guided retries increase cumulative success on OpenNav-100 about 15%.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [
+   "Review"
+  ],
+  "authors": [
+   "Zhi-Kai Wang",
+   "Yu-Hang Peng",
+   "Jing-Zhi Huang",
+   "Yu-Hao Wu",
+   "Yu-Tong Du",
+   "Xiao-Ji Zheng"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "d0c212558112a44720fb195292748f1ac859d46e",
+  "paper_id": "arxiv:2611.39306",
+  "doi": "",
+  "arxiv_id": "2611.39306",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/d0c212558112a44720fb195292748f1ac859d46e",
+  "published_iso": "2026-11-29",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "MemoryVLN: From Ego-Aware Memory Representation to Cross-Context Memory Reuse in Vision-Language Navigation",
+  "title_norm": "memoryvln from ego aware memory representation to cross context memory reuse in ",
+  "abstract": "Large vision-language models (LVLMs) have shown strong potential for embodied vision-language navigation (VLN), yet their performance degrades on long-horizon trajectories due to context-length limits, redundant historical observations, and unstable spatial alignment across time. These issues make it difficult to both compress long navigation histories and reliably reuse past spatial experience. To address these limitations, we propose \\textbf{MemoryVLN}, a unified memory-driven navigation system built around memory construction and management. During memory construction, \\emph{Long Sequence Compression} employs forgetting-curve-inspired temporal sampling to preserve dense recent evidence and sparse yet representative distant observations under a limited token budget. \\emph{Ego-Aware Memory Representation} further integrates 2D semantic tokens, 3D geometric tokens, and 6D agent poses, allowing each memory to encode both what was observed and where it was observed. During memory management, \\emph{Hierarchical Memory Bank} maintains in-episode and context-level memories through cross-context warm-start and confidence-controlled write-back. \\emph{Memory Enhancement} then retrieves the Top-$K$ relevant memories according to the current navigation state and fuses them with the current visual tokens. Together, these mechanisms transform raw navigation history into compact, spatially grounded, selectively retrievable, and reusable navigation experience. Extensive experiments on R2R-CE and RxR-CE demonstrate consistent improvements over the state-of-the-art baselines by a substantial margin (i.e., 2\\% and 6.5\\% in successful rate).",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xu-Ya Wei",
+   "Yi-Fei Wang",
+   "De-Lun Li",
+   "Shao-An Wang",
+   "Jun-Zhi Yu",
+   "Wen-Jie Song"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+  "paper_id": "dblp:journals/corr/abs-2610-18478",
+  "doi": "10.48550/arXiv.2610.18478",
+  "arxiv_id": "2610.18478",
+  "dblp_key": "journals/corr/abs-2610-18478",
+  "paper_url": "https://www.semanticscholar.org/paper/c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+  "published_iso": "2026-10-13",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Embodied Navigation in Unknown Environments With Implicit Scene Memory and Target-Aware Memory Retrieval",
+  "title_norm": "embodied navigation in unknown environments with implicit scene memory and targe",
+  "abstract": "Neural radiance fields (NeRF) have demonstrated significant potential in providing fine and dense scene representations. This article intend to leverage NeRF as a memory structure for storing scene cues and to explore its potential in robotic navigation tasks, thereby enabling robots to achieve reliable and efficient navigation in unknown environments. During navigation, scene features from historical observations are stored online in the NeRF memory. Concurrently, exploiting the implicit characteristics of NeRF, a differentiable memory retrieval mechanism called dual space attention is designed to extract target-relevant scene cues from the NeRF structure, supporting long-term optimized behavior patterns. Additionally, to address the significant noise challenges due to the lack of environmental priors when using implicit NeRF memory in unknown scenes, an uncertainty masking operation is introduced during memory retrieval to eliminate low signal-to-noise ratio information and potentially enhance exploration behavior. Results from photorealistic simulations and real-world demonstrations show that the proposed navigation system exhibits obvious target search and orientation behavior patterns, outperforming typical baselines in terms of performance and efficiency. Overall, the proposed end-to-end navigation pipeline extends the application of NeRF technology in control domain tasks, offering new possibilities for the advancement of intelligent robots and embodied AI.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Transactions on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Qiming Liu",
+   "Yun-He Li",
+   "Yi-Duo Xu",
+   "Li-Jun Han",
+   "Zhe Liu",
+   "He-Sheng Wang"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "596840fb9643acf0bcc94ea307aca965f1a4f002",
+  "paper_id": "dblp:journals/tai/LiuLXHLW26",
+  "doi": "10.1109/TAI.2025.3618793",
+  "arxiv_id": "",
+  "dblp_key": "journals/tai/LiuLXHLW26",
+  "paper_url": "https://www.semanticscholar.org/paper/596840fb9643acf0bcc94ea307aca965f1a4f002",
+  "published_iso": "2026-04-01",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Enhancing Vision-Language Navigation with Multimodal Event Knowledge from Real-World Indoor Tour Videos",
+  "title_norm": "enhancing vision language navigation with multimodal event knowledge from real w",
+  "abstract": "Vision-Language Navigation (VLN) agents often struggle with long-horizon reasoning in unseen environments, particularly when facing ambiguous, coarse-grained instructions. While recent advances use knowledge graph to enhance reasoning, the potential of multimodal event knowledge inspired by human episodic memory remains underexplored. In this work, we propose an event-centric knowledge enhancement strategy for automated process knowledge mining and feature fusion to solve coarse-grained instruction and long-horizon reasoning in VLN task. First, we construct YE-KG, the first large-scale multimodal spatiotemporal knowledge graph, with over 86k nodes and 83k edges, derived from real-world indoor videos. By leveraging multimodal large language models (i.e., LLaVa, GPT4), we extract unstructured video streams into structured semantic-action-effect events to serve as explicit episodic memory. Second, we introduce STE-VLN, which integrates the above graph into VLN models via a Coarse-to-Fine Hierarchical Retrieval mechanism. This allows agents to retrieve causal event sequences and dynamically fuse them with egocentric visual observations. Experiments on REVERIE, R2R, and R2R-CE benchmarks demonstrate the efficiency of our event-centric strategy, outperforming state-of-the-art approaches across diverse action spaces. Our data and code are available on the project website https://sites.google.com/view/y-event-kg/.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Hao Xu",
+   "Tian-Fu Li",
+   "Wen-Bo Chen",
+   "Yi Liu",
+   "Xingxing Zuo",
+   "Yaoxian Song"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "236ed42880ea747e73733a408241540aee5fc73f",
+  "paper_id": "dblp:journals/corr/abs-2602-23937",
+  "doi": "10.48550/arXiv.2602.23937",
+  "arxiv_id": "2602.23937",
+  "dblp_key": "journals/corr/abs-2602-23937",
+  "paper_url": "https://www.semanticscholar.org/paper/236ed42880ea747e73733a408241540aee5fc73f",
+  "published_iso": "2026-02-27",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Remember, Replay, Adapt: Learning from Past Experience in Online Vision-and-Language Navigation",
+  "title_norm": "remember replay adapt learning from past experience in online vision and languag",
+  "abstract": "Existing feedback-based methods for online vision-and-language navigation (VLN) primarily learn from current episode outcomes, leaving previously acquired feedback underutilized. Inspired by human episodic memory, we propose R2A, an online VLN adaptation framework that continually reuses successful and failed navigation experiences for policy learning. Specifically, Success-Failure Memory (SFM) retains successful and failed navigation episodes with acquired feedback and retrieves task-relevant experiences based on incoming instructions, enabling historical feedback to guide subsequent navigation. Prior-Anchored Adaptation (PAA) learns from these experiences by reinforcing successful trajectories and suppressing failed ones relative to a frozen pretrained policy, while regularizing behavioral drift. Together, these modules enable continual feedback reuse and stable policy adaptation without source-domain data or expert supervision. Extensive experiments across three benchmarks, REVERIE, R2R, and R2R-CE, and five navigation backbones demonstrate consistent performance gains. On the REVERIE validation unseen split, R2A improves DUET's SR from 46.98% to 69.84% and SPL from 33.73% to 50.98%.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Chen-Hao Ding",
+   "Jizhou Han",
+   "Li-Xin Xiu",
+   "Mu-Yao Wang",
+   "Song-Lin Dong",
+   "Hideki Nakayama"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f0c4882a8fa257a1bf332f4fbe62b6e8cc0c40f7",
+  "paper_id": "arxiv:2611.19901",
+  "doi": "",
+  "arxiv_id": "2611.19901",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/f0c4882a8fa257a1bf332f4fbe62b6e8cc0c40f7",
+  "published_iso": "2026-11-15",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "SHIFT: Step-wise History-aware Instruction Focus Tracking for Vision-and-Language Navigation",
+  "title_norm": "shift step wise history aware instruction focus tracking for vision and language",
+  "abstract": "Vision-and-Language Navigation (VLN) requires an agent to ground different parts of an instruction as navigation progresses. Existing VLN agents typically revisit the full instruction at each step, leaving the locally executable span to be inferred implicitly through cross-modal attention or history representations. We propose SHIFT, a lightweight instruction-side module that explicitly tracks a shared instruction focus state over tokens. This state consists of a focus center, a focus spread, and a focus summary, and is reused across two stages of step-wise grounding. Focus-Guided Context Adaptation biases language-side reading toward the currently relevant region while preserving access to the remaining instruction context, and Focus-Consistent Gating gates language hidden features according to their consistency with that same focus. By explicitly estimating and reusing one shared focus state, SHIFT coordinates instruction-side context exposure and focus-consistent language feature gating under a unified step-wise control signal. The module can be integrated into transformer-based VLN backbones without changing the task formulation. On R2R, REVERIE, and RxR-English, SHIFT yields consistent gains over strong baselines across standard navigation, goal-oriented object grounding, and long-horizon instruction following.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Proceedings of the 34th ACM International Conference on Multimedia",
+  "publication_types": [
+   "Book",
+   "Conference"
+  ],
+  "authors": [
+   "Wei-Xuan Kong",
+   "Xiang-Qian Guo",
+   "Yu-Zhe Gao",
+   "Xuan Deng",
+   "Jian-Yong Wang",
+   "Guo-Qi Zeng"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "2dffcc85fe532665c9722a03d99e317f05fb246e",
+  "paper_id": "doi:10.1145/3767308.3836249",
+  "doi": "10.1145/3767308.3836249",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3767308.3836249",
+  "published_iso": "2026-11-09",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Ask to Evolve: A Unified Harness for Lifelong Embodied Navigation with Hybrid Action Space and Persistent Memory",
+  "title_norm": "ask to evolve a unified harness for lifelong embodied navigation with hybrid act",
+  "abstract": "Giving embodied agents the freedom to act autonomously, initiate interactions, and understand their surroundings through experience is a step toward bringing them to life in the physical world. Realizing this vision requires action, interaction, and memory to work together, so that each encounter can inform current decisions and contribute experience for future tasks. We present EvoLife, a unified navigation harness that enables a multimodal embodied agent to choose how to move, when to ask, and what experience to carry forward. Its hybrid action space supports waypoint navigation, local discrete adjustments, pixel-based navigation, and object-directed navigation. Active interaction allows the agent to seek clarification or assistance when it encounters ambiguity or difficulty, while persistent spatial memory binds observations and dialogue to places, retaining useful experience to guide subsequent visits. We evaluate eight benchmarks across four task families: vision-language navigation, object navigation, interactive instance navigation, and continuous multi-task navigation. With an average of only 1.87 active interactions per episode, our method achieves a first-visit success rate (SR) of 100% across four 100-episode sets spanning vision-language navigation and object navigation. Complete-sequence SR reaches 98% on 50 LHPR-VLN sequences and 94% on 50 GOAT-Bench sequences. In the R2R revisit setting, success weighted by path length (SPL) increases from 82.23% to 93.31% with retained experience. Multi-day physical navigation further demonstrates exploration, proactive help-seeking, and revisiting remembered places. Together, these results advance the vision of bringing embodied agents to life through autonomous action, proactive interaction, and the accumulation and reuse of experience.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Kai Sheng",
+   "Liu-Yi Wang",
+   "Jin-Long Li",
+   "Hao-Jie Dai",
+   "Cheng-Ju Liu",
+   "Qi-Jun Chen"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "5bd32fc6a39ef4648012f6e0fbc6532b162abc8d",
+  "paper_id": "dblp:journals/corr/abs-2610-39446",
+  "doi": "10.48550/arXiv.2610.39446",
+  "arxiv_id": "2610.39446",
+  "dblp_key": "journals/corr/abs-2610-39446",
+  "paper_url": "https://www.semanticscholar.org/paper/5bd32fc6a39ef4648012f6e0fbc6532b162abc8d",
+  "published_iso": "2026-10-29",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Vision-and-Language Navigation: A Component-Centric Survey of Interactions, Coupling, and Deployment",
+  "title_norm": "vision and language navigation a component centric survey of interactions coupli",
+  "abstract": "Vision-and-Language Navigation (VLN) is a representative task in embodied artificial intelligence, requiring agents to perceive, understand, and make navigation decisions in partially observable environments according to natural language instructions. As research has expanded from early discrete simulation benchmarks to continuous control, interactive clarification, open-vocabulary perception, and real-world robotic deployment, VLN has evolved from a path-following multimodal task into an important research area connecting language understanding, environment modeling, spatial reasoning, and embodied execution. Existing surveys mainly organize the literature by timeline, model paradigm, or benchmark, while paying less attention to the internal components of VLN systems and their functional coupling. In this survey, we revisit VLN from a component-internal perspective, viewing it as a navigation system composed of internal components such as instructions, environment representations, and embodied agents, and organizing existing work around the functions and interactions of these components. Specifically, we summarize task definitions, datasets, and evaluation settings, and review representative methods and technical progress in instruction understanding and action generation, instruction–environment alignment, and robot–environment interaction understanding. We further discuss key trends as VLN moves from closed benchmarks toward open-world and real-world deployment, including reasoning-enhanced planning, open-vocabulary and online semantic mapping, long-horizon memory and structured spatial representation, and sim-to-real transfer across platforms. We hope this survey provides a clearer component-level analytical framework for understanding the evolution of internal VLN capabilities and for informing future method design and embodied-system deployment.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Applied Sciences",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Xiang-Xun Wu",
+   "Yin-Sheng Wu",
+   "Xiao-Jiang Peng"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "7bb29f5622f0dedecc307ad51b564a6e5d90b8a1",
+  "paper_id": "doi:10.3390/app16168050",
+  "doi": "10.3390/app16168050",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/app16168050",
+  "published_iso": "2026-08-12",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "AgenticNav: Zero-Shot Vision-and-Language Navigation as a Tool-Calling Harness",
+  "title_norm": "agenticnav zero shot vision and language navigation as a tool calling harness",
+  "abstract": "Zero-shot vision-and-language navigation in continuous environments (VLN-CE) has recently become feasible with large vision-language models (VLMs). Existing methods typically rely on learned waypoint predictors to propose navigable actions. This limits the model's action space and fails to leverage depth inputs effectively. Moreover, memory is commonly handled by accumulating long textual or visual histories, which overwhelms the prompt context. In this paper, we rethink zero-shot VLN-CE as an agentic interface between the VLM and the environment, and present AgenticNav, a lightweight navigation harness that exposes action, depth, and memory as callable tools. Instead of choosing from predicted waypoints, the action tool allows the VLM to directly select a target pixel in RGB observations, converting it into executable motion. Depth is exposed through an on-demand pixel-depth tool, enabling the VLM to request precise metric distances only where they matter. For memory, AgenticNav uses an agentic memory architecture combining reasoning text history and a compact map image, paired with a recall tool that allows the VLM to selectively revisit past visual observations. On R2R-CE, AgenticNav achieves state-of-the-art (SOTA) zero-shot performance under same VLM comparison, reaching 76% success rate and 66.50% SPL. Ablation experiments validate the effectiveness of our tool and memory designs, while backbone evaluations demonstrate more consistent navigation gains as VLMs improve, highlighting the harness's potential to benefit from future VLM advances. Real-world experiments on two distinct robotic platforms further demonstrate its zero-shot generalization and adaptability.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yi-Jiang Li",
+   "Chang-Ze Li",
+   "Han Shi",
+   "Jiayi Luo",
+   "Ji-Yuan Cai",
+   "Ming Yang"
+  ],
+  "citations": 28,
+  "source": "semanticscholar",
+  "source_id": "34593867c84d9e075bfdf14a04b253f143543ce0",
+  "paper_id": "dblp:journals/corr/abs-2606-10577",
+  "doi": "10.48550/arXiv.2606.10577",
+  "arxiv_id": "2606.10577",
+  "dblp_key": "journals/corr/abs-2606-10577",
+  "paper_url": "https://www.semanticscholar.org/paper/34593867c84d9e075bfdf14a04b253f143543ce0",
+  "published_iso": "2026-06-09",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "LookasideVLN: Direction-Aware Aerial Vision-and-Language Navigation",
+  "title_norm": "lookasidevln direction aware aerial vision and language navigation",
+  "abstract": "Aerial Vision-and-Language Navigation (Aerial VLN) enables unmanned aerial vehicles (UAVs) to follow natural language instructions and navigate complex urban environments. While recent advances have achieved progress through large-scale memory graphs and lookahead path planning, they remain limited by shallow instruction understanding and high computational cost. In particular, existing methods rely primarily on landmark descriptions, overlooking directional cues\"a key source of spatial context in human navigation\". In this work, we propose LookasideVLN, a new paradigm that exploits directional cues in natural language to achieve both more accurate spatial reasoning and greater computational efficiency. LookasideVLN comprises three core components: (1) an Egocentric Lookaside Graph (ELG) that dynamically encodes instruction-relevant landmarks and their directional relationships, (2) a Spatial Landmark Knowledge Base (SLKB) that provides lightweight memory retrieval from prior navigation experiences, and (3) a Lookaside MLLM Navigation Agent that aligns multimodal information from user instructions, visual observations, and landmark-direction information from ELG for path planning. Extensive experiments show that LookasideVLN significantly outperforms the state-of-the-art CityNavAgent, even with a single-level lookahead, demonstrating that leveraging directional cues is a powerful yet efficient strategy for Aerial VLN.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Computer Vision and Pattern Recognition",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yuwei Ning",
+   "Gan-Long Zhao",
+   "Yi-Peng Qin",
+   "Si Liu",
+   "Yang Liu",
+   "Liang Lin"
+  ],
+  "citations": 13,
+  "source": "semanticscholar",
+  "source_id": "51ea54f8888e680a8db7a36d74ba6bfbacf9a14f",
+  "paper_id": "dblp:journals/corr/abs-2604-17190",
+  "doi": "10.48550/arXiv.2604.17190",
+  "arxiv_id": "2604.17190",
+  "dblp_key": "journals/corr/abs-2604-17190",
+  "paper_url": "https://www.semanticscholar.org/paper/51ea54f8888e680a8db7a36d74ba6bfbacf9a14f",
+  "published_iso": "2026-04-19",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Hypothesis Graph Refinement: Hypothesis-Driven Exploration with Cascade Error Correction for Embodied Navigation",
+  "title_norm": "hypothesis graph refinement hypothesis driven exploration with cascade error cor",
+  "abstract": "Embodied agents must explore partially observed environments while maintaining reliable long-horizon memory. Existing graph-based navigation systems improve scalability, but they often treat unexplored regions as semantically unknown, leading to inefficient frontier search. Although vision-language models (VLMs) can predict frontier semantics, erroneous predictions may be embedded into memory and propagate through downstream inferences, causing structural error accumulation that confidence attenuation alone cannot resolve. These observations call for a framework that can leverage semantic predictions for directed exploration while systematically retracting errors once new evidence contradicts them. We propose Hypothesis Graph Refinement (HGR), a framework that represents frontier predictions as revisable hypothesis nodes in a dependency-aware graph memory. HGR introduces (1) semantic hypothesis module, which estimates context-conditioned semantic distributions over frontiers and ranks exploration targets by goal relevance, travel cost, and uncertainty, and (2) verification-driven cascade correction, which compares on-site observations against predicted semantics and, upon mismatch, retracts the refuted node together with all its downstream dependents. Unlike additive map-building, this allows the graph to contract by pruning erroneous subgraphs, keeping memory reliable throughout long episodes. We evaluate HGR on multimodal lifelong navigation (GOAT-Bench) and embodied question answering (A-EQA, EM-EQA). HGR achieves 72.41% success rate and 56.22% SPL on GOAT-Bench, and shows consistent improvements on both QA benchmarks. Diagnostic analysis reveals that cascade correction eliminates approximately 20% of structurally redundant hypothesis nodes and reduces revisits to erroneous regions by 4.5x, with specular and transparent surfaces accounting for 67% of corrected prediction errors.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "European Conference on Computer Vision",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Pei-Tsz Chen",
+   "Guo-Xi Zhang",
+   "Jian Ma",
+   "Qing Li"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "f440871809f6b9e31ea9adcd5a400e081d37b304",
+  "paper_id": "dblp:conf/eccv/ChenZML26",
+  "doi": "10.48550/arXiv.2604.04108",
+  "arxiv_id": "2604.04108",
+  "dblp_key": "conf/eccv/ChenZML26",
+  "paper_url": "https://www.semanticscholar.org/paper/f440871809f6b9e31ea9adcd5a400e081d37b304",
+  "published_iso": "2026-04-05",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "CA-VLN: Collaborative Agents in MLLM-Powered Visual-Language Navigation",
+  "title_norm": "ca vln collaborative agents in mllm powered visual language navigation",
+  "abstract": "Generalization to unseen environments remains a fundamental challenge in Vision-Language Navigation. To tackle this issue, we propose a novel framework that leverages world knowledge embedded within Multimodal Large Language Models. We introduce Collaborative Agents in Visual-Language Navigation (CA-VLN), a framework based on a dual-agent architecture. This architecture comprises a Knowledge Agent, which infuses the action prediction process with semantic context and commonsense reasoning, and a Hierarchical History Agent, which constructs a detailed episodic memory to enable long-horizon planning. The collaboration between these agents facilitates a dynamic interplay between high-level semantic understanding and grounded episodic experience. Extensive experiments on the R2R, REVERIE and SOON datasets demonstrate that our model achieves state-of-the-art performance, significantly improving generalization and navigation success in previously unobserved environments.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Italian National Conference on Sensors",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ruolin Zhu",
+   "Shaobin Li",
+   "Zi-Xing Zhu",
+   "Jing-Hui Jia",
+   "Min Yang"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "7e121b5e864efebeb14e4f247bc14434a3dbeb0f",
+  "paper_id": "doi:10.3390/s26041254",
+  "doi": "10.3390/s26041254",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mdpi.com/1424-8220/26/4/1254/pdf",
+  "published_iso": "2026-02-01",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "RecoverFly: A Failure-Aware Reinforcement Learning Post-Training Framework for Aerial Vision-Language Navigation",
+  "title_norm": "recoverfly a failure aware reinforcement learning post training framework for ae",
+  "abstract": "",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bo-Xiong Wang",
+   "Hui Kang",
+   "Geng Sun",
+   "Jia-Hui Li",
+   "Chao Yu",
+   "Da-Xin Tian"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "16058648b5b2d6c14c12cb08422548d7c00fb968",
+  "paper_id": "dblp:journals/corr/abs-2608-09467",
+  "doi": "10.48550/arXiv.2608.09467",
+  "arxiv_id": "",
+  "dblp_key": "journals/corr/abs-2608-09467",
+  "paper_url": "https://www.semanticscholar.org/paper/16058648b5b2d6c14c12cb08422548d7c00fb968",
+  "published_iso": null,
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation",
+  "title_norm": "prudent nav a deliberative harness for reliable lifelong embodied navigation",
+  "abstract": "Lifelong embodied navigation requires agents to accomplish successive goals under incomplete scene observations while accumulating and reusing experience across tasks. Although existing navigation systems can retrieve plausible goal candidates from scene memory, such candidates do not necessarily provide appropriate viewpoints for inspection or sufficient evidence for task completion. Moreover, verification failures should inform subsequent decisions rather than merely terminate individual attempts. To address these challenges, we propose PRUDENT-Nav, a deliberative navigation harness that integrates verification feedback into a closed-loop decision-making process. Specifically, a Verification-Gated Decision Loop (VGDL) coordinates candidate assessment, goal-conditioned viewpoint grounding, and arrival validation, where rejection updates candidate eligibility and guides subsequent search and recovery. Dual-Perspective Episodic Memory (DPEM) maintains a Query Bank of confirmed request-stop associations and Scene Notes of candidate-specific verification findings, enabling conditional experience reuse across tasks. Cost-Aware Exploration (CAE) further balances frontier potential against navigation cost to improve exploration efficiency. On GOAT-Bench, PRUDENT-Nav achieves 81.65% SR and 55.50% SPL, surpassing the strongest reported SR among the compared methods by 4.05% . Under the stricter 0.25 m success criterion, it improves the best reported SR and SPL by 13.89% and 10.67%, respectively. PRUDENT-Nav further achieves 81.10% SR on HM3D-v2 and 63.35% SR on HM3D-OVON, exceeding the highest reported SR among the compared methods by 0.30% and 4.05\\%, respectively. Extensive ablations demonstrate the complementary benefits of verification-driven decisions, episodic memory, and cost-aware exploration.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Ming-Jie Han",
+   "Tong-Yun Li",
+   "Ming-Yang Yin",
+   "Han-Zhe Yao",
+   "Jia-Ao Yu",
+   "Yang Gao"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0cd2cdd2619d489f13a598faf0137cfa3c1804dc",
+  "paper_id": "arxiv:2612.14496",
+  "doi": "",
+  "arxiv_id": "2612.14496",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/0cd2cdd2619d489f13a598faf0137cfa3c1804dc",
+  "published_iso": "2026-12-09",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Deploying Foundation Models for Embodied Navigation",
+  "title_norm": "deploying foundation models for embodied navigation",
+  "abstract": "We present and tackle two problems associated with deploying Foundation Models (FMs) on Embodied Agents performing navigation: 1) Training bias in FMs leading to poor personalization in unseen environments, and 2) Limited FM context length hindering success, especially on long horizon tasks. Our solution for the former involves priming the FM with human-habit data mined from the scene and our solution for the latter involves active memory management via a novel `memory head'augmentation. We first present a taxonomy of existing literature on FM-based Embodied Navigation, and highlight these limitations. We then present our approaches, Transit-Aware Planning (TAP) and MemCtrl to address the limitations. With TAP, we present real-world results in a lab environment with a Turtlebot for personalized target finding that shows an average improvement of 18% over a non-TAP baseline. On MemCtrl, we report a 6% average improvement across various embodied tasks, with 20% on long instruction subsets, all while using nearly half the context used in the baseline model. Motivated by these result, we present our stance the deployability of FM-based embodied agents in real-world environments, and highlight open research directions.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Vishnu Sashank Dorbala",
+   "Dinesh Manocha"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "5991764f7ab3e0521ce8497ea749317e6a4671f2",
+  "paper_id": "dblp:journals/corr/abs-2609-25666",
+  "doi": "10.48550/arXiv.2609.25666",
+  "arxiv_id": "2609.25666",
+  "dblp_key": "journals/corr/abs-2609-25666",
+  "paper_url": "https://www.semanticscholar.org/paper/5991764f7ab3e0521ce8497ea749317e6a4671f2",
+  "published_iso": "2026-09-22",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness",
+  "title_norm": "harnessvln unifying training free embodied navigation through an agent harness",
+  "abstract": "Embodied navigation requires agents to ground instructions or object goals in spatial observations and translate plans into successful execution. As multimodal large language models (MLLMs) become increasingly capable, they offer stronger support for navigation without task-specific training; however, improved semantic reasoning alone does not ensure that proposed actions remain consistent with spatial evidence, task progress, and execution outcomes. We introduce HarnessVLN, a zero-shot, training-free framework that unifies instruction-following and object-goal navigation through a shared Agent Harness. The Harness coordinates perception, memory, and execution tools through a unified interface, validating planner proposals for evidential support, geometric feasibility, and subgoal consistency before dispatch. It jointly manages hierarchical event memory and a persistent Spatiotemporal Graph to track task progress, preserve spatial evidence, and contextualize failures. Structured execution feedback updates this shared state, guiding subsequent planning, recovery, and termination. Across R2R, RxR, HM3D-v2, and HM3D-OVON, HarnessVLN achieves success rates of 59.6%, 51.4%, 76.0%, and 59.3%, respectively, outperforming prior training-free methods. Humanoid robot deployment further demonstrates its applicability to both navigation tasks in real-world environments. The project page is available at [https://agibot-harnessvln.netlify.app/].",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yang Chen",
+   "Li-Rong Che",
+   "Zhen-Yu Huang",
+   "Wen-Bo Fu",
+   "Chuang Wang",
+   "Xu Cao"
+  ],
+  "citations": 20,
+  "source": "semanticscholar",
+  "source_id": "3a2ad7032b5ac3f02a21c8873865c7bbfc890ae7",
+  "paper_id": "dblp:journals/corr/abs-2609-15195",
+  "doi": "10.48550/arXiv.2609.15195",
+  "arxiv_id": "2609.15195",
+  "dblp_key": "journals/corr/abs-2609-15195",
+  "paper_url": "https://www.semanticscholar.org/paper/3a2ad7032b5ac3f02a21c8873865c7bbfc890ae7",
+  "published_iso": "2026-09-14",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Embodied-Navigator: Point, Think, Memorize, and Align for Efficient Navigation",
+  "title_norm": "embodied navigator point think memorize and align for efficient navigation",
+  "abstract": "Although Large Vision-Language Models (VLMs) have significantly advanced embodied navigation, their direct deployment remains challenging, as existing methods often force VLMs into unnatural action spaces that misalign with their 2D pre-training priors, compounded by rigid reasoning schedules and inefficient memory management. To overcome these limitations, we propose TAMP-Nav, a unified framework for efficient embodied navigation. First, we introduce a Pixel-to-3D Action Formulation (Point) that reformulates navigation into 2D visual prompting. Specifically, the VLM merely selects 2D pixels, which are then projected into 3D coordinates for a low-level SLAM controller. This design naturally aligns embodied execution with the VLM's inherent 2D visual capabilities. Second, we propose an integrated Selective Reasoning and Anchor-Trajectory Memory mechanism (Think and Memorize), which dynamically triggers Chain-of-Thought and retains high-fidelity memory only at critical nodes, compressing redundant trajectories into lightweight Space-Time Indicators, thereby preserving critical historical information and enhancing spatio-temporal perception. Finally, we design an efficient Two-Level Alignment Paradigm (Align) via Group Relative Policy Optimization (GRPO). By superimposing global outcome rewards with fine-grained process rewards, this dense supervision tightly aligns the agent's cognitive planning with physical environmental feedback, endowing the model with adaptive reasoning capabilities. Experiments demonstrate that TAMP-Nav achieves state-of-the-art performance (e.g., 66.2% SR on R2R-CE) with high runtime and sample efficiency (requiring only 90k training trajectories).",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Hong-Yan Feng",
+   "Sun-Lai Chen",
+   "Xuan-Yu Liu",
+   "Miao Pan",
+   "Yang-Fan Xie",
+   "Yu-Xiang Cui"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "74951c1054a17879ffe5a3e9ceaa15a4e8919de0",
+  "paper_id": "dblp:journals/corr/abs-2608-17512",
+  "doi": "10.48550/arXiv.2608.17512",
+  "arxiv_id": "2608.17512",
+  "dblp_key": "journals/corr/abs-2608-17512",
+  "paper_url": "https://www.semanticscholar.org/paper/74951c1054a17879ffe5a3e9ceaa15a4e8919de0",
+  "published_iso": "2026-08-18",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ },
+ {
+  "title": "Calibrating Uncertainty Induced by Visual Perceptual Aliasing in Embodied Navigation",
+  "title_norm": "calibrating uncertainty induced by visual perceptual aliasing in embodied naviga",
+  "abstract": "Embodied agents operating in large-scale indoor environments often suffer from visual perceptual aliasing, where distinct locations appear identical, leading to severe localization drift and false loop closures. Current navigation models fail to detect this confusion, exhibiting blind confidence even when lost. This paper proposes a novel framework to quantify and calibrate the cognitive uncertainty induced by such visual similarities. We introduce an anti-aliasing uncertainty evaluator that triangulates entropy across spatiotemporal memory retrieval and volumetric environment consistency. By monitoring the flatness of memory attention distributions and checking for geometric conflicts in 3D, our method diagnoses visual lies in real time without ground-truth supervision. Experiments on R2R-Aliasing and long-horizon benchmarks demonstrate that our approach significantly reduces expected calibration error and accurately predicts navigation failures before they become catastrophic.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 9th International Conference on Artificial Intelligence and Big Data (ICAIBD)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Hui-Jie Wu",
+   "Chao Qi",
+   "Youwei Guo"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "69952479ac4eb87d49c933c0651cac28e9683634",
+  "paper_id": "doi:10.1109/ICAIBD69640.2026.11637152",
+  "doi": "10.1109/ICAIBD69640.2026.11637152",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/69952479ac4eb87d49c933c0651cac28e9683634",
+  "published_iso": "2026-05-01",
+  "from_query": [
+   "(clarification conditioned visit memory) | (joint revisit cost for eviction) | (predeparture landmark evidence collection) | (delayed reference navigation stopping) | ((VLN | \"vision-language navigation\" | \"embodied navigation\") (\"event memory\" | \"event driven memory\" | \"episodic memory\" | \"active memory\" | \"memory retrieval\" | \"route memory\" | \"memory management\" | clarification | revisit)) | (navigation \"keyframe selection\" revisiting) | (\"embodied search\" \"episodic memory\")"
+  ]
+ }
+]

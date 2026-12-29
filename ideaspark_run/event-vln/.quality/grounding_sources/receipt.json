@@ -1,0 +1,11 @@
+{
+  "contract_version": 2,
+  "request_id": "deterministic",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_generate\\phase2_generate_output.json": "32b40baacc1519e21bbd734eac55cc08e7329ee6e0405263f4ab446a690daff3",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext_cache.json": "e87715b1fd5b7db7727ee6b6791881a679a777b83acb38b1e66defce1fd9b80a"
+  },
+  "outputs_sha256": {
+    "phase3_critique/grounding_sources.json": "e70942d04a82d6de257f413f2183081c4fdb029e00792a54b4b7d7638f2de244"
+  }
+}

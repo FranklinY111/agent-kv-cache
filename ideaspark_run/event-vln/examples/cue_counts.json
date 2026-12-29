@@ -1,0 +1,38 @@
+{
+  "sha256": "e2a81331524a6ca9a987d014a1affcb3b7174240cfae3647532bbaf68ef18404",
+  "unit": "episode_id within split",
+  "rules": {
+    "prior_crossing_or_place": "\\b(?:door(?:way)?s?|stairs?|staircase|entrance|archway|room|hallway|gate|structure|one)\\s+(?:(?:that|which)\\s+)?you\\s+(?:(?:just|first|previously|originally|initially|already|had)\\s+){0,2}(?:walked|came|went|entered|exited|passed|took|climbed|crossed|left|used|descended)\\b",
+    "start_reference": "\\b(?:from where you (?:began|started)|your starting (?:point|position|location)|where you (?:originally )?(?:started|began))\\b",
+    "conditional": "\\bif (?:you|there|it)\\b"
+  },
+  "counts": {
+    "train": {
+      "episodes": 10819,
+      "any_rule": 22,
+      "prior_crossing_or_place": 11,
+      "start_reference": 8,
+      "conditional": 3
+    },
+    "val_seen": {
+      "episodes": 778,
+      "any_rule": 2,
+      "prior_crossing_or_place": 0,
+      "start_reference": 0,
+      "conditional": 2
+    },
+    "val_unseen": {
+      "episodes": 1839,
+      "any_rule": 6,
+      "prior_crossing_or_place": 1,
+      "start_reference": 2,
+      "conditional": 3
+    }
+  },
+  "unique_hits": 30,
+  "episodes": 13436,
+  "warning": "Exploratory, manually chosen patterns. They miss paraphrases and may match irrelevant language. Text hits do not establish task difficulty, frequency of required memory use, or navigation performance.",
+  "ordered_cue_control_pairs": 60,
+  "matched_episodes": 30,
+  "path_groups": 30
+}

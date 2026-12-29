@@ -1,0 +1,50 @@
+[
+  {
+    "title": "NavProbe: Evidence-Grounded Reasoning with Active Memory Retrieval for Zero-Shot Navigation",
+    "id_hint": "arxiv:2609.27526",
+    "why": "Closest targeted retrieval of historical visual/geometric evidence with unresolved subgoals.",
+    "source": "websearch"
+  },
+  {
+    "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+    "id_hint": "arxiv:2512.18571",
+    "why": "Direct prior on unifying Ask, GetMemory and Navigate under heterogeneous costs.",
+    "source": "websearch"
+  },
+  {
+    "title": "ProCompNav: Proactive Instance Navigation with Comparative Judgment for Ambiguous User Queries",
+    "id_hint": "arxiv:2605.06223",
+    "why": "Instance ambiguity and adaptive binary disambiguation across candidate targets.",
+    "source": "websearch"
+  },
+  {
+    "title": "AgentVLN: Towards Agentic Vision-and-Language Navigation",
+    "id_hint": "arxiv:2603.17670",
+    "why": "Agentic decomposition, navigation skills and grounded waypoints.",
+    "source": "websearch"
+  },
+  {
+    "title": "Enter the Mind Palace: Reasoning and Planning for Long-term Active Embodied Question Answering",
+    "id_hint": "arxiv:2507.12846",
+    "why": "Stopping and information value across episodic recall and exploration.",
+    "source": "websearch"
+  },
+  {
+    "title": "NavHarness: Adaptive Goals for Agentic Vision-Language Navigation",
+    "id_hint": "arxiv:2609.39915",
+    "why": "Tests multi-agent goal setting, verification and history compression.",
+    "source": "websearch"
+  },
+  {
+    "title": "To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation",
+    "id_hint": "arxiv:2411.05831",
+    "why": "A directly relevant comparison for the binary ask-for-help trigger in VLN.",
+    "source": "websearch"
+  },
+  {
+    "title": "Do Navigation VLA Models Ground What They Are Told? An Empirical Audit of Landmark-Vision Alignment in VLN",
+    "id_hint": "arxiv:2611.36423",
+    "why": "Evidence specificity control to separate a movement change from actual landmark grounding.",
+    "source": "websearch"
+  }
+]

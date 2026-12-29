@@ -1,0 +1,16 @@
+retail 0 1380 16 9.523612929385195e-07
+retail 150 1380 2140 2.2064386802078673e-06
+retail 300 1380 4260 2.2064386802078673e-06
+retail 450 1380 6437 2.2064386802078673e-06
+retail 600 1380 8464 2.2064386802078673e-06
+retail 750 1380 10512 2.2064386802078673e-06
+retail 900 1380 12517 2.2064386802078673e-06
+retail 1050 1380 14606 2.2064386802078673e-06
+retail 1200 1380 16737 2.2064386802078673e-06
+retail 1350 1380 18757 2.2064386802078673e-06
+retail {'primary': 1598, 'drop': 22, 'top_different': 0, 'focus_different': 0, 'proto_different': 0, 'required_different': 0, 'mode_different': 0, 'false_dispatch': 1727, 'count': 19188, 'calls': 10360, 'primary_calls': 794, 'tool_hits': 8379, 'dispatch_hit': 8351, 'episodes': 1380, 'unique_users': 53, 'primary_episodes': 115, 'longest_history': 16784, 'longest_route': 2185, 'max_abs_head_diff': 2.2064386802078673e-06}
+airline 0 600 15 6.993940937505272e-07
+airline 150 600 1830 1.3998620946864548e-06
+airline 300 600 3674 1.3998620946864548e-06
+airline 450 600 5421 1.3998620946864548e-06
+airline {'primary': 642, 'drop': 10, 'top_different': 0, 'focus_different': 0, 'proto_different': 0, 'required_different': 0, 'mode_different': 0, 'false_dispatch': 959, 'count': 7128, 'calls': 3925, 'primary_calls': 282, 'tool_hits': 2564, 'dispatch_hit': 2809, 'episodes': 600, 'unique_users': 34, 'primary_episodes': 50, 'longest_history': 16778, 'longest_route': 2470, 'max_abs_head_diff': 1.3998620946864548e-06}

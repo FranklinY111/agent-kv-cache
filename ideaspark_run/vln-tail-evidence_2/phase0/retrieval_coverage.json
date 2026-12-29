@@ -1,0 +1,60 @@
+{
+  "phase": "phase0",
+  "mode": "real",
+  "empty_windows": [],
+  "missing_jobs": [
+    "0-6mo: openreview (unavailable)"
+  ],
+  "windows": [
+    {
+      "window": "0-6mo",
+      "records": 23,
+      "ok": [
+        "ss_recent"
+      ],
+      "missing": [
+        "openreview (unavailable)"
+      ]
+    },
+    {
+      "window": "6-24mo",
+      "records": 19,
+      "ok": [
+        "semanticscholar"
+      ],
+      "missing": []
+    }
+  ],
+  "jobs": [
+    {
+      "job": "ss_recent",
+      "connector": "semanticscholar",
+      "window": "0-6mo",
+      "status": "ok",
+      "records": 23,
+      "role": "primary",
+      "queries": 5,
+      "failed_queries": 0,
+      "errors": []
+    },
+    {
+      "job": "semanticscholar",
+      "connector": "semanticscholar",
+      "window": "6-24mo",
+      "status": "ok",
+      "records": 19,
+      "role": "primary",
+      "queries": 5,
+      "failed_queries": 0,
+      "errors": []
+    },
+    {
+      "job": "openreview",
+      "connector": "openreview",
+      "window": "0-6mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    }
+  ]
+}

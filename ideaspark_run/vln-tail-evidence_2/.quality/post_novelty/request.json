@@ -1,0 +1,33 @@
+{
+  "contract_version": 2,
+  "request_id": "2624f497-f9f5-4344-bf57-e3a54ac5c8e4",
+  "stage": "post_novelty",
+  "inputs": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\post_revision_audit.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\collision\\collision_hits.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json"
+  ],
+  "outputs": [
+    "phase3_revise/novelty_reaudit.json"
+  ],
+  "prompts": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\post_revision_audit.txt"
+  ],
+  "notes": "Only required check: novelty. Use the refreshed retrieved evidence. DEPTH=idea: the candidate declares variables, not constants. Instantiate them with your OWN illustrative values and say which. A finding that holds only for particular values, while some admissible assignment lets the rule compute and the claim hold, is tag=parameter: a note, never blocking, never a revision target on its own. Never fault a missing number, window, sample size or threshold.",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json": "d74ea83586974150d5d28af2c46c29a5b650ac8b46e2827869d91834938e5925",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\post_revision_audit.json": "4e7b2cddb41ac37b364e6d17d9a2304b0c5376c3bf255886515bd1660c727238",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\collision\\collision_hits.json": "7a7e4fb99bef7543f2bcda40313ab616078d623387e2ac5120e0570ce48ba2e4",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "6b845ba4dadf7854dc17d1034b21da124c81b8c50f32a5ec75d046dfda62de30",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\post_revision_audit.txt": "ac1ec925526244d70bd802fc1fbfbfbfa40de334db2d93a84d66a71f3e543642"
+  },
+  "output_before": {
+    "phase3_revise/novelty_reaudit.json": null
+  },
+  "candidate_digests": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json": "40d87b4cf264d48a6cc235cb0ed6871f5ed2438474b96a2fb19de673b8212450",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\post_revision_audit.json": "b1e848e42f25daca0f1b9f6d737ffb732e2c5c1ad7a86b1bfdcc7bb9a947dc1a",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "c55ffc3ab14e47af05a686bff481fac128c644a8335b8a54f8276987f1dc1c9f"
+  }
+}

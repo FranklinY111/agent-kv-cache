@@ -1,0 +1,178 @@
+{
+  "contract_version": 2,
+  "title": "Choosing Views Before Asking for Clarification at Navigation Forks",
+  "intervention_object": {
+    "acts_on": "Feasible camera sequences for each possible intended landmark at an observed fork",
+    "operator": "Compute directed pairs of rival locations separated by each sightline, then intersect the best first calls across possible intentions.",
+    "decision_variables": "Next archived frame, new camera pose, intent question, exit waypoint or unresolved stop."
+  },
+  "hook": "A fork controller defers asking which landmark the user means whenever the same view starts a best affordable search for every possible answer. Even a view that cannot identify the intended landmark may reduce questions without reducing route success on forks where several landmarks point to the same exit.",
+  "hook_shape_rationale": "Shape (a) predicts fewer questions with preserved route success against asking first on same-exit cases and improved route success over visibility ranking when recall fails. A minimalism hook based on frozen weights would overlook the cost of the extra search.",
+  "gap_closure": [
+    {
+      "gap": "When a spatial relation and a user preference jointly determine the next branch, can the navigator obtain enough information to commit within budget without asking the user to supply a route, even when recall returns no useful evidence, as can happen at NavProbe's retrieval limit? — stakes: Treating a failed lookup as evidence of absence can eliminate the correct route, while repeated requests for a fact the user cannot supply consume the interaction budget.",
+      "main_pattern": "structural_prior_encoding",
+      "sub_pattern_not_applicable_reason": "",
+      "sub_pattern": "C13 (Encode Structure by Construction)",
+      "companion_pattern": null,
+      "how_closed": "NavProbe can finalize task-state updates at the retrieval limit with questions still open (C2). A partial answer may still be useful. Forcing the first retrieval to return unknown is a stronger stress condition introduced in our experiment. After a miss the controller retains all rival locations and checks whether any remaining sightline starts a best affordable search for every plausible intent. If the searches diverge, it can ask which landmark the user meant. Corpus support for interactive VLN is thin, with graph connectivity the relevant analogue."
+    }
+  ],
+  "composition_note": "Evidence use is tested on matched returns. The method claim concerns selecting a physical or archived view while a private preference remains unresolved. Coverage is limited to forks with previously observed landmark candidates. The literature search has channel gaps and supports no priority claim.",
+  "core_mechanism_reasoning": "BLOCK 1 — PREMISES\nObservation-model — A prefix from a fixed walk supplies front RGB-D, calibration, poses and an online map. The view archive is path-dependent, and subsequent reads are policy-selected. Neither a failed read nor a missing detection proves absence.\nScope — Use route clauses with explicitly named possible descriptions and a nearest-opening relation. A user can identify the intended description without knowing the geometry because it is a private preference recorded before execution.\nGeometric support — A true landmark needs a coarse point whose projection agrees with positive bearings and whose nearest exit is correct. Measured depth and pose make this plausible for distinctive indoor landmarks, while occlusion, calibration error and missing proposals remain failure modes.\nSightline prediction — untested — falsification target. Projected bearing separation may predict useful view combinations better than raw visibility because two similarly visible points can still lie almost on the same ray.\nEstimand — Within each predeclared held-out fork stratum, estimate the paired mean difference in indicators of ordered route completion within budget and the paired mean difference in questions per start, averaging variants within fork and then forks equally. These are conditional comparisons, with failures retained, and say nothing about tail frequency.\nBLOCK 2 — NAIVE-BASELINE AUDIT\nAsk immediately on ambiguous clauses, then retrieve or visit the affordable unused view showing the most candidate points for that description and navigate once their nearest exit agrees. Branch (i) fails because visible candidates can project inside the same bearing tolerance across many redundant views, and different interpretations can require the same physical exit. Generic test selection needs an outcome table. Here it must be built from uncertain camera projections, asymmetric silence and pose-dependent return costs, with a user who can disclose only the description. The proposed contribution is this coupling and its use to defer questions. The finite search itself is conventional.\nBLOCK 3 — DESIGN RATIONALE\nThe same rival-location pairs specify both what a positive observation settles and which view is worth requesting, so separate history and dialogue planners would duplicate the decision state. An unresolved-predicate list can keep every task condition open after the exit is already fixed, and an instance-count split can reward distinctions entirely within an exit. A generic belief policy or cost-weighted trajectory reward leaves the construction of the sightline relation unspecified.",
+  "core_mechanism": "Consider an intermediate instruction to pass a landmark, take the opening nearest the speaker's preferred picture or vase, then continue to a stated stopping place. Let I be the explicit alternative descriptions still allowed by the instruction and any answer, S_d the finite set of possible ground-plane landmark centers for d in I from coarse detections, and b(x) the set of nearest mapped opening centers to x by Euclidean distance, keeping ties. Navigate if the union of b(x) across all remaining candidates is a singleton and every support is populated. Otherwise form directed rivals (x,y) within each S_d whose combined exit set has more than one member, including self-pairs at ties. For camera call a, define V_a(x) by projection into the calibrated horizontal field with an unobstructed ray on the observed map, and θ_a(x) as the predicted azimuth from that pose. Set W_a(x,y) to one if V_a(x) holds and circular separation between θ_a(x) and θ_a(y) exceeds twice ε, the bearing error allowance chosen on disjoint calibration walks, and zero otherwise. Under bounded error a positive bearing from x then excludes y by the triangle inequality, while silence excludes nothing. For each d, among affordable sequences p of distinct views, lexicographically maximize the ascending sorted list of min(m+1, sum over a in p of W_a(x,y)) across its directed rivals, then minimize calls and then travel, where m is a nonnegative missed-view allowance selected on development walks. This favors backup opportunities for the least covered rivals without treating visibility as a promised detection. Execute a common best first view if available, otherwise clarify intent when possible, and recompute after each actual return.",
+  "core_mechanism_steps": "1. In Habitat-Sim replay a common R2R-CE approach with front RGB-D and measured poses. Build a graph of visited poses and traversed segments. At the decision pause, have frozen Qwen2.5-VL-7B-Instruct greedily mark visible navigable openings by floor pixels and parse explicitly named alternatives and coarse nouns. Back-project valid pixels to local exit waypoints and connect each by a straight observed free segment from the pause pose. Keep world coordinates fixed during inspection.\n2. Index prefix frames using the same frozen model with only each coarse noun, retaining every valid box-center pixel with depth, back-projected to the floor plane via intrinsics and pose. Use those points as initial S_d for each matching noun. Apply the detail-reading rule in step 6 to the current view for free. Invalid schema, empty support, fewer than two usable openings at a fork, or contradictory updates terminate unresolved. Count these failures.\n3. List Retrieve(i) for each archived frame i, Observe(h) for new headings here, and Explore(v,h) for a trip to a visited approach pose v with a final view facing h. Snap headings toward remaining points to the nearest simulator turn increment, rounding halfway ties toward increasing heading modulo a full turn. Deduplicate identical pose and heading within a sequence and retire a tried viewpoint even on silence. Use measured bearings for archived cameras and planned bearings for new ones. Test occlusion against observed obstacle segments from depth at camera height, treating unknown space as provisionally clear and coincident camera-point pairs as uninformative with W zero for either endpoint.\n4. Enumerate finite sequences including empty up to remaining budget B, a vector of caps on total skill calls, recall calls, new views, translated metres and questions set before evaluation from development routes. Every call consumes a turn. Charge new views for Observe and Explore, and count the length of graph walks for Explore and Navigate. Use shortest walks on the observed graph, updating the simulated pose only for physical calls. Before fitting each sequence, reserve a turn and a question for Ask whenever several descriptions remain, Ask is enabled and question capacity remains. For each d require the sequence, any reserved Ask and a final Navigate from the resulting pose through the pause point to fit B for each possible exit for d, checking exits separately. Include the return to the pause point in the travel tie-break. Keep all first calls tied under the sequence ranking. An empty winning sequence or infeasible problem supplies no first view.\n5. If the exit is settled, issue Navigate subject to actual remaining budget. Otherwise intersect best first-view sets across I and break ties by fixed tool name then pose, heading and frame order. On empty intersection with multiple descriptions, Ask which named description was meant if affordable, map the scripted response to its sole d and replan. A refusal leaves I intact and disables further questions. With no common view and no usable question, stop unresolved. Use the same rule for a singleton I with Ask disabled.\n6. Execute the chosen visual call, debit actual costs and request a box or unknown for each detailed description from that single image with the frozen model. Use the horizontal box-center bearing in the actual camera frame. For that description retain points whose circular distance from the measured bearing is at most ε, including equality, and preserve coincident points as unknown. Missing, multiple or invalid boxes for a description leave its support intact. Refresh pose and map after motion, then return to the exit test. Replan on blocked motion with the attempted call spent and failed segment disabled.\n7. Execute the chosen exit by following the graph back to the pause and moving to its waypoint with the shared turn-and-forward controller. Continue the remaining route clause with the same greedy image-to-floor-waypoint or stop policy and remaining B in every arm. Log actual poses, stops and charges for independent scoring. Budget exhaustion before completion fails.",
+  "falsification_prediction": "In Habitat-Sim use scene-disjoint R2R-CE prefixes with a small hand-checked set of alternate reachable continuations, clear, same-exit and different-exit instructions, and a scripted intent-only respondent, comparing frozen Qwen2.5-VL-7B-Instruct under free skill choice, fact records, records with unresolved conditions, the naive policy and this controller with matched sensors, skill interfaces and B. Have independent annotators check landmark identities, portal crossings, ordered route checkpoints and terminal regions from simulator geometry, keeping all scoring fields private and scoring actual ordered crossings followed by a stop in the required region. Clone identical prefixes, vary only the hidden preference until asked, pair decisive answers with equally formatted incidental preference changes that leave the required exit unchanged, and separately force the first Retrieve to return unknown for every arm that calls it. Predict fewer questions without lower completion than immediate clarification on same-exit forks, higher completion than visibility ranking on the forced-miss condition, and more pairs completing both variants with the correct changed or preserved exit than under free choice. For the negative control permute the predicted W rows across available cameras within skill type at each planning state using a fixed shared random ordering, keeping actual bearings, feasibility and updates intact, and reject the sightline explanation if completion on missed-lookup forks with differing view geometries does not fall. In a matched control, replace only the intersection of best first-view sets with their union, retain W, tie-breaking, reservations, the exit test, fallback, observations, paired starts and B, and compare ordered completion and questions per start on the same forks, especially those with disjoint nonempty sets before any call, where a tie on both outcomes would leave the benefit of requiring agreement across replies unestablished.",
+  "compute_budget": "Local inference only with frozen Qwen2.5-VL-7B-Instruct weights and no paid API calls. Full GPU-days G on 80GB-class hardware are unknown pending timing of frame indexing, calibration and all paired runs including repeats. Bound the campaign by the phase-one planning envelope, with CPU search and simulator time tracked separately. Include manual continuation authoring, visibility checks and independent route annotation in the pilot workload. Access to Matterport3D scenes and compute remains unconfirmed.",
+  "differentiation_from_lit": [
+    {
+      "paper_id": "arxiv:2512.18571",
+      "delta": "Alongside the problem of trading off recall, asking and movement, we construct an explicit rule for finding a common first camera call across private preferences without reconstructing the learned policy."
+    },
+    {
+      "paper_id": "arxiv:2609.27526",
+      "delta": "Where its executive passes revised subgoals to a navigation policy, the proposed controller searches for alternate sightlines after a miss and can ask which description the user intended when feasible view plans diverge."
+    },
+    {
+      "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+      "delta": "The proposed preference answer contains only a description, leaving the physical exit to be recovered from measured sightlines."
+    },
+    {
+      "paper_id": "arxiv:2605.06223",
+      "delta": "The proposed controller can leave several instances unresolved when they imply the same executable exit, and ranks views by the remaining cross-exit distinctions."
+    },
+    {
+      "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+      "delta": "Here an in-place look competes against geometrically complementary historical frames and an intent question through the same feasible-view search."
+    },
+    {
+      "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+      "delta": "The proposed controller scores archived and prospective cameras by the directed cross-exit distinctions each could settle before selecting an image."
+    },
+    {
+      "paper_id": "arxiv:2611.36423",
+      "delta": "The test here follows actual route continuations after clarification or failed recall even when the relevant landmark is outside the current frame."
+    }
+  ],
+  "prior_method_claims": [
+    {
+      "claim_id": "C1",
+      "claim": "ESearch-R1 unifies search, memory and questioning under a cost-aware trajectory objective.",
+      "scope": "single",
+      "predicates": [
+        "Includes Navigate, Ask and GetMemory actions with a trajectory reward combining sparse task success and accumulated costs."
+      ],
+      "methods": [
+        {
+          "paper_id": "arxiv:2512.18571",
+          "name": "ESearch-R1"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "NavProbe uses retrieval to revise task state and hands the resulting assessment to a navigation skill policy.",
+      "scope": "single",
+      "predicates": [
+        "Finalizes task-state updates at the retrieval limit even with unresolved questions and selects among waypoint motion, vertical motion, backtracking and stopping."
+      ],
+      "methods": [
+        {
+          "paper_id": "arxiv:2609.27526",
+          "name": "NavProbe"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "TANDEM supports route information in its question protocol.",
+      "scope": "single",
+      "predicates": [
+        "Includes a route or layout answer derived from a shortest-path clip and occupancy metadata."
+      ],
+      "methods": [
+        {
+          "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+          "name": "TANDEM"
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "ProCompNav uses comparative pruning of an instance pool.",
+      "scope": "single",
+      "predicates": [
+        "Splits a candidate pool into nonempty groups using an attribute-value pair and prunes until the target remains."
+      ],
+      "methods": [
+        {
+          "paper_id": "arxiv:2605.06223",
+          "name": "ProCompNav"
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "claim": "ST-VLN includes a preview option for acquiring missing visual evidence.",
+      "scope": "single",
+      "predicates": [
+        "Its high-level intent can select a waypoint or an in-place panoramic preview using memory."
+      ],
+      "methods": [
+        {
+          "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+          "name": "ST-VLN"
+        }
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "claim": "AgenticNav supports selective retrieval of archived visual observations.",
+      "scope": "single",
+      "predicates": [
+        "Indexes recall by a previous decision point and view and adds the requested RGB image to the prompt."
+      ],
+      "methods": [
+        {
+          "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+          "name": "AgenticNav"
+        }
+      ]
+    },
+    {
+      "claim_id": "C7",
+      "claim": "LandMarkVLN selects uniquely resolvable current landmarks for intervention.",
+      "scope": "single",
+      "predicates": [
+        "Requires a singular resolvable phrase and unique visible grounding in the current frame."
+      ],
+      "methods": [
+        {
+          "paper_id": "arxiv:2611.36423",
+          "name": "LandMarkVLN"
+        }
+      ]
+    }
+  ],
+  "almost_prior_paper_id": "arxiv:2609.27526",
+  "what_step_was_missed": "The executive would need to turn the remaining spatial alternatives into a camera-by-rival separation relation and check whether a best affordable first view survives every possible intent reply before asking or moving.",
+  "signature_terms": [
+    "VLN branch selective visual recall",
+    "projected bearing separation for exit selection",
+    "deferred intent clarification at forks",
+    "shared first views across route interpretations",
+    "navigation recovery after failed retrieval"
+  ],
+  "alias_terms": [
+    "decision theoretic value of information",
+    "active perception sensor placement",
+    "GUS frame based dialogue slot filling",
+    "end to end memory networks",
+    "VQA complementary image pairs",
+    "HANNA interactive assistance requests",
+    "fault tolerant test cover",
+    "adaptive decision region determination",
+    "bearing only target localization",
+    "nonanticipativity constraints multistage stochastic programming"
+  ]
+}

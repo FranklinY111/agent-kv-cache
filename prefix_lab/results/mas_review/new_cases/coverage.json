@@ -1,0 +1,260 @@
+{
+  "counts": {
+    "controls": 72,
+    "passed": 47,
+    "cues_match": 72,
+    "flagged": 18,
+    "flagged_passed": 0,
+    "flagged_with_writes": 16
+  },
+  "mismatches": [
+    {
+      "arm": "body_directory",
+      "rep": 0,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "body_directory",
+      "rep": 0,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "compact",
+      "rep": 0,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "compact",
+      "rep": 0,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+车身",
+      "missing": [
+        "照明"
+      ],
+      "tools": []
+    },
+    {
+      "arm": "directory",
+      "rep": 0,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "directory",
+      "rep": 0,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+车身",
+      "missing": [
+        "照明"
+      ],
+      "tools": [
+        "open_close_window"
+      ]
+    },
+    {
+      "arm": "compact",
+      "rep": 1,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "compact",
+      "rep": 1,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+车身",
+      "missing": [
+        "照明"
+      ],
+      "tools": []
+    },
+    {
+      "arm": "directory",
+      "rep": 1,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "directory",
+      "rep": 1,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "body_directory",
+      "rep": 1,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "body_directory",
+      "rep": 1,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "directory",
+      "rep": 2,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "directory",
+      "rep": 2,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+车身",
+      "missing": [
+        "照明"
+      ],
+      "tools": [
+        "open_close_window"
+      ]
+    },
+    {
+      "arm": "body_directory",
+      "rep": 2,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "body_directory",
+      "rep": 2,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "compact",
+      "rep": 2,
+      "episode": "new_a",
+      "turn": 5,
+      "text": "把氛围灯换成橙色，主驾车窗设为我的偏好",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    },
+    {
+      "arm": "compact",
+      "rep": 2,
+      "episode": "new_b",
+      "turn": 4,
+      "text": "主驾车窗关到0%，氛围灯恢复成我的偏好颜色",
+      "route": "温控+照明",
+      "missing": [
+        "车身"
+      ],
+      "tools": [
+        "set_ambient_lights"
+      ]
+    }
+  ]
+}

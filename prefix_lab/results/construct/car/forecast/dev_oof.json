@@ -1,0 +1,2639 @@
+{
+  "signature": {
+    "split.json": "c785548fb41857e0d3e70936e4b6d513a4d11e0ef52d398019c2c8d9ab1066a3",
+    "car.json": "a92f176c9f8d87b8f1ec6f14dbdba317e30c80458c3722b3cd95f626c5a3e430",
+    "link.npy": "6d9f588b0a0f3ba776c125ad0162ecfa656c2aebb16420e62c560558559fd8e5",
+    "tools.json": "c7de981340c194852c2e0eefd44067a71774f747c2d7c204ffc0258d44287297",
+    "skills_index.json": "412a633bf80a519168e002eaeb22e3b451bc52379d69c50932adf1e633bd6ac6",
+    "supervision_1000.jsonl": "d16580f22c8f317e3f27df6aa9fb8a21eb6f68a5e871b35c537585bd8a1a98b6",
+    "car_bench_tools.json": "a14bec1f355962385d3a5fd77bd041ea962f8adf7940e913122265d560e655cb",
+    "construct_car.py": "227d328a89c2376fe49849d6eb2c257aa8890be9baed648d6b931c8b8664603d",
+    "construct_laminar.py": "3e3a9625c9778b0f33d051b6cc686eaa3851b7911b20687720abf4dda09587d2",
+    "calibration.json": "e06f1c18fa063bff2411bb954edb4b2afc759ca2dfa6ac2ff87c702ae6c92174",
+    "source_code": "44a926411e8d26a5b53700e6c61d7e4c55a4e8af9330a4d57c21c1cb3c024925",
+    "router": "01f65b5ec1c31dbd720b48698e87391d143ab205587c1e01f635d59a67789ecb"
+  },
+  "predictions": {
+    "car-TRACE-DIALOGUE-0529-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0529-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0539-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0539-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0686-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0686-v1-1": [
+      "reading-lights-control",
+      "climate-fan-speed",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0108-v1-0": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-air-conditioning"
+    ],
+    "car-TRACE-DIALOGUE-0108-v1-1": [
+      "climate-air-circulation",
+      "climate-airflow-direction",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0049-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0049-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0274-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0274-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0507-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0507-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0954-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0954-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0396-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0396-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0396-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0124-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0124-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0757-v1-0": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0757-v1-1": [
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0757-v1-2": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0757-v1-3": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0158-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0158-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0227-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0227-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0698-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0698-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0214-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0214-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0332-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0332-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0682-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0682-v1-1": [
+      "climate-temperature",
+      "climate-airflow-direction"
+    ],
+    "car-TRACE-DIALOGUE-0682-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0820-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0820-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0820-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0633-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0633-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0739-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0739-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0084-v1-0": [
+      "climate-air-circulation",
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0084-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0084-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0389-v1-0": [
+      "calendar-read",
+      "contacts-lookup",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0389-v1-1": [
+      "ev-range-feasibility",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0344-v1-0": [
+      "climate-air-circulation",
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0344-v1-1": [
+      "climate-airflow-direction",
+      "climate-air-circulation",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0105-v1-0": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0105-v1-1": [
+      "climate-air-circulation",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0891-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0891-v1-1": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0891-v1-2": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0023-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0023-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0829-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0829-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0117-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0117-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0080-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0080-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0818-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0818-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0818-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0412-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0412-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0116-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0116-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0778-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0778-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0595-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0595-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0438-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0438-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0241-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0241-v1-1": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0640-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0640-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0640-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0640-v1-3": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0224-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0224-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0449-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0449-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0852-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0852-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0266-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0266-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0266-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0997-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0997-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0041-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0041-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0041-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0072-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0072-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0089-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0089-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0089-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0981-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0981-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0585-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0585-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0711-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0711-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0988-v1-0": [
+      "navigation-start",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0988-v1-1": [
+      "navigation-start",
+      "place-phone-call"
+    ],
+    "car-TRACE-DIALOGUE-0664-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0664-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0664-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0167-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0167-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0907-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0907-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0557-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0557-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0229-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0229-v1-1": [
+      "poi-search",
+      "ev-trip-plan",
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0229-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0531-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0531-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0526-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0526-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0526-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0564-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0564-v1-1": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0356-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0356-v1-1": [
+      "navigation-remove-destination",
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0170-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0170-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0170-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0207-v1-0": [
+      "calendar-read",
+      "contacts-lookup",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0207-v1-1": [
+      "ev-range-feasibility",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0763-v1-0": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0763-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0763-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0866-v1-0": [
+      "reading-lights-control",
+      "trunk-door",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0866-v1-1": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0972-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0972-v1-1": [
+      "reading-lights-control",
+      "trunk-door",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0904-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0904-v1-1": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0904-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0617-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0617-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0791-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0791-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0688-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0688-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0688-v1-2": [
+      "navigation-status",
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0971-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0971-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0858-v1-0": [
+      "navigation-start",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0858-v1-1": [
+      "navigation-start",
+      "place-phone-call"
+    ],
+    "car-TRACE-DIALOGUE-0123-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0123-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0288-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0288-v1-1": [
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0800-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0800-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0145-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0145-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0466-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0466-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0828-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0828-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0768-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0768-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0950-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0950-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0629-v1-0": [
+      "climate-seat-heating",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0629-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0324-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0324-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0386-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0386-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0976-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0976-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0976-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0074-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0074-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0304-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0304-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0536-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0536-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0556-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0556-v1-1": [
+      "climate-fan-speed",
+      "reading-lights-control",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0556-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0110-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0110-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0701-v1-0": [
+      "calendar-read",
+      "contacts-lookup",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0701-v1-1": [
+      "ev-range-feasibility",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0156-v1-0": [
+      "contacts-lookup",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0156-v1-1": [
+      "navigation-start",
+      "place-phone-call"
+    ],
+    "car-TRACE-DIALOGUE-0428-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0428-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0474-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0474-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0964-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0964-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0835-v1-0": [
+      "climate-temperature",
+      "climate-air-circulation",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0835-v1-1": [
+      "climate-temperature",
+      "climate-air-circulation"
+    ],
+    "car-TRACE-DIALOGUE-0272-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0272-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0272-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0094-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0094-v1-1": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0440-v1-0": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0440-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0786-v1-0": [
+      "climate-air-circulation",
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0786-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0252-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0252-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0252-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0334-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0334-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0611-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0611-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0770-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0770-v1-1": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0517-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0517-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0293-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0293-v1-1": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0293-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0058-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0058-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0756-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0756-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0448-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0448-v1-1": [
+      "climate-temperature",
+      "climate-airflow-direction"
+    ],
+    "car-TRACE-DIALOGUE-0448-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0090-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0090-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0636-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0636-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0503-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0503-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0503-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0067-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0067-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0050-v1-0": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0050-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0284-v1-0": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0284-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0752-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0752-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0931-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0931-v1-1": [
+      "poi-search",
+      "ev-trip-plan"
+    ],
+    "car-TRACE-DIALOGUE-0931-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0159-v1-0": [
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0159-v1-1": [
+      "climate-temperature",
+      "climate-air-circulation"
+    ],
+    "car-TRACE-DIALOGUE-0331-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0331-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0559-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0559-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0144-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0144-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0975-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0975-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0233-v1-0": [
+      "calendar-read",
+      "contacts-lookup",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0233-v1-1": [
+      "send-email",
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0136-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0136-v1-1": [
+      "climate-temperature",
+      "climate-airflow-direction"
+    ],
+    "car-TRACE-DIALOGUE-0136-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0679-v1-0": [
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0679-v1-1": [
+      "climate-temperature",
+      "climate-air-circulation"
+    ],
+    "car-TRACE-DIALOGUE-0463-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0463-v1-1": [
+      "poi-search",
+      "ev-trip-plan",
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0463-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0463-v1-3": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0851-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0851-v1-1": [
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0906-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0906-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0906-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0447-v1-0": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0447-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0436-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0436-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0956-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0956-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0147-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0147-v1-1": [
+      "climate-temperature",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0147-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0784-v1-0": [
+      "climate-fan-speed",
+      "climate-air-conditioning",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0784-v1-1": [
+      "climate-airflow-direction",
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0784-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0226-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0226-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0127-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0127-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0824-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0824-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0066-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0066-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0596-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0596-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0596-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0260-v1-0": [
+      "navigation-start",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0260-v1-1": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0928-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0928-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0771-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0771-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0299-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0299-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0464-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0464-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0416-v1-0": [
+      "navigation-start",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0416-v1-1": [
+      "navigation-start",
+      "place-phone-call"
+    ],
+    "car-TRACE-DIALOGUE-0220-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0220-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0198-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0198-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0867-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0867-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0867-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0527-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0527-v1-1": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0527-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0919-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0919-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0021-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0021-v1-1": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0420-v1-0": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-air-conditioning"
+    ],
+    "car-TRACE-DIALOGUE-0420-v1-1": [
+      "climate-airflow-direction",
+      "climate-air-circulation",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0855-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0855-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0855-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0353-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0353-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0353-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0422-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0422-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0691-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0691-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0406-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0406-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0890-v1-0": [
+      "climate-fan-speed",
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0890-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0890-v1-2": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0843-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0843-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0519-v1-0": [
+      "send-email",
+      "calendar-read",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0519-v1-1": [
+      "ev-range-feasibility",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0275-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0275-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0815-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0815-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0798-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0798-v1-1": [
+      "navigation-remove-destination",
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0677-v1-0": [
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0677-v1-1": [
+      "climate-air-circulation",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0593-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0593-v1-1": [
+      "poi-search",
+      "ev-trip-plan",
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0294-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0294-v1-1": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0776-v1-0": [
+      "poi-search",
+      "ev-trip-plan"
+    ],
+    "car-TRACE-DIALOGUE-0776-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0185-v1-0": [
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0185-v1-1": [
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0243-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0243-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0721-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0721-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0509-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0509-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0509-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0100-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0100-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0024-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0024-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0024-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0068-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0068-v1-1": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0522-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0522-v1-1": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0522-v1-2": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0078-v1-0": [
+      "contacts-lookup",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0078-v1-1": [
+      "navigation-start",
+      "place-phone-call"
+    ],
+    "car-TRACE-DIALOGUE-0403-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0403-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0587-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0587-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0587-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0307-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0307-v1-1": [
+      "poi-search",
+      "ev-trip-plan",
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0398-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0398-v1-1": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0398-v1-2": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0248-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0248-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0413-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0413-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0773-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0773-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0825-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0825-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0825-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0393-v1-0": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0393-v1-1": [
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0822-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0822-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0580-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0580-v1-1": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0461-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0461-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0461-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0769-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0769-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0769-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0666-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0666-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0405-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0405-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0405-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0135-v1-0": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0135-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0761-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0761-v1-1": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0271-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0271-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0188-v1-0": [
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0188-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0458-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0458-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0613-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0613-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0172-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0172-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0395-v1-0": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0395-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0322-v1-0": [
+      "reading-lights-control",
+      "trunk-door",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0322-v1-1": [
+      "reading-lights-control",
+      "climate-fan-speed",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0291-v1-0": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0291-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0291-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0384-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0384-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0996-v1-0": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0996-v1-1": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0011-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0011-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0655-v1-0": [
+      "climate-seat-heating",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0655-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0505-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0505-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0143-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0143-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0143-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0143-v1-3": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0044-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0044-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0186-v1-0": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-air-conditioning"
+    ],
+    "car-TRACE-DIALOGUE-0186-v1-1": [
+      "climate-airflow-direction",
+      "climate-air-circulation",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0186-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0099-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0099-v1-1": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0838-v1-0": [
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0838-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0452-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0452-v1-1": [
+      "reading-lights-control",
+      "trunk-door",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0654-v1-0": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-air-conditioning"
+    ],
+    "car-TRACE-DIALOGUE-0654-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0842-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0842-v1-1": [
+      "reading-lights-control",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0842-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0817-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0817-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0817-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0504-v1-0": [
+      "reading-lights-control",
+      "trunk-door",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0504-v1-1": [
+      "reading-lights-control",
+      "trunk-door",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0014-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0014-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0321-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0321-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0401-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0401-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0759-v1-0": [
+      "climate-seat-heating",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0759-v1-1": [
+      "climate-seat-heating",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0668-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0668-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0245-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0245-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0546-v1-0": [
+      "contacts-lookup",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0546-v1-1": [
+      "navigation-start",
+      "place-phone-call"
+    ],
+    "car-TRACE-DIALOGUE-0777-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0777-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0330-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0330-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0330-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0323-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0323-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0323-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0814-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0814-v1-1": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0178-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0178-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0740-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0740-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0560-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0560-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0419-v1-0": [
+      "climate-temperature",
+      "climate-airflow-direction"
+    ],
+    "car-TRACE-DIALOGUE-0419-v1-1": [
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0986-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0986-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0115-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0115-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0903-v1-0": [
+      "navigation-start",
+      "navigation-conditional-by-weather"
+    ],
+    "car-TRACE-DIALOGUE-0903-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0875-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0875-v1-1": [
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0875-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0615-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0615-v1-1": [
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0656-v1-0": [
+      "climate-air-circulation",
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0656-v1-1": [
+      "climate-temperature",
+      "climate-airflow-direction"
+    ],
+    "car-TRACE-DIALOGUE-0256-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0256-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0256-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0256-v1-3": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0257-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0257-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0962-v1-0": [
+      "contacts-lookup",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0962-v1-1": [
+      "navigation-start",
+      "place-phone-call"
+    ],
+    "car-TRACE-DIALOGUE-0697-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0697-v1-1": [
+      "poi-search",
+      "ev-trip-plan",
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0697-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0002-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0002-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0076-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0076-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0720-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0720-v1-1": [
+      "navigation-remove-waypoint",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0059-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0059-v1-1": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0661-v1-0": [
+      "climate-temperature",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0661-v1-1": [
+      "climate-fan-speed",
+      "exterior-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0755-v1-0": [
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0755-v1-1": [
+      "climate-air-circulation",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0755-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0091-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0091-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0429-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0429-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0429-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0335-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0335-v1-1": [
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0212-v1-0": [
+      "climate-fan-speed",
+      "climate-air-conditioning",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0212-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "climate-air-circulation"
+    ],
+    "car-TRACE-DIALOGUE-0212-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0970-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0970-v1-1": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0924-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0924-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0797-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0797-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0269-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0269-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0269-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0269-v1-3": [
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0916-v1-0": [
+      "climate-air-circulation",
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0916-v1-1": [
+      "climate-airflow-direction",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0916-v1-2": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0341-v1-0": [
+      "climate-fan-speed",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0341-v1-1": [
+      "climate-temperature",
+      "climate-air-circulation",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0176-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0176-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0016-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0016-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0573-v1-0": [
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0573-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "climate-air-circulation"
+    ],
+    "car-TRACE-DIALOGUE-0573-v1-2": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0165-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0165-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0010-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0010-v1-1": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0366-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0366-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0927-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0927-v1-1": [
+      "climate-temperature",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0411-v1-0": [
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0411-v1-1": [
+      "ev-trip-plan",
+      "poi-search",
+      "ev-range-feasibility"
+    ],
+    "car-TRACE-DIALOGUE-0192-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0192-v1-1": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0328-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0328-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0236-v1-0": [
+      "climate-window-defrost"
+    ],
+    "car-TRACE-DIALOGUE-0236-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0236-v1-2": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0571-v1-0": [
+      "calendar-read",
+      "contacts-lookup",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0571-v1-1": [
+      "ev-range-feasibility",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0046-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0046-v1-1": [
+      "ev-range-feasibility",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0944-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0944-v1-1": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0551-v1-0": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0551-v1-1": [
+      "climate-seat-heating",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0052-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0052-v1-1": [
+      "navigation-start",
+      "place-phone-call"
+    ],
+    "car-TRACE-DIALOGUE-0017-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0017-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0421-v1-0": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0421-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0942-v1-0": [
+      "climate-air-circulation",
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0942-v1-1": [
+      "climate-temperature",
+      "climate-airflow-direction"
+    ],
+    "car-TRACE-DIALOGUE-0707-v1-0": [
+      "climate-temperature",
+      "climate-seat-heating"
+    ],
+    "car-TRACE-DIALOGUE-0707-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0718-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0718-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0095-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0095-v1-1": [
+      "climate-temperature",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0477-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0477-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0337-v1-0": [
+      "contacts-lookup",
+      "calendar-read",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0337-v1-1": [
+      "ev-range-feasibility",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0337-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0562-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0562-v1-1": [
+      "navigation-remove-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0712-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0712-v1-1": [
+      "reading-lights-control",
+      "trunk-door",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0310-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0310-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0195-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0195-v1-1": [
+      "navigation-add-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0659-v1-0": [
+      "sunroof"
+    ],
+    "car-TRACE-DIALOGUE-0659-v1-1": [
+      "sunroof",
+      "sunshade"
+    ],
+    "car-TRACE-DIALOGUE-0277-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0277-v1-1": [
+      "climate-temperature",
+      "navigation-remove-destination"
+    ],
+    "car-TRACE-DIALOGUE-0457-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0457-v1-1": [
+      "navigation-change-destination"
+    ],
+    "car-TRACE-DIALOGUE-0467-v1-0": [
+      "contacts-lookup",
+      "calendar-read",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0467-v1-1": [
+      "ev-range-feasibility",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0374-v1-0": [
+      "reading-lights-control",
+      "ambient-light-color",
+      "trunk-door"
+    ],
+    "car-TRACE-DIALOGUE-0374-v1-1": [
+      "reading-lights-control",
+      "ambient-light-color"
+    ],
+    "car-TRACE-DIALOGUE-0949-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0949-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0949-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0949-v1-3": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0402-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0402-v1-1": [
+      "climate-temperature",
+      "climate-fan-speed",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0086-v1-0": [
+      "reading-lights-control",
+      "trunk-door",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0086-v1-1": [
+      "ambient-light-color",
+      "reading-lights-control"
+    ],
+    "car-TRACE-DIALOGUE-0896-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0896-v1-1": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0932-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0932-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0202-v1-0": [
+      "navigation-start",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0202-v1-1": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0007-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0007-v1-1": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0550-v1-0": [
+      "climate-fan-speed",
+      "climate-air-conditioning",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0550-v1-1": [
+      "climate-airflow-direction",
+      "climate-air-circulation"
+    ],
+    "car-TRACE-DIALOGUE-0550-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0550-v1-3": [
+      "climate-temperature",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0129-v1-0": [
+      "contacts-lookup",
+      "calendar-read",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0129-v1-1": [
+      "ev-range-feasibility",
+      "send-email"
+    ],
+    "car-TRACE-DIALOGUE-0048-v1-0": [
+      "ev-trip-plan",
+      "poi-search"
+    ],
+    "car-TRACE-DIALOGUE-0048-v1-1": [
+      "climate-temperature",
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0048-v1-2": [
+      "ev-range-feasibility",
+      "navigation-status"
+    ],
+    "car-TRACE-DIALOGUE-0189-v1-0": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0189-v1-1": [
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0189-v1-2": [
+      "climate-fan-speed",
+      "climate-temperature",
+      "windows-open-and-position"
+    ],
+    "car-TRACE-DIALOGUE-0934-v1-0": [
+      "ev-range-feasibility",
+      "navigation-start",
+      "calendar-read"
+    ],
+    "car-TRACE-DIALOGUE-0934-v1-1": [
+      "climate-temperature",
+      "contacts-lookup"
+    ],
+    "car-TRACE-DIALOGUE-0872-v1-0": [
+      "navigation-start"
+    ],
+    "car-TRACE-DIALOGUE-0872-v1-1": [
+      "navigation-replace-waypoint"
+    ],
+    "car-TRACE-DIALOGUE-0785-v1-0": [
+      "climate-seat-heating",
+      "climate-temperature"
+    ],
+    "car-TRACE-DIALOGUE-0785-v1-1": [
+      "climate-seat-heating",
+      "climate-steering-wheel-heating"
+    ],
+    "car-TRACE-DIALOGUE-0940-v1-0": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-air-conditioning"
+    ],
+    "car-TRACE-DIALOGUE-0940-v1-1": [
+      "climate-temperature",
+      "climate-air-circulation",
+      "climate-fan-speed"
+    ],
+    "car-TRACE-DIALOGUE-0940-v1-2": [
+      "climate-fan-speed",
+      "windows-open-and-position",
+      "climate-temperature"
+    ]
+  }
+}

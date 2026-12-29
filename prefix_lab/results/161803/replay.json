@@ -1,0 +1,187 @@
+{
+  "seed": 161803,
+  "summary": {
+    "multi_skill": 811,
+    "transitions": 649,
+    "same_set": 45,
+    "overlap": 339,
+    "partial_overlap": 294,
+    "gold_known_sets": 1149,
+    "retrieved_known_sets": 1149
+  },
+  "lengths": {
+    "gold": {
+      "p50": 13549,
+      "p95": 33385,
+      "max": 91094,
+      "over8192": 5282,
+      "over16384": 1646,
+      "over32768": 318
+    },
+    "retrieved": {
+      "p50": 13639,
+      "p95": 33372,
+      "max": 90838,
+      "over8192": 5269,
+      "over16384": 1671,
+      "over32768": 314
+    }
+  },
+  "costs": {
+    "gold_tools_first": {
+      "prompt_tokens": 89695882,
+      "hit": 71679181,
+      "uncached": 18016701,
+      "first_hits": 2461489,
+      "requests": 5677,
+      "first_input": 16342590,
+      "first_uncached": 13881101,
+      "hit_rate": 0.7991356949921068
+    },
+    "gold_alpha": {
+      "prompt_tokens": 89695882,
+      "hit": 71902002,
+      "uncached": 17793880,
+      "first_hits": 2684310,
+      "requests": 5677,
+      "first_input": 16342590,
+      "first_uncached": 13658280,
+      "hit_rate": 0.8016198781567252
+    },
+    "gold_frequency": {
+      "prompt_tokens": 89695882,
+      "hit": 72100827,
+      "uncached": 17595055,
+      "first_hits": 2883135,
+      "requests": 5677,
+      "first_input": 16342590,
+      "first_uncached": 13459455,
+      "hit_rate": 0.8038365351042537
+    },
+    "gold_index": {
+      "prompt_tokens": 89695882,
+      "hit": 72175247,
+      "uncached": 17520635,
+      "first_hits": 2957555,
+      "requests": 5677,
+      "first_input": 16342590,
+      "first_uncached": 13385035,
+      "hit_rate": 0.8046662275978288
+    },
+    "gold_sticky": {
+      "prompt_tokens": 89695882,
+      "hit": 72250544,
+      "uncached": 17445338,
+      "first_hits": 3032852,
+      "requests": 5677,
+      "first_input": 16342590,
+      "first_uncached": 13309738,
+      "hit_rate": 0.805505697574834
+    },
+    "gold_joint": {
+      "prompt_tokens": 89695882,
+      "hit": 72555929,
+      "uncached": 17139953,
+      "first_hits": 3338237,
+      "requests": 5677,
+      "first_input": 16342590,
+      "first_uncached": 13004353,
+      "hit_rate": 0.8089103689286427
+    },
+    "gold_oracle": {
+      "uncached": 17126588
+    },
+    "retrieved_tools_first": {
+      "prompt_tokens": 89785232,
+      "hit": 72371954,
+      "uncached": 17413278,
+      "first_hits": 3085482,
+      "requests": 5677,
+      "first_input": 16363160,
+      "first_uncached": 13277678,
+      "hit_rate": 0.8060563233828922
+    },
+    "retrieved_alpha": {
+      "prompt_tokens": 89785232,
+      "hit": 72575884,
+      "uncached": 17209348,
+      "first_hits": 3289412,
+      "requests": 5677,
+      "first_input": 16363160,
+      "first_uncached": 13073748,
+      "hit_rate": 0.8083276323215381
+    },
+    "retrieved_frequency": {
+      "prompt_tokens": 89785232,
+      "hit": 72787369,
+      "uncached": 16997863,
+      "first_hits": 3500897,
+      "requests": 5677,
+      "first_input": 16363160,
+      "first_uncached": 12862263,
+      "hit_rate": 0.8106830865013525
+    },
+    "retrieved_index": {
+      "prompt_tokens": 89785232,
+      "hit": 72782296,
+      "uncached": 17002936,
+      "first_hits": 3495824,
+      "requests": 5677,
+      "first_input": 16363160,
+      "first_uncached": 12867336,
+      "hit_rate": 0.8106265850045361
+    },
+    "retrieved_sticky": {
+      "prompt_tokens": 89785232,
+      "hit": 72904829,
+      "uncached": 16880403,
+      "first_hits": 3618357,
+      "requests": 5677,
+      "first_input": 16363160,
+      "first_uncached": 12744803,
+      "hit_rate": 0.8119913194633166
+    },
+    "retrieved_joint": {
+      "prompt_tokens": 89785232,
+      "hit": 73122213,
+      "uncached": 16663019,
+      "first_hits": 3835741,
+      "requests": 5677,
+      "first_input": 16363160,
+      "first_uncached": 12527419,
+      "hit_rate": 0.8144124748711459
+    }
+  },
+  "skill_tokens": {
+    "ambient-light-color": 2732,
+    "calendar-read": 2228,
+    "climate-air-circulation": 1951,
+    "climate-air-conditioning": 3768,
+    "climate-airflow-direction": 2067,
+    "climate-fan-speed": 3011,
+    "climate-seat-heating": 3577,
+    "climate-steering-wheel-heating": 1666,
+    "climate-temperature": 3378,
+    "climate-window-defrost": 3532,
+    "contacts-lookup": 3020,
+    "ev-range-feasibility": 5374,
+    "ev-trip-plan": 6464,
+    "exterior-lights-control": 3627,
+    "navigation-add-waypoint": 3207,
+    "navigation-change-destination": 4721,
+    "navigation-conditional-by-weather": 4123,
+    "navigation-remove-destination": 2219,
+    "navigation-remove-waypoint": 3784,
+    "navigation-replace-waypoint": 3133,
+    "navigation-start": 5456,
+    "navigation-status": 1316,
+    "place-phone-call": 2261,
+    "poi-search": 4537,
+    "reading-lights-control": 1513,
+    "send-email": 3721,
+    "sunroof": 2607,
+    "sunshade": 2095,
+    "trunk-door": 1461,
+    "windows-open-and-position": 3145
+  }
+}

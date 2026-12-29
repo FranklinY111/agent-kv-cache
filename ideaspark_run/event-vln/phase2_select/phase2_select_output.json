@@ -1,0 +1,47 @@
+{
+  "contract_version": 2,
+  "selected_gaps": [
+    {
+      "gap": "在 RecurNav 式途中核验中，如何在有限观察与存储下，等到后续指代明确时仍分得清同一路段的不同经过，即便当时它们支持相同的下一步动作？ — stakes: 室内助手可能沿途走对却停在错误门口，或为核实一个已路过的细节付出整段折返成本。",
+      "chosen_pattern_id": "structural_prior_encoding",
+      "anchor_alternates": [
+        "reframe_as_solvable_object"
+      ],
+      "companion_pattern": null,
+      "sibling_dependency": null,
+      "companion_dependency": null,
+      "companion_rationale": "",
+      "selection_rationale": "离开后才知道哪一次经过决定停点，按当前动作筛选会丢失关键差异。把可能的澄清、经过记录和可补看的视点连起来，才能在写入或遗忘时检查还能否找回所需线索，单存历史状态或地图覆盖没有这项检查。"
+    },
+    {
+      "gap": "在 ESearch-R1 式交互中，当用户只知所指、现场只能证实属性、单次查询又不足以确定目标时，哪些行动顺序能保住后续作出正确决定的机会，哪些情况下可以直接走？ — stakes: 过早提问会反复打扰用户，过迟取证则可能耗尽剩余里程，导致本可完成的路线失败。",
+      "chosen_pattern_id": "decompose_and_delegate",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "sibling_dependency": {
+        "object": "各个澄清选项下，下一步之后补齐缺失记录所需的最短往返动作数 D_h",
+        "producer": "在已知可达位姿和未核字段的组合状态上搜索的规划器",
+        "consumer": "离开前的记录保留、补看与提问选择",
+        "removal_effect": "只剩缺失记录清单，无法区分可以一起补看的缺口与各自能补但合计已超支的缺口。",
+        "usage": "inference"
+      },
+      "companion_dependency": null,
+      "companion_rationale": "",
+      "selection_rationale": "是否值得保存某次经过，取决于之后还要补看哪些地方以及何时可问清所指。VLM 提出路线和待核字段，搜索器从同一张图计算合并补看的代价并反馈给写入和行动选择。"
+    }
+  ],
+  "coherence_thread_type": "shared_object",
+  "deliverable_coverage": "method — structural_prior_encoding 给出按经过关联、按补看可行性更新的事件地图，decompose_and_delegate 计算更新和行动共用的补看代价。",
+  "user_direction_disposition": {
+    "verdict": "adopted",
+    "user_wanted": "基于关键事件的vlnagent导航系统，核心是融合探索加记忆搜索加询问的一个基于关键事件的触发agent导航，核心问题是解决什么事件值得记忆？memory map如何组织？何时触发探索，探索模块用什么算法，核心规划思路还是基于vlm agent。何时需要询问，甚至在默写场景需要一起使用？",
+    "chosen": "高层 VLM 在整段路线中规划。SLAM 提供位姿，语义 BEV 关联各次经过和局部证据，补看代价触发记忆查询、转头、平移探索与意图澄清。分别检验语言摘要、空间地图和事件记录的增量。"
+  },
+  "composition_note": "与已有的岔路首视图构思分开。这里决定整段路线中哪些经过记录可以丢弃，以及在下一步之后能否合并补看，包含最终停点。",
+  "deferred_gaps": [
+    {
+      "gap": "沿用 n1 将已有历史交给下一次决策的做法，在 RecurNav 的同一条路线前缀可接不同合法澄清时，能否独立于之后可问到什么、还能以何种代价补看，判定当时的记忆已足够？ — stakes: 若判断不能独立成立，固定回放中的记忆质量和地图覆盖率就不足以预测在线交互导航中的实际停点表现。",
+      "reason": "在同前缀上改变澄清和补看代价可检验机制，运行时不需要给出普遍的记忆充分性定理。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "One physical slot. Forced-token action-prefix replay only.",
+  "domains": {
+    "retail": {
+      "serial": {
+        "calls": 582,
+        "switches": 174,
+        "expected_static": 268324,
+        "observed_static": 268324,
+        "abs_error": 0,
+        "prompt_n": 275308,
+        "cache_n": 694436,
+        "prompt_ms": 28540.306999999975,
+        "wall_ms": 48452.16499998787
+      },
+      "balanced_k": {
+        "calls": 582,
+        "switches": 291,
+        "expected_static": 317761,
+        "observed_static": 317761,
+        "abs_error": 0,
+        "prompt_n": 324745,
+        "cache_n": 658830,
+        "prompt_ms": 30402.051000000003,
+        "wall_ms": 50102.38490001211
+      }
+    },
+    "airline": {
+      "serial": {
+        "calls": 158,
+        "switches": 33,
+        "expected_static": 82019,
+        "observed_static": 82019,
+        "abs_error": 0,
+        "prompt_n": 83915,
+        "cache_n": 174622,
+        "prompt_ms": 8290.902000000002,
+        "wall_ms": 13786.043099997187
+      },
+      "balanced_k": {
+        "calls": 158,
+        "switches": 45,
+        "expected_static": 84237,
+        "observed_static": 84237,
+        "abs_error": 0,
+        "prompt_n": 86133,
+        "cache_n": 170212,
+        "prompt_ms": 8415.890000000001,
+        "wall_ms": 13864.62800001027
+      }
+    }
+  }
+}

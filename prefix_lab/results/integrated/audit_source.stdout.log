@@ -1,0 +1,25 @@
+gpt-4o-airline.json 0 200
+gpt-4o-airline.json 100 200
+gpt-4o-airline.json 74 0 148 {'calls': 1164, 'errors': 73, 'different_receipt': 120, 'writes': 250, 'repeats': 37}
+sonnet-35-new-airline.json 0 400
+sonnet-35-new-airline.json 100 400
+sonnet-35-new-airline.json 200 400
+sonnet-35-new-airline.json 300 400
+sonnet-35-new-airline.json 227 8 296 {'calls': 2761, 'errors': 87, 'different_receipt': 366, 'writes': 494, 'repeats': 90}
+gpt-4o-retail.json 0 460
+gpt-4o-retail.json 100 460
+gpt-4o-retail.json 200 460
+gpt-4o-retail.json 300 460
+gpt-4o-retail.json 400 460
+gpt-4o-retail.json 304 29 32 {'calls': 3274, 'errors': 276, 'different_receipt': 389, 'writes': 666, 'repeats': 44}
+sonnet-35-new-retail.json 0 920
+sonnet-35-new-retail.json 100 920
+sonnet-35-new-retail.json 200 920
+sonnet-35-new-retail.json 300 920
+sonnet-35-new-retail.json 400 920
+sonnet-35-new-retail.json 500 920
+sonnet-35-new-retail.json 600 920
+sonnet-35-new-retail.json 700 920
+sonnet-35-new-retail.json 800 920
+sonnet-35-new-retail.json 900 920
+sonnet-35-new-retail.json 463 79 64 {'calls': 7086, 'errors': 490, 'different_receipt': 841, 'writes': 1352, 'repeats': 114}

@@ -1,0 +1,70 @@
+airline calls 0 600
+airline calls 150 600
+airline calls 300 600
+airline calls 450 600
+airline calls ledger 3925 3203 2347 3.4 4.4 331.1 448.8 48.2 828.2 3
+airline calls union 3925 3404 2476 4.4 4.4 331.1 448.8 38.6 818.5 3
+airline calls ledger3 3925 3347 2441 3.0 5.7 356.2 448.9 55.1 860.1 3
+airline calls ledgerwide 3925 3892 2777 10.6 10.6 495.3 448.8 38.7 982.8 3
+airline calls ledgerquiet 3925 3203 2347 3.4 4.4 331.1 448.8 38.6 818.5 3
+airline calls ledgeronce 3925 3203 2347 3.4 4.4 331.0 445.0 48.2 824.3 0
+airline calls ledgerturn 3925 3203 2347 3.4 4.4 331.0 763.9 48.2 1143.2 0
+airline calls ledgercheck 3925 3203 2347 3.4 4.4 353.6 498.2 48.2 900.0 237
+airline calls fullonce 3925 3925 0 14.0 14.0 511.9 445.0 31.0 987.8 0
+airline calls fullturn 3925 3925 0 14.0 14.0 511.9 763.9 31.0 1306.8 0
+retail calls 0 1380
+retail calls 150 1380
+retail calls 300 1380
+retail calls 450 1380
+retail calls 600 1380
+retail calls 750 1380
+retail calls 900 1380
+retail calls 1050 1380
+retail calls 1200 1380
+retail calls 1350 1380
+retail calls ledger 10360 9520 7883 3.9 5.8 338.0 471.1 64.1 873.2 10
+retail calls union 10360 9657 7953 5.8 5.8 338.0 471.1 46.4 855.5 10
+retail calls ledger3 10360 9778 8053 3.0 6.6 365.6 471.1 64.9 901.6 10
+retail calls ledgerwide 10360 9916 8112 4.6 6.6 376.4 471.1 66.0 913.5 10
+retail calls ledgerquiet 10360 9520 7883 3.9 5.8 338.0 471.1 46.4 855.5 10
+retail calls ledgeronce 10360 9520 7883 3.9 5.8 337.6 414.1 64.1 815.8 0
+retail calls ledgerturn 10360 9520 7883 3.9 5.8 337.6 532.7 64.1 934.5 0
+retail calls ledgercheck 10360 9520 7883 3.9 5.8 363.6 547.0 64.1 974.7 850
+retail calls fullonce 10360 10360 0 16.0 16.0 518.7 414.1 31.0 963.8 0
+retail calls fullturn 10360 10360 0 16.0 16.0 518.7 532.7 31.0 1082.5 0
+airline all 0 600
+airline all 150 600
+airline all 300 600
+airline all 450 600
+airline all ledger 7128 3205 2350 3.4 4.8 200.9 279.7 23.7 504.3 6
+airline all ledgerhard 7128 3073 2346 3.3 4.3 186.4 279.7 21.5 487.6 6
+airline all union 7128 3448 2509 4.8 4.8 200.9 279.7 12.0 492.7 6
+airline all ledger3 7128 3347 2441 3.0 6.4 220.8 279.7 30.1 530.6 6
+airline all ledgerwide 7128 3905 2789 12.6 12.6 291.0 279.7 12.0 582.8 6
+airline all ledgerquiet 7128 3205 2350 3.4 4.8 200.9 279.7 12.0 492.7 6
+airline all ledgeronce 7128 3205 2350 3.4 4.8 200.6 351.2 23.7 575.5 0
+airline all ledgerturn 7128 3205 2350 3.4 4.8 200.7 622.8 23.7 847.1 2
+airline all ledgercheck 7128 3205 2350 3.4 4.8 220.4 356.2 23.7 600.2 296
+airline all fullonce 7128 3925 0 14.0 14.0 291.1 351.2 7.0 649.3 0
+airline all fullturn 7128 3925 0 14.0 14.0 291.1 622.8 7.0 920.8 2
+retail all 0 1380
+retail all 150 1380
+retail all 300 1380
+retail all 450 1380
+retail all 600 1380
+retail all 750 1380
+retail all 900 1380
+retail all 1050 1380
+retail all 1200 1380
+retail all 1350 1380
+retail all ledger 19188 9523 7886 3.9 6.2 193.5 294.8 36.5 524.9 14
+retail all ledgerhard 19188 9294 7875 3.9 5.8 180.0 294.8 34.7 509.6 14
+retail all union 19188 9730 8012 6.2 6.2 193.5 294.8 17.4 505.8 14
+retail all ledger3 19188 9778 8053 3.0 7.5 210.8 294.8 37.7 543.3 14
+retail all ledgerwide 19188 9967 8146 6.8 9.3 227.8 294.8 34.6 557.2 14
+retail all ledgerquiet 19188 9523 7886 3.9 6.2 193.5 294.8 17.4 505.8 14
+retail all ledgeronce 19188 9523 7886 3.9 6.2 193.3 351.9 36.5 581.8 0
+retail all ledgerturn 19188 9523 7886 3.9 6.2 193.3 499.0 36.5 728.9 0
+retail all ledgercheck 19188 9523 7886 3.9 6.2 215.1 393.2 36.5 644.8 1049
+retail all fullonce 19188 10360 0 16.0 16.0 280.3 351.9 7.0 639.2 0
+retail all fullturn 19188 10360 0 16.0 16.0 280.3 499.0 7.0 786.3 0

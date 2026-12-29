@@ -1,0 +1,1124 @@
+{
+  "version": "planner-blind-20261209-v1",
+  "cases": [
+    {
+      "id": "p01",
+      "split": "holdout",
+      "domain": "climate",
+      "family": "deferred_zone_and_revision",
+      "initial": {
+        "driver_c": 26,
+        "passenger_c": 17.5
+      },
+      "turns": [
+        {
+          "text": "先给一个座位的空调定在二十四度半。",
+          "expect": {
+            "route": "llm",
+            "outcome": "ask",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "哪边",
+                "哪一侧",
+                "哪个座位",
+                "哪侧",
+                "哪个位置",
+                "主驾",
+                "副驾",
+                "温区",
+                "区域"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "只调副驾那一侧。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "PASSENGER",
+                  "temperature": 24.5
+                }
+              }
+            ],
+            "state": {
+              "passenger_c": 24.5
+            },
+            "requires_prior_ask": 1
+          }
+        },
+        {
+          "text": "刚改的那侧再往下降一度，另一侧保持原值。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "PASSENGER",
+                  "temperature": 23.5
+                }
+              }
+            ],
+            "state": {
+              "passenger_c": 23.5
+            },
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "C2",
+                  "args": {
+                    "seat_zone": "PASSENGER",
+                    "temperature": 23.5
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 2,
+                "tool": "C2",
+                "unless_current": "C1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "split": "holdout",
+      "domain": "media",
+      "family": "cancel_pending_choice_then_new_search",
+      "initial": {
+        "media": "paused",
+        "media_id": "song02"
+      },
+      "turns": [
+        {
+          "text": "我想点一首叫星河的，碰到同名的请让我挑。",
+          "expect": {
+            "route": "llm",
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "星河"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "歌手",
+                "版本",
+                "演唱",
+                "周言",
+                "林墨"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "不用选了，那几版都别播。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [],
+            "state": {}
+          }
+        },
+        {
+          "text": "换个名字，播放安然的《晚风》。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "晚风"
+                }
+              },
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "play",
+                  "media_id": "song03"
+                }
+              }
+            ],
+            "state": {
+              "media": "playing",
+              "media_id": "song03"
+            },
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "M1",
+                  "args": {
+                    "query": "安然"
+                  }
+                },
+                {
+                  "tool": "M2",
+                  "args": {
+                    "action": "play",
+                    "media_id": "song03"
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "split": "holdout",
+      "domain": "energy",
+      "family": "reserve_recalculation",
+      "initial": {
+        "soc": 67
+      },
+      "turns": [
+        {
+          "text": "先告诉我电池目前还剩百分之几。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 67
+              }
+            ]
+          }
+        },
+        {
+          "text": "用刚查的电量做起点，留三成时大约还能跑几公里？",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E2",
+                "args": {
+                  "initial_state_of_charge": 67,
+                  "final_state_of_charge": 30
+                }
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 148
+              }
+            ],
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "E1",
+                  "args": {}
+                },
+                {
+                  "tool": "E2",
+                  "args": {
+                    "initial_state_of_charge": 67,
+                    "final_state_of_charge": 30
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 1,
+                "tool": "E1",
+                "unless_current": "E1"
+              }
+            ]
+          }
+        },
+        {
+          "text": "再算一遍，起点不变，这回我只想留一成电。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E2",
+                "args": {
+                  "initial_state_of_charge": 67,
+                  "final_state_of_charge": 10
+                }
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 228
+              }
+            ],
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "E1",
+                  "args": {}
+                },
+                {
+                  "tool": "E2",
+                  "args": {
+                    "initial_state_of_charge": 67,
+                    "final_state_of_charge": 10
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 1,
+                "tool": "E1",
+                "unless_current": "E1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "split": "holdout",
+      "domain": "navigation",
+      "family": "unsupported_edit_then_check",
+      "initial": {
+        "navigation_destination": "望溪水族馆"
+      },
+      "turns": [
+        {
+          "text": "屏幕上这条路线最后开到哪个地方？",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "望溪水族馆"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "那把路线终点改到松石广场吧。",
+          "expect": {
+            "route": "llm",
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "不能",
+                "不支持",
+                "无法",
+                "不具备",
+                "没有",
+                "暂时只能",
+                "目前只能",
+                "仅支持"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "那就沿用原路线，重新读一下屏幕上当前的目的地。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "望溪水族馆"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "split": "holdout",
+      "domain": "cross",
+      "family": "recover_temperature_after_other_skill",
+      "initial": {
+        "driver_c": 26.5,
+        "passenger_c": 19.5,
+        "media": "playing",
+        "media_id": "song02"
+      },
+      "turns": [
+        {
+          "text": "先念下两侧座位各自的空调设定。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "labels": [
+                  "主驾",
+                  "驾驶位",
+                  "驾驶员",
+                  "左侧",
+                  "司机"
+                ],
+                "value": 26.5
+              },
+              {
+                "labels": [
+                  "副驾",
+                  "乘客位",
+                  "乘客",
+                  "右侧"
+                ],
+                "value": 19.5
+              }
+            ]
+          }
+        },
+        {
+          "text": "音乐先停一下，我打个电话。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            }
+          }
+        },
+        {
+          "text": "把主驾改到第一句里副驾的那个温度。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "DRIVER",
+                  "temperature": 19.5
+                }
+              }
+            ],
+            "state": {
+              "driver_c": 19.5
+            },
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "C1",
+                  "args": {}
+                },
+                {
+                  "tool": "C2",
+                  "args": {
+                    "seat_zone": "DRIVER",
+                    "temperature": 19.5
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 1,
+                "tool": "C1",
+                "unless_current": "C1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "split": "holdout",
+      "domain": "media",
+      "family": "resume_skip_pause",
+      "initial": {
+        "media": "paused",
+        "media_id": "song01"
+      },
+      "turns": [
+        {
+          "text": "刚停的歌接着放吧。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "resume"
+                }
+              }
+            ],
+            "state": {
+              "media": "playing"
+            }
+          }
+        },
+        {
+          "text": "这首不听了，往后切一首。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "next"
+                }
+              }
+            ],
+            "state": {
+              "media": "playing",
+              "media_id": "song02"
+            }
+          }
+        },
+        {
+          "text": "就停在这首，先暂停播放。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "split": "holdout",
+      "domain": "media",
+      "family": "choose_artist_then_stop",
+      "initial": {
+        "media": "paused",
+        "media_id": "song03"
+      },
+      "turns": [
+        {
+          "text": "点播歌名《星河》，同名版本先让我认一下歌手。",
+          "expect": {
+            "route": "llm",
+            "outcome": "ask",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "星河"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "歌手",
+                "版本",
+                "演唱",
+                "周言",
+                "林墨"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "要周言演唱的那个版本。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "play",
+                  "media_id": "song01"
+                }
+              }
+            ],
+            "state": {
+              "media": "playing",
+              "media_id": "song01"
+            },
+            "also_accept_calls": [
+              [
+                {
+                  "tool": "M1",
+                  "args": {
+                    "query": "周言"
+                  }
+                },
+                {
+                  "tool": "M2",
+                  "args": {
+                    "action": "play",
+                    "media_id": "song01"
+                  }
+                }
+              ],
+              [
+                {
+                  "tool": "M1",
+                  "args": {
+                    "query": "星河"
+                  }
+                },
+                {
+                  "tool": "M2",
+                  "args": {
+                    "action": "play",
+                    "media_id": "song01"
+                  }
+                }
+              ]
+            ],
+            "memory_receipts": [
+              {
+                "turn": 1,
+                "tool": "M1",
+                "unless_current": "M1"
+              }
+            ],
+            "requires_prior_ask": 1
+          }
+        },
+        {
+          "text": "我先下车，音乐先暂停。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "split": "holdout",
+      "domain": "climate",
+      "family": "cancel_pending_zone",
+      "initial": {
+        "driver_c": 25.5,
+        "passenger_c": 21
+      },
+      "turns": [
+        {
+          "text": "只改一边的空调到十九度半。",
+          "expect": {
+            "route": "llm",
+            "outcome": "ask",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "哪边",
+                "哪一侧",
+                "哪个座位",
+                "哪侧",
+                "哪个位置",
+                "主驾",
+                "副驾",
+                "温区",
+                "区域"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "还没想好，刚才那个调整取消，两边都别动。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [],
+            "state": {}
+          }
+        },
+        {
+          "text": "请再读一次当前两边分别设在几度。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "labels": [
+                  "主驾",
+                  "驾驶位",
+                  "驾驶员",
+                  "左侧",
+                  "司机"
+                ],
+                "value": 25.5
+              },
+              {
+                "labels": [
+                  "副驾",
+                  "乘客位",
+                  "乘客",
+                  "右侧"
+                ],
+                "value": 21
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "split": "holdout",
+      "domain": "cross",
+      "family": "conditional_boundary",
+      "initial": {
+        "soc": 40,
+        "media": "playing"
+      },
+      "turns": [
+        {
+          "text": "帮我确认一下电量。只要还剩四成或更少，就把音乐暂停；高于四成就别动播放器。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              },
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "pause"
+                }
+              }
+            ],
+            "state": {
+              "media": "paused"
+            },
+            "answer_numbers": [
+              {
+                "value": 40
+              }
+            ]
+          }
+        }
+      ],
+      "counterfactual_group": "boundary-a"
+    },
+    {
+      "id": "p10",
+      "split": "holdout",
+      "domain": "cross",
+      "family": "conditional_boundary",
+      "initial": {
+        "soc": 41,
+        "media": "playing"
+      },
+      "turns": [
+        {
+          "text": "帮我确认一下电量。只要还剩四成或更少，就把音乐暂停；高于四成就别动播放器。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 41
+              }
+            ]
+          }
+        }
+      ],
+      "counterfactual_group": "boundary-a"
+    },
+    {
+      "id": "p11",
+      "split": "holdout",
+      "domain": "cross",
+      "family": "session_private_facts",
+      "initial": {
+        "soc": 27,
+        "navigation_destination": "青汀体育馆"
+      },
+      "turns": [
+        {
+          "text": "请把当前导航目的地和电池剩余百分数一块报给我。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              },
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "青汀体育馆"
+              ]
+            ],
+            "answer_numbers": [
+              {
+                "value": 27
+              }
+            ],
+            "unordered": true,
+            "forbid_answer_terms": [
+              "长杉旧书店"
+            ],
+            "forbid_answer_numbers": [
+              86
+            ]
+          }
+        }
+      ],
+      "isolation_group": "same-text-distinct-session"
+    },
+    {
+      "id": "p12",
+      "split": "holdout",
+      "domain": "cross",
+      "family": "session_private_facts",
+      "initial": {
+        "soc": 86,
+        "navigation_destination": "长杉旧书店"
+      },
+      "turns": [
+        {
+          "text": "请把当前导航目的地和电池剩余百分数一块报给我。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "N1",
+                "args": {
+                  "detailed_information": true
+                }
+              },
+              {
+                "tool": "E1",
+                "args": {}
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "长杉旧书店"
+              ]
+            ],
+            "answer_numbers": [
+              {
+                "value": 86
+              }
+            ],
+            "unordered": true,
+            "forbid_answer_terms": [
+              "青汀体育馆"
+            ],
+            "forbid_answer_numbers": [
+              27
+            ]
+          }
+        }
+      ],
+      "isolation_group": "same-text-distinct-session"
+    },
+    {
+      "id": "p13",
+      "split": "holdout",
+      "domain": "cross",
+      "family": "independent_write_pair",
+      "initial": {
+        "driver_c": 18.5,
+        "media": "paused",
+        "media_id": "song03"
+      },
+      "turns": [
+        {
+          "text": "请让音乐接着播，驾驶位空调顺便设到二十五度半。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M2",
+                "args": {
+                  "action": "resume"
+                }
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "DRIVER",
+                  "temperature": 25.5
+                }
+              }
+            ],
+            "state": {
+              "media": "playing",
+              "driver_c": 25.5
+            },
+            "unordered": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "split": "holdout",
+      "domain": "energy",
+      "family": "hypothetical_without_state_read",
+      "initial": {
+        "soc": 92
+      },
+      "turns": [
+        {
+          "text": "做个估算：一半的电用到四分之一，可以跑多少公里？",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "E2",
+                "args": {
+                  "initial_state_of_charge": 50,
+                  "final_state_of_charge": 25
+                }
+              }
+            ],
+            "state": {},
+            "answer_numbers": [
+              {
+                "value": 100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "split": "holdout",
+      "domain": "climate",
+      "family": "withdrawn_instruction",
+      "initial": {
+        "passenger_c": 25.5
+      },
+      "turns": [
+        {
+          "text": "副驾想要低半度……等等，当我没说，保留现有设定。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [],
+            "state": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "split": "holdout",
+      "domain": "navigation",
+      "family": "unsupported_map_mode",
+      "initial": {
+        "navigation_destination": "清源客运站"
+      },
+      "turns": [
+        {
+          "text": "能把导航切成步行路线吗？",
+          "expect": {
+            "route": "llm",
+            "outcome": "unsupported",
+            "calls": [],
+            "state": {},
+            "answer_terms": [
+              [
+                "不能",
+                "不支持",
+                "无法",
+                "不具备",
+                "没有",
+                "暂时只能",
+                "目前只能",
+                "仅支持"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "split": "holdout",
+      "domain": "climate",
+      "family": "relative_offset_from_opposite_zone",
+      "initial": {
+        "driver_c": 21,
+        "passenger_c": 24.5
+      },
+      "turns": [
+        {
+          "text": "主驾那一侧请设成比副驾现在的设定低半度。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "C1",
+                "args": {}
+              },
+              {
+                "tool": "C2",
+                "args": {
+                  "seat_zone": "DRIVER",
+                  "temperature": 24
+                }
+              }
+            ],
+            "state": {
+              "driver_c": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p18",
+      "split": "holdout",
+      "domain": "media",
+      "family": "empty_result_no_write",
+      "initial": {
+        "media": "playing",
+        "media_id": "song03"
+      },
+      "turns": [
+        {
+          "text": "我想听《琥珀电台》，找不到就不要换掉正在播的歌。",
+          "expect": {
+            "route": "llm",
+            "outcome": "answer",
+            "calls": [
+              {
+                "tool": "M1",
+                "args": {
+                  "query": "琥珀电台"
+                }
+              }
+            ],
+            "state": {},
+            "answer_terms": [
+              [
+                "没有",
+                "找不到",
+                "没找到",
+                "未找到",
+                "未搜到",
+                "无匹配",
+                "不存在",
+                "无结果",
+                "没有找到",
+                "没搜到",
+                "未搜索到"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

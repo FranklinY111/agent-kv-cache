@@ -1,0 +1,14 @@
+{
+  "turns": 9095,
+  "tool_calls": 35550,
+  "records": 3985,
+  "unique_supervisions": 797,
+  "model_requests": 1819,
+  "model_completion_tokens": 228132,
+  "generation_modes": {
+    "supervised_clause_realization": 9095
+  },
+  "model": "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\CockpitAgent\\trace_pilot\\models\\Qwen3-1.7B-Q4_K_M.gguf",
+  "dataset_size_bytes": 181910873,
+  "sha256": "e4ea10b623e3e0974d813bc3f78269ef6303548840d4e25655230a943d73cb1d"
+}

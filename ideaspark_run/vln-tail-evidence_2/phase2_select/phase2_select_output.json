@@ -1,0 +1,36 @@
+{
+  "contract_version": 2,
+  "selected_gaps": [
+    {
+      "gap": "When a spatial relation and a user preference jointly determine the next branch, can the navigator obtain enough information to commit within budget without asking the user to supply a route, even when recall returns no useful evidence, as can happen at NavProbe's retrieval limit? — stakes: Treating a failed lookup as evidence of absence can eliminate the correct route, while repeated requests for a fact the user cannot supply consume the interaction budget.",
+      "chosen_pattern_id": "structural_prior_encoding",
+      "anchor_alternates": [
+        "reframe_as_solvable_object",
+        "decompose_and_delegate"
+      ],
+      "companion_pattern": null,
+      "sibling_dependency": null,
+      "companion_dependency": null,
+      "companion_rationale": "",
+      "selection_rationale": "A missed lookup at a fork can leave several physical assignments possible even after the speaker names a preference, so a method must still choose an affordable source of spatial evidence. Encode which sightlines separate locations leading to different exits and which first calls remain useful across possible preferences, going beyond a predicate agenda, generic tool delegation or splitting an instance pool."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — structural_prior_encoding yields an executable policy over recall, in-place viewing, repositioning, clarification and branch commitment.",
+  "user_direction_disposition": {
+    "verdict": "adopted",
+    "user_wanted": "方法部分采用agent架构，可以思考不同的tools和skills来去解决这个问题",
+    "chosen": "A frozen VLN agent chooses between looking back, taking a new view, moving to inspect, asking about intent and navigating."
+  },
+  "composition_note": "Evidence use is tested on matched returns. The method claim concerns selecting a physical or archived view while a private preference remains unresolved. Coverage is limited to forks with previously observed landmark candidates. The literature search has channel gaps and supports no priority claim.",
+  "deferred_gaps": [
+    {
+      "gap": "In interactive navigation with observationally identical prefixes, can an agent respond appropriately once the first distinguishing fact arrives, changing a consequential route choice when warranted while preserving it when an equally salient return is irrelevant, as required of ESearch-R1's recall and dialogue decisions? — stakes: A household navigator may take the wrong corridor despite having obtained the answer, or reverse course over irrelevant visual detail.",
+      "reason": "Selective response to changed and irrelevant answers tests the same policy in falsification. No extra inference operation is required."
+    },
+    {
+      "gap": "Is a successful, inexpensive trajectory under the actually observed tool responses sufficient evidence that the agent used their decision-relevant content, as is often inferred from episode-level comparisons such as those for ESearch-R1? — stakes: If a default route and genuine evidence use look equally good on the observed episodes, rankings can fail to transfer when scene layouts or user preferences change.",
+      "reason": "The sufficiency of episode scores is an evaluation question. Matched interventions belong in falsification."
+    }
+  ]
+}

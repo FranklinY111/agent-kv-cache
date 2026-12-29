@@ -1,0 +1,531 @@
+{
+  "assumptions": "Synthetic, one route step, return to same pose, unit actions, no VLM",
+  "R": 12,
+  "M": 2,
+  "subsets_from_y": {
+    "a": [
+      7,
+      [
+        "L",
+        "L",
+        "F",
+        "R",
+        "scan:a",
+        "R",
+        "F"
+      ]
+    ],
+    "b": [
+      9,
+      [
+        "L",
+        "F",
+        "F",
+        "scan:b",
+        "L",
+        "L",
+        "F",
+        "F",
+        "L"
+      ]
+    ],
+    "ab": [
+      14,
+      [
+        "L",
+        "F",
+        "F",
+        "scan:b",
+        "L",
+        "L",
+        "F",
+        "F",
+        "R",
+        "F",
+        "R",
+        "scan:a",
+        "R",
+        "F"
+      ]
+    ]
+  },
+  "joint": {
+    "early_actions": [
+      "L",
+      "scan:a",
+      "R"
+    ],
+    "stored": [
+      "a",
+      "c"
+    ],
+    "estimated_revisit": [
+      9,
+      0
+    ],
+    "actual_joint_costs_if_reads_succeed": [
+      9,
+      0
+    ],
+    "feasible": true
+  },
+  "independent": {
+    "early_actions": [],
+    "stored": [
+      "c"
+    ],
+    "estimated_revisit": [
+      9,
+      0
+    ],
+    "actual_joint_costs_if_reads_succeed": [
+      14,
+      0
+    ],
+    "feasible": false
+  },
+  "one_scan_sees_both": {
+    "early_actions": [],
+    "stored": [
+      "c"
+    ],
+    "estimated_revisit": [
+      9,
+      0
+    ],
+    "actual_joint_costs_if_reads_succeed": [
+      9,
+      0
+    ],
+    "feasible": true
+  },
+  "separate_user_choices": {
+    "early_actions": [],
+    "stored": [
+      "c"
+    ],
+    "estimated_revisit": [
+      7,
+      9,
+      0
+    ],
+    "actual_joint_costs_if_reads_succeed": [
+      7,
+      9,
+      0
+    ],
+    "feasible": true
+  },
+  "larger_budget": {
+    "early_actions": [],
+    "stored": [
+      "c"
+    ],
+    "estimated_revisit": [
+      14,
+      0
+    ],
+    "actual_joint_costs_if_reads_succeed": [
+      14,
+      0
+    ],
+    "feasible": true
+  },
+  "smaller_budget": null,
+  "smaller_budget_if_user_chooses_c": {
+    "early_actions": [],
+    "stored": [
+      "c"
+    ],
+    "estimated_revisit": [
+      0
+    ],
+    "actual_joint_costs_if_reads_succeed": [
+      0
+    ],
+    "feasible": true
+  },
+  "on_failed_read": null,
+  "retention_test": {
+    "early_actions": [],
+    "stored": [
+      "a",
+      "c"
+    ],
+    "estimated_revisit": [
+      9,
+      0
+    ],
+    "actual_joint_costs_if_reads_succeed": [
+      9,
+      0
+    ],
+    "feasible": true
+  },
+  "independent_costs_crosschecked": 48,
+  "budget_table": {
+    "together": {
+      "6": [
+        null,
+        null
+      ],
+      "7": [
+        null,
+        null
+      ],
+      "8": [
+        null,
+        null
+      ],
+      "9": [
+        null,
+        [
+          0,
+          9,
+          14,
+          "c"
+        ]
+      ],
+      "10": [
+        null,
+        [
+          0,
+          9,
+          14,
+          "c"
+        ]
+      ],
+      "11": [
+        null,
+        [
+          0,
+          9,
+          14,
+          "c"
+        ]
+      ],
+      "12": [
+        [
+          3,
+          9,
+          9,
+          "ac"
+        ],
+        [
+          0,
+          9,
+          14,
+          "c"
+        ]
+      ],
+      "13": [
+        [
+          3,
+          9,
+          9,
+          "ac"
+        ],
+        [
+          0,
+          9,
+          14,
+          "c"
+        ]
+      ],
+      "14": [
+        [
+          0,
+          14,
+          14,
+          "c"
+        ],
+        [
+          0,
+          9,
+          14,
+          "c"
+        ]
+      ],
+      "15": [
+        [
+          0,
+          14,
+          14,
+          "c"
+        ],
+        [
+          0,
+          9,
+          14,
+          "c"
+        ]
+      ],
+      "16": [
+        [
+          0,
+          14,
+          14,
+          "c"
+        ],
+        [
+          0,
+          9,
+          14,
+          "c"
+        ]
+      ]
+    },
+    "sameview": {
+      "6": [
+        null,
+        null
+      ],
+      "7": [
+        null,
+        null
+      ],
+      "8": [
+        null,
+        null
+      ],
+      "9": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "10": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "11": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "12": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "13": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "14": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "15": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "16": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ]
+    },
+    "one": {
+      "6": [
+        null,
+        null
+      ],
+      "7": [
+        null,
+        null
+      ],
+      "8": [
+        null,
+        null
+      ],
+      "9": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "10": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "11": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "12": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "13": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "14": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "15": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ],
+      "16": [
+        [
+          0,
+          9,
+          9,
+          "c"
+        ],
+        [
+          0,
+          9,
+          9,
+          "c"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\prefix_lab\integrated_offline_stats.py", line 117, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\prefix_lab\integrated_offline_stats.py", line 105, in main
+    summary=report(phase,ds,parts,probes)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FranklinY\Documents\ChatGPT\agent KV Cache\prefix_lab\integrated_offline_stats.py", line 95, in report
+    print(k,*[round(fit[k][j].mean,2) for j in ("coverage","fresh","whole","total")],flush=True)
+                    ~~~^^^
+KeyError: 'flat'

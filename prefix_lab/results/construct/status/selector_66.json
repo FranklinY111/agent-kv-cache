@@ -1,0 +1,341 @@
+{
+  "tasks": [
+    [
+      "retail",
+      6
+    ],
+    [
+      "retail",
+      83
+    ],
+    [
+      "retail",
+      86
+    ],
+    [
+      "airline",
+      6
+    ],
+    [
+      "retail",
+      14
+    ],
+    [
+      "retail",
+      15
+    ],
+    [
+      "retail",
+      104
+    ],
+    [
+      "retail",
+      112
+    ],
+    [
+      "retail",
+      49
+    ],
+    [
+      "airline",
+      31
+    ],
+    [
+      "airline",
+      40
+    ],
+    [
+      "airline",
+      1
+    ],
+    [
+      "retail",
+      101
+    ],
+    [
+      "retail",
+      82
+    ],
+    [
+      "retail",
+      17
+    ],
+    [
+      "airline",
+      49
+    ],
+    [
+      "retail",
+      0
+    ],
+    [
+      "airline",
+      26
+    ],
+    [
+      "retail",
+      100
+    ],
+    [
+      "retail",
+      114
+    ],
+    [
+      "retail",
+      56
+    ],
+    [
+      "retail",
+      71
+    ],
+    [
+      "airline",
+      2
+    ],
+    [
+      "airline",
+      10
+    ],
+    [
+      "retail",
+      32
+    ],
+    [
+      "retail",
+      102
+    ],
+    [
+      "retail",
+      79
+    ],
+    [
+      "airline",
+      42
+    ],
+    [
+      "retail",
+      70
+    ],
+    [
+      "airline",
+      11
+    ],
+    [
+      "airline",
+      39
+    ],
+    [
+      "airline",
+      4
+    ],
+    [
+      "retail",
+      68
+    ],
+    [
+      "retail",
+      11
+    ],
+    [
+      "retail",
+      39
+    ],
+    [
+      "retail",
+      58
+    ],
+    [
+      "retail",
+      109
+    ],
+    [
+      "airline",
+      22
+    ],
+    [
+      "airline",
+      17
+    ],
+    [
+      "retail",
+      36
+    ],
+    [
+      "retail",
+      21
+    ],
+    [
+      "airline",
+      5
+    ],
+    [
+      "airline",
+      29
+    ],
+    [
+      "airline",
+      16
+    ],
+    [
+      "retail",
+      57
+    ],
+    [
+      "retail",
+      94
+    ],
+    [
+      "retail",
+      106
+    ],
+    [
+      "retail",
+      96
+    ],
+    [
+      "airline",
+      36
+    ],
+    [
+      "retail",
+      75
+    ],
+    [
+      "retail",
+      72
+    ],
+    [
+      "retail",
+      61
+    ],
+    [
+      "airline",
+      7
+    ],
+    [
+      "retail",
+      62
+    ],
+    [
+      "retail",
+      88
+    ],
+    [
+      "retail",
+      12
+    ],
+    [
+      "retail",
+      40
+    ],
+    [
+      "retail",
+      91
+    ],
+    [
+      "retail",
+      90
+    ],
+    [
+      "airline",
+      46
+    ],
+    [
+      "retail",
+      80
+    ],
+    [
+      "airline",
+      3
+    ],
+    [
+      "airline",
+      35
+    ],
+    [
+      "retail",
+      23
+    ],
+    [
+      "retail",
+      60
+    ],
+    [
+      "retail",
+      20
+    ]
+  ],
+  "arms": {
+    "balanced": {
+      "n": 428,
+      "covered": 379,
+      "name_ok": 340,
+      "exact": 261,
+      "ttft_ms": 123.70101471964662
+    },
+    "direct": {
+      "n": 428,
+      "covered": 371,
+      "name_ok": 295,
+      "exact": 221,
+      "ttft_ms": 133.1713780373618
+    },
+    "full": {
+      "n": 428,
+      "covered": 428,
+      "name_ok": 233,
+      "exact": 178,
+      "ttft_ms": 85.50660934574425
+    },
+    "fusion": {
+      "n": 428,
+      "covered": 379,
+      "name_ok": 299,
+      "exact": 230,
+      "ttft_ms": 131.1455778037105
+    },
+    "fusion3": {
+      "n": 428,
+      "covered": 399,
+      "name_ok": 302,
+      "exact": 225,
+      "ttft_ms": 171.50749813080327
+    },
+    "generated": {
+      "n": 428,
+      "covered": 357,
+      "name_ok": 257,
+      "exact": 195,
+      "ttft_ms": 214.231896028034
+    },
+    "generated3": {
+      "n": 428,
+      "covered": 330,
+      "name_ok": 258,
+      "exact": 195,
+      "ttft_ms": 329.70341004666403
+    },
+    "hidden": {
+      "n": 428,
+      "covered": 379,
+      "name_ok": 299,
+      "exact": 223,
+      "ttft_ms": 136.4894177570137
+    },
+    "lexical": {
+      "n": 428,
+      "covered": 374,
+      "name_ok": 296,
+      "exact": 224,
+      "ttft_ms": 115.07850023366632
+    },
+    "lexical3": {
+      "n": 428,
+      "covered": 399,
+      "name_ok": 308,
+      "exact": 231,
+      "ttft_ms": 155.4369845794269
+    }
+  },
+  "design": "Interim, first 66 complete paired jobs. Do not pool with full runs."
+}

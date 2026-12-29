@@ -1,0 +1,6 @@
+full-policy airline 0 {'joint': 'option46', 'traffic': 'option02', 'accuracy': 'option03', 'matched': 'balanced'} 3.7
+frozen airline 0 6.5 94 32
+full-policy airline 1 {'joint': 'option16', 'traffic': 'option16', 'accuracy': 'option16', 'matched': 'balanced'} 2.8
+frozen airline 1 5.6 94 32
+full-policy airline 2 {'joint': 'option30', 'traffic': 'option30', 'accuracy': 'option31', 'matched': 'balanced'} 2.9
+frozen airline 2 5.4 94 32

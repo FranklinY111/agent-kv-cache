@@ -1,0 +1,186 @@
+{
+  "request_id": "84fcf10e-e171-4add-a1ac-6a5b3d0fec13",
+  "artifacts": {
+    "phase4/work/fill_map.json": {
+      "method_name": "Shared First View (SFV)",
+      "abstract_draft": "At a fork, a navigator may need both the location of a landmark and the user’s preference among named landmarks. An old image can reveal the location, yet the user may be the only source of the preference. Asking immediately wastes a question whenever the alternatives already imply the same exit. ESearch-R1 trades off recall, dialogue and motion, and NavProbe can finish reviewing memory with questions still open. Neither result tells us which camera to try while several answers remain possible. We propose Shared First View (SFV), a controller that ranks affordable camera sequences by which rival locations a positive bearing could separate and takes a first view shared by the best plans for every possible answer. We predict fewer questions than immediate clarification at forks with a common exit, with no drop in ordered route completion, and higher completion than visibility ranking after a forced retrieval miss. Shuffling predicted sightlines among cameras of the same skill should erase some benefit where viewing geometry varies. Comparing against a controller that accepts a best view for any answer tests the value of agreement. The expected outcome is a conditional account of when a navigator can resolve a turn while leaving a preference private.",
+      "motivation.problem_framing": "In partially observed instruction following, the same history can fit several layouts and several user intentions. Until a distinguishing fact arrives, these possibilities give an agent the same basis for action. A fact can settle the next decision, help only in combination with another fact, or leave the decision unchanged. A successful trajectory with low cost can look the same in all these cases, even for a policy that would ignore a changed answer.\n\nConsider a navigator told to pass a landmark, take the opening nearest the user’s preferred picture or vase, then continue to a stated stopping place. An archived view might locate both objects beside the same opening. If they lie beside different openings, the user can identify the preferred object, while the agent must still recover its position. A failed lookup leaves all these possibilities open.\n\nESearch-R1 prices recall, movement and questions together. NavProbe can hand an updated task state to its navigation policy with some questions unresolved, and TANDEM allows route hints. An open question can coexist with useful partial evidence. Forcing the first retrieval to return unknown is a stronger stress test introduced here. The user can disclose only a named preference. The controller must decide whether a stored view, a new sightline or a question can help it commit before it exhausts the resources needed to move.",
+      "motivation.why_now": "AgenticNav makes a past view addressable by decision point and heading, and ST-VLN lets an agent preview its surroundings in place. NavProbe illustrates how a memory check can change a subgoal. These interfaces make it practical to compare archived and prospective views on a common approach using calibrated depth and poses. With a frozen visual model and a scripted preference, one can vary what the user would say while holding the observable approach fixed, including cases outside LandMarkVLN’s requirement of a unique current landmark.",
+      "motivation.why_prior_stopped[0].what_they_did": "ESearch-R1 combines Navigate, Ask and GetMemory in a trajectory reward that subtracts accumulated costs from sparse task success.",
+      "motivation.why_prior_stopped[0].what_they_did_not_do": "Its reported tendency to consult memory first leaves open whether a view should start a best affordable search for every possible reply.",
+      "motivation.why_prior_stopped[0].structural_reason_they_stopped": "Matching return and cost on the observed trajectory can conceal different decisions under a changed reply.",
+      "motivation.why_prior_stopped[1].what_they_did": "NavProbe interprets retrieved evidence, finalizes task updates even if questions remain open at the retrieval limit and passes the assessment to a navigation policy.",
+      "motivation.why_prior_stopped[1].what_they_did_not_do": "The handoff leaves open how to choose between another sightline and clarification of a private preference.",
+      "motivation.why_prior_stopped[1].structural_reason_they_stopped": "Its waypoint, vertical movement, backtracking and stopping actions provide no channel for the user to identify the intended description.",
+      "motivation.why_prior_stopped[2].what_they_did": "TANDEM allows a route or layout answer derived from a shortest-path clip and occupancy information.",
+      "motivation.why_prior_stopped[2].what_they_did_not_do": "Success with that assistance leaves open whether the agent can recover the right exit when the reply only names a landmark.",
+      "motivation.why_prior_stopped[2].structural_reason_they_stopped": "The respondent can supply spatial information that would otherwise have to come from the agent’s observations.",
+      "motivation.why_prior_stopped[3].what_they_did": "ProCompNav uses an attribute and value to split observed candidate instances into nonempty groups and prunes the pool until the target remains.",
+      "motivation.why_prior_stopped[3].what_they_did_not_do": "The split criterion leaves open when several surviving instances already justify the same turn.",
+      "motivation.why_prior_stopped[3].structural_reason_they_stopped": "A split can distinguish instances even when every member of both groups has the same nearest opening.",
+      "motivation.why_prior_stopped[4].what_they_did": "ST-VLN uses memory to choose a waypoint or an in-place panoramic preview.",
+      "motivation.why_prior_stopped[4].what_they_did_not_do": "This choice leaves open when to seek a preference after exhausting useful views.",
+      "motivation.why_prior_stopped[4].structural_reason_they_stopped": "Identical images can accompany different private preferences, so a preview alone cannot distinguish those intentions.",
+      "motivation.why_prior_stopped[5].what_they_did": "AgenticNav retrieves a past RGB image by decision point and view and adds it to the prompt.",
+      "motivation.why_prior_stopped[5].what_they_did_not_do": "Addressable recall leaves open which stored or prospective view best separates locations that would change the next turn.",
+      "motivation.why_prior_stopped[5].structural_reason_they_stopped": "The archive indices alone encode neither how far apart rival bearings will appear nor which exits they imply.",
+      "motivation.why_prior_stopped[6].what_they_did": "LandMarkVLN selects a singular, resolvable phrase and requires unique visible grounding in the current view for its intervention.",
+      "motivation.why_prior_stopped[6].what_they_did_not_do": "The selection leaves out forks where ambiguous intent or an off-screen landmark prompts the agent to seek evidence.",
+      "motivation.why_prior_stopped[6].structural_reason_they_stopped": "The eligibility checks remove precisely the cases where the agent may need to acquire a view before choosing a branch.",
+      "motivation.what_changes_when_gap_closes": "A navigator with AgenticNav’s recall or ST-VLN’s preview could check whether one more look might settle a turn for all remaining intentions. A system that revises subgoals as in NavProbe could retain rival locations after a miss and ask for the user’s preference when the best searches diverge.",
+      "core_claim": "Taking a view that starts a best affordable search for every possible reply may save questions without lowering ordered route completion when the alternatives lead to the same exit.",
+      "sub_claims": [
+        {
+          "id": "c1",
+          "statement": "If every live description has candidates and all their nearest openings agree, the controller can choose that opening while the landmark identity remains unresolved.",
+          "supports_which_aspect": "Separates the evidence required for the next turn from the information required to identify a unique object."
+        },
+        {
+          "id": "c2",
+          "statement": "When the actual bearing error is at most ε and the projected bearings are correct, a positive reading rules out a rival separated by more than 2ε, while a missing reading removes no candidate.",
+          "supports_which_aspect": "Explains why the direction of a possible detection matters after an uninformative lookup."
+        },
+        {
+          "id": "c3",
+          "statement": "Ranking sequences by the least covered rival pairs first may improve completion over counting visible points when the first retrieval returns unknown.",
+          "supports_which_aspect": "Tests whether a complementary sightline helps the agent recover from a missed observation."
+        },
+        {
+          "id": "c4",
+          "statement": "Compared with free skill choice, SFV is predicted to complete more matched pairs in which both runs use the correct exit, changing it for decisive replies and preserving it for incidental changes.",
+          "supports_which_aspect": "Tests whether the policy acts on the part of an answer that matters for the route."
+        }
+      ],
+      "key_equations": [
+        {
+          "id": "E1",
+          "linked_step_id": "S2",
+          "latex": "b(x)=\\underset{e\\in E}{\\operatorname{arg\\,min}}\\ \\lVert x-e\\rVert_2,\\qquad E_d=\\bigcup_{x\\in S_d} b(x),\\qquad U=\\bigcup_{d\\in I} E_d",
+          "description": "For each candidate x, keep every nearest opening in E. A single opening in U settles the turn only if every remaining description has candidates.",
+          "description_zh": "对每个候选位置 x，保留 E 中所有并列最近的出口。只有每种描述都有候选位置，且并集 U 里只剩一个出口，才能确定走哪边。"
+        },
+        {
+          "id": "E2",
+          "linked_step_id": "S3",
+          "latex": "R_d=\\{(x,y)\\in S_d\\times S_d\\mid |b(x)\\cup b(y)|>1\\}",
+          "description": "Each ordered pair can leave several exits possible. A location tied between openings also pairs with itself, so a single surviving point can still leave the exit unresolved.",
+          "description_zh": "若两个位置合起来对应多个最近出口，就把它们按顺序配对。某个位置与多个出口等距时，还要和自身配对。即使只剩这一个位置，也可能无法决定走哪边。"
+        },
+        {
+          "id": "E3",
+          "linked_step_id": "S3",
+          "latex": "W_a(x,y)=\\mathbf{1}\\!\\left\\{V_a(x)\\ \\land\\ \\delta\\bigl(\\theta_a(x),\\theta_a(y)\\bigr)>2\\varepsilon\\right\\}",
+          "description": "For defined bearings, δ is the shorter circular distance. Camera a must have a predicted clear view of x. A positive reading there could exclude y even if y is hidden. Set W to zero if the camera coincides with either point.",
+          "description_zh": "δ 取两个方位角之间的较短圆弧。相机 a 预计能看到 x，且角距严格大于 2ε 时，观测到 x 就有机会排除 y，哪怕 y 被遮挡。相机与任一点重合时，W 取零。"
+        },
+        {
+          "id": "E4",
+          "linked_step_id": "S4",
+          "latex": "C_d(p)=\\operatorname{sort}_{\\uparrow}\\!\\left(\\left(\\min\\left\\{m+1,\\sum_{a\\in p} W_a(x,y)\\right\\}\\right)_{(x,y)\\in R_d}\\right)",
+          "description": "Count opportunities for each ordered pair in sequence p, cap each count at m + 1 and sort from smallest to largest. Maximizing this list lexicographically favors backups for the weakest distinctions first.",
+          "description_zh": "统计序列 p 中每一对位置有几次机会可以区分。每对最多计 m + 1 次，按从小到大排序。依次比较各项，优先给机会最少的配对补充视角。"
+        },
+        {
+          "id": "E5",
+          "linked_step_id": "S5",
+          "latex": "F_d=\\{p_1\\mid p\\in\\mathcal{P}_d^\\star,\\ |p|>0\\},\\qquad F=\\bigcap_{d\\in I}F_d",
+          "description": "For each description, take the first calls of all tied best plans after comparing coverage, calls and travel. An empty plan supplies no call. An unresolved exit and an empty intersection F trigger the clarification rule.",
+          "description_zh": "对每种描述，先比较区分能力，再比较调用次数和行程。取出所有并列最优方案的首个调用，空方案不提供调用。若交集 F 非空，就能先执行其中一项。交集为空且出口未定时，再检查能否询问用户。"
+        },
+        {
+          "id": "E6",
+          "linked_step_id": "S6",
+          "latex": "S'_d=\\{x\\in S_d\\mid x=c\\ \\lor\\ \\delta\\bigl(\\theta_{\\mathrm{obs}}(x),z_d\\bigr)\\leq\\varepsilon\\}",
+          "description": "Apply the bearing test only for a unique valid box with measured bearing z in the actual image. Keep points at camera center c without evaluating their bearing. Unknown readings preserve the full prior set for that description.",
+          "description_zh": "只有图中恰好有一个有效检测框时，才按实测方位角 z 筛选。与相机中心 c 重合的点直接保留，角距等于 ε 的点也保留。读数未知时，这种描述下的候选位置全部保留。"
+        }
+      ],
+      "method_flow.high_level_pipeline": "At a fork, SFV maps visible openings and gives each named landmark description a set of possible positions from earlier images. If all candidates imply the same exit, the agent can continue immediately. Otherwise it ranks sequences of archived images, in-place looks and revisits separately for each possible user reply, keeping room to return to the fork. It takes a shared first view or, when none exists, asks which description the user meant if it can. After each return it checks the exit again, then follows the remaining route or records failure if it cannot proceed.",
+      "method_flow.steps": [
+        {
+          "step_id": "S1",
+          "title": "Map the approach and the fork",
+          "what_changes": "Replay the shared approach in Habitat-Sim. Connect visited poses by the segments actually traversed. At the pause pose P, use frozen Qwen2.5-VL-7B-Instruct with greedy decoding to mark visible navigable openings by floor pixels and parse the explicit alternative descriptions and their coarse nouns. Back-project valid floor pixels to local exit waypoints and connect each to P by a straight segment observed to be free. Keep the world frame fixed during inspection.",
+          "why_this_step": "A common observable history gives each preference variant the same basis for its first decision. The graph limits return planning to observed connections. The policy sees no hidden map, route advice or scoring labels.",
+          "input": "An R2R-CE approach, a route clause specifying the opening nearest the preferred landmark, front RGB-D images, camera calibration and measured poses.",
+          "output": "The observed graph, pause P, opening centers E, indexed frames and live descriptions I with their nouns.",
+          "linked_component": "engineering",
+          "linked_falsification": "metric_specification"
+        },
+        {
+          "step_id": "S2",
+          "title": "Keep plausible locations and test the exit",
+          "what_changes": "Query the frozen model on prefix frames using only each coarse noun. Back-project every valid box center with depth through the intrinsics and measured pose onto the floor plane. Give each matching description d the finite set `S_d` of these points. Apply S6’s detail rule to the current view for free. Keep all ties among the nearest opening centers by Euclidean distance. Check whether the union U of those openings across all live descriptions is a singleton. Count an invalid overall schema, fewer than two usable openings, any empty support or a contradictory update as an unresolved failure.",
+          "why_this_step": "A unique exit can be justified by several instances. Correctness still needs a candidate for the true landmark whose nearest opening is correct and whose projections agree with valid readings.",
+          "input": "Mapped approach, archived frames with depth, calibration, live descriptions, their nouns and the current view.",
+          "output": "Populated candidate sets, possible openings `E_d` for each d and their union U, or a recorded failure. A settled exit goes directly to S5.",
+          "linked_component": "engineering",
+          "linked_falsification": "both"
+        },
+        {
+          "step_id": "S3",
+          "title": "Predict which views can separate rival locations",
+          "what_changes": "For each d form ordered pairs whose combined nearest openings include multiple exits, including self-pairs at ties. List `Retrieve(i)` for archived frame i, `Observe(h)` for a fresh heading h here and `Explore(v,h)` for a trip to a visited approach pose v ending at h. Aim new views at surviving points, rounding to the nearest simulator turn increment and resolving halfway ties toward increasing heading modulo a full turn. Exclude tried viewpoints and use each pose and heading at most once per sequence. Use measured archive poses and planned new poses to compute bearings. A point x is predicted visible if it projects into the horizontal field and no observed obstacle segment at camera height blocks the ray. Treat unknown space as provisionally clear. Credit the ordered pair (x, y) only when x is predicted visible and the circular bearing gap exceeds 2ε. Give zero credit when either point coincides with the camera.",
+          "why_this_step": "Several visible rivals can fall on nearly the same ray. A reading from x could rule out y even if the reverse detection is impossible. A self-pair at an exit tie earns no separation credit.",
+          "input": "Unresolved candidate sets and openings, graph, depth observations, pose archive, current pose, tried viewpoints, camera calibration and bearing allowance ε chosen on disjoint calibration walks.",
+          "output": "Available visual calls and a table W for each d with one row per call and one column per ordered rival pair.",
+          "linked_component": "both",
+          "linked_falsification": "mechanism_distinguisher"
+        },
+        {
+          "step_id": "S4",
+          "title": "Rank affordable sequences for each description",
+          "what_changes": "Enumerate sequences p of distinct viewpoints, including the empty sequence. Before fitting each sequence, reserve a turn and a question for Ask whenever several descriptions remain, Ask is enabled and question capacity remains. Every skill call uses a turn. Retrieve spends recall capacity and leaves the agent in place. Observe and Explore consume new views. Simulate pose changes only for physical calls and charge shortest observed graph walks for Explore and Navigate. For each d, check that p, any reserved Ask and a final Navigate from the resulting pose through P to each possible exit for d fit the remaining caps, testing exits separately. For each rival pair sum W over p and cap the count at m + 1. Sort these counts in ascending order and maximize the list lexicographically. Break ties by fewer calls, then less travel including the return to P. Retain the first calls of all tied winners. An empty winner or no feasible plan yields no first call.",
+          "why_this_step": "The ranking favors backup opportunities for the least covered pairs and accounts for travel back from a revisit. Reservations protect the planned exit on the current graph. Blocked motion and later route costs can still prevent completion.",
+          "input": "W, the graph and current pose, Ask availability, a nonnegative integer missed-view allowance m chosen on development walks and remaining B, whose caps on total calls, recalls, new views, translated metres and questions are set on development routes before evaluation.",
+          "output": "For each d, the set `P_d*` of best feasible plans and the set `F_d` of all their possible first visual calls.",
+          "linked_component": "engineering",
+          "linked_falsification": "mechanism_distinguisher"
+        },
+        {
+          "step_id": "S5",
+          "title": "Take a shared view or clarify intent",
+          "what_changes": "For a settled exit, issue Navigate if the actual remaining budget permits and record failure otherwise. For an unresolved exit, intersect the sets `F_d` over I. Choose from the intersection by fixed tool name, then pose, heading and frame order. If it is empty, even when no view survives, use Ask if several descriptions remain and an enabled question is affordable. Charge the call. The scripted respondent discloses only the preselected description, reducing I to that description. A refusal preserves I and disables further questions. Recheck the exit and replan. With one description use the same rule with Ask disabled. If no common view or usable question remains and the exit is unresolved, stop unresolved.",
+          "why_this_step": "A shared first call starts a best affordable plan for every possible answer even if later views differ. No hidden preference enters the choice before a reply.",
+          "input": "Populated supports, U, I, the per-description first calls when needed, the remaining B and the scripted response if asked.",
+          "output": "An exit for S7, a single visual call for S6, an updated state to reconsider after Ask or an unresolved stop.",
+          "linked_component": "engineering",
+          "linked_falsification": "mechanism_distinguisher"
+        },
+        {
+          "step_id": "S6",
+          "title": "Update from the image actually returned",
+          "what_changes": "Execute the selected visual call, debit actual costs and retire the tried viewpoint even on silence. From that single image ask the same frozen model for a box or unknown for each detailed description. For a unique valid box, convert its horizontal center to bearing z in that image’s actual camera frame. Keep candidates within circular distance ε of z, including equality, and preserve points at the camera center as unknown. Missing, multiple or invalid boxes leave the corresponding set intact. Refresh pose and map after motion. On blocked motion spend the attempted call, disable the failed segment and replan. Recheck S2’s failure and exit conditions after each return, rebuilding the search if still needed.",
+          "why_this_step": "If x produced a reading within ε and the actual bearing gap to y exceeds 2ε, the circular triangle inequality puts y more than ε from the reading. A planned view can miss, and pose error or a false positive can invalidate the inference.",
+          "input": "The chosen call and resulting image with its actual pose, the active descriptions, candidate sets, ε, graph and B.",
+          "output": "Updated supports, graph, pose, tried viewpoints and remaining resources for the next decision, or an unresolved failure.",
+          "linked_component": "both",
+          "linked_falsification": "mechanism_distinguisher"
+        },
+        {
+          "step_id": "S7",
+          "title": "Execute the turn and score the full route",
+          "what_changes": "Follow the observed graph back to P and move to the chosen waypoint with the shared turn-and-forward controller. Continue the remaining clause with the same greedy image-to-floor-waypoint or stop policy and remaining B in every arm. Log actual poses, stops and charges. Independent annotators use simulator geometry to check landmark identities, portal crossings, ordered checkpoints and terminal regions. Keep scoring fields private. Credit only actual crossings in the required order followed by a stop in the required region within budget. Retain unresolved starts and premature budget exhaustion as failures.",
+          "why_this_step": "Choosing the intended waypoint can still lead to a missed crossing or an incorrect stop. Within each predeclared held-out fork stratum, compare paired differences in completion indicators and questions per start, averaging variants within a fork and then weighting forks equally.",
+          "input": "An affordable unique exit, the observed graph, remaining route clause, pose and B. The evaluator alone receives the independent route annotations.",
+          "output": "Actual trajectory, ordered completion indicator and question count per start, with paired outcomes for changed and preserved exits.",
+          "linked_component": "engineering",
+          "linked_falsification": "metric_specification"
+        }
+      ],
+      "method_flow.design_reasoning_echo": "A simple policy asks immediately when intent is ambiguous, then repeatedly chooses the affordable unused view showing the most candidates for the answer and moves once their nearest exit agrees. This can pay for an irrelevant preference or keep returning to views with nearly identical bearings. SFV uses the same rival locations to decide which views are useful and to check what a positive reading excludes. The archive depends on the approach, and the controller chooses later observations. A miss therefore spends a call while leaving the corresponding possibilities open. The search can only reason about proposed landmarks and observed openings. Occlusion, missing proposals, calibration error and incorrect detections limit what agreement can establish. The paired experiment tests this coupling on selected forks. It cannot estimate how often such forks occur.",
+      "feasibility_validation.data.verdict": "tight",
+      "feasibility_validation.data.rationale": "R2R-CE provides the proposed approaches, but Matterport3D access is unconfirmed and the reachable continuations, private preferences and independent annotations still need preparation.",
+      "feasibility_validation.theoretical.verdict": "feasible",
+      "feasibility_validation.theoretical.rationale": "The local exclusion argument follows from circular distance given correct projections and bounded error, while the value of planned views and any gain in completion remain empirical questions.",
+      "feasibility_validation.engineering.verdict": "tight",
+      "feasibility_validation.engineering.rationale": "Indexing prefix images with the frozen model and enumerating ordered view sequences with pose-dependent return paths require timing alongside the simulator, with hardware access still unconfirmed.",
+      "feasibility_validation.falsification.verdict": "tight",
+      "feasibility_validation.falsification.rationale": "The controller exposes W and the first-call sets for separate interventions, but the paired test requires verified branches with differing view geometry and informative disagreements between the first-call sets.",
+      "feasibility_validation.overall": "tight",
+      "reviewer_concerns_and_responses[0].response": "The review’s `verdict_rationale` recognizes that ESearch-R1 already reports recall before asking and that shuffling W tests only the sightline prediction. The revised `falsification_prediction` changes just the intersection in S5 to a union, holding observations, W, reservations, tie-breaking, exit test, fallback, paired starts and B fixed. A tie on ordered completion and questions per start where nonempty first-call sets are initially disjoint would leave the value of requiring agreement unestablished, and the local comparisons make no claim to reproduce ESearch-R1.",
+      "reviewer_concerns_and_responses[1].response": "A targeted review of edge cutting in active learning and cost-sensitive equivalence class determination must check whether those rules already yield the joint decision in `core_mechanism_steps`, including directed bearing tests, unchanged support on silence, return costs and a common best first call across possible preferences. Priority remains open until that comparison establishes a specific difference.",
+      "domain_landscape.position_note": "SFV encodes the relation between bearings and exits directly in view selection, an instance of structural prior encoding that appears less often than decomposition and delegation in the tagged navigation papers."
+    }
+  }
+}

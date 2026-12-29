@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回到同一点，应该走哪扇门？ ｜ VLN 记忆实验台</title>
+<style>
+:root{--ink:#173533;--muted:#536965;--paper:#f6f6f0;--line:#d7e0d9;--teal:#006d63;--wine:#984c2b;--soft:#e3f0eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1250px;margin:auto;padding:26px 36px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #c4d3cb;padding-bottom:12px;color:var(--muted);font-size:13px}
+header b{letter-spacing:2px;color:var(--teal)}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4;margin-top:21px;letter-spacing:-.5px}h2{font-size:18px}
+.intro{font-size:16px;margin:8px 0 20px;color:var(--muted)}.stage{display:grid;grid-template-columns:1.42fr 1fr;gap:19px;align-items:start}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);padding:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#f2f6f3;border:1px solid transparent;cursor:pointer;border-radius:8px;padding:7px 12px;transition:background .12s}
+button[aria-pressed=true],button.primary{background:var(--teal);color:white}button:hover{box-shadow:0 0 0 2px #80b5aa}button:focus-visible{outline:3px solid #df9338;outline-offset:3px}button:disabled{opacity:.45;cursor:default;box-shadow:none}.choices{display:flex;gap:5px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted)}.map{display:block;width:100%;margin:9px auto}svg text{font:16px "Microsoft YaHei UI",sans-serif;fill:var(--ink)}svg text.tag{font-weight:bold;fill:white;font-size:16px;text-anchor:middle}
+.mapnote{border-top:1px solid var(--line);padding-top:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 7px}.legend i{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:50%;margin-right:5px}
+#evidence{margin:16px 0;font-size:15px;min-height:111px}#evidence p{margin-bottom:7px}#evidence b{color:var(--teal)}
+.outcome{background:var(--soft);padding:13px 16px;border-radius:10px;margin-top:16px}.outcome b{display:block;color:var(--teal);font-size:18px;margin-bottom:3px}
+#source{margin:12px 0 3px;font-size:14px;color:var(--muted)}.lower{padding:17px 0;border-top:1px solid var(--line);margin-top:19px}.lower h2{font-size:16px;margin-bottom:7px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px;padding:13px 0 0}code{font-family:Consolas,monospace;color:var(--teal);font-size:.96em}
+@media(max-width:890px){main{padding:18px 16px}.stage{grid-template-columns:1fr}#evidence{min-height:0}.panel{padding:14px}.intro{font-size:15px}.choices button{font-size:13px;padding:7px 9px}}
+</style></head><body><main>
+<header><b>VLN  /  MEMORY MAP</b><a style="color:#006d63;text-underline-offset:4px" href="sideview.html">换一个例子　看错过侧牌后的决策 ↗</a></header>
+<h1>回到同一点，应该走哪扇门？</h1><p class="intro">“从休息区绕一圈回来，再穿过 E 门。到走廊中点，停在正对你第一次穿过的门的那个入口。”</p>
+<section class="stage"><div class="panel"><div class="row"><h2>走过同一圈，顺序不同</h2><div class="choices" id="route"><button data-r="0">先穿 A</button><button data-r="1">先穿 B</button></div></div>
+<svg class="map" viewBox="0 0 680 446" role="img" aria-label="休息区与北面的走廊相接，A 和 B 分别正对门 C 和 D。机器人完成一圈后从 E 进入走廊，朝北站在中点。">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#628888" stroke-opacity=".09" fill="none"/></pattern>
+<marker id="arr" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#00796b"/></marker></defs>
+<rect width="680" height="446" fill="#f1f5f3" rx="10"/><rect width="680" height="446" fill="url(#grid)"/>
+<g fill="#dcece6"><path d="M35 24H330V124H35Z"/><path d="M330 24H645V124H330Z"/></g>
+<rect x="35" y="282" width="610" height="139" fill="#f3ecda"/>
+<g fill="none" stroke="#294947" stroke-width="7" stroke-linejoin="round"><path d="M35 24H645V421H35Z M330 24V124 M35 124H158M222 124H408M472 124H645 M35 282H158M222 282H408M472 282H539M601 282H645"/></g>
+<g fill="none" stroke="#88a99f" stroke-width="2" stroke-dasharray="5 5"><path d="M190 123V282 M440 123V282"/></g>
+<g fill="#284c4a"><path d="M48 80V51H72V80Z M48 88H72V112H48Z" opacity=".15"/><rect x="558" y="48" width="58" height="44" rx="5" opacity=".15"/></g>
+<g font-weight="600"><text x="190" y="66" text-anchor="middle">入口 C</text><text x="440" y="66" text-anchor="middle">入口 D</text><text x="65" y="207">走廊</text><text x="62" y="389">休息区</text></g>
+<path d="M315 368H190V210H440V368H315H570V210H315" fill="none" stroke="#839b96" stroke-width="4" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<g id="history"></g>
+<g fill="#284c4a"><circle id="a" cx="190" cy="282" r="17"/><circle id="b" cx="440" cy="282" r="17"/><circle cx="570" cy="282" r="17"/><circle id="c" cx="190" cy="124" r="17"/><circle id="d" cx="440" cy="124" r="17"/></g>
+<g><text class="tag" x="190" y="288">A</text><text class="tag" x="440" y="288">B</text><text class="tag" x="570" y="288">E</text><text class="tag" x="190" y="130">C</text><text class="tag" x="440" y="130">D</text></g>
+<circle cx="315" cy="368" r="7" fill="white" stroke="#274442" stroke-width="3"/><text x="315" y="402" text-anchor="middle">起点</text>
+<g transform="translate(315,210)"><path d="M0 -10L-38 -66Q0 -82 38 -66Z" fill="#3873ba" opacity=".13"/><circle r="16" fill="#2e65aa" stroke="white" stroke-width="3"/><path d="M0 -10L-7 7 0 3 7 7Z" fill="#fff"/><text text-anchor="middle" y="40">当前位置</text></g>
+<g id="target"></g></svg>
+<div class="legend small"><span><i style="background:#2e65aa"></i>当前视角</span><span><i style="background:#839b96"></i>经过的区域</span><span><i style="background:#00796b"></i>事件与建议路线</span><span><i style="background:#ab5629"></i>首次穿过</span></div>
+<div class="mapnote small">两条路线走过同样的区域，结束时位置和朝向也一样。图中虚线只表示走过哪里。选择“事件图”可显示先后次序。</div></div>
+<div class="panel"><h2>给规划器看什么？</h2><div id="repr" class="choices" style="margin-top:12px"><button data-m="0">简短摘要</button><button data-m="1">静态 BEV</button><button data-m="2">事件图</button><button data-m="3">等信息文本</button></div>
+<div id="source"></div><div id="evidence"></div><div class="outcome" aria-live="polite"><b id="decision"></b><div id="reason"></div></div>
+<div class="lower"><h2>再试一个变化</h2><div class="choices" id="issue"><button data-i="0">正常</button><button data-i="1">对面被遮挡</button><button data-i="2">指代含糊</button></div>
+<div id="note" style="margin:10px 0 12px"></div><div class="row"><button id="go" class="primary"></button><button id="reset">重新演示</button></div></div></div></section>
+<footer>这是一个按规则切换的示意图，没有调用 VLM 或读取真实轨迹。左图是读者的俯视示意，右侧说明规划器实际可用的信息。静态 BEV 仅编码地图和无序足迹，若另存带时间戳的位姿，同样可以恢复穿门次序。这里不比较模型准确率。</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+let r=0,m=2,i=0,t=0;
+function render(){document.querySelector('.intro').textContent='“从休息区绕一圈回来，再穿过 E 门。到走廊中点，停在正对'+(i===2?'刚才那扇门':'你第一次穿过的门')+'的那个入口。”';
+ const first=r?'B':'A', second=r?'A':'B', x=r?440:190, y=r?190:440, end=r?'D':'C';
+ const ordered=m>=2, needsAsk=i===2, needsLook=i>0, read=t>=1, answered=!needsAsk||t>=2, observed=!needsLook||t>=(needsAsk?3:2), done=ordered&&read&&observed&&answered;
+ const button=(key,sel)=>document.querySelectorAll('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',el.dataset[key]==sel));
+ button('r',r);button('m',m);button('i',i);
+ const clear='图内可辨认 A 对 C、B 对 D。', occluded='地图只知道对面有两个入口，遮挡使入口标志和位置对应关系还不可靠。';
+ const geo=observed?clear:occluded;
+ $('source').textContent=['只保留高频地点和物体名','只保留几何、实例和无序足迹','地图按地点索引，事件按穿越时刻排序','给文本保留相同的事件和空间关系'][m];
+ $('evidence').innerHTML=[
+ '<p>“机器人经过休息区、走廊和门 A、B、E，最后位于走廊中间。”</p><p>这条摘要省略了方向和顺序。</p>',
+ '<p><b>空间</b>　'+geo+'</p><p><b>足迹</b>　A、B、E 都被穿过。切换两条路线，这些字段完全相同。</p>',
+ '<p><b>①</b>　穿过 '+first+'，休息区 → 走廊</p><p><b>②</b>　穿过 '+second+'，走廊 → 休息区</p><p><b>③</b>　穿过 E，休息区 → 走廊</p><p>'+geo+'</p>',
+ '<p>“先从 '+first+' 出休息区，经 '+second+' 回来，又从 E 出去。'+geo+'”</p><p>文本能保留次序。它还能直接说明对面关系，执行路线时仍需几何信息。</p>'][m];
+ const path=(d)=>'<path d="'+d+'" stroke="#00796b" stroke-width="3.5" fill="none" marker-end="url(#arr)"/>';
+ $('history').innerHTML=m===2?path('M315 368H'+x+'V310')+path('M'+x+' 257V210H'+y+'V251')+path('M'+y+' 307V363H'+(r?298:332))+path('M315 374H570V310')+path('M570 257V210H344')+[[x,1],[y,2],[570,3]].map(([q,k])=>'<text x="'+(q+16)+'" y="259" style="font-size:21px;fill:#00796b">'+['','①','②','③'][k]+'</text>').join(''):'';
+ for (const key of ['a','b','c','d']) $(key).setAttribute('fill',m===2&&key===first.toLowerCase()?'#ab5629':(done&&key===end.toLowerCase()?'#00796b':'#284c4a'));
+ $('target').innerHTML=done?path('M315 190V172H'+x+'V149')+'<circle cx="'+x+'" cy="124" r="24" fill="none" stroke="#00796b" stroke-width="3"/>':(!observed?'<rect x="100" y="36" width="435" height="112" rx="5" fill="#d6dedb"/><text x="318" y="98" text-anchor="middle">遮挡区 · 入口编号待核实</text>':'');
+ const instr=needsAsk?'“刚才”可能指两次不同的经过。这里假设用户能描述自己指的那一趟。':(i===1?'穿门次序明确，但对面标志被屏风遮挡。':'正常情形只需要查历史。');
+ let heading,why,btn,note=instr;
+ if(!ordered){heading='仅凭这份记录，无法区分两条路线';why='看见同一组门，不能还原哪扇先穿过。重看当前走廊也无法恢复当时的先后次序。';btn='切换至保留事件的地图';note='这里假设没有另外保留原始轨迹。点击切换表示重放另一套记录方式。'}
+ else if(!read){heading='先查首个有方向的穿门事件';why=needsAsk?'先找出指令可能回指的几次经过，才能问清楚。':'这里需要知道曾经做过什么。查历史不用移动，也不用打扰用户。';btn='检索穿门记录'}
+ else if(!answered){heading='询问用户指的是哪次经过';why='“你指的是第一次出休息区的门，还是返回休息区的门？” 两个意图通向不同目标。';btn='模拟回复“第一次出去的”';note='假设 E 已被排除。先出 '+first+'、后经 '+second+' 返回。再看房间也不能推断用户心里的选择。'}
+ else if(!observed){heading='已锁定 '+first+'，还要核对对面的入口';why='转头仍有遮挡。选择能看清标志、可返回的侧向观察点，读到入口编号后再规划。';btn='模拟侧移核对入口';note=(needsAsk?'用户确认“第一次出去的”。':'')+'查到的首个穿越事件指向 '+first+'。图中不会预先揭示遮挡后的编号。'}
+ else{heading='目标为入口 '+end;why='起效的是穿过 '+first+' 这次事件。'+first+' 正对 '+end+'，条件已足够，下一步向入口行进。';btn='换另一条历史';note='本次用到　检索'+(needsAsk?' → 询问':'')+(needsLook?' → 探索':'')+' → 导航。绿色折线仅表示目标方向。'}
+ $('decision').textContent=heading;$('reason').textContent=why;$('note').textContent=note;$('go').textContent=btn;
+ $('go').onclick=()=>{if(!ordered){m=2;t=0}else if(done){r=1-r;t=0}else t++;render()};
+}
+document.querySelectorAll('[data-r],[data-i],[data-m]').forEach(el=>el.onclick=()=>{const d=el.dataset;if('r'in d)r=+d.r;if('m'in d)m=+d.m;if('i'in d)i=+d.i;t=0;render()});
+$('reset').onclick=()=>{t=0;render()};render();
+</script></body></html>

@@ -1,0 +1,21 @@
+{
+  "call_number": 1,
+  "purpose": "round-1-review",
+  "agent_id": "/root/method_review",
+  "tool": "spawn_agent",
+  "backend": "codex",
+  "requested_reviewer_model": null,
+  "route_default": "gpt-6-astra",
+  "reported_reviewer_model": null,
+  "reviewer_model_source": "inherited",
+  "effort": "xhigh",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "status": "ok",
+  "review_completed": true,
+  "review_scope_complete": true,
+  "review_positive": false,
+  "verdict": "REVISE",
+  "score": 6.7,
+  "timestamp": "2026-12-19T22:16:06.9398636+08:00"
+}

@@ -1,0 +1,22 @@
+{
+  "cold": {
+    "prompt_n": 4000,
+    "cache_n": 0,
+    "predicted_n": 2,
+    "prompt_ms": 288.028,
+    "predicted_ms": 19.621,
+    "input_n": 4000,
+    "ttft_ms": 301.7197999943164,
+    "wall_ms": 321.6074999945704
+  },
+  "warm": {
+    "prompt_n": 2,
+    "cache_n": 3975,
+    "predicted_n": 2,
+    "prompt_ms": 24.269,
+    "predicted_ms": 19.345,
+    "input_n": 3977,
+    "ttft_ms": 40.70030000002589,
+    "wall_ms": 60.46110000170302
+  }
+}

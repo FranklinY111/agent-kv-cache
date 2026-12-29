@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "40d87b4cf264d48a6cc235cb0ed6871f5ed2438474b96a2fb19de673b8212450",
+  "user_budget": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+  "original_estimate": "Local inference only with frozen Qwen2.5-VL-7B-Instruct weights and no paid API calls. Full GPU-days G on 80GB-class hardware are unknown pending timing of frame indexing, calibration and all paired runs including repeats. Bound the campaign by the phase-one planning envelope, with CPU search and simulator time tracked separately. Include manual continuation authoring, visibility checks and independent route annotation in the pilot workload. Access to Matterport3D scenes and compute remains unconfirmed.",
+  "current_estimate": "Unknown GPU-days for the full campaign. Local inference incurs no paid API charges.",
+  "status": "unknown",
+  "basis": "The inferred ceiling of about 150 GPU-days provides roughly 13 million GPU-seconds. As a scale check, one million model calls averaging 1 or 10 GPU-seconds each would consume about 12 or 116 GPU-days. Neither the count nor the rate has been measured. Time prefix indexing, calibration, all paired policies, both controls, forced misses, continuation and repeats on the intended hardware. Track simulator time and ordered search separately, since longer plans can multiply CPU work. Scene access, continuation authoring, visibility checks and independent annotations also remain unconfirmed.",
+  "change_reason": "The revised comparison adds the union control. There are still no timings or confirmed run counts for the full design, so the original uncertainty remains."
+}

@@ -1,0 +1,89 @@
+{
+  "phase": "phase3_collision",
+  "mode": "partial",
+  "empty_windows": [
+    "0-10mo"
+  ],
+  "missing_jobs": [
+    "0-10mo: arxiv (unavailable)",
+    "0-10mo: openalex (unavailable)",
+    "0-10mo: openreview (unavailable)",
+    "0-10mo: semanticscholar_collision (zero)",
+    "0-48mo: semanticscholar_alias_collision (1/10 queries failed: 'adaptive decision region determination': HTTP Error 429: )"
+  ],
+  "windows": [
+    {
+      "window": "0-10mo",
+      "records": 0,
+      "ok": [],
+      "missing": [
+        "arxiv (unavailable)",
+        "openalex (unavailable)",
+        "openreview (unavailable)",
+        "semanticscholar_collision (zero)"
+      ]
+    },
+    {
+      "window": "0-48mo",
+      "records": 212,
+      "ok": [
+        "semanticscholar_alias_collision"
+      ],
+      "missing": [
+        "semanticscholar_alias_collision (1/10 queries failed: 'adaptive decision region determination': HTTP Error 429: )"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "job": "arxiv",
+      "connector": "arxiv",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "openalex",
+      "connector": "openalex",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "openreview",
+      "connector": "openreview",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "semanticscholar_collision",
+      "connector": "semanticscholar",
+      "window": "0-10mo",
+      "status": "zero",
+      "records": 0,
+      "role": "primary",
+      "queries": 5,
+      "failed_queries": 1,
+      "errors": [
+        "'shared first views across route interpretations': HTTP Error 429: "
+      ]
+    },
+    {
+      "job": "semanticscholar_alias_collision",
+      "connector": "semanticscholar",
+      "window": "0-48mo",
+      "status": "ok",
+      "records": 212,
+      "role": "primary",
+      "queries": 10,
+      "failed_queries": 1,
+      "errors": [
+        "'adaptive decision region determination': HTTP Error 429: "
+      ]
+    }
+  ]
+}

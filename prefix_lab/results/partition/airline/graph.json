@@ -1,0 +1,585 @@
+{
+  "lexical": [
+    {
+      "source": "singleton",
+      "tools": [
+        "book_reservation"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "calculate"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "cancel_reservation"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "get_reservation_details"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "list_all_airports"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "search_direct_flight"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "search_onestop_flight"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "send_certificate"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "think"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "transfer_to_human_agents"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "update_reservation_baggages"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "update_reservation_flights"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "update_reservation_passengers"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "cabin",
+      "tools": [
+        "book_reservation",
+        "update_reservation_flights"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "date",
+      "tools": [
+        "search_direct_flight",
+        "search_onestop_flight"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "destination",
+      "tools": [
+        "book_reservation",
+        "search_direct_flight",
+        "search_onestop_flight"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "flights",
+      "tools": [
+        "book_reservation",
+        "update_reservation_flights"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "nonfree_baggages",
+      "tools": [
+        "book_reservation",
+        "update_reservation_baggages"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "origin",
+      "tools": [
+        "book_reservation",
+        "search_direct_flight",
+        "search_onestop_flight"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "passengers",
+      "tools": [
+        "book_reservation",
+        "update_reservation_passengers"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "payment_id",
+      "tools": [
+        "update_reservation_baggages",
+        "update_reservation_flights"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "reservation_id",
+      "tools": [
+        "cancel_reservation",
+        "get_reservation_details",
+        "update_reservation_baggages",
+        "update_reservation_flights",
+        "update_reservation_passengers"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "total_baggages",
+      "tools": [
+        "book_reservation",
+        "update_reservation_baggages"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "user_id",
+      "tools": [
+        "book_reservation",
+        "get_user_details",
+        "send_certificate"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 1,
+      "tools": [
+        "transfer_to_human_agents",
+        "think"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 2,
+      "tools": [
+        "cancel_reservation",
+        "transfer_to_human_agents",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 3,
+      "tools": [
+        "update_reservation_flights",
+        "update_reservation_passengers",
+        "transfer_to_human_agents"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 4,
+      "tools": [
+        "transfer_to_human_agents",
+        "think"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 5,
+      "tools": [
+        "transfer_to_human_agents",
+        "think",
+        "send_certificate"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 6,
+      "tools": [
+        "transfer_to_human_agents",
+        "get_user_details",
+        "send_certificate"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 7,
+      "tools": [
+        "transfer_to_human_agents"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 9,
+      "tools": [
+        "book_reservation",
+        "update_reservation_flights",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 10,
+      "tools": [
+        "book_reservation",
+        "update_reservation_baggages",
+        "update_reservation_flights"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 11,
+      "tools": [
+        "transfer_to_human_agents",
+        "search_onestop_flight",
+        "search_direct_flight"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 13,
+      "tools": [
+        "book_reservation",
+        "transfer_to_human_agents",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 14,
+      "tools": [
+        "update_reservation_passengers",
+        "book_reservation",
+        "update_reservation_flights"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 15,
+      "tools": [
+        "send_certificate",
+        "book_reservation",
+        "update_reservation_flights"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 16,
+      "tools": [
+        "transfer_to_human_agents",
+        "update_reservation_passengers",
+        "book_reservation"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 17,
+      "tools": [
+        "transfer_to_human_agents",
+        "book_reservation",
+        "cancel_reservation"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 19,
+      "tools": [
+        "update_reservation_flights",
+        "transfer_to_human_agents",
+        "cancel_reservation"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 20,
+      "tools": [
+        "transfer_to_human_agents",
+        "think",
+        "search_onestop_flight"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 21,
+      "tools": [
+        "update_reservation_flights",
+        "think",
+        "list_all_airports"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 22,
+      "tools": [
+        "book_reservation",
+        "think",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 23,
+      "tools": [
+        "transfer_to_human_agents",
+        "update_reservation_passengers",
+        "think"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 24,
+      "tools": [
+        "transfer_to_human_agents",
+        "update_reservation_flights",
+        "book_reservation"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 26,
+      "tools": [
+        "cancel_reservation",
+        "update_reservation_flights",
+        "transfer_to_human_agents"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 27,
+      "tools": [
+        "transfer_to_human_agents",
+        "update_reservation_flights",
+        "list_all_airports"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 28,
+      "tools": [
+        "cancel_reservation",
+        "transfer_to_human_agents",
+        "think"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 29,
+      "tools": [
+        "cancel_reservation",
+        "think",
+        "book_reservation"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 31,
+      "tools": [
+        "transfer_to_human_agents",
+        "send_certificate",
+        "update_reservation_passengers"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 32,
+      "tools": [
+        "transfer_to_human_agents",
+        "cancel_reservation",
+        "update_reservation_passengers"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 33,
+      "tools": [
+        "transfer_to_human_agents",
+        "think",
+        "get_user_details"
+      ]
+    }
+  ],
+  "inferred_dependencies": [
+    {
+      "source": "flow",
+      "target": "book_reservation",
+      "direct": [
+        "get_user_details",
+        "search_direct_flight",
+        "search_onestop_flight"
+      ],
+      "tools": [
+        "book_reservation",
+        "get_user_details",
+        "search_direct_flight",
+        "search_onestop_flight"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "calculate",
+      "direct": [],
+      "tools": [
+        "calculate"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "cancel_reservation",
+      "direct": [
+        "get_reservation_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "cancel_reservation",
+        "get_reservation_details",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "get_reservation_details",
+      "direct": [
+        "get_user_details"
+      ],
+      "tools": [
+        "get_reservation_details",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "get_user_details",
+      "direct": [],
+      "tools": [
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "list_all_airports",
+      "direct": [],
+      "tools": [
+        "list_all_airports"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "search_direct_flight",
+      "direct": [
+        "search_onestop_flight"
+      ],
+      "tools": [
+        "search_direct_flight",
+        "search_onestop_flight"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "search_onestop_flight",
+      "direct": [
+        "search_direct_flight"
+      ],
+      "tools": [
+        "search_direct_flight",
+        "search_onestop_flight"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "send_certificate",
+      "direct": [
+        "get_user_details"
+      ],
+      "tools": [
+        "get_user_details",
+        "send_certificate"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "think",
+      "direct": [],
+      "tools": [
+        "think"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "transfer_to_human_agents",
+      "direct": [],
+      "tools": [
+        "transfer_to_human_agents"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "update_reservation_baggages",
+      "direct": [
+        "get_reservation_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "get_reservation_details",
+        "get_user_details",
+        "update_reservation_baggages"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "update_reservation_flights",
+      "direct": [
+        "get_reservation_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "get_reservation_details",
+        "get_user_details",
+        "update_reservation_flights"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "update_reservation_passengers",
+      "direct": [
+        "get_reservation_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "get_reservation_details",
+        "get_user_details",
+        "update_reservation_passengers"
+      ]
+    }
+  ],
+  "train_tasks": 0,
+  "observed_tools": []
+}

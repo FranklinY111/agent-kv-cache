@@ -1,0 +1,136 @@
+{
+  "1": {
+    "fixed": {
+      "total": 7900647,
+      "hits": 1364041,
+      "uncached": 6536606,
+      "hit_rate": 0.1726492779641971
+    },
+    "sticky": {
+      "total": 7900647,
+      "hits": 1508348,
+      "uncached": 6392299,
+      "hit_rate": 0.19091449092713547
+    },
+    "joint": {
+      "total": 7900647,
+      "hits": 1712663,
+      "uncached": 6187984,
+      "hit_rate": 0.2167750312094693
+    }
+  },
+  "2": {
+    "fixed": {
+      "total": 7900647,
+      "hits": 2266035,
+      "uncached": 5634612,
+      "hit_rate": 0.28681638351897004
+    },
+    "sticky": {
+      "total": 7900647,
+      "hits": 2401675,
+      "uncached": 5498972,
+      "hit_rate": 0.30398459771712366
+    },
+    "omit_survivors": {
+      "total": 7900647,
+      "hits": 2596941,
+      "uncached": 5303706,
+      "hit_rate": 0.3286997887641354
+    },
+    "double_count": {
+      "total": 7900647,
+      "hits": 2791511,
+      "uncached": 5109136,
+      "hit_rate": 0.3533268857601156
+    },
+    "no_offset": {
+      "total": 7900647,
+      "hits": 2558583,
+      "uncached": 5342064,
+      "hit_rate": 0.32384474334823465
+    },
+    "joint": {
+      "total": 7900647,
+      "hits": 2864893,
+      "uncached": 5035754,
+      "hit_rate": 0.3626149858359701
+    }
+  },
+  "4": {
+    "fixed": {
+      "total": 7900647,
+      "hits": 3686464,
+      "uncached": 4214183,
+      "hit_rate": 0.4666027984796688
+    },
+    "sticky": {
+      "total": 7900647,
+      "hits": 3798882,
+      "uncached": 4101765,
+      "hit_rate": 0.4808317597280324
+    },
+    "omit_survivors": {
+      "total": 7900647,
+      "hits": 3907702,
+      "uncached": 3992945,
+      "hit_rate": 0.494605315235575
+    },
+    "double_count": {
+      "total": 7900647,
+      "hits": 3896620,
+      "uncached": 4004027,
+      "hit_rate": 0.4932026453023404
+    },
+    "no_offset": {
+      "total": 7900647,
+      "hits": 3612877,
+      "uncached": 4287770,
+      "hit_rate": 0.4572887511617719
+    },
+    "joint": {
+      "total": 7900647,
+      "hits": 4118051,
+      "uncached": 3782596,
+      "hit_rate": 0.5212295904373402
+    }
+  },
+  "8": {
+    "fixed": {
+      "total": 7900647,
+      "hits": 4905062,
+      "uncached": 2995585,
+      "hit_rate": 0.6208430777884394
+    },
+    "sticky": {
+      "total": 7900647,
+      "hits": 4962675,
+      "uncached": 2937972,
+      "hit_rate": 0.628135265377633
+    },
+    "omit_survivors": {
+      "total": 7900647,
+      "hits": 4893711,
+      "uncached": 3006936,
+      "hit_rate": 0.6194063600107688
+    },
+    "double_count": {
+      "total": 7900647,
+      "hits": 4909894,
+      "uncached": 2990753,
+      "hit_rate": 0.6214546732691639
+    },
+    "no_offset": {
+      "total": 7900647,
+      "hits": 4458369,
+      "uncached": 3442278,
+      "hit_rate": 0.5643042905220294
+    },
+    "joint": {
+      "total": 7900647,
+      "hits": 5085007,
+      "uncached": 2815640,
+      "hit_rate": 0.6436190605655461
+    }
+  }
+}

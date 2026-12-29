@@ -1,0 +1,12 @@
+{
+  "airline": {
+    "tools": 14,
+    "base": 1299,
+    "mono": 3357
+  },
+  "retail": {
+    "tools": 16,
+    "base": 1238,
+    "mono": 3796
+  }
+}

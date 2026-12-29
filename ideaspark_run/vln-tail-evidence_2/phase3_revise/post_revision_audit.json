@@ -1,0 +1,95 @@
+{
+  "verdict": "pass",
+  "reason": "All four targets are addressed. The revised rule computes on the tested examples, and the added comparison distinguishes agreement across intents from merely consulting memory first. Route gains, resource fit and priority remain open.",
+  "checks": {
+    "dataflow": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "Steps 1–2 supply openings, supports, poses and the graph. Step 3 supplies camera rays for directed W. Step 4 changes ‘reserve an affordable Ask’ to ‘Before fitting each sequence, reserve a turn and a question’. For r=1 when ambiguity, enablement and capacity coincide, otherwise 0, feasibility needs |p|+r+1 turns plus the separate tool limits and enough travel for p, return and each alternative exit individually. Rank by sorted capped coverage, then calls and return-inclusive travel. Steps 5–6 consume tied first calls and actual returns. Step 7 logs movement and stops. The unchanged compute budget leaves GPU time unknown. The extra control adds paired runs, and enumerating k distinct calls among N options can require N!/(N−k)! ordered trials before pruning."
+    },
+    "dry_run": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "I executed Python geometry, sequence enumeration and updates on illustrative inputs only. Pause (0,0), exits (±1,1), S1=(±0.15,−2), S2=(±0.15,−2.5), clear 100° fields, ε=3°, m=1, B=(4 turns,2 recalls,0 new views,2 m,1 question). Available archived A=(0,−1), C=(0,−0.5) face south, with A first in the fixed order. Both have W=(1,1) per description. AC and CA tie at (2,2), leaving {A,C} for both. An unknown A preserves both supports. C still fits with reserved Ask and Navigate. Supplying each left point’s bearing leaves only L for both, allowing navigation over √2 m with zero questions. This tests the decision rule, without executing Habitat, a model or a route completion trial."
+    },
+    "degenerate_probes": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "With the same illustrative caps, S2 instead at y=−4 and north-facing B at (0,−5) replacing C, Python returned {A} for S1 and {B} for S2. Intersection asks, union selects a camera. Swapping the two W rows for S1 alone changed its choice to B. A lone equidistant point yields a zero self-pair and no winning first call. Coincidence at A zeroed all its affected entries. At 359° and 5° separation equals 2ε, so W=0 and a 2° reading retains both. Silence never removes a point. These conditional cases do not guarantee that a planned view will produce a detection."
+    },
+    "claim_step_map": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "For an actual positive z within ε of x, circular distance d(z,y) ≥ d(x,y)−d(z,x) > ε whenever W=1. This justifies step 6 given correct bearings and support. Steps 3–4 rank prospective distinctions and preserve alternatives after a miss. Step 5 defers Ask only for a shared best first view while the exit is unresolved, or navigates once every populated support agrees. Step 7 and private annotations measure ordered completion. Question savings, response to preference changes and gains over visibility remain predictions. Nothing here estimates tail frequency."
+    },
+    "falsification": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "Python verified the entire original 1,549-byte experiment as the exact prefix of the 1,983-byte revision. All five arms, paired Habitat-Sim R2R-CE starts, private scoring, preference changes, forced unknowns and directional outcomes survive. The single variable ‘predicted W rows’ is permuted within skill while actual updates stay fixed. The prediction requires completion on geometrically varied missed-lookup forks to fall. There is no numeric outcome bar. The only addition begins ‘In a matched control, replace only the intersection of best first-view sets with their union’. It holds the other rules fixed and tests ordered completion and questions per start, with a tie on disjoint nonempty starts leaving the agreement benefit unestablished."
+    },
+    "novelty": {
+      "status": "conditional",
+      "executed": true,
+      "evidence": "I screened 14 signature and 120 alias records. The critique’s ESearch-R1 evidence already motivates memory before asking. ScoutNav describes a Scout that ‘queries depth and recalls past observations’, EvoLife allows clarification with persistent spatial memory, and Value of Information: A Framework for Human-Agent Communication weighs expected utility against question cost. The supplied descriptions do not establish intersection of per-intent optima for directed cross-exit bearing coverage with Ask and return reserved. Neither the timing convention nor the union control warrants a priority claim. With unique exits, the rivals are precisely pairs across exit classes, a concrete overlap with equivalence class determination. No supplied title or abstract matched that phrase or ‘edge cutting active learning’. I added the critique’s two aliases for the bounded follow-up, given incomplete retrieval."
+    },
+    "target_resolution": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "The patch covers exactly R1, R2, W1 and W2, with no skipped targets, disputed repairs or blocking findings. R1 preserves the mandated selected question. Its revised answer limits NavProbe to ‘questions still open (C2)’ and labels a forced unknown ‘a stronger stress condition introduced in our experiment’. The unsupported C8 premise in the fixed question is not used as evidence. Only C1–C7 remain declared, with C2 the sole NavProbe predicate. R2 is append-only. The final steps retain W1’s advance reservation and return costs alongside W2’s heading and bearing boundaries. The selection’s agent tools and compute_budget are unchanged."
+    }
+  },
+  "removal_tests": [
+    {
+      "component": "Advance reservation of an enabled Ask",
+      "field": "core_mechanism_steps",
+      "executed": true,
+      "claims_unchanged": false,
+      "evidence": "Re-running the common A,C instance at two turns yielded no first view with reservation. Removing the reservation admitted {A,C}, leaving no turn for both clarification and navigation after a miss."
+    },
+    {
+      "component": "Return to pause in the travel tie-break",
+      "field": "core_mechanism_steps",
+      "executed": true,
+      "claims_unchanged": false,
+      "evidence": "For equal coverage and calls, two 1 m excursions ending 1 and 3 m from the pause cost 2 and 4 m before the identical exit segment. Both fit a 6 m cap with the √2 m exit. Removing return travel ties them at 1 m and changes the optimal first set."
+    },
+    {
+      "component": "Halfway heading tie resolution",
+      "field": "core_mechanism_steps",
+      "executed": true,
+      "claims_unchanged": false,
+      "evidence": "The former ‘snapped to the simulator turn increment’ admits 350° or 0° for 355° on a 10° grid. The revised rule gives 0°. A second ray at 44° lies 44° or 54° from the two headings, changing visibility and directed coverage for a 50° half-field."
+    },
+    {
+      "component": "Inclusive circular bearing update",
+      "field": "core_mechanism_steps",
+      "executed": true,
+      "claims_unchanged": false,
+      "evidence": "Replacing ‘at most ε, including equality’ with strict filtering or direct subtraction loses a true point predicted at 359° on a 2° reading with ε=3°. Step 6 would violate the bounded-error retention premise."
+    }
+  ],
+  "confirmed_terms": {
+    "signature_terms": [
+      "VLN branch selective visual recall",
+      "projected bearing separation for exit selection",
+      "deferred intent clarification at forks",
+      "shared first views across route interpretations",
+      "navigation recovery after failed retrieval"
+    ],
+    "alias_terms": [
+      "decision theoretic value of information",
+      "active perception sensor placement",
+      "GUS frame based dialogue slot filling",
+      "end to end memory networks",
+      "VQA complementary image pairs",
+      "HANNA interactive assistance requests",
+      "fault tolerant test cover",
+      "adaptive decision region determination",
+      "bearing only target localization",
+      "nonanticipativity constraints multistage stochastic programming",
+      "edge cutting active learning",
+      "cost-sensitive equivalence class determination"
+    ]
+  },
+  "consistency_patch": []
+}

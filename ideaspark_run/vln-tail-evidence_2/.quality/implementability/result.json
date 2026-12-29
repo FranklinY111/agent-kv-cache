@@ -1,0 +1,263 @@
+{
+  "request_id": "7d00f327-009d-4419-8a82-3253e27a0ac7",
+  "artifacts": {
+    "phase4/work/phase4_implementability.json": {
+      "contract_version": 2,
+      "reviewed_step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "trace_report": {
+        "formalized_procedure": [
+          {
+            "step": "S1",
+            "quoted": "Replay the shared approach in Habitat-Sim. Connect visited poses by the segments actually traversed. At the pause pose P, use frozen Qwen2.5-VL-7B-Instruct with greedy decoding to mark visible navigable openings by floor pixels and parse the explicit alternative descriptions and their coarse nouns. Back-project valid floor pixels to local exit waypoints and connect each to P by a straight segment observed to be free. Keep the world frame fixed during inspection.",
+            "consumes": [
+              "Matched approach poses and calibrated front RGB-D",
+              "Opening pixels and parsed alternatives from the specified frozen model"
+            ],
+            "produces": [
+              "Observed graph and pause P",
+              "Exit waypoints, archived poses and descriptions"
+            ],
+            "status": "instantiated",
+            "note": "Used supplied detections, a clear prefix and two explicit nouns. With focal length 100 pixels, offsets of ±50 pixels at axial depth 2 m give openings at (±1, 2) relative to P. Neither Habitat-Sim nor the model ran.",
+            "unbound_defaults": [
+              {
+                "parameter": "Which opening pixels give usable exits?",
+                "basis": "A valid depth at an opening does not establish that the whole straight path to it was observed free.",
+                "suggestion": "Fix the pixel and depth conventions, the observed clearance test and the rejection rule on development walks. Keep privileged geometry with the evaluator."
+              }
+            ]
+          },
+          {
+            "step": "S2",
+            "quoted": "Query the frozen model on prefix frames using only each coarse noun. Back-project every valid box center with depth through the intrinsics and measured pose onto the floor plane. Give each matching description d the finite set `S_d` of these points. Apply S6’s detail rule to the current view for free. Keep all ties among the nearest opening centers by Euclidean distance. Check whether the union U of those openings across all live descriptions is a singleton. Count an invalid overall schema, fewer than two usable openings, any empty support or a contradictory update as an unresolved failure.",
+            "consumes": [
+              "Calibrated archive, noun detections, current detail readings and mapped openings"
+            ],
+            "produces": [
+              "Candidate locations and nearest exits for each description",
+              "Exit union or failure"
+            ],
+            "status": "instantiated",
+            "note": "Two coarse detections for each noun at camera C back-project to points on opposite sides of the fork. The free current reading is unknown. All supports remain populated and both exits are possible.",
+            "unbound_defaults": [
+              {
+                "parameter": "How will the model outputs be validated?",
+                "basis": "A malformed overall response ends the run, while an invalid individual detail box preserves the candidates. Those outcomes depend on where parsing fails.",
+                "suggestion": "Freeze the prompts and response schemas. Test malformed responses separately from missing, multiple and invalid detail boxes."
+              }
+            ]
+          },
+          {
+            "step": "S3",
+            "quoted": "For each d form ordered pairs whose combined nearest openings include multiple exits, including self-pairs at ties. List `Retrieve(i)` for archived frame i, `Observe(h)` for a fresh heading h here and `Explore(v,h)` for a trip to a visited approach pose v ending at h. Aim new views at surviving points, rounding to the nearest simulator turn increment and resolving halfway ties toward increasing heading modulo a full turn. Exclude tried viewpoints and use each pose and heading at most once per sequence. Use measured archive poses and planned new poses to compute bearings. A point x is predicted visible if it projects into the horizontal field and no observed obstacle segment at camera height blocks the ray. Treat unknown space as provisionally clear. Credit the ordered pair (x, y) only when x is predicted visible and the circular bearing gap exceeds 2ε. Give zero credit when either point coincides with the camera.",
+            "consumes": [
+              "Candidate sets, exits, intrinsics, current map, tried views and ε"
+            ],
+            "produces": [
+              "Directed rival pairs and predicted separation rows for each camera"
+            ],
+            "status": "instantiated",
+            "note": "The example permits only recalls. The three archived cameras face the candidates with clear 90° fields. For each description, C and B distinguish both directions at ε of 5°. A shows both points but separates neither direction under the strict threshold.",
+            "unbound_defaults": [
+              {
+                "parameter": "How is the bearing allowance calibrated?",
+                "basis": "The geometric implication assumes a correct projection and bounded error. Disjoint calibration walks alone do not specify how to estimate the allowance or assess violations.",
+                "suggestion": "Specify how valid readings are matched to landmarks for calibration. Record residuals and the share outside the chosen allowance without exposing labels to the agent."
+              },
+              {
+                "parameter": "When are two observations the same viewpoint?",
+                "basis": "The same pose and heading can appear under different skill names or frame indices. Small pose discrepancies can also change whether a retired view returns.",
+                "suggestion": "Fix a common pose and heading convention for retirement and sequence deduplication, including the initial free read. Keep the prescribed rounding of halfway headings."
+              }
+            ]
+          },
+          {
+            "step": "S4",
+            "quoted": "Enumerate sequences p of distinct viewpoints, including the empty sequence. Before fitting each sequence, reserve a turn and a question for Ask whenever several descriptions remain, Ask is enabled and question capacity remains. Every skill call uses a turn. Retrieve spends recall capacity and leaves the agent in place. Observe and Explore consume new views. Simulate pose changes only for physical calls and charge shortest observed graph walks for Explore and Navigate. For each d, check that p, any reserved Ask and a final Navigate from the resulting pose through P to each possible exit for d fit the remaining caps, testing exits separately. For each rival pair sum W over p and cap the count at m + 1. Sort these counts in ascending order and maximize the list lexicographically. Break ties by fewer calls, then less travel including the return to P. Retain the first calls of all tied winners. An empty winner or no feasible plan yields no first call.",
+            "consumes": [
+              "Predicted rows, remaining caps, current graph, enabled question and missed-view allowance"
+            ],
+            "produces": [
+              "All tied best first calls for each description"
+            ],
+            "status": "instantiated",
+            "note": "With four calls, two recalls, no fresh views, 3 m of travel and one question, reserve Ask and Navigate before fitting plans. Either exit separately costs √5 m from P. With m of 1, CB and BC both reach (2, 2). No return travel is needed for recall.",
+            "unbound_defaults": [
+              {
+                "parameter": "Which pose supplies an in-place look after a simulated revisit?",
+                "basis": "An Explore call can change the origin of a later Observe call. A row computed at the pause can then refer to a different ray.",
+                "suggestion": "Document how each call binds to its simulated pose, and check that the row, cost and duplicate test refer to that pose. Time exact enumeration at the development caps."
+              }
+            ]
+          },
+          {
+            "step": "S5",
+            "quoted": "For a settled exit, issue Navigate if the actual remaining budget permits and record failure otherwise. For an unresolved exit, intersect the sets `F_d` over I. Choose from the intersection by fixed tool name, then pose, heading and frame order. If it is empty, even when no view survives, use Ask if several descriptions remain and an enabled question is affordable. Charge the call. The scripted respondent discloses only the preselected description, reducing I to that description. A refusal preserves I and disables further questions. Recheck the exit and replan. With one description use the same rule with Ask disabled. If no common view or usable question remains and the exit is unresolved, stop unresolved.",
+            "consumes": [
+              "Populated supports, exit union, tied first calls, remaining caps and any scripted reply"
+            ],
+            "produces": [
+              "One shared camera, a charged clarification, an affordable exit or an unresolved stop"
+            ],
+            "status": "instantiated",
+            "note": "Both first-call sets contain B and C. Ascending camera position selects C. The forced miss leaves B as the shared first call. In a separate disagreement probe, the intersection is empty while the union offers three calls.",
+            "unbound_defaults": [
+              {
+                "parameter": "What information reaches each comparison policy?",
+                "basis": "Free choice, fact records and records with open conditions name three policies. Their prompts, record updates and access to indexed observations can affect the first call before any answer.",
+                "suggestion": "Specify each policy’s inputs and updates, the visibility baseline’s tie rule and the common tool interface. Check that cloned prefixes cannot reveal the private answer."
+              }
+            ]
+          },
+          {
+            "step": "S6",
+            "quoted": "Execute the selected visual call, debit actual costs and retire the tried viewpoint even on silence. From that single image ask the same frozen model for a box or unknown for each detailed description. For a unique valid box, convert its horizontal center to bearing z in that image’s actual camera frame. Keep candidates within circular distance ε of z, including equality, and preserve points at the camera center as unknown. Missing, multiple or invalid boxes leave the corresponding set intact. Refresh pose and map after motion. On blocked motion spend the attempted call, disable the failed segment and replan. Recheck S2’s failure and exit conditions after each return, rebuilding the search if still needed.",
+            "consumes": [
+              "Selected image and actual pose, candidate points, valid bearings or unknown, remaining resources"
+            ],
+            "produces": [
+              "Updated supports, tried viewpoints, map, pose and debited resources"
+            ],
+            "status": "instantiated",
+            "note": "A forced unknown from C costs a recall and retires C. B then returns the supplied left-point bearing for each description, leaving only the left exit. In the shuffled run A instead returns 0° for each, consistent with both points.",
+            "unbound_defaults": [
+              {
+                "parameter": "How are interrupted trips recorded?",
+                "basis": "Blocked motion spends the call and disables the failed segment. A partial traverse may leave the agent between graph nodes, without a final image.",
+                "suggestion": "Specify how to attach the measured stopping pose, charge actual translation and account for the attempted view when no image arrives. Test replanning after an interruption."
+              }
+            ]
+          },
+          {
+            "step": "S7",
+            "quoted": "Follow the observed graph back to P and move to the chosen waypoint with the shared turn-and-forward controller. Continue the remaining clause with the same greedy image-to-floor-waypoint or stop policy and remaining B in every arm. Log actual poses, stops and charges. Independent annotators use simulator geometry to check landmark identities, portal crossings, ordered checkpoints and terminal regions. Keep scoring fields private. Credit only actual crossings in the required order followed by a stop in the required region within budget. Retain unresolved starts and premature budget exhaustion as failures.",
+            "consumes": [
+              "Chosen exit, continuation actions and remaining resources",
+              "Private ordered checkpoints, portal and terminal annotations"
+            ],
+            "produces": [
+              "Per-start ordered completion and question count",
+              "Paired comparisons averaged within fork and then equally across forks"
+            ],
+            "status": "instantiated",
+            "note": "Scored an illustrative straight path through the left portal followed by Stop in its terminal region. The shuffled trace is unresolved. The tester supplied the path and charged Stop one call. No navigation trajectory or benchmark score was measured.",
+            "unbound_defaults": [
+              {
+                "parameter": "How is the shared continuation charged and scored?",
+                "basis": "The planner reserves the exit move. Further waypoint decisions and the final stop can still exhaust the cap. A waypoint alone cannot verify a crossing.",
+                "suggestion": "Freeze the shared controller, stop accounting and independent geometric crossing and terminal checks. Count every unresolved start as a failure."
+              },
+              {
+                "parameter": "Which paired starts inform each control?",
+                "basis": "An arm may never retrieve. Some forks offer no distinct rows to shuffle or have identical first-call sets, leaving little opportunity for a control to change behavior.",
+                "suggestion": "Predeclare held-out strata and paired denominators before outcomes. Retain all starts, log whether a forced miss occurred and report initial disagreements and within-skill variation separately."
+              }
+            ]
+          }
+        ],
+        "dry_run": {
+          "instance": "Illustrative recall-only fork with two named descriptions. The observed approach runs from C at (0, −3) through B and A to P at (0, 0). Archived cameras face south, the pause faces north and all rays are clear. Supplied pixels, depths, parses, detail readings and a straight continuation stand in for sensors and model outputs. Both intended landmarks are on the left. The private scorer requires the pause crossing, a left crossing at 1 m beyond P and a stop within 0.1 m of (−1, 2). This checks arithmetic and decision logic on one case. It does not test the simulator, trained perception, full control suite or empirical effect.",
+          "execution": {
+            "mode": "executed",
+            "script": "from itertools import permutations\nfrom math import atan2, degrees, dist\nfrom random import Random\nP = (0, 0)\nE = {s: (s * 50 * 2 / 100, 2) for s in (-1, 1)}\ncam = {'C': -3, 'B': -2, 'A': -1}\norder = list(cam)\nRandom(0).shuffle(order)\nS = [{(-u * z / 100, cam['C'] - z) for u in (-w, w)} for z, w in ((1, 20), (1.25, 16))]\neps, m = 5, 1\ndef exits(x):\n    d = {e:dist(x,y) for e,y in E.items()}\n    return {e for e in E if d[e] == min(d.values())}\ndef angle(a,x):\n    return degrees(atan2(-x[0],cam[a]-x[1]))\ndef gap(u,v):\n    return abs((u-v+180)%360-180)\ndef row(a,s):\n    return tuple(int((0,cam[a]) not in (x,y) and abs(angle(a,x)) <= 45 and gap(angle(a,x),angle(a,y)) > 2*eps)\n                 for x in sorted(s) for y in sorted(s) if len(exits(x)|exits(y))>1)\ndef first(s,avail,turns,recalls,shuffle,reserve=1):\n    src = [a for a in order if a in avail] if shuffle else avail\n    W = {a:row(b,s) for a,b in zip(avail,src)}\n    ranks = {}\n    for k in range(min(recalls,turns-1-reserve,len(avail))+1):\n        for p in permutations(avail,k):\n            if all(dist(P,E[e])<=3 for x in s for e in exits(x)):\n                counts = [min(m+1,sum(W[a][j] for a in p)) for j in range(len(next(iter(W.values()),())))]\n                ranks[p] = sorted(counts),-k,0\n    return {p[0] for p in ranks if p and ranks[p]==max(ranks.values())}\ndef score(path,stop,t,metres):\n    hits = [1 if y<0<=v else 2 if y<1<=v and x+(u-x)*(1-y)/(v-y)<0 else 0\n            for (x,y),(u,v) in zip(path,path[1:])]\n    return int([h for h in hits if h]==[1,2] and stop and dist(path[-1],(-1,2))<=0.1 and t>=0 and metres<=3)\ndef trial(shuffle):\n    live,avail,t,r,questions = S.copy(),list(cam),4,2,0\n    path = [(0,cam[a]) for a in avail]+[P]\n    log = []\n    while all(live):\n        union = set().union(*(exits(x) for s in live for x in s))\n        if len(union)==1:\n            goal = E[next(iter(union))]\n            return log,questions,score(path+[goal],True,t-2,dist(P,goal))\n        F = [first(s,avail,t,r,shuffle,int(len(live)>1)) for s in live]\n        common = set.intersection(*F)\n        if not common:\n            if len(live)>1 and t>=1:\n                questions+=1\n                t-=1\n                live=live[:1]\n                log.append('Ask')\n                continue\n            return log,questions,0\n        a = next(a for a in avail if a in common)\n        avail.remove(a)\n        log.append(a)\n        t,r=t-1,r-1\n        if r==1:\n            continue\n        for i,s in enumerate(live):\n            z = 0 if a=='A' else angle(a,min(s))\n            live[i] = {x for x in s if x==(0,cam[a]) or gap(angle(a,x),z)<=eps}\n    return log,questions,0\nprint('exit coordinates',E,'order',order)\nfor s in S:\n    print(sorted(s), [(a,round(gap(*[angle(a,x) for x in s]),3),row(a,s)) for a in cam])\nprint('original',trial(False),'shuffled',trial(True))\nD = [{(-.2,y),(.2,y)} for y in (-4.4,-2.5)]\nF = [first(s,list(cam),4,2,False) for s in D]\nprint('disjoint',[sorted(f) for f in F],sorted(set.intersection(*F)),sorted(set.union(*F)))\nprint('tie',row('C',{(0,-4)}),'wrap',gap(355,5),gap(355,0),gap(5,0))",
+            "output": "exit coordinates {-1: (-1.0, 2), 1: (1.0, 2)} order ['C', 'A', 'B']\n[(-0.2, -4), (0.2, -4)] [('C', 22.62, (1, 1)), ('B', 11.421, (1, 1)), ('A', 7.628, (0, 0))]\n[(-0.2, -4.25), (0.2, -4.25)] [('C', 18.181, (1, 1)), ('B', 10.159, (1, 1)), ('A', 7.043, (0, 0))]\noriginal (['C', 'B'], 0, 1) shuffled (['C', 'A', 'Ask'], 1, 0)\ndisjoint [['C'], ['A', 'B']] [] ['A', 'B', 'C']\ntie (0,) wrap 10 5 5"
+          },
+          "computed_quantities": [
+            {
+              "quantity": "Nearest openings",
+              "value": "Left and right remain possible for each noun.",
+              "arithmetic": "Offsets of ±20 and ±16 pixels at axial depths of 1 and 1.25 m respectively place both pairs 0.2 m either side of the central line, at depths of 4 and 4.25 m behind P."
+            },
+            {
+              "quantity": "Circular gaps in camera order C, B, A",
+              "value": "22.620°, 11.421°, 7.628° for the first description and 18.181°, 10.159°, 7.043° for the second.",
+              "arithmetic": "Subtract the projected azimuths along the shorter arc. Only C and B exceed the 10° threshold for both descriptions."
+            },
+            {
+              "quantity": "Best first calls",
+              "value": "B and C at the start, then B after the miss at C.",
+              "arithmetic": "Reserving two of four turns leaves room for two recalls. Both orders cover each directed pair twice. After C is retired only B still earns coverage."
+            },
+            {
+              "quantity": "Illustrative path accounting",
+              "value": "Original run completed with zero questions. The shuffled run stopped unresolved after one question.",
+              "arithmetic": "Two recalls, Navigate and the illustrative Stop use four turns. Travel is √5 m within 3 m. After C and A in the shuffled run, the reply leaves two exits for the selected description and no remaining recall or new view."
+            }
+          ],
+          "anomalies": []
+        },
+        "negative_control": {
+          "executed": true,
+          "moved_outcome": true,
+          "evidence": "Seed 0 yielded the order C, A, B. At each decision the same ordering restricted to available recalls assigns the predicted rows to cameras in pose order. Both trials miss C first. The changed ranking then selects A in place of B. The fixed actual returns leave both exits possible at A. The synthetic completion indicator falls from 1 to 0. This single permutation cannot establish a held-out effect."
+        },
+        "degenerate_probes": [
+          {
+            "probe": "A single candidate equidistant from both openings",
+            "behavior": "Its directed self-pair scores zero.",
+            "finding": "A surviving location can still fail to settle the exit."
+          },
+          {
+            "probe": "Bearings of 355° and 5°, allowance of 5°, reading at 0°",
+            "behavior": "The short arc is 10°. Each residual is exactly 5°.",
+            "finding": "The strict separation test gives zero and the inclusive update retains both points."
+          },
+          {
+            "probe": "Move the two pairs to 4.4 and 2.5 m behind P with the same lateral offsets.",
+            "behavior": "The best first calls are C for one reply and A or B for the other. The intersection is empty and the union contains A, B and C.",
+            "finding": "When a question is affordable, the specified fallback asks here. The union control would choose a camera. This tests the decision difference only."
+          }
+        ],
+        "claim_step_map": [
+          {
+            "claim": "Taking a view that starts a best affordable search for every possible reply may save questions without lowering ordered route completion when the alternatives lead to the same exit.",
+            "established_by": "S1, S2, S3, S4, S5, S6, S7",
+            "strength_grade": "empirical"
+          },
+          {
+            "claim": "If every live description has candidates and all their nearest openings agree, the controller can choose that opening while the landmark identity remains unresolved.",
+            "established_by": "S2, S5",
+            "strength_grade": "established"
+          },
+          {
+            "claim": "When the actual bearing error is at most ε and the projected bearings are correct, a positive reading rules out a rival separated by more than 2ε, while a missing reading removes no candidate.",
+            "established_by": "S3, S6",
+            "strength_grade": "conditional"
+          },
+          {
+            "claim": "Ranking sequences by the least covered rival pairs first may improve completion over counting visible points when the first retrieval returns unknown.",
+            "established_by": "S3, S4, S5, S6, S7",
+            "strength_grade": "empirical"
+          },
+          {
+            "claim": "Compared with free skill choice, SFV is predicted to complete more matched pairs in which both runs use the correct exit, changing it for decisive replies and preserving it for incidental changes.",
+            "established_by": "S1, S2, S5, S6, S7",
+            "strength_grade": "empirical"
+          }
+        ],
+        "naive_comparison": {
+          "verdict": "confronts_obstacle",
+          "reasoning": "Immediate clarification spends a question here. A visibility count ties all three recalls because every location is in view, while the bearing criterion distinguishes B from A after C misses. A visibility tie-break might still choose B. Only the paired experiment can establish a completion advantage."
+        }
+      },
+      "underspecified_points": []
+    },
+    "phase4/work/cost_assessment.json": {
+      "candidate_sha256": "40d87b4cf264d48a6cc235cb0ed6871f5ed2438474b96a2fb19de673b8212450",
+      "user_budget": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+      "original_estimate": "Local inference only with frozen Qwen2.5-VL-7B-Instruct weights and no paid API calls. Full GPU-days G on 80GB-class hardware are unknown pending timing of frame indexing, calibration and all paired runs including repeats. Bound the campaign by the phase-one planning envelope, with CPU search and simulator time tracked separately. Include manual continuation authoring, visibility checks and independent route annotation in the pilot workload. Access to Matterport3D scenes and compute remains unconfirmed.",
+      "current_estimate": "Unknown GPU-days for the full campaign. Local inference incurs no paid API charges.",
+      "status": "unknown",
+      "basis": "The inferred ceiling of about 150 GPU-days provides roughly 13 million GPU-seconds. As a scale check, one million model calls averaging 1 or 10 GPU-seconds each would consume about 12 or 116 GPU-days. Neither the count nor the rate has been measured. Time prefix indexing, calibration, all paired policies, both controls, forced misses, continuation and repeats on the intended hardware. Track simulator time and ordered search separately, since longer plans can multiply CPU work. Scene access, continuation authoring, visibility checks and independent annotations also remain unconfirmed.",
+      "change_reason": "The revised comparison adds the union control. There are still no timings or confirmed run counts for the full design, so the original uncertainty remains."
+    }
+  }
+}

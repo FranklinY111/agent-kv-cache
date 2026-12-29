@@ -1,0 +1,157 @@
+["C:\\Users\\FranklinY\\Desktop\\car-bench-main\\external\\minicpm-v4.7\\b11719\\llama-server.exe","-m","C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\CockpitAgent\\trace_pilot\\models\\Qwen3-1.7B-Q4_K_M.gguf","-ngl","99","-np","6","-c","49152","-b","2048","-ub","512","-fa","on","--no-kv-unified","--cache-ram","0","--no-cache-idle-slots","--cache-reuse","0","--no-context-shift","--no-ui","--slots","--slot-save-path","results\\v3\\sessions","--reasoning","off","--host","127.0.0.1","--port","51143","-lv","2","--metrics","--cont-batching"]
+0.00.118.444 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.582.263 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.45.893.258 W slot   operator(): id  3 | task 823 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+0.45.893.265 W slot   operator(): id  3 | task 823 | n_past was set to 2122
+0.48.040.668 W slot   operator(): id  3 | task 1001 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+0.48.040.672 W slot   operator(): id  3 | task 1001 | n_past was set to 2094
+0.58.163.390 W slot   operator(): id  3 | task 1365 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+0.58.163.396 W slot   operator(): id  3 | task 1365 | n_past was set to 2122
+0.59.988.389 W slot   operator(): id  3 | task 1490 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+0.59.988.395 W slot   operator(): id  3 | task 1490 | n_past was set to 2104
+1.00.538.227 W slot   operator(): id  3 | task 1543 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+1.00.538.231 W slot   operator(): id  3 | task 1543 | n_past was set to 2094
+1.01.853.868 W slot   operator(): id  3 | task 1657 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+1.01.853.873 W slot   operator(): id  3 | task 1657 | n_past was set to 2094
+1.02.424.932 W slot   operator(): id  3 | task 1716 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+1.02.424.937 W slot   operator(): id  3 | task 1716 | n_past was set to 2094
+1.04.311.170 W slot   operator(): id  3 | task 1853 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+1.04.311.177 W slot   operator(): id  3 | task 1853 | n_past was set to 2104
+1.05.198.258 W slot   operator(): id  3 | task 1925 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+1.05.198.263 W slot   operator(): id  3 | task 1925 | n_past was set to 2094
+1.07.169.767 W slot   operator(): id  3 | task 2069 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+1.07.169.773 W slot   operator(): id  3 | task 2069 | n_past was set to 2104
+1.08.118.113 W slot   operator(): id  3 | task 2141 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+1.08.118.119 W slot   operator(): id  3 | task 2141 | n_past was set to 2094
+1.13.366.746 W slot   operator(): id  3 | task 2323 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+1.13.366.750 W slot   operator(): id  3 | task 2323 | n_past was set to 2122
+1.40.635.815 W slot   operator(): id  3 | task 2684 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+1.40.635.824 W slot   operator(): id  3 | task 2684 | n_past was set to 2122
+1.46.346.465 W slot   operator(): id  3 | task 2803 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+1.46.346.473 W slot   operator(): id  3 | task 2803 | n_past was set to 2104
+1.47.915.732 W slot   operator(): id  3 | task 2859 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+1.47.915.737 W slot   operator(): id  3 | task 2859 | n_past was set to 2094
+1.52.910.730 W slot   operator(): id  3 | task 2974 | need to evaluate at least 1 token for each active slot (n_past = 2115, task.n_tokens() = 2115)
+1.52.910.736 W slot   operator(): id  3 | task 2974 | n_past was set to 2114
+1.54.215.047 W slot   operator(): id  3 | task 3024 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+1.54.215.051 W slot   operator(): id  3 | task 3024 | n_past was set to 2094
+1.58.924.504 W slot   operator(): id  3 | task 3141 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+1.58.924.510 W slot   operator(): id  3 | task 3141 | n_past was set to 2094
+2.00.454.763 W slot   operator(): id  3 | task 3196 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+2.00.454.767 W slot   operator(): id  3 | task 3196 | n_past was set to 2094
+2.05.299.320 W slot   operator(): id  3 | task 3311 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+2.05.299.325 W slot   operator(): id  3 | task 3311 | n_past was set to 2094
+2.07.254.050 W slot   operator(): id  3 | task 3366 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+2.07.254.055 W slot   operator(): id  3 | task 3366 | n_past was set to 2094
+2.13.122.415 W slot   operator(): id  3 | task 3482 | need to evaluate at least 1 token for each active slot (n_past = 2115, task.n_tokens() = 2115)
+2.13.122.421 W slot   operator(): id  3 | task 3482 | n_past was set to 2114
+2.15.232.849 W slot   operator(): id  3 | task 3536 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+2.15.232.854 W slot   operator(): id  3 | task 3536 | n_past was set to 2094
+2.31.542.009 W slot   operator(): id  3 | task 3710 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+2.31.542.014 W slot   operator(): id  3 | task 3710 | n_past was set to 2122
+2.39.524.245 W slot   operator(): id  3 | task 3882 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+2.39.524.249 W slot   operator(): id  3 | task 3882 | n_past was set to 2122
+3.00.888.245 W slot   operator(): id  3 | task 4181 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+3.00.888.252 W slot   operator(): id  3 | task 4181 | n_past was set to 2104
+3.01.789.198 W slot   operator(): id  3 | task 4236 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+3.01.789.203 W slot   operator(): id  3 | task 4236 | n_past was set to 2094
+3.05.468.448 W slot   operator(): id  3 | task 4371 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+3.05.468.454 W slot   operator(): id  3 | task 4371 | n_past was set to 2104
+3.07.472.339 W slot   operator(): id  3 | task 4443 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+3.07.472.346 W slot   operator(): id  3 | task 4443 | n_past was set to 2094
+3.12.955.543 W slot   operator(): id  3 | task 4567 | need to evaluate at least 1 token for each active slot (n_past = 2115, task.n_tokens() = 2115)
+3.12.955.549 W slot   operator(): id  3 | task 4567 | n_past was set to 2114
+3.14.219.381 W slot   operator(): id  3 | task 4621 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+3.14.219.385 W slot   operator(): id  3 | task 4621 | n_past was set to 2094
+3.18.300.960 W slot   operator(): id  3 | task 4737 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+3.18.300.966 W slot   operator(): id  3 | task 4737 | n_past was set to 2104
+3.19.303.777 W slot   operator(): id  3 | task 4789 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+3.19.303.782 W slot   operator(): id  3 | task 4789 | n_past was set to 2094
+3.22.841.321 W slot   operator(): id  3 | task 4908 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+3.22.841.329 W slot   operator(): id  3 | task 4908 | n_past was set to 2094
+3.24.412.737 W slot   operator(): id  3 | task 4963 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+3.24.412.742 W slot   operator(): id  3 | task 4963 | n_past was set to 2094
+3.28.616.175 W slot   operator(): id  3 | task 5103 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+3.28.616.182 W slot   operator(): id  3 | task 5103 | n_past was set to 2104
+3.29.973.612 W slot   operator(): id  3 | task 5175 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+3.29.973.618 W slot   operator(): id  3 | task 5175 | n_past was set to 2094
+3.38.079.641 W slot   operator(): id  3 | task 5362 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+3.38.079.648 W slot   operator(): id  3 | task 5362 | n_past was set to 2122
+3.57.990.332 W slot   operator(): id  3 | task 5717 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+3.57.990.336 W slot   operator(): id  3 | task 5717 | n_past was set to 2122
+4.02.065.832 W slot   operator(): id  3 | task 5886 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+4.02.065.838 W slot   operator(): id  3 | task 5886 | n_past was set to 2094
+4.05.050.286 W slot   operator(): id  3 | task 6006 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+4.05.050.291 W slot   operator(): id  3 | task 6006 | n_past was set to 2094
+4.05.905.533 W slot   operator(): id  3 | task 6059 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+4.05.905.538 W slot   operator(): id  3 | task 6059 | n_past was set to 2094
+4.09.280.380 W slot   operator(): id  3 | task 6193 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+4.09.280.386 W slot   operator(): id  3 | task 6193 | n_past was set to 2104
+4.10.488.384 W slot   operator(): id  3 | task 6265 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+4.10.488.389 W slot   operator(): id  3 | task 6265 | n_past was set to 2094
+4.14.656.802 W slot   operator(): id  3 | task 6447 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+4.14.656.807 W slot   operator(): id  3 | task 6447 | n_past was set to 2122
+4.36.095.867 W slot   operator(): id  3 | task 6799 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+4.36.095.874 W slot   operator(): id  3 | task 6799 | n_past was set to 2122
+4.38.937.201 W slot   operator(): id  3 | task 6916 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+4.38.937.206 W slot   operator(): id  3 | task 6916 | n_past was set to 2104
+4.39.663.786 W slot   operator(): id  3 | task 6973 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+4.39.663.794 W slot   operator(): id  3 | task 6973 | n_past was set to 2094
+4.45.918.873 W slot   operator(): id  3 | task 7153 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+4.45.918.881 W slot   operator(): id  3 | task 7153 | n_past was set to 2122
+4.49.574.502 W slot   operator(): id  3 | task 7291 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+4.49.574.508 W slot   operator(): id  3 | task 7291 | n_past was set to 2104
+4.50.715.533 W slot   operator(): id  3 | task 7363 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+4.50.715.539 W slot   operator(): id  3 | task 7363 | n_past was set to 2094
+4.53.464.669 W slot   operator(): id  3 | task 7488 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+4.53.464.675 W slot   operator(): id  3 | task 7488 | n_past was set to 2094
+4.54.298.377 W slot   operator(): id  3 | task 7541 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+4.54.298.383 W slot   operator(): id  3 | task 7541 | n_past was set to 2094
+5.07.843.766 W slot   operator(): id  3 | task 7895 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+5.07.843.772 W slot   operator(): id  3 | task 7895 | n_past was set to 2122
+5.10.176.869 W slot   operator(): id  3 | task 8015 | need to evaluate at least 1 token for each active slot (n_past = 2115, task.n_tokens() = 2115)
+5.10.176.874 W slot   operator(): id  3 | task 8015 | n_past was set to 2114
+5.10.855.711 W slot   operator(): id  3 | task 8073 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.10.855.717 W slot   operator(): id  3 | task 8073 | n_past was set to 2094
+5.13.182.530 W slot   operator(): id  3 | task 8194 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+5.13.182.536 W slot   operator(): id  3 | task 8194 | n_past was set to 2104
+5.13.908.830 W slot   operator(): id  3 | task 8247 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.13.908.834 W slot   operator(): id  3 | task 8247 | n_past was set to 2094
+5.16.606.489 W slot   operator(): id  3 | task 8388 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+5.16.606.496 W slot   operator(): id  3 | task 8388 | n_past was set to 2104
+5.17.650.487 W slot   operator(): id  3 | task 8460 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.17.650.492 W slot   operator(): id  3 | task 8460 | n_past was set to 2094
+5.20.858.348 W slot   operator(): id  3 | task 8639 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+5.20.858.352 W slot   operator(): id  3 | task 8639 | n_past was set to 2122
+5.27.280.234 W slot   operator(): id  3 | task 8809 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+5.27.280.241 W slot   operator(): id  3 | task 8809 | n_past was set to 2122
+5.40.620.054 W slot   operator(): id  3 | task 9160 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.40.620.058 W slot   operator(): id  3 | task 9160 | n_past was set to 2094
+5.42.706.922 W slot   operator(): id  3 | task 9278 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.42.706.926 W slot   operator(): id  3 | task 9278 | n_past was set to 2094
+5.43.495.123 W slot   operator(): id  3 | task 9338 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.43.495.128 W slot   operator(): id  3 | task 9338 | n_past was set to 2094
+5.45.721.671 W slot   operator(): id  3 | task 9455 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+5.45.721.678 W slot   operator(): id  3 | task 9455 | n_past was set to 2104
+5.46.388.666 W slot   operator(): id  3 | task 9511 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.46.388.671 W slot   operator(): id  3 | task 9511 | n_past was set to 2094
+5.49.357.494 W slot   operator(): id  3 | task 9679 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+5.49.357.500 W slot   operator(): id  3 | task 9679 | n_past was set to 2122
+5.52.082.710 W slot   operator(): id  3 | task 9818 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+5.52.082.717 W slot   operator(): id  3 | task 9818 | n_past was set to 2104
+5.53.170.854 W slot   operator(): id  3 | task 9890 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.53.170.861 W slot   operator(): id  3 | task 9890 | n_past was set to 2094
+5.55.750.191 W slot   operator(): id  3 | task 10017 | need to evaluate at least 1 token for each active slot (n_past = 2105, task.n_tokens() = 2105)
+5.55.750.197 W slot   operator(): id  3 | task 10017 | n_past was set to 2104
+5.56.358.124 W slot   operator(): id  3 | task 10074 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+5.56.358.129 W slot   operator(): id  3 | task 10074 | n_past was set to 2094
+6.00.534.245 W slot   operator(): id  3 | task 10250 | need to evaluate at least 1 token for each active slot (n_past = 2123, task.n_tokens() = 2123)
+6.00.534.251 W slot   operator(): id  3 | task 10250 | n_past was set to 2122
+6.13.232.061 W slot   operator(): id  3 | task 10551 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+6.13.232.067 W slot   operator(): id  3 | task 10551 | n_past was set to 2094
+6.13.989.406 W slot   operator(): id  3 | task 10603 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+6.13.989.411 W slot   operator(): id  3 | task 10603 | n_past was set to 2094
+6.16.405.187 W slot   operator(): id  3 | task 10723 | need to evaluate at least 1 token for each active slot (n_past = 2115, task.n_tokens() = 2115)
+6.16.405.193 W slot   operator(): id  3 | task 10723 | n_past was set to 2114
+6.17.262.896 W slot   operator(): id  3 | task 10778 | need to evaluate at least 1 token for each active slot (n_past = 2095, task.n_tokens() = 2095)
+6.17.262.901 W slot   operator(): id  3 | task 10778 | n_past was set to 2094

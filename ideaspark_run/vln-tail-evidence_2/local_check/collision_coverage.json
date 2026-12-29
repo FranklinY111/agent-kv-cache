@@ -1,0 +1,94 @@
+{
+  "phase": "phase3_collision",
+  "mode": "local_snapshot",
+  "empty_windows": [],
+  "missing_jobs": [
+    "0-10mo: arxiv (unavailable)",
+    "0-10mo: openalex (unavailable)",
+    "0-10mo: semanticscholar (unavailable)",
+    "0-10mo: openreview (unavailable)",
+    "No live signature or alias search: local comparison only"
+  ],
+  "windows": [
+    {
+      "window": "0-10mo",
+      "records": 13,
+      "ok": [
+        "local_snapshot_collision"
+      ],
+      "missing": [
+        "arxiv (unavailable)",
+        "openalex (unavailable)",
+        "semanticscholar (unavailable)",
+        "openreview (unavailable)"
+      ]
+    },
+    {
+      "window": "0-48mo",
+      "records": 17,
+      "ok": [
+        "local_snapshot_alias_collision"
+      ],
+      "missing": []
+    }
+  ],
+  "jobs": [
+    {
+      "job": "arxiv",
+      "connector": "arxiv",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "openalex",
+      "connector": "openalex",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "semanticscholar",
+      "connector": "semanticscholar",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "openreview",
+      "connector": "openreview",
+      "window": "0-10mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "local_snapshot_collision",
+      "connector": "local_snapshot",
+      "window": "0-10mo",
+      "status": "ok",
+      "records": 13,
+      "role": "primary",
+      "queries": 5,
+      "failed_queries": 0,
+      "errors": []
+    },
+    {
+      "job": "local_snapshot_alias_collision",
+      "connector": "local_snapshot",
+      "window": "0-48mo",
+      "status": "ok",
+      "records": 17,
+      "role": "primary",
+      "queries": 10,
+      "failed_queries": 0,
+      "errors": []
+    }
+  ],
+  "online_novelty_search": false,
+  "window_precision": "year",
+  "limitation": "Local comparison only. No mechanism terms sent externally. Uses previously retrieved bibliographic records and a supplementary public title list; external prior art outside this set is unverified."
+}

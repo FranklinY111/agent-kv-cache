@@ -1,0 +1,258 @@
+{
+  "request_id": "4f737562-98c1-4ec7-9b69-057abc10def0",
+  "artifacts": {
+    "phase4/work/phase4_implementability.json": {
+      "contract_version": 2,
+      "reviewed_step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "trace_report": {
+        "formalized_procedure": [
+          {
+            "step": "S1",
+            "quoted": "Run Habitat-Sim on a single floor at its motion increments. Use ORB-SLAM3 in RGB-D mode for camera poses and build a common collision map. Project the frozen local Qwen2.5-VL-7B-Instruct model’s landmark boxes with valid depth into a semantic bird’s-eye view (BEV). Give the model the instruction, current view, public reply status, map, visit index, retrieved evidence and remaining budgets. Only the controller commits typed state changes.",
+            "consumes": [
+              "Front RGB-D, intrinsics, ORB-SLAM3 poses, Qwen landmark boxes, public instruction and counters"
+            ],
+            "produces": [
+              "Observed motion space, three mapped patches, west-facing pose x and proposal context"
+            ],
+            "status": "instantiated",
+            "note": "Take the detections and poses as supplied. The current front view faces the west door. Earlier executed headings supplied the east door and north bench. No attribute has a signed read.",
+            "unbound_defaults": [
+              {
+                "parameter": "Map input for the representation controls",
+                "basis": "The VLM sees the map and visit index. A language-only or spatial-only arm could inadvertently read the full visit history through those fields.",
+                "suggestion": "List the fields exposed in each arm. Share collision geometry and pose corrections and charge each representation for its own persistent state."
+              }
+            ]
+          },
+          {
+            "step": "S2",
+            "quoted": "Have the VLM parse ordered route clauses, a finite set H of explicit possible intents and the next waypoint or STOP. Each intent specifies a clause, landmark class and visible attribute. During route progress, open a visit on entry into a landmark’s approach region and close it on exit. Calibrate the radius r on training trajectories to separate consecutive landmarks. Store the clause, traversal order, entry pose, patch in keyframe coordinates and approach waypoint. Tag inspection excursions separately so they cannot advance route ordinals. Reproject after pose corrections and suspend disputed links until rechecked. For each intent, link every eligible registered visit to its attribute test, including those with unknown readings.",
+            "consumes": [
+              "Earlier route entries and exits, corrected patches, approach radius, parsed clauses and possible references"
+            ],
+            "produces": [
+              "Door visits 1 and 2, bench visit 3, two pending lists and the proposed turn to north at y"
+            ],
+            "status": "instantiated",
+            "note": "The painting reference tests doors 1 and 2. The plant reference tests bench 3. A paid inspection can update a test without creating another route passage.",
+            "unbound_defaults": [
+              {
+                "parameter": "Association after pose correction",
+                "basis": "Nearby entrances may overlap after correction. The text suspends disputed links but leaves the dispute criterion open.",
+                "suggestion": "Fix the acceptance test on training routes and check that a disputed patch cannot silently transfer a read to a neighboring visit."
+              }
+            ]
+          },
+          {
+            "step": "S3",
+            "quoted": "Charge the semantic layer, plan, active ledger and indexes against persistent bytes B before deriving the remaining capacity M for fixed-format evidence packets. Store a witnessed match or explicit mismatch with its source crop and pose. Missing, ambiguous or disputed reads remain unknown. Discard redundant packets for the same key first, and retire a finished key only after the last clause that references it. Flag ledger overflow as unresolved. The localizer exposes only geometry and corrected poses, with no searchable image archive.",
+            "consumes": [
+              "Persistent cap, measured metadata, fixed packet format, pending keys and actual observations"
+            ],
+            "produces": [
+              "Two packet slots and three unresolved keys"
+            ],
+            "status": "instantiated",
+            "note": "For illustration, 12 KiB total with 4 KiB of mandatory state leaves room for two 4 KiB packets. Each reply’s complete list fits separately.",
+            "unbound_defaults": [
+              {
+                "parameter": "Byte accounting during a walk",
+                "basis": "A new map update can reduce the packet capacity between reserving a scan and storing it.",
+                "suggestion": "Define the serialization and remeasure mandatory bytes before committing packets, including any persistent failed-read index."
+              }
+            ]
+          },
+          {
+            "step": "S4",
+            "quoted": "Build a graph of reachable positions and headings using legal turns and steps through observed free space. For each pose v, put a key in the predicted scan set C(v) only when its mapped patch projects inside the camera frustum, depth rays are clear and projected area exceeds the readability bound A calibrated on training data. Exclude unknown geometry and failed pose–key pairs until the map changes. A doorway can supply a patch while its decoration remains unreadable.",
+            "consumes": [
+              "Legal headings and transitions, linked patches, projected areas, clear depth rays and failed pairs"
+            ],
+            "produces": [
+              "Predicted scan masks for west, east, north and south"
+            ],
+            "status": "instantiated",
+            "note": "Assume only the west door, east door and bench pass the visibility tests at their respective headings. The south mask is empty. Each quarter-turn or scan costs one unit.",
+            "unbound_defaults": [
+              {
+                "parameter": "Expiry of a failed read",
+                "basis": "An unrelated change to a distant cell could re-enable a failed scan if every map update counts.",
+                "suggestion": "Specify which geometric or pose changes invalidate a failed pose–key record."
+              }
+            ]
+          },
+          {
+            "step": "S5",
+            "quoted": "Run breadth-first search over pose and a bit mask of covered keys. Turns and forward steps change pose. A scan adds all of C(v) at unit cost. From x enumerate walks P that return to x within remaining inspection allowance R, keeping the cheapest per coverage set. At the same pose, prune a state if a superset of its coverage was reached at equal or lower cost, since unwanted packets can be declined. For each P enumerate sets S of at most M packets from existing reads, current reads and provisional reservations for scans on P. From y repeat the closed-walk search for each intent’s remaining keys. After a reply, packets irrelevant to that intent can be dropped. Assign infinite cost if its complete list cannot fit M or no walk fits the allowance left by P. Among feasible choices prefer shorter P, lower worst revisit cost, more retained valid packets and finally stable ID order.",
+            "consumes": [
+              "Current and proposed headings, two key lists, visibility masks, two slots and four inspection actions"
+            ],
+            "produces": [
+              "A common west scan, a reservation for door 1 and separate fallback walks from north"
+            ],
+            "status": "instantiated",
+            "note": "From north, either door alone costs three actions. Both together require four turns and two scans. A west scan before departure leaves three actions for the east door or one for the bench. No empty early walk works for both replies.",
+            "unbound_defaults": [
+              {
+                "parameter": "Definition of the comparison groups",
+                "basis": "The set of missing keys changes when a policy chooses its retained records. Grouping by that later set would condition the comparison on the intervention.",
+                "suggestion": "Freeze the reference missing keys, proposed pose and remaining allowance on the shared prefix before either policy chooses records. Use independent visibility annotations only for scoring and grouping."
+              }
+            ]
+          },
+          {
+            "step": "S6",
+            "quoted": "For a common route step, commit S and advance when the selected P is empty. Otherwise free slots by dropping packets outside S, execute P including its return to x, debit the actions and store only requested actual reads. Mark failed pose–key pairs and finish the planned return after a failed scan. If motion is blocked, interrupt the walk and replan from the actual pose. Recompute with observed outcomes before departure. For an unmapped waypoint, have the VLM select a reachable frontier of known free space toward the clause and apply the same check to each step of the shortest known path.",
+            "consumes": [
+              "West scan reservation, actual read, motion feedback and remaining allowances"
+            ],
+            "produces": [
+              "One signed packet, three remaining inspection actions and a released turn to north"
+            ],
+            "status": "instantiated",
+            "note": "Suppose the paid scan explicitly rules out the painting at door 1. Replanning now permits the empty walk. An unreadable scan would leave this key pending and suppress the failed pair.",
+            "unbound_defaults": [
+              {
+                "parameter": "Current read versus paid inspection",
+                "basis": "A frame already facing west may supply a result before an explicit scan. The departure decision changes if a second read is free.",
+                "suggestion": "Specify which signs the ordinary proposal returns and charge additional reads and scans consistently in every arm."
+              }
+            ]
+          },
+          {
+            "step": "S7",
+            "quoted": "If no shared plan covers every alternative, ask which named attribute or reference the user intends when a reply is available, the question budget permits it and the answer could narrow differing lists. Filter H only after an actual answer, then recompute immediately, including any needed scan. Do not repeat an unanswered question until availability changes. Without an answer, maximize the number of affordable alternatives, apply the same tie rules, perform the selected inspection and release a common step with the uncovered risk recorded.",
+            "consumes": [
+              "Alternative lists, feasibility flags, public reply availability and question count"
+            ],
+            "produces": [
+              "A reduced list on reply or an explicitly risky departure without one"
+            ],
+            "status": "instantiated",
+            "note": "The four-action case needs no early question. With only three actions, the painting list no longer fits even with the early scan. An available answer selecting the bench allows immediate departure. Without a reply only the bench remains affordable.",
+            "unbound_defaults": [
+              {
+                "parameter": "Worst cost in a partial plan",
+                "basis": "If any alternative is unreachable, the worst cost across all alternatives is infinite even when two plans protect the same number of replies.",
+                "suggestion": "State whether tied partial plans compare the worst affordable cost or skip the infinite tie and compare retained packets."
+              }
+            ]
+          },
+          {
+            "step": "S8",
+            "quoted": "Retrieve evidence by clause, visit order and test key. If all alternatives already imply the same grounded waypoint, pass it to the VLM. Otherwise ask about the unresolved preference when possible, then search from x for the required inspections without deferring any missing check. End inspection when none is missing. A unique witnessed match after checking competing visits releases the waypoint for VLM replanning or permits STOP on verified arrival. Conflicting, absent or unresolved evidence cannot confirm STOP. Report failure when no admissible action remains.",
+            "consumes": [
+              "Actual reply, visit-linked packet signs, current pose, available inspections and agent-side arrival check"
+            ],
+            "produces": [
+              "A unique grounded waypoint, STOP after verified arrival or failure"
+            ],
+            "status": "instantiated",
+            "note": "At the checkpoint the user selects the painting. Turn east, scan and return north. A witnessed match at door 2 plus the explicit mismatch at door 1 releases door 2. Independent target regions score the eventual stop.",
+            "unbound_defaults": [
+              {
+                "parameter": "Final checks when the user cannot answer",
+                "basis": "The text specifies consensus and a selected list. Different live lists with missing evidence leave the required final checks ambiguous if no answer arrives.",
+                "suggestion": "Specify whether all live lists must be checked for consensus and when the agent must report failure. Keep the evaluator’s region hidden from the arrival check."
+              }
+            ]
+          },
+          {
+            "step": "S9",
+            "quoted": "Vary persistent storage B, initial inspection allowance R, primitive action limit L, model-call limit F and question limit U within the deployment envelope on development routes, then freeze them for each comparison. Apply the limits from the start. Every turn and translation consumes L. Inspection turns, steps and scans consume R. Every VLM invocation, including scans and reads, consumes F, and each attempted question consumes U. Reject actions over budget and count exhaustion as failure.",
+            "consumes": [
+              "Frozen byte, inspection, motion, call and question caps plus the complete action log"
+            ],
+            "produces": [
+              "Debited counters, admissibility and a scored rollout including exhaustion"
+            ],
+            "status": "instantiated",
+            "note": "Through the final check the illustration spends four inspection actions, three turns including the common route turn, one question and at least two VLM calls for scans. Route proposals, reads and subsequent travel are charged separately.",
+            "unbound_defaults": [
+              {
+                "parameter": "Stationary scan accounting",
+                "basis": "Turns and translations explicitly consume the primitive limit. The treatment of a stationary scan under that limit affects comparisons with direct tool choice.",
+                "suggestion": "Declare the primitive charge of a stationary scan in every arm. Debit the inspection allowance and every actual VLM invocation independently."
+              }
+            ]
+          }
+        ],
+        "dry_run": {
+          "instance": "Illustrative hand trace only. One known turning position has four headings 90° apart. The proposed route turn is west to north. Only the west and east scans cover their respective door tests. Only the north scan covers the bench test. No other pose can cover these tests more cheaply. The reply becomes available at north. Assume adequate motion and call limits and one allowed question.",
+          "execution": {
+            "mode": "unexecuted",
+            "reason": "idea depth",
+            "script": "",
+            "output": ""
+          },
+          "computed_quantities": [],
+          "anomalies": []
+        },
+        "negative_control": {
+          "executed": false,
+          "moved_outcome": null,
+          "evidence": "By inspection, the largest separate trip costs three actions and would permit departure with neither door read. The unchanged final planner needs six to check both from north against four available. This predicts a different departure decision. Correct stops have not been measured."
+        },
+        "degenerate_probes": [
+          {
+            "probe": "Both door tests share the east scan.",
+            "behavior": "The joint and largest individual costs are both three. Both policies can leave immediately.",
+            "finding": null
+          },
+          {
+            "probe": "Only one packet fits.",
+            "behavior": "The two-door list fails the storage test even if a single scan covers both. The bench list still fits.",
+            "finding": null
+          }
+        ],
+        "claim_step_map": [
+          {
+            "claim": "Under matched resource caps and delayed clarification, using the joint cost of revisiting missing clues to choose what to retain and when to leave should improve correct stops over pricing each clue separately, especially when each trip fits alone but the combined trip does not.",
+            "established_by": "S1, S2, S3, S4, S5, S6, S7, S8, S9",
+            "strength_grade": "empirical"
+          },
+          {
+            "claim": "While the visit ledger fits and its links remain valid, an unreadable or discarded attribute can remain an explicit pending check for the original passage without changing route order during an inspection.",
+            "established_by": "S2, S3, S6, S8",
+            "strength_grade": "conditional"
+          },
+          {
+            "claim": "On the current map, a shared inspection and retention choice can leave different affordable return walks for different replies, provided the user selects an intent before its final checks.",
+            "established_by": "S3, S4, S5, S6, S7",
+            "strength_grade": "conditional"
+          },
+          {
+            "claim": "The predicted correct-stop advantage over the largest individual trip cost should shrink when the missing checks share a viewpoint.",
+            "established_by": "S4, S5, S6, S8, S9",
+            "strength_grade": "empirical"
+          }
+        ],
+        "naive_comparison": {
+          "verdict": "confronts_obstacle",
+          "reasoning": "Individual affordability can count the same remaining actions twice. A common early scan leaves enough actions for whichever complete list the user selects. Forecast errors, late answers and travel limits can still prevent a correct stop."
+        }
+      },
+      "underspecified_points": []
+    },
+    "phase4/work/cost_assessment.json": {
+      "candidate_sha256": "969da0ab4735ed065c7a361793055dfe5fb67a7e05c9896808566014ded8548e",
+      "user_budget": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+      "original_estimate": "Local frozen-weight inference only, with no paid API calls. Estimate campaign GPU-days G by profiling complete paired rollouts on the available 80GB-class hardware including repeat runs, map updates and controls before setting scope. Count CPU search latency and manual route, reply and stop-region checks separately. Feasibility depends on profiling, scene access and eligible route yield.",
+      "current_estimate": "Unknown total GPU-days. Illustratively, 10,000 complete rollouts at 2–30 GPU-minutes each would take about 14–208 GPU-days. Paid API cost is zero.",
+      "status": "unknown",
+      "basis": "Repeated local Qwen calls across prefixes, legal intents, reply schedules, controls and repeat runs drive GPU time. At 10,000 rollouts the inferred 150 GPU-day ceiling allows 21.6 GPU-minutes per rollout before development overhead. These are sensitivity examples. Neither rollout count nor throughput has been measured. Profile full runs with map updates and account separately for exponential CPU search, scene access and manual checks of routes, replies and stop regions.",
+      "change_reason": "The local model and full comparison scope are unchanged. The illustration gives a break-even point while hardware profiling and eligible route yield remain outstanding."
+    }
+  }
+}

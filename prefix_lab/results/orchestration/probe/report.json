@@ -1,0 +1,515 @@
+{
+  "scope": "Replay of OOF dispatches only. No tool execution or task scoring.",
+  "protocol": "First 8 sorted task IDs per teacher and domain, trial 0. Alternate method order each episode. Erase before each path. Skip replies. Timings sum completion requests only, excluding warmup.",
+  "physical_slots": 1,
+  "grammar": "root ::= \"1\"",
+  "suffixes": {
+    "cold": "A | Reply only 1.<|im_end|>\n<|im_start|>assistant\n",
+    "warm": "B | Reply only 1.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "domains": {
+    "retail": {
+      "fixed_ce": {
+        "episodes": 16,
+        "steps": 210,
+        "skipped_replies": 125,
+        "calls": 85,
+        "switches": 22,
+        "expected_static": 35330,
+        "observed_static": 35330,
+        "suffix_n": 1020,
+        "abs_error": 0,
+        "mismatches": 0,
+        "input_n": 140421,
+        "prompt_n": 36350,
+        "cache_n": 104071,
+        "predicted_n": 170,
+        "prompt_ms": 3775.368,
+        "predicted_ms": 1526.3410000000001,
+        "ttft_ms": 5292.023499991046,
+        "wall_ms": 6833.23900000687
+      },
+      "selected": {
+        "episodes": 16,
+        "steps": 210,
+        "skipped_replies": 125,
+        "calls": 85,
+        "switches": 20,
+        "expected_static": 34400,
+        "observed_static": 34400,
+        "suffix_n": 1020,
+        "abs_error": 0,
+        "mismatches": 0,
+        "input_n": 140132,
+        "prompt_n": 35420,
+        "cache_n": 104712,
+        "predicted_n": 170,
+        "prompt_ms": 3730.218,
+        "predicted_ms": 1537.957,
+        "ttft_ms": 5395.62500003376,
+        "wall_ms": 6948.531400012143
+      }
+    },
+    "airline": {
+      "fixed_ce": {
+        "episodes": 16,
+        "steps": 222,
+        "skipped_replies": 121,
+        "calls": 101,
+        "switches": 21,
+        "expected_static": 31359,
+        "observed_static": 31359,
+        "suffix_n": 1212,
+        "abs_error": 0,
+        "mismatches": 0,
+        "input_n": 164361,
+        "prompt_n": 32571,
+        "cache_n": 131790,
+        "predicted_n": 202,
+        "prompt_ms": 3803.398,
+        "predicted_ms": 1798.301,
+        "ttft_ms": 5653.800700030843,
+        "wall_ms": 7469.417800028168
+      },
+      "selected": {
+        "episodes": 16,
+        "steps": 222,
+        "skipped_replies": 121,
+        "calls": 101,
+        "switches": 13,
+        "expected_static": 29064,
+        "observed_static": 29064,
+        "suffix_n": 1212,
+        "abs_error": 0,
+        "mismatches": 0,
+        "input_n": 164691,
+        "prompt_n": 30276,
+        "cache_n": 134415,
+        "predicted_n": 202,
+        "prompt_ms": 3694.13,
+        "predicted_ms": 1790.138,
+        "ttft_ms": 5500.283299996227,
+        "wall_ms": 7308.661299994128
+      }
+    }
+  },
+  "episodes": [
+    {
+      "domain": "retail",
+      "teacher": "gpt-4o",
+      "task": 0,
+      "trial": 0,
+      "episode": 0,
+      "fold": 4,
+      "steps": 16,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "gpt-4o",
+      "task": 1,
+      "trial": 0,
+      "episode": 1,
+      "fold": 4,
+      "steps": 18,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "gpt-4o",
+      "task": 2,
+      "trial": 0,
+      "episode": 2,
+      "fold": 4,
+      "steps": 16,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "gpt-4o",
+      "task": 3,
+      "trial": 0,
+      "episode": 3,
+      "fold": 4,
+      "steps": 16,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "gpt-4o",
+      "task": 4,
+      "trial": 0,
+      "episode": 4,
+      "fold": 4,
+      "steps": 12,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "gpt-4o",
+      "task": 5,
+      "trial": 0,
+      "episode": 5,
+      "fold": 1,
+      "steps": 6,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "gpt-4o",
+      "task": 6,
+      "trial": 0,
+      "episode": 6,
+      "fold": 1,
+      "steps": 12,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "gpt-4o",
+      "task": 7,
+      "trial": 0,
+      "episode": 7,
+      "fold": 1,
+      "steps": 8,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "sonnet-35-new",
+      "task": 0,
+      "trial": 0,
+      "episode": 460,
+      "fold": 4,
+      "steps": 11,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "sonnet-35-new",
+      "task": 1,
+      "trial": 0,
+      "episode": 461,
+      "fold": 4,
+      "steps": 12,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "sonnet-35-new",
+      "task": 2,
+      "trial": 0,
+      "episode": 462,
+      "fold": 4,
+      "steps": 16,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "sonnet-35-new",
+      "task": 3,
+      "trial": 0,
+      "episode": 463,
+      "fold": 4,
+      "steps": 15,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "sonnet-35-new",
+      "task": 4,
+      "trial": 0,
+      "episode": 464,
+      "fold": 4,
+      "steps": 19,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "sonnet-35-new",
+      "task": 5,
+      "trial": 0,
+      "episode": 465,
+      "fold": 1,
+      "steps": 6,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "sonnet-35-new",
+      "task": 6,
+      "trial": 0,
+      "episode": 466,
+      "fold": 1,
+      "steps": 14,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "retail",
+      "teacher": "sonnet-35-new",
+      "task": 7,
+      "trial": 0,
+      "episode": 467,
+      "fold": 1,
+      "steps": 13,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "gpt-4o",
+      "task": 0,
+      "trial": 0,
+      "episode": 0,
+      "fold": 2,
+      "steps": 15,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "gpt-4o",
+      "task": 1,
+      "trial": 0,
+      "episode": 1,
+      "fold": 4,
+      "steps": 5,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "gpt-4o",
+      "task": 2,
+      "trial": 0,
+      "episode": 2,
+      "fold": 0,
+      "steps": 11,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "gpt-4o",
+      "task": 3,
+      "trial": 0,
+      "episode": 3,
+      "fold": 3,
+      "steps": 30,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "gpt-4o",
+      "task": 4,
+      "trial": 0,
+      "episode": 4,
+      "fold": 2,
+      "steps": 12,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "gpt-4o",
+      "task": 5,
+      "trial": 0,
+      "episode": 5,
+      "fold": 2,
+      "steps": 12,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "gpt-4o",
+      "task": 6,
+      "trial": 0,
+      "episode": 6,
+      "fold": 3,
+      "steps": 11,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "gpt-4o",
+      "task": 7,
+      "trial": 0,
+      "episode": 7,
+      "fold": 3,
+      "steps": 12,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "sonnet-35-new",
+      "task": 0,
+      "trial": 0,
+      "episode": 200,
+      "fold": 2,
+      "steps": 20,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "sonnet-35-new",
+      "task": 1,
+      "trial": 0,
+      "episode": 201,
+      "fold": 4,
+      "steps": 10,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "sonnet-35-new",
+      "task": 2,
+      "trial": 0,
+      "episode": 202,
+      "fold": 0,
+      "steps": 15,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "sonnet-35-new",
+      "task": 3,
+      "trial": 0,
+      "episode": 203,
+      "fold": 3,
+      "steps": 17,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "sonnet-35-new",
+      "task": 4,
+      "trial": 0,
+      "episode": 204,
+      "fold": 2,
+      "steps": 14,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "sonnet-35-new",
+      "task": 5,
+      "trial": 0,
+      "episode": 205,
+      "fold": 2,
+      "steps": 12,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "sonnet-35-new",
+      "task": 6,
+      "trial": 0,
+      "episode": 206,
+      "fold": 3,
+      "steps": 10,
+      "order": [
+        "fixed_ce",
+        "selected"
+      ]
+    },
+    {
+      "domain": "airline",
+      "teacher": "sonnet-35-new",
+      "task": 7,
+      "trial": 0,
+      "episode": 207,
+      "fold": 3,
+      "steps": 16,
+      "order": [
+        "selected",
+        "fixed_ce"
+      ]
+    }
+  ],
+  "elapsed_s_including_startup": 53.990664100001595
+}

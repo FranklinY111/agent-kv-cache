@@ -1,0 +1,446 @@
+{
+  "intake": {
+    "domain": "室内连续视觉语言导航（VLN-CE），由高层 VLM 沿整条路线规划、取证和决定停点。",
+    "venue": "机器人学习或视觉会议的方法论文，未指定会期",
+    "time": "按默认资源窗口暂估五个月，未指定截稿日",
+    "data": [
+      "可考虑 R2R-CE、RxR-CE 的室内路线和未见场景。原始任务不提供所需的交互真值。",
+      "涉及历史回指、短暂可见线索和用户意图的情形需另行核查频率及标注可回答范围。区分自然样本与受控变体。"
+    ],
+    "compute": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+    "expertise": "按能搭建仿真、调度 VLM 工具及使用在线定位建图的研究者估计，未确认硬件或数据许可。",
+    "preference": "empirical",
+    "baseline": "以 RecurNav 的路线记忆和进度复核为近邻。匹配对照用同一冻结 VLM、控制器和可用工具，纳入显式待验证条件与直接工具选择。与原论文不同的传感或工具配置须标为改编。",
+    "user_direction": "基于关键事件的vlnagent导航系统，核心是融合探索加记忆搜索加询问的一个基于关键事件的触发agent导航，核心问题是解决什么事件值得记忆？memory map如何组织？何时触发探索，探索模块用什么算法，核心规划思路还是基于vlm agent。何时需要询问，甚至在默写场景需要一起使用？",
+    "map_direction_verbatim": "以及以何种形式组织memory map比较创新或者有效果？语言摘要？我倾向于bev 语义map或者slam 语义map",
+    "excluded_direction": "n_a",
+    "limitation": "关键事件的用途可能在离开现场后才显现。有限视野和存储下，当前动作正确仍可能导致后续无法分清经过顺序、地标所指或应停位置。",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "domain (indoor continuous setting from intake)",
+      "venue",
+      "time",
+      "data",
+      "compute (IdeaSpark default, no user commitment)",
+      "expertise",
+      "preference",
+      "baseline",
+      "limitation (operational interpretation)",
+      "contribution_type"
+    ],
+    "phase2_scope": [
+      "把“默写场景”理解为“某些场景”。覆盖整段路线及停点，不能仅讨论岔路口首张图。既有 SFV 仅为个人构思。",
+      "前视 RGB-D、在线 SLAM 或里程计和可达地图为暂定条件。说明高层 VLM 可见信息、调用和写入权限，哪些事件值得存、何时遗忘、怎样关联地图并随位姿或证据修订。区分 SLAM 的位姿估计与 BEV 的空间表达。比较纯语言摘要、空间语义地图和事件记忆的各自增量，不预设 BEV 获胜。",
+      "交代何时继续走或停、查记忆、原地观察、平移探索及具体探索算法、询问内容与时机、多个动作的先后和何时结束取证。用户只确认意图、指代或偏好，不提供全局路径、未见现场真值或坐标。空检索不等于目标不存在。",
+      "固定相同的已观测前缀、传感能力、定位和底层可达地图、模型与存储、调用、移动及询问预算。分开核验表示、写入遗忘和取证策略，闭环分流后的新观测由各自动作产生。决策不得读取未来答案或隐藏标注。"
+    ]
+  },
+  "bottleneck_statement": "在允许用户稍后澄清指代的路线导航中，一条线索最后能低成本看清的时刻，可能早于知道它会决定哪次转向或停点的时刻。例如沿途两扇门的侧牌只在经过时容易看清，用户后来才说明要找蓝牌门。若交换两块牌后，当前视野、地图和所有可查记录仍相同，而正确停点不同，仅凭这些输入就无法区分两种情况。RecurNav（semanticscholar:d0c212558112a44720fb195292748f1ac859d46e）记录每步视图并复核过门次序，但前视相机从未拍到的侧牌不会出现在回放中。LookStep（arxiv:2609.02350）的有界队列还可能淘汰拍到的线索。ESearch-R1（semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6）已能在询问、查记忆和移动间权衡成本，所述检索接口却未规定沿路哪些事实还能查到。问题在于何时继续行走会令后续路线选择失去可区分的依据，何时即使意图未定也可放心继续。这是有条件的失效情形，其自然频率及影响尚待验证。",
+  "closest_adjacent": [
+    {
+      "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+      "is_anchor": true,
+      "summary_and_residue": "RecurNav 每步存视图和位姿，冻结 VLM 可预览、查历史、按检查点改道，完成或停下前还会复核包括过门次序在内的证据。原接口允许六向预览且没有用户澄清动作，不能据此推断前视且转头计费时，哪些早期观察值得为后续指代付费采集和保留。"
+    },
+    {
+      "paper_id": "arxiv:2609.02350",
+      "is_anchor": false,
+      "summary_and_residue": "LookStep 学习每步写入和事件角色，保留的视图按先进先出更新。早期证据即使被正确选中，也可能在后来需要回指时被挤出队列。"
+    },
+    {
+      "paper_id": "arxiv:2608.28279",
+      "is_anchor": false,
+      "summary_and_residue": "STEGNav 将对象、前沿和近期执行轨迹连成图，保留重复访问的顺序并重新关联长期锚点。短窗随子任务结束清空，长期锚点要求正向验证，途经而未选作目标的观察未必还保有对应的那次经过记录。"
+    },
+    {
+      "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+      "is_anchor": false,
+      "summary_and_residue": "CoReMem 用世界坐标下的多分辨率 BEV 几何与对象、区域节点组织空间记忆，另向策略提供视觉历史。其覆盖性质约束的是保留区域的空间支持，不能推出与某次经过绑定的短暂属性也能从有限历史中读回。"
+    },
+    {
+      "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+      "is_anchor": false,
+      "summary_and_residue": "ESearch-R1 把导航、询问、记忆检索和结束放进同一决策空间，按移动距离和提问次数等计费。方法定义了按键检索过去经验，却未规定先前漏看或淘汰后，未来澄清所需的历史事实如何仍可获取。"
+    },
+    {
+      "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+      "is_anchor": false,
+      "summary_and_residue": "TANDEM 使用语言空间记忆、已确认事实和提问预算，在八视图全景下选提问、移动或停下。它的方向提示可依据最短路径片段与占据图生成，不能把这种协助等同于只能确认意图的用户对历史路线的补证。"
+    },
+    {
+      "paper_id": "arxiv:2610.15362",
+      "is_anchor": false,
+      "summary_and_residue": "LERR-Nav 在探索、恢复、回忆等策略间切换，保留执行摘要并按时间稀疏化图像与地图。单层探索后的回查依赖留存关键点，较早且不在关键点的细节未必足以支持后续路线回指。"
+    }
+  ],
+  "method_lineage": {
+    "line": "局部可观测导航中，既往观测如何支持下一步运动、补充信息与停点判断。",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "部分可观测马尔可夫决策过程",
+        "move": "由动作与观测历史推断隐状态并比较行动的长期回报。",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "真实视觉历史和语言意图难以枚举。",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "基于记忆的部分可观测控制（如有限状态控制器）",
+        "move": "以随观测更新的内部状态为下一次动作选择提供历史依据。",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "哪些历史差异对具身任务有用须由具体任务界定。",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "R2R 序列到序列导航",
+        "move": "将语言指令与访问过的视觉序列用于选择方向或停止。",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "离散视点隐藏实际移动途中短时可见的内容。",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "VLN-CE",
+        "move": "将语言路线落在连续环境中的局部观测与动作上。",
+        "parent": "n2",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "长程指代需要显式获取较早的局部信息。",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "NavGPT",
+        "move": "将位置、观察与动作历史组织为语言模型可读的导航上下文。",
+        "parent": "n2",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "语言历史与连续移动中的视觉核验仍需对齐。",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "ReAct 具身任务策略",
+        "move": "让语言模型利用逐步返回的历史观察决定下一次工具操作。",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "工具反馈的长期可用性与行动代价取决于具体环境。",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "r",
+        "method": "RecurNav",
+        "move": "结合子任务起始视图、逐步历史和运动反馈，途中复核并在完成前检查证据。",
+        "parent": "n4",
+        "provenance": "retrieved:semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "若后来才明确需要哪条线索，早先未拍到的内容无法事后查回。",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "l",
+        "method": "LookStep",
+        "move": "联合生成记忆写入、角色和行动，并在有界队列内保留事件。",
+        "parent": "n3",
+        "provenance": "retrieved:arxiv:2609.02350",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "正确写入的观察也可能早于使用时刻被淘汰。",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "m",
+        "method": "CoReMem",
+        "move": "在固定节点预算下维持空间覆盖及实例归属。",
+        "parent": "n3",
+        "provenance": "retrieved:semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "同样的空间覆盖可对应不同的事件记录完整性。",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "s",
+        "method": "STEGNav",
+        "move": "连通前沿、对象、短期执行序列与长期验证结果。",
+        "parent": "n5",
+        "provenance": "retrieved:arxiv:2608.28279",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "未成为成功终点的经过事件在短窗失效后可能无法再定位到特定访问。",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "e",
+        "method": "ESearch-R1",
+        "move": "使询问、查询历史与行走共享成本敏感决策。",
+        "parent": "n5",
+        "provenance": "retrieved:semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "检索操作的价格不能说明澄清后所需的事实是否仍可获得。",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "t",
+        "method": "Ask When It Pays",
+        "move": "区分问题类型与回答代价，分开保存确认事实和空间判断。",
+        "parent": "n5",
+        "provenance": "retrieved:semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "用户仅知意图时，其回答无法补齐未采集的现场事实。",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "x",
+        "method": "LERR-Nav",
+        "move": "在探索、回忆与恢复间切换，摘要与稀疏图像地图配对。",
+        "parent": "n5",
+        "provenance": "retrieved:arxiv:2610.15362",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "晚到的回查需求可能落在关键点和保留视图之外。",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c1",
+        "method": "主动视觉（Bajcsy）",
+        "move": "主动改变视点和传感动作以获得可辨信息。",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "需要知道当前哪些视觉差异值得采集。",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "事件演算（Event Calculus）",
+        "move": "以事件及持续区间推断特定时刻成立的事实。",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "推理依赖实际记录到的事件。",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "信息价值决策（Howard）",
+        "move": "按获知信息后决策回报的变化评价信息。",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "未来可能的回答及再观察成本需要可信估计。",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c4",
+        "method": "前沿探索（Yamauchi）",
+        "move": "从已知自由空间与未知空间边界选择探索目标。",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "已访问区域里遗漏的细节可能与覆盖面积无关。",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c5",
+        "method": "对话式导航 CVDN",
+        "move": "沿途通过导航员和帮助者的对话补充目标信息。",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "帮助者掌握的路线信息与只知道意图的用户不同。",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c6",
+        "method": "ORB-SLAM 关键帧筛选",
+        "move": "按几何冗余剔除关键帧以控制建图成本。",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "定位冗余的画面仍可能包含独有的指代线索。",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "父子关系表示功能演进，并非论文自述的直接继承。共同节点 n1 把已采集历史形成的状态交给后续决策，其充分性在未来可有多种澄清时需要检验。只有 retrieved 节点是本次论文证据。parametric 节点及年代只作历史提醒，尤其是 2–4 年段。六条旁支仅用于核对已有具体方法，不能据此判定新颖性、设立缺口或推导共同假设。"
+  },
+  "what_phase_0_did_not_address": [
+    "在 RecurNav 式途中核验中，如何在有限观察与存储下，等到后续指代明确时仍分得清同一路段的不同经过，即便当时它们支持相同的下一步动作？ — stakes: 室内助手可能沿途走对却停在错误门口，或为核实一个已路过的细节付出整段折返成本。",
+    "在 ESearch-R1 式交互中，当用户只知所指、现场只能证实属性、单次查询又不足以确定目标时，哪些行动顺序能保住后续作出正确决定的机会，哪些情况下可以直接走？ — stakes: 过早提问会反复打扰用户，过迟取证则可能耗尽剩余里程，导致本可完成的路线失败。",
+    "沿用 n1 将已有历史交给下一次决策的做法，在 RecurNav 的同一条路线前缀可接不同合法澄清时，能否独立于之后可问到什么、还能以何种代价补看，判定当时的记忆已足够？ — stakes: 若判断不能独立成立，固定回放中的记忆质量和地图覆盖率就不足以预测在线交互导航中的实际停点表现。"
+  ],
+  "anchor_rule_pinning": {
+    "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+    "method_chars": 14983,
+    "pinned": [
+      "A frozen VLM chooses each tool call, and the harness maintains the route state, executes the call, and returns its outcome.",
+      "Each physical step adds a view and its camera pose to the route history.",
+      "The harness stores the instruction and the ordered subgoals with their completion criteria, status, and supporting frame references.",
+      "Up to two lessons and two cases share a 3,600-character context budget, with lessons placed first.",
+      "The gate combines this guidance with the current visual and motion evidence to assess the proposal.",
+      "Each unresolved route restarts at its original pose using the updated bank."
+    ],
+    "unpinned": [
+      "复核器接受与拒绝的完整提示及解码规则",
+      "单次可见历史视图总数、每批失败轨迹的数量和构成",
+      "同分条目的排序规则",
+      "递归重试上限 K 的具体取值"
+    ],
+    "sufficient_for_faithful_generator": false,
+    "why": "材料给出复核输入、检索上限与经验更新，缺少精确复制所需的上述细节。此处将 RecurNav 作为近邻，不声称已重建其流程。"
+  },
+  "phase2_hard_constraints": [
+    "如对 RecurNav 流程进行模拟或据其表现提出结论，须对所有未固定规则和参数做组合网格比较并跨设置报告，不能依据单一猜测值声称复现或优势。"
+  ],
+  "domain_pattern_distribution": {
+    "n_total": 49,
+    "n_on_topic": 47,
+    "patterns": [
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 16,
+        "share": 0.34,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 13,
+        "share": 0.28,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 12,
+        "share": 0.26,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 8,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 6,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 5,
+        "share": 0.11,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 4,
+        "share": 0.09,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 3,
+        "share": 0.06,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 2,
+        "share": 0.04,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 1,
+        "share": 0.02,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 1,
+        "share": 0.02,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      }
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "structural_prior_encoding 最多，相关工作能保留空间结构，但空间覆盖本身无法说明哪一次经过的视觉细节仍可查证。"
+  },
+  "retrieval_gaps": [
+    "0-6mo: arxiv (unavailable)；可能漏掉最新的事件写入与交互导航预印本，补充的网页论文不能保证覆盖。",
+    "0-6mo: openreview (unavailable)；近期投稿是否已有延迟澄清下的路线取证方法仍不确定。",
+    "6-24mo: openalex (unavailable)；较早正式发表的记忆地图和主动询问方法缺少交叉索引核对。"
+  ],
+  "fulltext_degraded": false,
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

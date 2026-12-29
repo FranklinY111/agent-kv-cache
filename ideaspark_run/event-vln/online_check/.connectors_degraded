@@ -1,0 +1,20 @@
+{
+  "phase": "phase3_collision",
+  "used": [
+    "semanticscholar"
+  ],
+  "skipped": [
+    "arxiv",
+    "openalex",
+    "openreview"
+  ],
+  "missing_jobs": [
+    "0-10mo: arxiv (unavailable)",
+    "0-10mo: openalex (unavailable)",
+    "0-10mo: openreview (unavailable)",
+    "0-10mo: semanticscholar_collision (zero)"
+  ],
+  "empty_windows": [
+    "0-10mo"
+  ]
+}

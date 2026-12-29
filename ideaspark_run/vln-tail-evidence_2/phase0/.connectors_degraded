@@ -1,0 +1,15 @@
+{
+  "phase": "phase0",
+  "used": [
+    "semanticscholar"
+  ],
+  "skipped": [
+    "arxiv",
+    "openalex",
+    "openreview"
+  ],
+  "missing_jobs": [
+    "0-6mo: openreview (unavailable)"
+  ],
+  "empty_windows": []
+}

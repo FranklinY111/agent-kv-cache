@@ -1,0 +1,22 @@
+{
+  "skill": "novelty-check",
+  "run_id": "2026-12-26_run01",
+  "started_at": "2026-12-26T08:00:29Z",
+  "executor": "codex",
+  "executor_model": "GPT-6",
+  "executor_family": "openai",
+  "executor_model_source": "host",
+  "reviewer_backend": "codex",
+  "resolved_route": {
+    "backend": "codex",
+    "host": "codex",
+    "source": "host-default",
+    "model": "gpt-6-astra",
+    "effort": "xhigh",
+    "transport": "native",
+    "fresh_tool": "spawn_agent",
+    "continuation_tool": "send_input"
+  },
+  "actual_model_override": false,
+  "project_dir": "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache"
+}

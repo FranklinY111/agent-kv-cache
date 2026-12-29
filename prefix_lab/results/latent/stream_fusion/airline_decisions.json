@@ -1,0 +1,48 @@
+{
+  "n": 7128,
+  "calls": 3925,
+  "top1": 0.6532484076433122,
+  "top3": 0.8527388535031847,
+  "hits1": 2564,
+  "hits3": 3347,
+  "mode": 0.7088945005611672,
+  "false_call": 0.2994068061192632,
+  "recall_call": 0.7156687898089172,
+  "correct_call_recall": 0.4935031847133758,
+  "joint": 0.5865600448933782,
+  "gain_vs_hash_ci95": [
+    0.016815286624203823,
+    0.0004776979410892824,
+    0.03390086334577452
+  ],
+  "tool_agree_batch_hidden": 0.7472611464968153,
+  "mode_agree_batch_hidden": 0.9163860830527497,
+  "sample": {
+    "n": 50,
+    "calls": 50,
+    "top1": 0.7,
+    "top3": 0.9,
+    "hits1": 35,
+    "hits3": 45
+  },
+  "by_level": {
+    "90": {
+      "dispatched": 3768,
+      "false_dispatch": 959,
+      "missed_calls": 1116,
+      "found": 2809,
+      "call_and_covered": 0.7156687898089172,
+      "fresh_per_decision": 273.62752525252523,
+      "fresh_per_predicted_call": 517.6265923566879
+    },
+    "80": {
+      "dispatched": 3768,
+      "false_dispatch": 959,
+      "missed_calls": 1116,
+      "found": 2342,
+      "call_and_covered": 0.596687898089172,
+      "fresh_per_decision": 232.66947250280583,
+      "fresh_per_predicted_call": 440.1454352441614
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "reviewer": "Codex, inherited GPT-6 family",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "round2": {"undeclared":[{"site":"prefix_lab/v3_run.py:25–29,57–67; prefix_lab/v3_gate.py:48–53","decision":"--selective 仅适用于交互。门控补测需单独运行 v3_gate.py，传入已有输出目录，且 gate 子目录须尚未创建。","why_it_matters":"主入口的完整运行和 v3_check.py 均不包含门控补测。","class":"interface"}],"stale_rows":["A21 将完整复核写为 7 组脚本。v3_check.py:101–102 要求 8 组参数各覆盖全部 7 种方案，共 56 段。"],"semantic_undeclared":0,"verdict":"gaps"},
+  "round1": {
+    "undeclared": [
+      {
+        "site": "prefix_lab/v3_agents.py:105–122,174–175,232–243",
+        "decision": "车控仅接受正则完整匹配的指令。程序独立解析目标值，要求路由和各角色的受限选项预测均与解析结果一致。",
+        "why_it_matters": "单域和双域的执行结果都包含规则校验贡献，模型无需自行生成工具名和参数。",
+        "class": "semantic"
+      },
+      {
+        "site": "prefix_lab/v3_agents.py:131–143,250–254",
+        "decision": "偏好更新与抽取结果不符时清除旧偏好。删除无需模型同意，并同时清除该域上次成功写入的值。",
+        "why_it_matters": "更正失败和删除会改变后续可召回记录的范围。",
+        "class": "semantic"
+      },
+      {
+        "site": "prefix_lab/v3_agents.py:145–161,240–242",
+        "decision": "no_read 同时屏蔽提示中的记忆与程序校验时的查值。",
+        "why_it_matters": "该对照的偏好和上次值调用必然澄清，即使模型猜对也无法执行。",
+        "class": "semantic"
+      },
+      {
+        "site": "prefix_lab/v3_agents.py:244–255",
+        "decision": "双域先全量核对预测，随后按风量、照明提交。后一步工具失败不回滚前一步。",
+        "why_it_matters": "预测不一致时拒绝整轮与执行中失败后的部分写入具有不同语义。",
+        "class": "semantic"
+      },
+      {
+        "site": "prefix_lab/v3_cases.py:58–66,125–130,147–154",
+        "decision": "strict 核查偏好值但不核对 last。召回与缺值用 effect 计分。配对耗时只累加请求哈希序列和输出文本均一致的轮次。",
+        "why_it_matters": "召回、严格成功和配对延时使用不同的判定条件与分母。",
+        "class": "semantic"
+      },
+      {
+        "site": "prefix_lab/native.py:39–52; prefix_lab/v3_cases.py:71–76,111–114",
+        "decision": "将无标签的 n_busy_slots_per_decode 视为自进程启动起的累计均值，乘累计解码次数后作差。",
+        "why_it_matters": "busy_slots 的解释依赖服务端指标的累计窗口与计数单位。",
+        "class": "interface"
+      },
+      {
+        "site": "prefix_lab/v3_run.py:29–30,62–64; prefix_lab/v3_policy.py:71; prefix_lab/v3_check.py:49,101–102,116",
+        "decision": "运行要求全新输出目录，离线推演固定读取原 V2 归档。完整复核要求 500 段、全部脚本和方案、140 条目录请求。",
+        "why_it_matters": "指定 --out 不改变 V2 输入路径。试运行、分项输出及其他可容纳目录格数不能直接通过完整复核。",
+        "class": "interface"
+      }
+    ],
+    "stale_rows": [
+      "A12 写为回放上一请求，v3_probe.py:21,39–40 实际按顺序回放同角色此前所有请求。",
+      "A5 的相同输入只保证用户脚本一致。v3_cases.py:147–154 和 v3_trace.py:72–87 允许后续模型请求不一致，按哈希另作配对。"
+    ],
+    "semantic_undeclared": 5,
+    "verdict": "gaps"
+  }
+}

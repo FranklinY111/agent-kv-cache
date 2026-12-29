@@ -1,0 +1,11 @@
+{
+  "seed": 20261226,
+  "model": "Qwen3-1.7B-Q4_K_M.gguf",
+  "model_sha": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "binary_sha": "86acb3118f9b8ebe206c73a16a8112200388b39fed1355aa6c8ff9e9fb266f20",
+  "script_sha": "c3fe6e273b021d3c1a4eea06a2c62caade96523da89b666f221cbddbddc85e89",
+  "base_script_sha": "f6220f74e64f8108924c0b72f873f10507d14d2124dd59dfbf206227ea6725bf",
+  "threads": 5,
+  "device": "cpu",
+  "samples": 48
+}

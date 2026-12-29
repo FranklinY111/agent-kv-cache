@@ -1,0 +1,869 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>走开前该记住什么？ · 事件驱动的视觉语言导航</title><style>*{box-sizing:border-box}html{scroll-padding-top:100px}body{margin:0;color:#203836;background:#f6f6f0;font:16px/1.86 "Microsoft YaHei UI","PingFang SC",Arial,sans-serif}a{color:#006d62;text-decoration-thickness:1px;text-underline-offset:4px}a:focus-visible{outline:2px solid #c88d29;outline-offset:3px}.shell{background:#f6f6f0f8;border-bottom:1px solid #d6ded6;position:sticky;top:0;z-index:6}.head{margin:0 auto;max-width:1280px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 30px}.logo{color:#143839;font-size:18px;font-weight:700;white-space:nowrap}.logo i{color:#859e98;margin:0 5px}.head nav{display:flex;flex-wrap:wrap;gap:4px}.head a{text-decoration:none;color:#315551;font-size:14px}.head .menuitem{padding:6px 13px;border-radius:8px;font-weight:600}.menuitem.current{background:#00695f;color:white}.menuitem:hover:not(.current){background:#d9ebe6}.muted,.pdf{font-size:13px;white-space:nowrap;color:#53766c}.pane[hidden]{display:none!important}.pane{margin:0 auto;max-width:1260px;padding:34px 30px}.prose{display:grid;grid-template-columns:224px minmax(0,1fr);gap:38px;align-items:start}.lab{padding:0 10px}.lab iframe{display:block;width:100%;border:0;height:1050px;overflow:hidden}.labfoot{max-width:1190px;margin:auto;display:flex;justify-content:space-between;font-size:14px;padding:12px 22px 26px}
+aside{position:sticky;top:108px;color:#5b766e;font-size:14px;line-height:1.65}aside p{letter-spacing:2px;font-weight:600;margin:0 0 12px}aside a{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;color:#43645c;text-decoration:none}aside a:hover{color:#006d62;text-decoration:underline}aside span{font-size:12px;color:#67867d}aside hr{border:0;border-top:1px solid #cad6cf;margin:23px 0}
+article{background:white;border:1px solid #dce1d8;border-radius:17px;min-width:0;padding:clamp(24px,3.5vw,52px);overflow-wrap:anywhere}article p{margin:14px 0}article h1{font-size:clamp(23px,2.6vw,36px);line-height:1.4;letter-spacing:-.8px;margin:0 0 20px}article h2{font-size:25px;border-top:1px solid #dfe7e1;line-height:1.45;padding-top:24px;margin:36px 0 14px}article h3{font-size:19px;margin:24px 0 7px;color:#00675e}article strong{color:#104c46}article ol,article ul{padding-left:26px}article li{margin:10px 0}article li::marker{color:#007464}article pre{background:#f3f6f3;color:#1c514d;padding:16px 22px;overflow:auto;border-radius:9px;line-height:1.62}article code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:14px}
+.wide{overflow:auto;margin:20px 0}table{border-collapse:collapse;text-align:left;font-size:14px;line-height:1.65;width:100%}td,th{padding:12px 14px;border-bottom:1px solid #dfe8e2;vertical-align:top}th{background:#e7f1ec;color:#114843;font-weight:700}tr:nth-child(even) td{background:#fafaf8}td:first-child{font-weight:600;color:#30504c;min-width:110px;width:27%}article table:has(td:nth-child(4)){min-width:685px}#r2r table:has(td:nth-child(5)) td{width:auto;min-width:0}footer{font-size:13px;text-align:center;color:#57746d;padding:0 20px 25px}
+@media(max-width:1050px){.head{padding:12px 16px;gap:8px}.head .menuitem{padding:6px 8px;font-size:13px}.head .pdf,.head .muted{display:none}.prose{grid-template-columns:1fr;gap:12px}.pane{padding:14px 14px 26px}aside{display:none}}
+@media(max-width:740px){.head{display:block;padding:9px 10px}.logo{display:none}.head nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.head .menuitem{padding:4px}.pane{padding:8px}.lab{padding:4px}article{font-size:15px;padding:18px 16px}article h2{font-size:21px}td,th{padding:9px 8px}table:has(td:nth-child(3)){min-width:560px}.labfoot{padding:8px}}
+@media print{header,aside,footer{display:none!important}.prose{display:block;padding:0}article{border:none;padding:0}p,li,tr{break-inside:avoid}body{background:white;color:black;font-size:11pt}}</style></head><body><header class="shell"><div class="head"><div class="logo">VLN <i>/</i> 路线记忆</div><nav><a class="menuitem" data-page="paper" href="#paper">研究方案</a><a class="menuitem" data-page="tour" href="#tour">补看预算</a><a class="menuitem" data-page="door" href="#door">穿门顺序</a><a class="menuitem" data-page="sign" href="#sign">侧牌与询问</a><a class="menuitem" data-page="r2r" href="#r2r">真实指令</a><a class="menuitem" data-page="sources" href="#sources">近邻工作</a></nav><a class="pdf" href="phase4/idea.std.zh.pdf">中文 PDF ↗</a></div></header><main><section id="paper" class="pane prose" hidden><aside><p>本文目录</p><a href="#paper-1"><span>01</span>研究问题为什么值得收窄</a><a href="#paper-2"><span>02</span>什么算关键事件</a><a href="#paper-3"><span>03</span>一个能算清楚的例子</a><a href="#paper-4"><span>04</span>给 VLM 的地图该长什么样</a><a href="#paper-5"><span>05</span>如何让视觉语言模型做高层规划</a><a href="#paper-6"><span>06</span>最小实验与放弃条件</a><a href="#paper-7"><span>07</span>从纸面规则到实验，还有哪些条件</a><hr><a href="研究方案.md">查看 Markdown ↗</a></aside><article><h1>走开前该记住什么？面向延迟澄清的事件驱动 VLN Agent</h1>
+<p>本次 IdeaSpark 方案暂名 Joint Revisit Planning（联合回访规划）。<a href="phase4/idea.std.zh.pdf">中文卡片</a> · <a href="phase4/idea.std.en.pdf">英文卡片</a> · <a href="phase4/idea.detail.en.md">英文技术详稿</a></p>
+<p><strong>建议验证一个具体主张。</strong> 在室内连续视觉语言导航中，机器人常在一条线索最容易看清时，还不知道它以后是否有用。高层 VLM 在走下一段前，可以根据用户几种可能的回答，检查每种回答所需的证据还能否在剩余预算内一起补齐。若会错过机会，提前观察、保存关键证据或询问用户。</p>
+<p><strong>建议的 memory map</strong> 以 SLAM 支持的语义地图为底，给规划器看局部 BEV 和全局连通关系。每次经过的事件有独立编号，附带可追溯证据和可能的补看位置。语言负责解释事件、条件和意图，可以作为高效输入或强基线。实验尚未证明这种表示优于等信息文本。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>想先看什么</th>
+<th>打开</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两处都能单独补看，为什么仍要现在记</td>
+<td><a href="#tour">可调预算的 BEV 算例</a></td>
+</tr>
+<tr>
+<td>同样的地点和朝向，为什么该走不同的门</td>
+<td><a href="#door">交换穿门顺序，切换摘要、地图和等信息文本</a></td>
+</tr>
+<tr>
+<td>当前视角缺失、检索、探索和用户提问怎样衔接</td>
+<td><a href="#sign">走廊侧牌的交互演示</a></td>
+</tr>
+<tr>
+<td>最接近的论文与尚未排除的解释</td>
+<td><a href="#sources">相关工作与对照</a></td>
+</tr>
+<tr>
+<td>真实指令怎么写</td>
+<td><a href="#r2r">R2R-CE 例句、筛查方法与同路径对照</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="paper-1">研究问题为什么值得收窄</h2>
+<p><a href="https://arxiv.org/html/2609.02350" target="_blank" rel="noreferrer">LookStep</a> 已经在做历史保留与丢弃决策，<a href="https://arxiv.org/html/2609.15195" target="_blank" rel="noreferrer">HarnessVLN</a> 已经有事件记忆与时空图，<a href="https://arxiv.org/html/2610.39446" target="_blank" rel="noreferrer">EvoLife</a> 已经让同一智能体决定移动、询问和地点记忆更新。<a href="https://arxiv.org/html/2512.18571" target="_blank" rel="noreferrer">ESearch-R1</a> 更直接把询问、查记忆和移动放在有成本的决策中。因此，只论架构，重叠风险高。</p>
+<p><strong>这次值得试的增量是用将来能否补回证据，反过来决定今天保留什么。</strong> 尤其要验证这样一类状态，当前正确动作很明确，甚至各条线索以后都能单独补看，但它们合在一起会超过预算。只等 VLM 对下一动作没有把握才调用工具，就可能已经太晚。</p>
+<h2 id="paper-2">什么算关键事件</h2>
+<p>这里分开处理“世界里发生的事实”和“必须暂停常规行进的时刻”。前者只需要更新状态，后者才消耗额外观察、检索或交互预算。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>观察到的变化</th>
+<th>记忆处理</th>
+<th>是否立刻停下</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>进入、穿过、离开、再访同一地点</td>
+<td>留下按时间排序的轻量访问记录，含方向、任务阶段和锚点</td>
+<td>通常继续。不能靠以后回去重建当时的经过顺序。</td>
+</tr>
+<tr>
+<td>刚看到门牌，下一步就会被墙挡住</td>
+<td>检查该属性是否仍可按时补回，再选是否保留细节</td>
+<td>可能需要原地转头、截取证据或临时绕行。</td>
+</tr>
+<tr>
+<td>又看到同一幅画，信息无变化</td>
+<td>合并重复证据。若是一次新经过，仍留访问事件</td>
+<td>通常继续。</td>
+</tr>
+<tr>
+<td>按指令应该看到地标，但当前视野里没有</td>
+<td>记录可见范围、遮挡和失败位置，缺少证据先标未知</td>
+<td>先核实能否看见，再决定纠错。</td>
+</tr>
+<tr>
+<td>用户说“我指的是蓝牌那间”</td>
+<td>回复关联到相应指令和候选，缩小意图范围</td>
+<td>重算哪些属性仍要查，释放无关证据。</td>
+</tr>
+<tr>
+<td>闭环校正或实例关联有冲突</td>
+<td>更新位置，暂停使用不可靠的证据关联</td>
+<td>仅在冲突可能影响下一步、取证或停止时重查。</td>
+</tr>
+</tbody></table></div>
+<h3>关键事件如何触发一次取证</h3>
+<p>设机器人从当前位姿 x 准备前往下一位姿 y。VLM 根据指令和已收到的回复列出当前仍合理的意图集合 H。每种意图 h 都有一组需要核实的事实 Qₕ。一个事实可写作（访问编号，待核实的属性），例如（第 2 次经过门 D7，门旁有无蓝牌）。同一个门和同一次经过是两个不同的概念。</p>
+<ul>
+<li><strong>现在能做什么。</strong> P 表示从 x 出发、观察后回到 x 的短行程，允许 P 为空。S 表示决定带走的证据集合。既有历史记录、当前清晰读到的事实和计划补看的结果都能参与选择，但计划中的结果只有在实际读清之后才能使用。</li>
+<li><strong>将来还能否补齐。</strong> Dₕ(y,S) 是收到答复 h 后，从 y 出发，在已知可达地图上用一条巡回路线补齐该意图下全部缺失事实并返回的最少检查步数。能一次看清多个属性就只扫一次。没有缺口时为 0，找不到可行行程时按无穷大处理。已经过去的次序不能通过重新到访复原。</li>
+<li><strong>现在如何选择。</strong> 在存储上限 B 和剩余检查预算 R 下，检查候选是否满足下式。先选择当前额外检查最短的方案，再比较最坏补看代价、有效记录数量，最后用固定 ID 破同分。</li>
+</ul>
+<pre><code class="language-text">当前短行程的检查步数 + max(h ∈ H) Dₕ(y, S) ≤ R
+常驻地图、计划、索引、访问记录与保留证据的总字节数 ≤ B
+</code></pre>
+<p><strong>同一回答需要的多条线索一起规划，不同回答才分别规划并取最坏值。</strong> 这个区别依赖一个前提，用户能在最终核查前明确意图。若用户不会回答，就不能把分支分别可行解释为整体可行。此时只能依据现有证据判断所有解释是否同意同一动作，或记录未解决的风险。每走一步重新检查，本式不保证整条任务必然完成。</p>
+<p>检查预算不能替代总动作、模型调用或提问上限。若没有共同可行的计划，而且提问可以减少要检查的候选，就问用户。若暂时问不到，尽量保留仍能支持更多解释的方案，注明未覆盖的分支。无证据的猜测不能算作确认到达。</p>
+<h2 id="paper-3">一个能算清楚的例子</h2>
+<p>假设机器人已走过几处门口，正准备从 x 向东走到 y。用户要到达休息区后才会确认使用哪组线索。一种答复需要核实 a 和 b 两次经过的属性，另一种只要 c。c 的证据已经在记忆里，地图上没有可靠的重看点。a、b 所在的地方已经登记，细节还没看清。示例中可存两条证据。确认意图后，可以释放不再需要的一条。</p>
+<pre><code class="language-text">               b  ↑  从这里朝北看
+               │
+               ·
+               │
+   a  ↑        │
+   x  → ────── y  →  预计离开后的位姿
+</code></pre>
+<p>每次转 90°、前进一格或读一次标牌都算一步检查。检查完需回到出发位置和朝向。x 到 y 是双方相同的主路线动作，单独计费。下面的数字来自<a href="examples/joint_revisit.py" download data-save="joint_revisit.py">可运行的小图搜索</a>，<a href="examples/revisit_result.json" download data-save="revisit_result.json">完整动作序列</a>可核对。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>从 y 出发的任务</th>
+<th align="right">最少检查步数</th>
+<th>预算 12 时的意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅核实 a</td>
+<td align="right">7</td>
+<td>可以完成</td>
+</tr>
+<tr>
+<td>仅核实 b</td>
+<td align="right">9</td>
+<td>可以完成</td>
+</tr>
+<tr>
+<td>同一次任务需要核实 a 和 b</td>
+<td align="right">14</td>
+<td>预算不足。取两项中的较大值 9 会误判，两项相加 16 又高估了共享路线后的成本。</td>
+</tr>
+<tr>
+<td>离开 x 前朝北转、读 a、转回来。之后如有需要再从 y 查 b</td>
+<td align="right">3 + 9</td>
+<td>恰好可行。先保存 a 与 c，等用户确认后再释放无关证据。</td>
+</tr>
+<tr>
+<td>改为在 b 的视角能同时读清 a、b</td>
+<td align="right">9</td>
+<td>当前不必转头。</td>
+</tr>
+<tr>
+<td>改为用户只会选 a、b、c 其中一项</td>
+<td align="right">最坏 9</td>
+<td>不用承担同时检查 a 和 b 的开销。</td>
+</tr>
+</tbody></table></div>
+<p>这个例子还测了提前询问、检查预算不足、读牌失败和证据淘汰。若实际没读清，预期读到的 a 不会被写成事实。数字只证明在这张手工小图上两套决策会分开。它没有估计实际正确停点率、自然频率、VLM 识别率或 SLAM 精度。</p>
+<h2 id="paper-4">给 VLM 的地图该长什么样</h2>
+<p>BEV 描述俯视表达，SLAM 负责定位与建图，两者可以一起用。我会让 SLAM 维护每个子地图的位姿和置信度，给规划器两种尺度的视图。近处是一张朝前对齐的局部语义俯视图，远处是房间、门和岔口组成的稀疏连通图。事件保存在可检索记录里，当前相关的少数事件才画到图上。文字负责解释意图、证据来源和时序。高处标牌、门楣和楼层在俯视投影里容易重叠，应保留局部高度或朝向及原图裁剪。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>常驻信息与更新</th>
+<th>VLM 能用它做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>几何底图</td>
+<td>分楼层、子图的空闲、障碍、未知、可达区域。使用深度和在线估计位姿更新。</td>
+<td>在可行路径上选择下一段、观察点与可返回路线。</td>
+</tr>
+<tr>
+<td>语义实例</td>
+<td>门、房间、地标的稳定实例 ID、轮廓、法向、估计属性、支持帧与不确定性。</td>
+<td>把“蓝牌”关联到具体的门，比较“对面”“从原点看最右”等空间关系。</td>
+</tr>
+<tr>
+<td>有方向的事件</td>
+<td>经过、穿越、确认、失败、被遮挡、用户澄清等记录，挂到地点、实例或有向边。</td>
+<td>区分看见与通过，区分同一扇门的首次和再次通过。</td>
+</tr>
+<tr>
+<td>证据与状态</td>
+<td>支持或冲突的图像区域、时间、可见范围、与指令片段的关系、用途及更新版本。</td>
+<td>请求原图核实、判断有无必要补看、明确哪些仍是猜测。</td>
+</tr>
+</tbody></table></div>
+<p>工程上可参考 <a href="https://arxiv.org/abs/2007.11898" target="_blank" rel="noreferrer">ORB-SLAM3</a> 的 RGB-D 位姿与多地图处理、<a href="https://arxiv.org/abs/2210.05714" target="_blank" rel="noreferrer">VLMaps</a> 的视觉语言特征融合、<a href="https://arxiv.org/abs/2309.16650" target="_blank" rel="noreferrer">ConceptGraphs</a> 的实例和关系组织，以及 <a href="https://arxiv.org/abs/2411.17735" target="_blank" rel="noreferrer">3D-Mem</a> 的多视角图像记忆。初版建议保持简单，先用可追踪的门、标牌和空间锚点验证机制。受控实验可额外提供准确位姿估计误差上界，不能把使用真值位姿的结果当成真实 SLAM 成绩。</p>
+<h3>门只有一个实例，每次穿越都有独立记录</h3>
+<p>下面是教学记录。假定机器人从休息区走进走廊，门的实例编号为 D7，第一次穿越记录为 E12。示例 ID 和时刻不代表真实数据。</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;E12&quot;,
+  &quot;kind&quot;: &quot;cross&quot;,
+  &quot;instance&quot;: &quot;D7&quot;,
+  &quot;from&quot;: &quot;lounge&quot;,
+  &quot;to&quot;: &quot;corridor&quot;,
+  &quot;time&quot;: [31, 33],
+  &quot;anchor&quot;: {&quot;submap&quot;: &quot;S2&quot;, &quot;local_xy&quot;: [2.4, 1.1], &quot;version&quot;: 4},
+  &quot;evidence&quot;: [&quot;track:31-33&quot;, &quot;frame:32:door&quot;],
+  &quot;links&quot;: [{&quot;clause&quot;: &quot;first_door_crossed&quot;, &quot;status&quot;: &quot;supported&quot;}],
+  &quot;side_label&quot;: {&quot;status&quot;: &quot;unobserved&quot;}
+}
+</code></pre>
+<ul>
+<li><strong>写入。</strong> 看到门可以更新实例。轨迹在可靠定位下穿过门洞有限宽度内的门平面，并抵达另一侧的稳定区域，才登记一次穿越。入口附近抖动、仅看到门、位姿跳变均不足以确认。短时缓存内保留待核实片段。无须每帧都写一段描述。</li>
+<li><strong>查询。</strong> 从指令找关系与参照系。按“穿越 → 时间先后 → 当时方向”查到 E12，随后才用 D7 在图上查对面候选。用整句话做相似度检索只能提供补充。需要复核时调局部原图和几何证据。查无记录与曾看清且不存在必须分开。</li>
+<li><strong>修订。</strong> 证据挂在子图局部坐标与关键帧上。闭环优化后用更新过的变换重投影，重算依赖的空间关系。若局部形变改变穿越判断，依据原始轨迹重新核验并给旧记录标记版本。不能把两次经过合并，也不要把用户的偏好写成房间客观属性。</li>
+<li><strong>遗忘。</strong> 优先合并同一事实的冗余近似视图。目标已确定，且到达或复核不再需要原图时，才尝试把视觉证据压成一条引用明确的关系。若连关系也被淘汰，取消依赖它的确认标记。状态栏和隐藏的历史缓存同样计入记忆成本。</li>
+</ul>
+<p><a href="examples/door_events.py" download data-save="door_events.py">门事件 Python 原型</a> 演示有限门洞与方向判断。输入是已关联门和连续位姿。它没有训练模型，也没有从真实影像里识别门或执行 SLAM。刚体变换检查只说明局部锚点如何重投影。</p>
+<h2 id="paper-5">如何让视觉语言模型做高层规划</h2>
+<p>我建议保留一个高层 VLM。每轮输入为原指令、当前前视图、带稳定 ID 的局部 BEV、全局路口简图、当前子目标、候选路线、必要的事件引用和剩余预算。VLM 提出仍可能的解释、下一步要区分的事实、预期证据与工具请求。几何模块核验可达性、证据范围和预算，低层控制器只执行短段，返回实测结果。<strong>任何一次工具返回后都允许改计划</strong>，包括直接继续走。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>先考虑的动作</th>
+<th>返回后怎样处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>各种解释当前都走同一段，走后还可查到所需信息</td>
+<td>Navigate</td>
+<td>先走共同路径，到下一个检查点再判断。</td>
+</tr>
+<tr>
+<td>当前看不见，历史索引可能还有可靠的记录</td>
+<td>Retrieve</td>
+<td>先按实例、方向和时间过滤，再读局部图像。如果历史只能证明经过某地，不能推断当时看见了标牌。</td>
+</tr>
+<tr>
+<td>现场事实不清，原地转头可看见，或前行会错过便宜的观察机会</td>
+<td>Observe</td>
+<td>只转到指定角度，记录视场覆盖、可辨程度和证据。清晰的反证才能排除候选。</td>
+</tr>
+<tr>
+<td>遮挡需要平移，或关键区域尚未走到</td>
+<td>Explore</td>
+<td>选择能区分候选的位置，短距离执行，观测后重算。预算要能覆盖回到路线和剩余任务。</td>
+</tr>
+<tr>
+<td>环境已经明确，仍有不同意图导向不同路线。或者早问能省掉大面积搜索</td>
+<td>Ask</td>
+<td>问用户确实知道、不同回答会改变取证或路线的问题。对沉默、不知道和矛盾回复保留未决状态。</td>
+</tr>
+<tr>
+<td>地图重定位、证据相互矛盾、预计地标没出现或准备停下</td>
+<td>重新核验</td>
+<td>重查受影响的关系，必要时补看。记录失败原因，避免在同一位置无限重复调用。</td>
+</tr>
+</tbody></table></div>
+<h3>让 VLM 提候选，给搜索器算路线</h3>
+<p>第一版可固定 Qwen2.5-VL-7B-Instruct、前视 RGB-D、在线里程计或 ORB-SLAM3 和同一低层控制器。VLM 决定子目标、可解释的候选指代、规划的下一段与停止提议。几何模块在已观察的自由空间建立带朝向的位姿图，计算哪些地方可能看清具体图块。投影视场、深度遮挡、预计像素面积和历史失败都进入判断。即使看到门，也可能没读清它旁边的牌。</p>
+<p>对少量待核实事实，直接在“位姿、已覆盖事实集合”上做广度优先搜索。合法转向、前进或扫描各计一个单位。扫描动作只更新它能同时覆盖的那些事实。到达相同位姿时，如果另一状态已用更少或相同的步数覆盖更多事实，就可以丢掉较差状态。对离开前的短行程和可留下的证据子集逐一比较，核对每种答复下的剩余需求。</p>
+<p>把规划结果交回 VLM 做下一段决策。若空行程可行，就写入选中的已有证据并放行。若必须补看，就执行短行程，按实际行动扣费，回到原位后重算。发生遮挡、读牌失败或路径受阻时，记录失败的视角和事实，从当前真实位姿重新规划。判断路线经过次序时必须区分主路线与临时取证，否则一次折返就会改写“第二扇门”的含义。</p>
+<p>精确搜索对待核实事实数呈指数增长，第一版只处理短名单。下面的边界筛选、局部搜索和最短路是工程实现建议。更大地图可以先做候选压缩或限时搜索，但需要另报求解超时和漏解。近似搜索没找到可行计划，不能据此断言计划不存在。</p>
+<h3>何时一起使用</h3>
+<p><strong>现场能告诉机器人“哪扇是什么”，用户能告诉它“我想要哪扇”。</strong> 例如用户说“过了休息区，去我负责的展厅”。沿途有一块侧牌能把颜色和厅号对应起来，岔口只能看见 A、B 两个厅号。</p>
+<ul>
+<li>早问且有回复时，先确认用户负责蓝牌展厅，再转头读侧牌，必要时侧移。若对应关系可靠，可以把目标厅号留在计划中。</li>
+<li>只能稍后问时，在离开可读区前先核算能否补看。若将来代价过高，现在就读牌保存。到了岔口查历史、问颜色，再定路线。若回忆后只知道牌子在墙角，仍须找一个可读的位置。</li>
+<li>已有匹配证据且用户意图也已确定，直接走。仅偏好未知、所有选项目前共享同一路段并且所需证据能保住，也允许先走。若问题无法改变任何后续决策，就不要打断用户。</li>
+</ul>
+<p>这些都是教学场景。真实实验中必须检查地图在线能否发现侧牌所在的候选区域。完全没有可见锚点、地图也无记录时，规划器不能预知拐角后藏有关键文字。</p>
+<h3>发现新区域和补看旧地点分别处理</h3>
+<ol>
+<li><strong>先判断去哪找信息。</strong> 地点已知、细节没看清，就在它附近采样可达观察位姿，包括原地转头。地点未知，才在占据图的已知与未知交界处聚类，提出少量可达的边界候选。可参考 <a href="https://arxiv.org/abs/2312.03275" target="_blank" rel="noreferrer">VLFM</a> 的语义边界打分。</li>
+<li><strong>几何筛选。</strong> 障碍按机器人半径膨胀，在已知可行走区域用 A* 或一次 Dijkstra 计算代价。用深度、视场、距离、入射角和遮挡估计是否能看清目标。未知空间不能保证可通行，也不能假装已知未见牌面的内容。</li>
+<li><strong>在外层选探索候选。</strong> 在候选视角中，优先选择可能区分不同路线、能赶在证据消失前完成、总绕路又小的点。优先从本来就会经过的地方观察。调度时计入原地旋转、平移、回到原路线和预计剩余里程。只有需要离开已知路线找新区域时才扩大搜索。</li>
+<li><strong>及时结束。</strong> 当剩余解释已导向同一可执行动作且证据可保住、视角不能继续有效缩小分歧，或再走会耗尽余量，就结束这次探索。若所有合理解释只差用户偏好，换到询问。若达不到停点条件又无法继续，明确报告未解决。</li>
+</ol>
+<h2 id="paper-6">最小实验与放弃条件</h2>
+<p><strong>先把“缺口存在”和“算法能补上”分开。</strong> 先做固定轨迹回放，使用实际可见信息，检查交换一次历史关系后，哪些记忆在决策点已丢失区分依据。再做闭环导航，给各策略同一个相机、初始位姿、工具和资源上限，让策略自己决定能看到什么。回放能隔离写入与读取的作用，闭环才能检验主动观察。</p>
+<h3>三类对照分别回答不同问题</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>保持一致</th>
+<th>改变项</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>表达形式有用吗</td>
+<td>同一事件、同一关系和证据、同一模型与低层地图</td>
+<td>自然语言摘要、等信息结构化文本、BEV 加编号、BEV 加按需证据卡。单列纯静态图的信息损失。</td>
+</tr>
+<tr>
+<td>选择性记忆值得吗</td>
+<td>同一图、传感器回放、写入字节、检索带宽和短时缓存</td>
+<td>近期保留、均匀关键帧、语义相关性、角色队列、带时间戳轨迹按需重建、提出的写入机制。额外给全量回放作不等成本参照。</td>
+</tr>
+<tr>
+<td>何时组合工具有用</td>
+<td>同一可用动作、VLM、问答者、移动与交互预算</td>
+<td>直接让 VLM 调工具、先查再看再问的固定顺序、仅按不确定性触发、提出的事件机制。把“有工具”和“调得好”分开。</td>
+</tr>
+</tbody></table></div>
+<p>表达实验应分两栏报告。第一栏给两种表示相同的事实，检查模型读取与空间推理。第二栏限制相同的实际存储、视觉 token、上下文和延迟，比较能留下并用到多少信息。所有方法都需要的底层避障地图保持相同。不能让文本组连走路所需的几何都失去，也不能把图像输入和可回放的原始日志计为免费。</p>
+<h3>从天然例句到可控样本</h3>
+<ul>
+<li><a href="#r2r">真实指令筛查</a> 给出官方 R2R-CE v1-3 的 30 个文本候选和 <a href="examples/cue_pairs.csv" download data-save="cue_pairs.csv">60 对同路径编号</a>。它们用于开发与找反例。长尾程度需在独立抽样和现场回放之后判断。</li>
+<li><strong>只换证据。</strong> 交换早先门牌的颜色、经过顺序或当时朝向。确保末端前视、当前位姿和控制条件一致，正确路线随交换改变。对照组中也做交换，但使正确动作保持不变。另设仍可低成本补看、允许提早询问的情况。不能暗示模型知道还有一个平行世界。</li>
+<li><strong>只换意图。</strong> 同一观察历史配不同用户目标，保证镜头无法观察用户偏好。再加入两个目标都应先走同一段的情形，检验不必要的打断。把自然语言句长、可见性、记录年龄、定位漂移和工具预算分层报告。</li>
+<li><strong>独立评判。</strong> 用隐藏环境状态、真实位姿或独立标注者确定指代、可见性和可接受路径。它们只用于打标签和评分。问答者只掌握分配给它的意图与描述，可以说不知道。真实回放与人为改写的问答任务分表展示。</li>
+<li><strong>报告。</strong> 对决定性样本，记录成对两条都走对的比例、错过取证机会、错误分支、漏停和过早停止。普通路线记录成功率、路径效率、路线符合度、额外距离、询问次数、无效工具调用、存储与推理延迟。先单列成本分量，再画固定成功率下的代价曲线。按场景或轨迹聚类给出不确定区间。</li>
+</ul>
+<p><strong>有三种结果值得主动接受。</strong> 如果时间戳轨迹加短文本已同样好，图上的事件索引主要贡献是检索速度。如果新方法只能靠扩大视野、使用额外的隐藏记录或获得更强的用户回复取胜，无法把收益归给触发机制。如果在正常路径上频繁停下造成的损失大于少数长尾收益，就必须收紧触发条件或把主张限定在合适任务子集。</p>
+<h2 id="paper-7">从纸面规则到实验，还有哪些条件</h2>
+<ul>
+<li><strong>观测来源。</strong> 第一版假设单层室内、前向 RGB-D、在线定位和静态地标。侧牌示例特意给了候选区域。真实数据里若从未探测到牌面位置，先评估候选发现的召回率。候选根本没进入地图时，补看规划无法凭空发现它。</li>
+<li><strong>澄清是否可得。</strong> 记录每次能不能问、问到什么、用户能否回答。应增加“从一开始就能免费说清楚”和“始终问不到”两组。如果提前问一句就能消除所有歧义，复杂的保留策略可能只增加成本。</li>
+<li><strong>覆盖要求。</strong> 例子假设某个回答需要核实整组线索，并要求从检查点出发再回到同一位姿。现实中一个明确的匹配可能已经足够，补看也可能顺路完成。应另测“找到首个可靠匹配就结束”和“允许从最后一个观察点直接继续导航”。若收益仅出现在强制回原位的设定，就只支持这一设定。</li>
+<li><strong>计算与测量。</strong> IdeaSpark 的实现检查覆盖九个步骤，完整闭环未运行。先测一次完整路线中模型调用、CPU 搜索延迟、存储字节和问题数量，再决定实验规模。运行记录中的大规模硬件或经费是工具的默认可行性假设，未获得用户确认，也没有实际使用。当前不能给出可靠训练或推理成本。</li>
+<li><strong>已完成的验证。</strong> 在手工图上运行了位姿和覆盖集合搜索，另用独立的最短路径与访问顺序枚举复核了 48 个代价。三个交互图都是本地示例。尚未用真实图像完成地标检测、读牌、建图和自主导航，更没有得到真实成功率。</li>
+</ul>
+</article></section>
+<section id="sources" class="pane prose" hidden><aside><p>本文目录</p><a href="#sources-1"><span>01</span>哪些机制已经有人做过</a><a href="#sources-2"><span>02</span>需要主动寻找的反例</a><a href="#sources-3"><span>03</span>Semantic Scholar 机制查新</a><a href="#sources-4"><span>04</span>检索边界</a><hr><a href="相关工作与对照.md">查看 Markdown ↗</a></aside><article><h1>关键事件导航的近邻工作与对照</h1>
+<p>这个方向有三组特别接近的工作。先把它们可以解决的部分说清，后续才知道该检验什么。以下按主张组织，含 IdeaSpark 的正式检索池和额外查阅的公开原文。后者未冒充正式入池记录。预印本仅按论文自述归纳，跨任务的分数不直接比较。</p>
+<h2 id="sources-1">哪些机制已经有人做过</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>相关工作</th>
+<th>论文已经覆盖的内容</th>
+<th>对本研究的要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://aclanthology.org/2025.acl-long.638/" target="_blank" rel="noreferrer">MapNav，ACL 2025</a> 和 <a href="https://arxiv.org/abs/2212.04385" target="_blank" rel="noreferrer">BEVBert</a></td>
+<td>MapNav 逐步更新带文字标注的俯视语义图，用它压缩历史画面。BEVBert 把局部度量图和全局拓扑图结合。</td>
+<td>文字标注、几何与拓扑的组合已有先例。补一个只保留语义图、路径与当前 RGB 的对照。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.01187" target="_blank" rel="noreferrer">CoReMem</a> 和 <a href="https://arxiv.org/abs/2611.38940" target="_blank" rel="noreferrer">MaRSNav</a></td>
+<td>前者在固定表示预算内维护多分辨率 BEV，后者面向连续 VLN，从多视角几何记忆中按上下文检索并修订任务状态。</td>
+<td>控制空间分辨率、可用几何和历史总量。若仅扩大地图已有同等收益，需收缩事件贡献。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2609.02350" target="_blank" rel="noreferrer">LookStep，方法部分</a></td>
+<td>预测保留或丢弃观测，给保留观测分配语义角色，使用滚动队列。</td>
+<td>与“按角色写入，再先进先出”相比，同一容量下究竟有没有少丢后续必需的证据？</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2609.15195" target="_blank" rel="noreferrer">HarnessVLN，§3</a></td>
+<td>事件记忆保存决策、子目标与执行历史，时空图保存空间证据和来源，并检查行动与停点。</td>
+<td>只展示 Agent、事件表、图和工具调用，创新依据不足。要做同图同工具的替换测试。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2608.28279" target="_blank" rel="noreferrer">STEGNav</a></td>
+<td>物体导航中联合建模目标、可达探索边界和决策轨迹。相同对象或区域的多次决策是不同事件。近期轨迹与已核实的跨任务成果分窗保留。</td>
+<td>保留同地多次访问本身已有先例。需要测远早于窗口、当时平淡但后来改变动作的事件。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2609.27526" target="_blank" rel="noreferrer">NavProbe</a> 和 <a href="https://arxiv.org/abs/2611.39306" target="_blank" rel="noreferrer">RecurNav</a></td>
+<td>前者将地点、转移和路标的摘要关联到可追溯记录，按子目标反复检索。后者在冻结 VLM 下结合当前任务进度、历史及局部几何，并积累跨尝试经验。</td>
+<td>使用能按地点与转移取回历史证据的强基线。额外测一次性路线，不把跨次经验当作默认可用信息。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.15362" target="_blank" rel="noreferrer">LERR-Nav</a> 和 <a href="https://arxiv.org/abs/2312.03275" target="_blank" rel="noreferrer">VLFM</a></td>
+<td>前者协调探索、恢复和回忆，利用执行摘要和地图序列。后者从深度构造可探索的已知与未知边界，用视觉语言价值图选方向。</td>
+<td>与相同地图上的语义边界搜索比较。重点看为核实某条具体路线而选视角，能否少走弯路。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2512.18571" target="_blank" rel="noreferrer">ESearch-R1</a></td>
+<td>在交互具身搜索中统一 Ask、GetMemory、Navigate，兼顾移动和打扰成本，探索产生的观察也会进入记忆。</td>
+<td>三种动作联合和成本权衡已有强先例。比较时开放同等工具、同样的用户和行动预算。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.39446" target="_blank" rel="noreferrer">EvoLife</a></td>
+<td>移动、询问、地点记忆及搜索由同一智能体管理。路线、历史图像和问答与地点相连，地点可创建和更新。论文中的多模态向导可以见到目标及参考路线。</td>
+<td>这是最接近整套系统的工作之一。对照时给双方相同的意图回答者，另列可看参考路线的向导设置，避免隐式泄露下一步。</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v305/ginting25a.html" target="_blank" rel="noreferrer">Enter the Mind Palace</a> 和 <a href="https://arxiv.org/abs/2609.36906" target="_blank" rel="noreferrer">SafeVantage</a></td>
+<td>前者在具身问答中权衡回忆和探索，后者根据目标可观测性、移动成本和终局损失选视角。</td>
+<td>“信息增益减成本”、可见性检查或选下一个视点单独都不足以支持强创新声明。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.03175" target="_blank" rel="noreferrer">Ask When It Pays</a> 和 <a href="https://arxiv.org/abs/2605.06223" target="_blank" rel="noreferrer">ProCompNav</a></td>
+<td>前者在实例导航中考虑不同问句的交互代价，后者可基于候选属性用二元问题逐步排除错误实例。</td>
+<td>提问对照应能问有区分度的问题，且不能依赖全知导航向导。</td>
+</tr>
+</tbody></table></div>
+<h2 id="sources-2">需要主动寻找的反例</h2>
+<ul>
+<li><strong>一条有时间戳的位姿轨迹就够了。</strong> 对“第一扇门”任务，可用位置序列与门平面的交点重建顺序。给对照这项能力，并计入索引与查询成本。若效果相同，保留轨迹可能更简单。</li>
+<li><strong>短文本已经包含充分的信息。</strong> 对同一组已确认事件，给文本和 BEV 两种输入都保留时间、方向、实例和关系。只比较叙述性摘要与完整图，容易把信息量当成表示优势。</li>
+<li><strong>同一行动可满足多个解释。</strong> 目标未定时，若所有候选立即都应走同一段走廊，提前提问可能只有代价。另一类反例是问完就能排除整片房间，先移动反而浪费。</li>
+<li><strong>可提问的只是一种任务设定。</strong> <a href="https://github.com/jacobkrantz/VLN-CE" target="_blank" rel="noreferrer">VLN-CE 的 R2R-CE</a> 可用于静态路线与回放，<a href="https://benchmarking-interaction.github.io/" target="_blank" rel="noreferrer">QAsk-Nav</a> 有实例目标对话与可见目标图的回答者。两者的观测、交互与评价目标不同。新构造的连续路线问答需单独命名和报告。</li>
+</ul>
+<h2 id="sources-3">Semantic Scholar 机制查新</h2>
+<p>精确关键词的四组直接检索为零命中，九组相邻领域检索得到两篇。精确零命中很容易来自术语差异。保留原检索记录后，我在工作区的检索副本中把同组英文检索词用 OR 合并，并加入常见邻近用词，使用 Semantic Scholar 的批量接口重新查询。得到 26 篇导航或记忆近邻及 13 篇相邻方法，两篇原结果已覆盖在内。共 39 条，跟初筛论文有重叠，不能与 49 直接相加。接口采用按年近似的时间过滤，覆盖面有限。</p>
+<ul>
+<li><p><a href="https://arxiv.org/html/2610.39446" target="_blank" rel="noreferrer">EvoLife</a> 直接威胁“地图、记忆与用户交互的统一”这个主张。仅仅把回复挂在地图上，辨识度低。</p>
+</li>
+<li><p><a href="https://arxiv.org/abs/2610.26545" target="_blank" rel="noreferrer">ReInsVLN</a> 做历史证据的压缩、覆盖保护和重读提醒。<a href="https://arxiv.org/abs/2609.34163" target="_blank" rel="noreferrer">回程 VLN 的稀疏路线记忆</a> 也已经使用有序几何锚点。必须与能保留覆盖并重读有序历史的策略比较。</p>
+</li>
+<li><p><a href="https://arxiv.org/abs/2612.14496" target="_blank" rel="noreferrer">PRUDENT-Nav</a> 结合候选验证、视点定位、记忆、失败反馈和有代价的探索。<a href="https://arxiv.org/abs/2604.04108" target="_blank" rel="noreferrer">Hypothesis Graph Refinement</a> 已使用可修订的边界假设来处理预测错误。仅靠否定证据或回滚也很难支撑贡献。</p>
+</li>
+<li><p>组合优化也有先例。<a href="https://arxiv.org/abs/2310.04257" target="_blank" rel="noreferrer">带重叠邻域的定向越野问题</a> 研究共享区域带来的合并收益。<a href="https://arxiv.org/abs/2608.29119" target="_blank" rel="noreferrer">随机团队定向越野问题</a> 使用两阶段随机规划考虑路程不确定性。这里的具体区别需要落在证据保留、用户答复和补看路径之间的约束上。</p>
+</li>
+</ul>
+<p>这轮更值得检验的差异是，<strong>让用户可能的不同回答分别决定未来需要一起核实哪些访问记录，在走开前用共同补查路线的实际代价反推现在的观察和保留选择。</strong> 两阶段规划、覆盖路径和视角共享都是已有问题。这里没有证明这种任务中的具体组合在所有领域都无人做过，也不能从原文没有明确描述某规则就推出原方法做不到。</p>
+<p>可复查<a href="online_check/collision_hits.json">未扩展检索</a>、<a href="online_grouped/collision_hits.json">补充检索记录</a>、<a href="online_grouped/s2_grouped_collision.json">机制查询式</a>和<a href="online_grouped/s2_grouped_alias_collision.json">相邻方法查询式</a>。仅英文检索词进入该接口。</p>
+<h2 id="sources-4">检索边界</h2>
+<p>IdeaSpark 初检 46 篇，按相关度保留 42 篇，补入 7 篇按公开编号和标题核实的论文，共 49 篇。优先抽取的 25 篇经替补后有 24 篇取得方法文本。可核对<a href="phase0/lit_table.md">论文表</a>、<a href="phase0/fulltext/index.json">方法正文索引</a>和<a href="phase0/retrieval_coverage.json">检索覆盖记录</a>。初轮自动召回依赖 Semantic Scholar，并补查了公开论文页。arXiv 批量检索、OpenReview 与 OpenAlex 通道缺失，公开 arXiv 论文编号核对与正文获取仍可用。这里的归纳不能支持“首次提出”或“绝对无人做过”。</p>
+</article></section>
+<section id="r2r" class="pane prose" hidden><aside><p>本文目录</p><a href="#r2r-1"><span>01</span>同一路线的不同说法</a><a href="#r2r-2"><span>02</span>适合的验证方式</a><hr><a href="examples/真实指令筛查.md">查看 Markdown ↗</a></aside><article><h1>R2R-CE 中可以拿来检查记忆机制的指令</h1>
+<p><a href="https://github.com/jacobkrantz/VLN-CE#episodes" target="_blank" rel="noreferrer">官方 VLN-CE 仓库</a> 发布的 R2R_VLNCE_v1-3。对每个 split 按 episode_id 计数，读取 instruction.instruction_text。没有使用 test。运行 <a href="examples/screen_r2r.py" download data-save="screen_r2r.py">screen_r2r.py</a> 可重建 <a href="examples/cue_ids.csv" download data-save="cue_ids.csv">命中编号</a> 和 <a href="examples/cue_counts.json" download data-save="cue_counts.json">分组计数与压缩包 SHA-256</a>。脚本仅读取本地压缩包，无需联网。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>split</th>
+<th align="right">总条数</th>
+<th align="right">曾经过的地点或通道</th>
+<th align="right">起点参照</th>
+<th align="right">if 条件句</th>
+<th align="right">至少命中一类</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>train</td>
+<td align="right">10,819</td>
+<td align="right">11</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">22</td>
+</tr>
+<tr>
+<td>val_seen</td>
+<td align="right">778</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>val_unseen</td>
+<td align="right">1,839</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>合计</td>
+<td align="right">13,436</td>
+<td align="right">12</td>
+<td align="right">10</td>
+<td align="right">8</td>
+<td align="right">30</td>
+</tr>
+</tbody></table></div>
+<p>这是看过部分例句后选出的窄规则，匹配若干地点名词接过去动作、起点描述和条件句。它会漏掉改写、省略与隐含推理，也会误收礼貌表达。多个 episode 还可能共享轨迹。<strong>这 30 条只是供复核的候选，无法推断长尾频率，也不能证明哪条必须有记忆。</strong> 以下为我基于英文指令的中文节译和建议对照，尚未逐帧回放。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>人读指令时抓到的约束</th>
+<th>应优先检验的能力</th>
+<th>简单方法也可能奏效的情况</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>train #2502</td>
+<td>穿过花瓶旁的门，横穿走廊，停在第一扇穿过的门正对面</td>
+<td>首次有向穿越和对面关系</td>
+<td>过门后一直直走也许就对，需要加入第二扇干扰门验证</td>
+</tr>
+<tr>
+<td>train #1453</td>
+<td>进门后左转，穿过敞开的另一扇门，排除刚才那扇</td>
+<td>已经走过与只是看过要分开</td>
+<td>记录上一个房间的出口可能已够</td>
+</tr>
+<tr>
+<td>train #6160</td>
+<td>出门后回头，从刚才出来的门左边进入</td>
+<td>穿越记录、回头后的左右关系</td>
+<td>可在原地转身，成本可能低于读图</td>
+</tr>
+<tr>
+<td>train #264</td>
+<td>走到刚穿过的门、火坑、另一扇门之间</td>
+<td>复合参照、停止位置</td>
+<td>共享局部 BEV 可直接解几何关系</td>
+</tr>
+<tr>
+<td>train #185</td>
+<td>蓝色躺椅和刚走下的楼梯应在自己的两侧</td>
+<td>终点复核是否影响停止</td>
+<td>只看躺椅可能就能正确停止</td>
+</tr>
+<tr>
+<td>val_unseen #344</td>
+<td>停在刚离开的门外的红地毯上</td>
+<td>短距离回指</td>
+<td>最近一帧或短时缓存可能足够</td>
+</tr>
+<tr>
+<td>val_unseen #1132、#1491</td>
+<td>分别相对起点找对角、找桌子最右角</td>
+<td>起点坐标系</td>
+<td>只存起点位姿，作为强对照</td>
+</tr>
+<tr>
+<td>val_unseen #625</td>
+<td>左侧地面应有指定灰色标牌，没看到须检查路线</td>
+<td>先区分尚未看清和走错</td>
+<td>先看地面，地图此前没有记录标牌不能证明不存在</td>
+</tr>
+<tr>
+<td>val_unseen #910</td>
+<td>右侧墙上有一幅装框的字样，能确认路线</td>
+<td>主动确认与无效打断</td>
+<td>若已沿唯一可行路径行进，可能无须暂停</td>
+</tr>
+<tr>
+<td>train #1210、val_unseen #134</td>
+<td>如果去某个位置，便会看到目标</td>
+<td>条件词的负对照</td>
+<td>礼貌假设句没有要求启动纠错，更无须打扰用户</td>
+</tr>
+</tbody></table></div>
+<h2 id="r2r-1">同一路线的不同说法</h2>
+<p>脚本使用场景、轨迹编号、起始位置与朝向、完整参考路径和目标字段精确匹配同一 split 的记录。30 条候选来自 30 组路线，每条都找到两条未命中上述窄规则的其他说法，共 <a href="examples/cue_pairs.csv" download data-save="cue_pairs.csv">60 对编号</a>。按行数计算会重复使用同一个候选。统计时应以路线为单位，<strong>60 对不能当成 60 条独立路线</strong>。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>数据与轨迹</th>
+<th>命中句的约束，中文节译</th>
+<th>同路径其他说法，中文节译</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>train · 1613</td>
+<td>#2502 在第一扇穿过的门的正对面停下</td>
+<td>#2501 经过楼梯再过门。#2503 按楼梯、地砖和房间位置行进。</td>
+</tr>
+<tr>
+<td>train · 910</td>
+<td>#1453 左转后避开自己刚经过的门</td>
+<td>#1452 出浴室后左转，往楼梯走。#1451 则提到电子琴和桌椅。</td>
+</tr>
+<tr>
+<td>val_unseen · 5880</td>
+<td>#1491 在相对起点最右的桌角停下</td>
+<td>#1489 绕餐桌到餐边柜。#1490 用白色旧家具和两旁的椅子辨认终点。</td>
+</tr>
+<tr>
+<td>val_unseen · 2613</td>
+<td>#625 如果看不到左边的灰色标牌，应检查是否走错</td>
+<td>#626 以双人雕像为参照。#627 沿粉色地毯走到对面门口。</td>
+</tr>
+</tbody></table></div>
+<p>这些天然改写有长度、歧义、视认难度乃至标注质量差异。“未命中”也可能需要记忆。适合观察同一路线上工具选择是否变化，无法单独证明事件机制有效。另做下节中的可控干预才能更准确归因。</p>
+<h2 id="r2r-2">适合的验证方式</h2>
+<ol>
+<li>把前述编号用于定性核查和开发。已查看的验证样本不再充当盲测。后续另留未参与构造的场景，并按场景和轨迹成组划分，防止同一路线改写跨组泄漏。</li>
+<li>在同一场景构造两条到达同一决策位姿的不同历史，要求当前可见信息一致，只有某次穿越的顺序或指向不同。让独立标注者根据完整轨迹和可行路径核对正确选择。保留同样交换顺序但目标不变的负对照。</li>
+<li>分开改动可见性与意图。遮挡只改变可观测性，指代省略只改变用户信息。加设“两个解释都走同一段公共路径”的不询问对照。已知目标的模拟用户只能回答被授权的指代或偏好，可回答“不知道”，不能给路线、姿态或全局坐标。</li>
+<li>需用 Habitat 回放验证连通性、视野、动作成本和决策标签。原数据缺少本研究需要的用户回复与工具必要性标注。改写得到的交互样本应单列报告。</li>
+</ol>
+</article></section>
+<section class="pane lab" id="tour" hidden><iframe sandbox="allow-scripts" title="补看预算" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;留下哪条记忆 · 联合补看&lt;/title&gt;&lt;style&gt;
+
+:root{--ink:#173533;--muted:#536965;--paper:#f6f6f0;--line:#d7e0d9;--teal:#006d63;--wine:#984c2b;--soft:#e3f0eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 &quot;Microsoft YaHei UI&quot;,&quot;PingFang SC&quot;,sans-serif}
+main{max-width:1250px;margin:auto;padding:26px 36px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #c4d3cb;padding-bottom:12px;color:var(--muted);font-size:13px}
+header b{letter-spacing:2px;color:var(--teal)}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4;margin-top:21px;letter-spacing:-.5px}h2{font-size:18px}
+.intro{font-size:16px;margin:8px 0 20px;color:var(--muted)}.stage{display:grid;grid-template-columns:1.42fr 1fr;gap:19px;align-items:start}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);padding:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#f2f6f3;border:1px solid transparent;cursor:pointer;border-radius:8px;padding:7px 12px;transition:background .12s}
+button[aria-pressed=true],button.primary{background:var(--teal);color:white}button:hover{box-shadow:0 0 0 2px #80b5aa}button:focus-visible{outline:3px solid #df9338;outline-offset:3px}button:disabled{opacity:.45;cursor:default;box-shadow:none}.choices{display:flex;gap:5px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted)}.map{display:block;width:100%;margin:9px auto}svg text{font:16px &quot;Microsoft YaHei UI&quot;,sans-serif;fill:var(--ink)}svg text.tag{font-weight:bold;fill:white;font-size:16px;text-anchor:middle}
+.mapnote{border-top:1px solid var(--line);padding-top:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 7px}.legend i{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:50%;margin-right:5px}
+#evidence{margin:16px 0;font-size:15px;min-height:111px}#evidence p{margin-bottom:7px}#evidence b{color:var(--teal)}
+.outcome{background:var(--soft);padding:13px 16px;border-radius:10px;margin-top:16px}.outcome b{display:block;color:var(--teal);font-size:18px;margin-bottom:3px}
+#source{margin:12px 0 3px;font-size:14px;color:var(--muted)}.lower{padding:17px 0;border-top:1px solid var(--line);margin-top:19px}.lower h2{font-size:16px;margin-bottom:7px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px;padding:13px 0 0}code{font-family:Consolas,monospace;color:var(--teal);font-size:.96em}
+@media(max-width:890px){main{padding:18px 16px}.stage{grid-template-columns:1fr}#evidence{min-height:0}.panel{padding:14px}.intro{font-size:15px}.choices button{font-size:13px;padding:7px 9px}}
+
+a{color:var(--teal);text-underline-offset:4px}nav{display:flex;gap:15px;flex-wrap:wrap}
+.stage{grid-template-columns:1.06fr 1fr}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:13px;padding:14px 17px;margin-bottom:17px}
+label{display:flex;gap:13px;align-items:center;flex-wrap:wrap}input[type=range]{accent-color:#00796b;width:clamp(140px,19vw,270px)}output{font-size:23px;font-weight:700;color:#006b60;min-width:70px}
+.svgbox{background:#edf3f0;border-radius:9px;margin:14px 0 8px;display:block;width:100%}svg text{font-size:16.5px}svg .caption{font-size:14px;fill:#506560}svg .label{font-size:19px;font-weight:bold}
+.stats{display:flex;margin-top:13px;border-top:1px solid var(--line);padding-top:11px}.stats div{flex:1;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}.stats b{font-size:23px;font-weight:700;color:#006b60}.stats span{font-size:13px;display:block;color:var(--muted)}
+.compare{padding:16px 0;border-bottom:1px solid var(--line)}.compare h2{font-size:16px}.compare p{font-size:14px;color:var(--muted)}.compare strong{font-size:18px;color:var(--teal)}
+.track{height:18px;border-radius:5px;display:flex;background:#edf3f0;margin:12px 0;position:relative}
+.track i{display:block;height:100%;background:#00796b}.track i:first-child{background:#c99242}.track em{height:28px;border-left:2px solid #162f32;position:absolute;top:-5px}.warn strong{color:#984321}.warn .track i{background:#b86540}
+.item{color:var(--muted);font-size:14px}#detail{background:#f8f8f3;padding:12px 15px;border-radius:9px;margin-top:14px;font-size:14px}#explain{font-size:14px}
+@media(max-width:890px){.stage{grid-template-columns:1fr}.choices{gap:4px}.bar{padding:12px}.bar button{font-size:12px;padding:7px 8px}}
+&lt;/style&gt;&lt;style&gt;html,body{margin:0;overflow:hidden}main{margin:0 auto;padding:10px 24px 16px}header{display:none}@media(max-width:760px){main{padding:4px 10px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;header&gt;&lt;b&gt;VLN / BEV&lt;/b&gt;&lt;span&gt;手工场景　·　规则演示&lt;/span&gt;&lt;/header&gt;
+&lt;h1&gt;留不留这条记忆，取决于以后能否一起补看&lt;/h1&gt;
+&lt;p class=&quot;intro&quot;&gt;机器人准备从 x 走到 y。沿路有三个已经登记的位置，a 和 b 的细节没看清，c 已经留存且无法回看。最多能保留两份记录。用户稍后会说明想查哪一组。&lt;/p&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;choices&quot;&gt;&lt;button data-mode=&quot;together&quot;&gt;两处都要查&lt;/button&gt;&lt;button data-mode=&quot;sameview&quot;&gt;同一视角可读两处&lt;/button&gt;&lt;button data-mode=&quot;one&quot;&gt;只需查其中一处&lt;/button&gt;&lt;/div&gt;&lt;label&gt;检查预算&lt;input aria-label=&quot;检查预算&quot; id=&quot;budget&quot; type=&quot;range&quot; min=&quot;6&quot; max=&quot;16&quot; value=&quot;12&quot;&gt;&lt;output id=&quot;value&quot; for=&quot;budget&quot;&gt;&lt;/output&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;section class=&quot;stage&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;局部 BEV 与观察位姿&lt;/h2&gt;&lt;button id=&quot;reset&quot;&gt;恢复算例&lt;/button&gt;&lt;/div&gt;
+&lt;svg class=&quot;svgbox&quot; viewBox=&quot;0 0 540 302&quot; role=&quot;img&quot; aria-label=&quot;x 的北向视角读 a，向东一格到 y，往北两格读 b。初始与每次检查结束均朝东。&quot;&gt;
+&lt;defs&gt;&lt;pattern id=&quot;grid&quot; width=&quot;17&quot; height=&quot;17&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M17 0H0V17&quot; stroke=&quot;#769d94&quot; stroke-opacity=&quot;.14&quot; fill=&quot;none&quot;/&gt;&lt;/pattern&gt;&lt;/defs&gt;
+&lt;rect width=&quot;540&quot; height=&quot;302&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;path d=&quot;M119 226H329V72&quot; fill=&quot;none&quot; stroke=&quot;#54726e&quot; stroke-width=&quot;64&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M119 226H329V72&quot; fill=&quot;none&quot; stroke=&quot;#fcfcf9&quot; stroke-width=&quot;58&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M120 226H329V72&quot; fill=&quot;none&quot; stroke=&quot;#93aaa4&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;5 5&quot;/&gt;
+&lt;g fill=&quot;#426963&quot;&gt;&lt;circle cx=&quot;329&quot; cy=&quot;149&quot; r=&quot;6&quot;/&gt;&lt;circle cx=&quot;329&quot; cy=&quot;72&quot; r=&quot;6&quot;/&gt;&lt;circle cx=&quot;329&quot; cy=&quot;226&quot; r=&quot;6&quot;/&gt;&lt;/g&gt;
+&lt;path d=&quot;M119 226L87 162H151Z M329 72L299 12H359Z&quot; fill=&quot;#47857d&quot; opacity=&quot;.17&quot;/&gt;
+&lt;g id=&quot;early&quot;&gt;&lt;/g&gt;&lt;g id=&quot;late&quot;&gt;&lt;/g&gt;
+&lt;path d=&quot;M329 72V37M322 47L329 37 336 47&quot; stroke=&quot;#05786f&quot; stroke-width=&quot;3.5&quot; fill=&quot;none&quot;/&gt;
+&lt;g transform=&quot;translate(119 226)&quot;&gt;&lt;circle r=&quot;16&quot; stroke=&quot;white&quot; stroke-width=&quot;3&quot; fill=&quot;#316db2&quot;/&gt;&lt;path d=&quot;M10 0L-7 -7 -4 0 -7 7Z&quot; fill=&quot;white&quot;/&gt;&lt;/g&gt;
+&lt;g&gt;&lt;text x=&quot;119&quot; y=&quot;280&quot; text-anchor=&quot;middle&quot; class=&quot;label&quot;&gt;x　当前位置&lt;/text&gt;&lt;text x=&quot;348&quot; y=&quot;280&quot; text-anchor=&quot;middle&quot; class=&quot;label&quot;&gt;y　离开后&lt;/text&gt;
+&lt;text id=&quot;a&quot; x=&quot;119&quot; y=&quot;150&quot; text-anchor=&quot;middle&quot; class=&quot;label&quot;&gt;读 a&lt;/text&gt;&lt;text id=&quot;b&quot; x=&quot;378&quot; y=&quot;48&quot; class=&quot;label&quot;&gt;读 b&lt;/text&gt;&lt;text class=&quot;caption&quot; x=&quot;378&quot; y=&quot;76&quot;&gt;向北观察&lt;/text&gt;
+&lt;text x=&quot;380&quot; y=&quot;153&quot; class=&quot;caption&quot;&gt;中间格&lt;/text&gt;&lt;text x=&quot;219&quot; y=&quot;191&quot; class=&quot;caption&quot; text-anchor=&quot;middle&quot;&gt;主路线向东一格&lt;/text&gt;&lt;/g&gt;
+&lt;rect x=&quot;21&quot; y=&quot;21&quot; width=&quot;220&quot; height=&quot;75&quot; rx=&quot;8&quot; fill=&quot;white&quot;/&gt;&lt;text x=&quot;35&quot; y=&quot;49&quot; class=&quot;caption&quot;&gt;离开前建议保留&lt;/text&gt;&lt;text x=&quot;35&quot; y=&quot;78&quot; id=&quot;saved&quot; class=&quot;label&quot;&gt;&lt;/text&gt;
+&lt;/svg&gt;
+&lt;p id=&quot;clue&quot; class=&quot;item&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;stats&quot;&gt;&lt;div&gt;&lt;span&gt;从 y 单查 a&lt;/span&gt;&lt;b&gt;7 步&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;从 y 单查 b&lt;/span&gt;&lt;b&gt;9 步&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span id=&quot;jointlabel&quot;&gt;从 y 一起查&lt;/span&gt;&lt;b id=&quot;jointcost&quot;&gt;14 步&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;同预算下的两种决定&lt;/h2&gt;&lt;div class=&quot;small&quot;&gt;色条为实际需要的检查步数。竖线为预算，金色为出发前检查。&lt;/div&gt;
+&lt;div class=&quot;compare&quot; id=&quot;p0&quot;&gt;&lt;/div&gt;&lt;div class=&quot;compare&quot; id=&quot;p1&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;outcome&quot; aria-live=&quot;polite&quot;&gt;&lt;b id=&quot;answer&quot;&gt;&lt;/b&gt;&lt;span id=&quot;explain&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div id=&quot;detail&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;这是由 Python 广度优先搜索预先计算的 33 种条件，每种比较两条规则。每转 90°、前进一步或扫描一次均计 1 步。每次补查都必须返回出发位置和朝向。x 到 y 是相同的主路线动作，另行计费。仅在图中标出的观察位姿允许读牌。图示不按比例。结果依赖静态环境、准确读牌和后续能收到用户回复等假设，不代表真实导航成功率。&lt;/footer&gt;&lt;/main&gt;
+&lt;script&gt;
+const data={&quot;together&quot;:{&quot;6&quot;:[null,null],&quot;7&quot;:[null,null],&quot;8&quot;:[null,null],&quot;9&quot;:[null,[0,9,14,&quot;c&quot;]],&quot;10&quot;:[null,[0,9,14,&quot;c&quot;]],&quot;11&quot;:[null,[0,9,14,&quot;c&quot;]],&quot;12&quot;:[[3,9,9,&quot;ac&quot;],[0,9,14,&quot;c&quot;]],&quot;13&quot;:[[3,9,9,&quot;ac&quot;],[0,9,14,&quot;c&quot;]],&quot;14&quot;:[[0,14,14,&quot;c&quot;],[0,9,14,&quot;c&quot;]],&quot;15&quot;:[[0,14,14,&quot;c&quot;],[0,9,14,&quot;c&quot;]],&quot;16&quot;:[[0,14,14,&quot;c&quot;],[0,9,14,&quot;c&quot;]]},&quot;sameview&quot;:{&quot;6&quot;:[null,null],&quot;7&quot;:[null,null],&quot;8&quot;:[null,null],&quot;9&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;10&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;11&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;12&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;13&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;14&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;15&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;16&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]]},&quot;one&quot;:{&quot;6&quot;:[null,null],&quot;7&quot;:[null,null],&quot;8&quot;:[null,null],&quot;9&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;10&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;11&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;12&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;13&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;14&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;15&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]],&quot;16&quot;:[[0,9,9,&quot;c&quot;],[0,9,9,&quot;c&quot;]]}},$=id=&gt;document.getElementById(id);
+let mode='together';
+function render(){
+ const r=+$('budget').value,[plan,naive]=data[mode][r],both=mode==='together',shared=mode==='sameview';$('value').textContent=r+' 步';
+ document.querySelectorAll('[data-mode]').forEach(x=&gt;x.setAttribute('aria-pressed',x.dataset.mode===mode));
+ $('b').textContent=shared?'同时读 a、b':'读 b';
+ $('saved').textContent=!plan?'需澄清或承担风险':plan[0]?'a 与 c　·　两份':'c　·　一份';
+ $('early').innerHTML=(plan&amp;&amp;plan[0])?'&lt;path d=&quot;M119 207V168M112 177L119 168 126 177&quot; stroke=&quot;#be822e&quot; fill=&quot;none&quot; stroke-width=&quot;4&quot;/&gt;':'';
+ $('late').innerHTML=plan?'&lt;path d=&quot;M315 216V80 M343 80V238H331&quot; stroke=&quot;#00796b&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M308 94L315 81 322 94 M336 196L343 209 350 196&quot; stroke=&quot;#00796b&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot;/&gt;'
+ +(both&amp;&amp;!plan[0]?'&lt;path d=&quot;M320 239H139V214H301 M204 233L191 239 204 245M265 208L278 214 265 220&quot; stroke=&quot;#00796b&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot;/&gt;':''):'';
+ $('clue').textContent=mode==='one'?'用户会选择 a、b、c 之一。图上绿色路径展示最费步的 b。':'用户会选择核实 a 和 b，或者只核实 c。'+(shared?'本例在 b 的观察点可以同时看清 a、b。':'a 和 b 需要分别前往两个观察点。');
+ $('jointlabel').textContent=mode==='one'?'从 y 查最远一处':'从 y 一起查';$('jointcost').textContent=both?'14 步':'9 步';
+ [plan,naive].forEach((p,n)=&gt;{
+   const root=$('p'+n),cost=p?p[0]+p[2]:0,ok=!!p&amp;&amp;cost&lt;=r;root.className='compare'+(ok?'':' warn');
+   const h=n?'逐条检查是否可补看':'计算联合补看路线';
+   let title=!p?'无可行方案':p[0]?'现在读 a':'直接前进';
+   const desc=!p?'现有预算无法覆盖所有可能答复。':('预测 '+(p[0]+p[1])+' 步，实际最坏 '+cost+' 步。'+(ok?'预算够用。':'超出 '+(cost-r)+' 步。'));
+   root.innerHTML='&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;'+h+'&lt;/h2&gt;&lt;strong&gt;'+title+'&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;track&quot;&gt;&lt;i style=&quot;width:'+((p?p[0]:0)/16*100)+'%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:'+((p?p[2]:0)/16*100)+'%&quot;&gt;&lt;/i&gt;&lt;em style=&quot;left:'+r/16*100+'%&quot;&gt;&lt;/em&gt;&lt;/div&gt;&lt;p&gt;'+desc+'&lt;/p&gt;'
+ });
+ let a,b;
+ if(!plan){a='现在问，可能省下一段回程';b='若用户可提前确认只要 c，证据已在手里。若还不能回答，就明确记录哪些选择可能失败。没有覆盖所有回答的方案，不等于每条路线都走不通。'}
+ else if(plan[0]){a='先花 3 步，保住稍后的选择';b='在 x 左转、读 a、转回，保存 a 和 c。若用户要查 a 和 b，就释放 c，再花 9 步补看 b。若只要 c，后面无需再查。'}
+ else if(shared){a='同一视点能读两条证据';b='到 b 扫一次就可以核实 a 和 b。现在停下并不会让本来不可行的任务变得可行。'}
+ else if(both){a='预算够，允许稍后再查';b='14 步足够联合补看。规则优先避免中途打断，不以期望总路程最短为目标。'}
+ else{a='用户只会选其中一处';b='确认意图以后只需走一条检查路线。分别计算每个答复下的代价，再取最坏值即可。'}
+ $('answer').textContent=a;$('explain').textContent=b;
+ $('detail').textContent='试试看　把预算调到 12，再切换上方三种条件。地形相同，是否需要提前观察会随着用户的需求和可见性改变。';
+}
+document.querySelectorAll('[data-mode]').forEach(x=&gt;x.onclick=()=&gt;{mode=x.dataset.mode;render()});
+$('budget').oninput=render;$('reset').onclick=()=&gt;{mode='together';$('budget').value=12;render()};render()
+&lt;/script&gt;&lt;script&gt;new ResizeObserver(()=&gt;parent.postMessage({tab:&quot;tour&quot;,h:Math.ceil(document.querySelector(&quot;main&quot;).getBoundingClientRect().height)+10},&quot;*&quot;)).observe(document.querySelector(&quot;main&quot;));&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe><div class="labfoot"><a href="#paper">← 回到研究方案</a><a href="examples/tour.html">单独打开本图 ↗</a></div></section>
+<section class="pane lab" id="sign" hidden><iframe sandbox="allow-scripts" title="侧牌与询问" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;这一眼值得回头看吗？ · VLN&lt;/title&gt;
+&lt;style&gt;
+
+:root{--ink:#173533;--muted:#536965;--paper:#f6f6f0;--line:#d7e0d9;--teal:#006d63;--wine:#984c2b;--soft:#e3f0eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 &quot;Microsoft YaHei UI&quot;,&quot;PingFang SC&quot;,sans-serif}
+main{max-width:1250px;margin:auto;padding:26px 36px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #c4d3cb;padding-bottom:12px;color:var(--muted);font-size:13px}
+header b{letter-spacing:2px;color:var(--teal)}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4;margin-top:21px;letter-spacing:-.5px}h2{font-size:18px}
+.intro{font-size:16px;margin:8px 0 20px;color:var(--muted)}.stage{display:grid;grid-template-columns:1.42fr 1fr;gap:19px;align-items:start}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);padding:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#f2f6f3;border:1px solid transparent;cursor:pointer;border-radius:8px;padding:7px 12px;transition:background .12s}
+button[aria-pressed=true],button.primary{background:var(--teal);color:white}button:hover{box-shadow:0 0 0 2px #80b5aa}button:focus-visible{outline:3px solid #df9338;outline-offset:3px}button:disabled{opacity:.45;cursor:default;box-shadow:none}.choices{display:flex;gap:5px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted)}.map{display:block;width:100%;margin:9px auto}svg text{font:16px &quot;Microsoft YaHei UI&quot;,sans-serif;fill:var(--ink)}svg text.tag{font-weight:bold;fill:white;font-size:16px;text-anchor:middle}
+.mapnote{border-top:1px solid var(--line);padding-top:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 7px}.legend i{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:50%;margin-right:5px}
+#evidence{margin:16px 0;font-size:15px;min-height:111px}#evidence p{margin-bottom:7px}#evidence b{color:var(--teal)}
+.outcome{background:var(--soft);padding:13px 16px;border-radius:10px;margin-top:16px}.outcome b{display:block;color:var(--teal);font-size:18px;margin-bottom:3px}
+#source{margin:12px 0 3px;font-size:14px;color:var(--muted)}.lower{padding:17px 0;border-top:1px solid var(--line);margin-top:19px}.lower h2{font-size:16px;margin-bottom:7px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px;padding:13px 0 0}code{font-family:Consolas,monospace;color:var(--teal);font-size:.96em}
+@media(max-width:890px){main{padding:18px 16px}.stage{grid-template-columns:1fr}#evidence{min-height:0}.panel{padding:14px}.intro{font-size:15px}.choices button{font-size:13px;padding:7px 9px}}
+
+a{color:var(--teal);text-underline-offset:4px}.intro{margin-bottom:14px}
+.bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 15px}.inline{display:flex;gap:9px;align-items:center}.inline span{font-size:14px}
+.bev{background:#edf2f0;width:100%;display:block;border-radius:10px;margin:12px 0}.bev text{font-size:17px}.key{font-size:13px;letter-spacing:1px;color:var(--muted)}
+.mem{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:6px}.mem strong{font-size:14px;color:var(--muted)}.mem span{font-size:15px}
+#tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}#tools button:not(.primary){border:1px solid var(--line);background:white}#tools button[hidden]{display:none}
+#tools button:disabled{color:#60756f;background:#eef2f0}#log{font-weight:500;word-break:break-word}#fix{color:var(--wine)}.over{background:#fbecdf}.over b{color:#9a4820}.stamp{color:var(--teal);font-size:13px}
+svg .sub{font-size:14px;fill:#526660}.outcome{font-size:14px}details{padding:12px 0;border-top:1px solid var(--line);margin-top:16px}summary{cursor:pointer;font-weight:bold;color:var(--teal)}
+&lt;/style&gt;&lt;style&gt;html,body{margin:0;overflow:hidden}main{margin:0 auto;padding:10px 24px 16px}header{display:none}@media(max-width:760px){main{padding:4px 10px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
+&lt;header&gt;&lt;b&gt;VLN / BEV&lt;/b&gt;&lt;span&gt;手工场景　·　规则演示&lt;/span&gt;&lt;/header&gt;
+&lt;h1&gt;到岔口才问清目标，路上的侧牌还看得到吗？&lt;/h1&gt;
+&lt;p class=&quot;intro&quot;&gt;“沿走廊到岔口，走通往我负责的展厅的路。” 用户只知道自己的展厅用什么颜色的牌。走廊里的侧牌写有颜色和厅号的对应关系。&lt;/p&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;inline&quot;&gt;&lt;span&gt;场景&lt;/span&gt;&lt;div class=&quot;choices&quot;&gt;&lt;button data-w=&quot;0&quot;&gt;甲&lt;/button&gt;&lt;button data-w=&quot;1&quot;&gt;乙&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;inline&quot;&gt;&lt;span&gt;回程预算&lt;/span&gt;&lt;div class=&quot;choices&quot;&gt;&lt;button data-b=&quot;0&quot;&gt;无法折返&lt;/button&gt;&lt;button data-b=&quot;1&quot;&gt;够往返一次&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;inline&quot;&gt;&lt;span&gt;用户意图&lt;/span&gt;&lt;div class=&quot;choices&quot;&gt;&lt;button data-u=&quot;0&quot;&gt;蓝牌&lt;/button&gt;&lt;button data-u=&quot;1&quot;&gt;橙牌&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;button id=&quot;reset&quot;&gt;重置&lt;/button&gt;&lt;/div&gt;
+&lt;section class=&quot;stage&quot;&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;局部 BEV 语义地图&lt;/h2&gt;&lt;span class=&quot;stamp&quot; id=&quot;location&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;svg class=&quot;bev&quot; viewBox=&quot;0 0 640 370&quot; role=&quot;img&quot; aria-label=&quot;向东的通道在尽头分成去 A 和 B 的两支，南侧凹槽里有一块只能从邻近点看清的牌。&quot;&gt;
+&lt;defs&gt;&lt;pattern id=&quot;grid&quot; width=&quot;18&quot; height=&quot;18&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M18 0H0V18&quot; stroke=&quot;#769d94&quot; stroke-opacity=&quot;.14&quot; fill=&quot;none&quot;/&gt;&lt;/pattern&gt;&lt;/defs&gt;
+&lt;path d=&quot;M20 132H428V23H545V346H428V236H292V297H178V236H20Z&quot; fill=&quot;#fcfcf7&quot; stroke=&quot;#335554&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;path d=&quot;M427 22H547 M427 346H547&quot; stroke=&quot;#fcfcf7&quot; stroke-width=&quot;12&quot;/&gt;
+&lt;path d=&quot;M20 132H428V23H545V346H428V236H292V297H178V236H20Z&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;path stroke=&quot;#a8bcb5&quot; stroke-width=&quot;3&quot; stroke-dasharray=&quot;5 5&quot; fill=&quot;none&quot; d=&quot;M47 184H486V46M486 184V321&quot;/&gt;
+&lt;rect x=&quot;463&quot; y=&quot;22&quot; width=&quot;46&quot; height=&quot;35&quot; rx=&quot;7&quot; fill=&quot;#264742&quot;/&gt;&lt;text x=&quot;486&quot; y=&quot;45&quot; class=&quot;tag&quot;&gt;A&lt;/text&gt;
+&lt;rect x=&quot;463&quot; y=&quot;311&quot; width=&quot;46&quot; height=&quot;35&quot; rx=&quot;7&quot; fill=&quot;#264742&quot;/&gt;&lt;text x=&quot;486&quot; y=&quot;334&quot; class=&quot;tag&quot;&gt;B&lt;/text&gt;
+&lt;text x=&quot;568&quot; y=&quot;46&quot;&gt;北厅&lt;/text&gt;&lt;text x=&quot;568&quot; y=&quot;335&quot;&gt;南厅&lt;/text&gt;
+&lt;g fill=&quot;#32504c&quot;&gt;&lt;circle cx=&quot;235&quot; cy=&quot;184&quot; r=&quot;5&quot;/&gt;&lt;circle cx=&quot;486&quot; cy=&quot;184&quot; r=&quot;5&quot;/&gt;&lt;/g&gt;
+&lt;text x=&quot;235&quot; y=&quot;110&quot; text-anchor=&quot;middle&quot;&gt;可读侧牌的位置&lt;/text&gt;&lt;text x=&quot;595&quot; y=&quot;190&quot; text-anchor=&quot;middle&quot;&gt;岔口&lt;/text&gt;
+&lt;text class=&quot;sub&quot; x=&quot;68&quot; y=&quot;169&quot; text-anchor=&quot;middle&quot;&gt;来路&lt;/text&gt;
+&lt;g id=&quot;trace&quot;&gt;&lt;/g&gt;&lt;g id=&quot;sign&quot;&gt;&lt;/g&gt;&lt;g id=&quot;bot&quot;&gt;&lt;/g&gt;
+&lt;g transform=&quot;translate(22,22)&quot;&gt;&lt;rect width=&quot;122&quot; height=&quot;65&quot; rx=&quot;9&quot; fill=&quot;#fff&quot;/&gt;&lt;circle cx=&quot;19&quot; cy=&quot;21&quot; r=&quot;5&quot; fill=&quot;#316db2&quot;/&gt;&lt;text class=&quot;sub&quot; x=&quot;32&quot; y=&quot;26&quot;&gt;当前位姿&lt;/text&gt;&lt;circle cx=&quot;19&quot; cy=&quot;44&quot; r=&quot;5&quot; fill=&quot;#00796b&quot;/&gt;&lt;text class=&quot;sub&quot; x=&quot;32&quot; y=&quot;49&quot;&gt;历史证据&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;p class=&quot;small&quot;&gt;地图已知 A、B 的通路，未知颜色对应的厅号。浅蓝扇形表示前视方向。地图上的牌面只显示当前或已留存的观测。上方场景与用户意图是供读者切换的隐藏条件。&lt;/p&gt;
+&lt;div class=&quot;mapnote&quot; style=&quot;margin-top:13px&quot;&gt;&lt;div class=&quot;key&quot;&gt;操作记录&lt;/div&gt;&lt;div id=&quot;log&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;这一步有什么依据？&lt;/h2&gt;&lt;span id=&quot;steps&quot; class=&quot;small&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;mem&quot;&gt;&lt;strong&gt;短时视野&lt;/strong&gt;&lt;span id=&quot;obs&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;mem&quot;&gt;&lt;strong&gt;事件记忆&lt;/strong&gt;&lt;span id=&quot;mem&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;mem&quot;&gt;&lt;strong&gt;用户回复&lt;/strong&gt;&lt;span id=&quot;answer&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;mem&quot;&gt;&lt;strong&gt;当前判断&lt;/strong&gt;&lt;span id=&quot;plan&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div id=&quot;tools&quot;&gt;
+&lt;button data-action=&quot;look&quot;&gt;转头看侧牌&lt;/button&gt;&lt;button data-action=&quot;save&quot;&gt;写入记录&lt;/button&gt;&lt;button data-action=&quot;ask&quot;&gt;询问颜色&lt;/button&gt;
+&lt;button data-action=&quot;move&quot;&gt;走到岔口&lt;/button&gt;&lt;button data-action=&quot;retrieve&quot;&gt;查历史&lt;/button&gt;&lt;button data-action=&quot;back&quot;&gt;折返补看&lt;/button&gt;
+&lt;button data-action=&quot;finish&quot;&gt;走向目标&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;outcome&quot; id=&quot;out&quot; aria-live=&quot;polite&quot;&gt;&lt;b id=&quot;advice&quot;&gt;&lt;/b&gt;&lt;div id=&quot;why&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+&lt;details open&gt;&lt;summary&gt;可以这样比较&lt;/summary&gt;
+&lt;p&gt;① 直接走到岔口，问颜色，再查历史。切换场景甲、乙重试。两次得到的消息相同，但正确目的地互换。&lt;br&gt;
+② 在侧牌处转头、写入、继续走，到岔口查历史并询问。也可以先问再看，把已经确定的厅号保存在计划里，比较需要带走多少信息。&lt;br&gt;
+③ 允许折返，试试不事先保存。损失可能由无法决定变为多走一趟。两种安排是否划算取决于侧看、存储、询问和折返各自的代价。&lt;/p&gt;&lt;/details&gt;
+&lt;footer&gt;手工场景 · 规则演示。未运行 VLM、SLAM 或真实环境。地图已知、读牌可靠、用户愿意回答。短时画面在离开时清空，保留目标厅号也算使用记忆。允许折返时一次往返计两段额外路程。演示不比较算法性能。&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),colors=['蓝','橙'];let world=0,user=0,budget=0,s;
+const names={look:'转头看侧牌',save:'写入记录',ask:'询问颜色',move:'走到岔口',retrieve:'查历史',back:'折返补看',finish:'走向目标'};
+function start(){s={here:true,focus:false,stored:false,read:false,asked:false,back:0,checks:0,goal:'',done:false,log:[]};draw()}
+function act(a){
+ if(s.done||!valid(a))return;
+ s.log.push(names[a]);
+ if(a==='look')s.focus=true;
+ if(a==='save')s.stored=true;
+ if(a==='ask')s.asked=true;
+ if(a==='move'){s.here=false;s.focus=false;s.read=false;s.checks=0}
+ if(a==='retrieve'){s.read=s.stored;s.checks++}
+ if(a==='back'){s.here=true;s.back++;s.focus=false;s.read=false}
+ if(a==='finish')s.done=true;
+ if(s.asked&amp;&amp;(s.focus||s.read))s.goal=world===user?'A':'B';
+ draw()
+}
+function valid(a){return {look:s.here&amp;&amp;!s.focus,save:s.focus&amp;&amp;!s.stored,ask:!s.asked,move:s.here,retrieve:!s.here&amp;&amp;!s.goal&amp;&amp;!s.checks,back:!s.here&amp;&amp;!s.goal&amp;&amp;s.back&lt;budget,finish:!s.here&amp;&amp;!!s.goal}[a]}
+function draw(){
+ for(let key of ['w','b','u']) document.querySelectorAll('[data-'+key+']').forEach(e=&gt;e.setAttribute('aria-pressed',e.dataset[key]==({w:world,b:budget,u:user}[key])));
+ const loc=s.here?235:486;
+ const label='A '+colors[world]+' · B '+colors[1-world];
+ $('location').textContent=s.done?'已选择 '+s.goal+' 厅':(s.here?'侧牌附近':'抵达岔口');
+ $('bot').innerHTML='&lt;g transform=&quot;translate('+loc+' 184) rotate('+(s.focus?90:0)+')&quot;&gt;&lt;path d=&quot;M0 0L90 -42Q112 0 90 42Z&quot; fill=&quot;#5182c3&quot; opacity=&quot;.17&quot;/&gt;&lt;circle r=&quot;16&quot; stroke=&quot;white&quot; stroke-width=&quot;3&quot; fill=&quot;#316db2&quot;/&gt;&lt;path d=&quot;M10 0L-7 -7 -4 0 -7 7Z&quot; fill=&quot;white&quot;/&gt;&lt;/g&gt;';
+ $('sign').innerHTML='&lt;path d=&quot;M188 291H282&quot; stroke=&quot;'+(s.stored?'#00796b':'#5f746d')+'&quot; stroke-width=&quot;8&quot;/&gt;&lt;text x=&quot;235&quot; y=&quot;328&quot; text-anchor=&quot;middle&quot;&gt;'+((s.focus||s.stored)?label:'侧牌 · 未读')+'&lt;/text&gt;'+(s.stored?'&lt;circle cx=&quot;235&quot; cy=&quot;272&quot; r=&quot;12&quot; fill=&quot;#00796b&quot;/&gt;&lt;text x=&quot;235&quot; y=&quot;277&quot; class=&quot;tag&quot;&gt;1&lt;/text&gt;':'');
+ $('trace').innerHTML='&lt;path d=&quot;M47 184H'+loc+(s.done?'V'+(s.goal==='A'?64:304):'')+'&quot; stroke=&quot;#00796b&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;';
+ $('obs').textContent=s.focus?label:s.here?'前方是走廊，侧牌在视野外':'北去 A 厅，南去 B 厅。看不到侧牌';
+ $('mem').textContent=s.read?'查到侧牌记录，'+label:s.stored?'已保存侧牌图和位置，可供检索':s.checks?'检索为空，无法还原牌面':'没有保存侧牌';
+ $('answer').textContent=s.asked?'“我负责的是'+colors[user]+'牌展厅。”':'尚未询问';
+ $('plan').textContent=s.goal?'计划中已有目标 '+s.goal+' 厅':(s.here?'两种解释都可以继续往东':'A 与 B 的正确方向不同');
+ $('steps').textContent=s.log.length+' 次操作';$('log').textContent=s.log.length?s.log.join(' → '):'尚未操作';
+ document.querySelectorAll('[data-action]').forEach(el=&gt;{
+  const a=el.dataset.action;el.hidden=s.done||!valid(a);
+  const recommended=s.here?(s.goal||s.stored?'move':s.focus?'save':'look'):(s.goal?'finish':(!s.checks?'retrieve':!s.asked?'ask':'back'));
+  el.className=a===recommended?'primary':'';el.textContent=a==='finish'?'走向 '+s.goal+' 厅':names[a]
+ });
+ let a,b,warn=false;
+ if(s.done){a='已确认路线，去 '+s.goal+' 厅';b='本次询问 '+Number(s.asked)+' 次，查看侧牌 '+s.log.filter(q=&gt;q===names.look).length+' 次，主动保存 '+Number(s.stored)+' 次，折返 '+s.back+' 次。计划中也保留了目标厅号。'}
+ else if(s.goal){a='已有足够信息';b='颜色与厅号都已核对。保留计划中的目标厅号，继续前往目标。'}
+ else if(s.here&amp;&amp;s.stored){a='证据已经和位置绑定';b='可以先走，到岔口再查。换个顺序也可以现在就问清颜色。'}
+ else if(s.here&amp;&amp;s.focus){a='刚看到的牌，离开就不在短时视野里了';b='可以保存这条记录，或现在询问，把两条信息合成目标厅号。直接走会丢失颜色对应关系。'}
+ else if(s.here){a=s.back?'折返后重新观察':'当前向前走没问题，但会失去一个视角';b='侧牌在右手边，正前方的画面里没有它。可以转头查看，也可以先问用户再观察。'}
+ else if(s.read){a='已知道颜色和厅号的对应关系';b='环境无法替用户决定他负责哪一间。问一句“您的展厅是蓝牌还是橙牌？”'}
+ else if(s.stored){a='查一次历史，就能恢复侧牌信息';b='记录仍在，不需要返回走廊。'}
+ else if(s.back&lt;budget){a='可以折返，补回缺失的证据';b='询问能确定颜色，无法确定厅号。走回侧牌处，再转头看一次。';warn=true}
+ else{a='缺少颜色与地点的对应关系';b='如果交换两块牌，当前地图、前视和回复都不变，正确路线却会改变。此刻无法可靠选路，继续问颜色也无济于事。可重置，试试离开前先看一眼。';warn=true}
+ $('advice').textContent=a;$('why').textContent=b;$('out').className='outcome'+(warn?' over':'');
+}
+document.querySelectorAll('[data-action]').forEach(el=&gt;el.onclick=()=&gt;act(el.dataset.action));
+document.querySelectorAll('[data-w],[data-u],[data-b]').forEach(el=&gt;el.onclick=()=&gt;{const d=el.dataset;if('w'in d)world=+d.w;if('u'in d)user=+d.u;if('b'in d)budget=+d.b;start()});
+$('reset').onclick=start;start();
+&lt;/script&gt;&lt;script&gt;new ResizeObserver(()=&gt;parent.postMessage({tab:&quot;sign&quot;,h:Math.ceil(document.querySelector(&quot;main&quot;).getBoundingClientRect().height)+10},&quot;*&quot;)).observe(document.querySelector(&quot;main&quot;));&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe><div class="labfoot"><a href="#paper">← 回到研究方案</a><a href="examples/sideview.html">单独打开本图 ↗</a></div></section>
+<section class="pane lab" id="door" hidden><iframe sandbox="allow-scripts" title="穿门顺序" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;回到同一点，应该走哪扇门？ ｜ VLN 记忆实验台&lt;/title&gt;
+&lt;style&gt;
+:root{--ink:#173533;--muted:#536965;--paper:#f6f6f0;--line:#d7e0d9;--teal:#006d63;--wine:#984c2b;--soft:#e3f0eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 &quot;Microsoft YaHei UI&quot;,&quot;PingFang SC&quot;,sans-serif}
+main{max-width:1250px;margin:auto;padding:26px 36px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #c4d3cb;padding-bottom:12px;color:var(--muted);font-size:13px}
+header b{letter-spacing:2px;color:var(--teal)}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4;margin-top:21px;letter-spacing:-.5px}h2{font-size:18px}
+.intro{font-size:16px;margin:8px 0 20px;color:var(--muted)}.stage{display:grid;grid-template-columns:1.42fr 1fr;gap:19px;align-items:start}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);padding:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#f2f6f3;border:1px solid transparent;cursor:pointer;border-radius:8px;padding:7px 12px;transition:background .12s}
+button[aria-pressed=true],button.primary{background:var(--teal);color:white}button:hover{box-shadow:0 0 0 2px #80b5aa}button:focus-visible{outline:3px solid #df9338;outline-offset:3px}button:disabled{opacity:.45;cursor:default;box-shadow:none}.choices{display:flex;gap:5px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted)}.map{display:block;width:100%;margin:9px auto}svg text{font:16px &quot;Microsoft YaHei UI&quot;,sans-serif;fill:var(--ink)}svg text.tag{font-weight:bold;fill:white;font-size:16px;text-anchor:middle}
+.mapnote{border-top:1px solid var(--line);padding-top:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 7px}.legend i{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:50%;margin-right:5px}
+#evidence{margin:16px 0;font-size:15px;min-height:111px}#evidence p{margin-bottom:7px}#evidence b{color:var(--teal)}
+.outcome{background:var(--soft);padding:13px 16px;border-radius:10px;margin-top:16px}.outcome b{display:block;color:var(--teal);font-size:18px;margin-bottom:3px}
+#source{margin:12px 0 3px;font-size:14px;color:var(--muted)}.lower{padding:17px 0;border-top:1px solid var(--line);margin-top:19px}.lower h2{font-size:16px;margin-bottom:7px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px;padding:13px 0 0}code{font-family:Consolas,monospace;color:var(--teal);font-size:.96em}
+@media(max-width:890px){main{padding:18px 16px}.stage{grid-template-columns:1fr}#evidence{min-height:0}.panel{padding:14px}.intro{font-size:15px}.choices button{font-size:13px;padding:7px 9px}}
+&lt;/style&gt;&lt;style&gt;html,body{margin:0;overflow:hidden}main{margin:0 auto;padding:10px 24px 16px}header{display:none}@media(max-width:760px){main{padding:4px 10px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
+&lt;header&gt;&lt;b&gt;VLN / BEV&lt;/b&gt;&lt;span&gt;手工场景　·　规则演示&lt;/span&gt;&lt;/header&gt;
+&lt;h1&gt;回到同一点，应该走哪扇门？&lt;/h1&gt;&lt;p class=&quot;intro&quot;&gt;“从休息区绕一圈回来，再穿过 E 门。到走廊中点，停在正对你第一次穿过的门的那个入口。”&lt;/p&gt;
+&lt;section class=&quot;stage&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;走过同一圈，顺序不同&lt;/h2&gt;&lt;div class=&quot;choices&quot; id=&quot;route&quot;&gt;&lt;button data-r=&quot;0&quot;&gt;先穿 A&lt;/button&gt;&lt;button data-r=&quot;1&quot;&gt;先穿 B&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;svg class=&quot;map&quot; viewBox=&quot;0 0 680 446&quot; role=&quot;img&quot; aria-label=&quot;休息区与北面的走廊相接，A 和 B 分别正对门 C 和 D。机器人完成一圈后从 E 进入走廊，朝北站在中点。&quot;&gt;
+&lt;defs&gt;&lt;pattern id=&quot;grid&quot; width=&quot;20&quot; height=&quot;20&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M20 0H0V20&quot; stroke=&quot;#628888&quot; stroke-opacity=&quot;.09&quot; fill=&quot;none&quot;/&gt;&lt;/pattern&gt;
+&lt;marker id=&quot;arr&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; refX=&quot;4.5&quot; refY=&quot;3&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0L6 3 0 6Z&quot; fill=&quot;#00796b&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;rect width=&quot;680&quot; height=&quot;446&quot; fill=&quot;#f1f5f3&quot; rx=&quot;10&quot;/&gt;&lt;rect width=&quot;680&quot; height=&quot;446&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;g fill=&quot;#dcece6&quot;&gt;&lt;path d=&quot;M35 24H330V124H35Z&quot;/&gt;&lt;path d=&quot;M330 24H645V124H330Z&quot;/&gt;&lt;/g&gt;
+&lt;rect x=&quot;35&quot; y=&quot;282&quot; width=&quot;610&quot; height=&quot;139&quot; fill=&quot;#f3ecda&quot;/&gt;
+&lt;g fill=&quot;none&quot; stroke=&quot;#294947&quot; stroke-width=&quot;7&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M35 24H645V421H35Z M330 24V124 M35 124H158M222 124H408M472 124H645 M35 282H158M222 282H408M472 282H539M601 282H645&quot;/&gt;&lt;/g&gt;
+&lt;g fill=&quot;none&quot; stroke=&quot;#88a99f&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;5 5&quot;&gt;&lt;path d=&quot;M190 123V282 M440 123V282&quot;/&gt;&lt;/g&gt;
+&lt;g fill=&quot;#284c4a&quot;&gt;&lt;path d=&quot;M48 80V51H72V80Z M48 88H72V112H48Z&quot; opacity=&quot;.15&quot;/&gt;&lt;rect x=&quot;558&quot; y=&quot;48&quot; width=&quot;58&quot; height=&quot;44&quot; rx=&quot;5&quot; opacity=&quot;.15&quot;/&gt;&lt;/g&gt;
+&lt;g font-weight=&quot;600&quot;&gt;&lt;text x=&quot;190&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot;&gt;入口 C&lt;/text&gt;&lt;text x=&quot;440&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot;&gt;入口 D&lt;/text&gt;&lt;text x=&quot;65&quot; y=&quot;207&quot;&gt;走廊&lt;/text&gt;&lt;text x=&quot;62&quot; y=&quot;389&quot;&gt;休息区&lt;/text&gt;&lt;/g&gt;
+&lt;path d=&quot;M315 368H190V210H440V368H315H570V210H315&quot; fill=&quot;none&quot; stroke=&quot;#839b96&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-dasharray=&quot;6 6&quot;/&gt;
+&lt;g id=&quot;history&quot;&gt;&lt;/g&gt;
+&lt;g fill=&quot;#284c4a&quot;&gt;&lt;circle id=&quot;a&quot; cx=&quot;190&quot; cy=&quot;282&quot; r=&quot;17&quot;/&gt;&lt;circle id=&quot;b&quot; cx=&quot;440&quot; cy=&quot;282&quot; r=&quot;17&quot;/&gt;&lt;circle cx=&quot;570&quot; cy=&quot;282&quot; r=&quot;17&quot;/&gt;&lt;circle id=&quot;c&quot; cx=&quot;190&quot; cy=&quot;124&quot; r=&quot;17&quot;/&gt;&lt;circle id=&quot;d&quot; cx=&quot;440&quot; cy=&quot;124&quot; r=&quot;17&quot;/&gt;&lt;/g&gt;
+&lt;g&gt;&lt;text class=&quot;tag&quot; x=&quot;190&quot; y=&quot;288&quot;&gt;A&lt;/text&gt;&lt;text class=&quot;tag&quot; x=&quot;440&quot; y=&quot;288&quot;&gt;B&lt;/text&gt;&lt;text class=&quot;tag&quot; x=&quot;570&quot; y=&quot;288&quot;&gt;E&lt;/text&gt;&lt;text class=&quot;tag&quot; x=&quot;190&quot; y=&quot;130&quot;&gt;C&lt;/text&gt;&lt;text class=&quot;tag&quot; x=&quot;440&quot; y=&quot;130&quot;&gt;D&lt;/text&gt;&lt;/g&gt;
+&lt;circle cx=&quot;315&quot; cy=&quot;368&quot; r=&quot;7&quot; fill=&quot;white&quot; stroke=&quot;#274442&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;315&quot; y=&quot;402&quot; text-anchor=&quot;middle&quot;&gt;起点&lt;/text&gt;
+&lt;g transform=&quot;translate(315,210)&quot;&gt;&lt;path d=&quot;M0 -10L-38 -66Q0 -82 38 -66Z&quot; fill=&quot;#3873ba&quot; opacity=&quot;.13&quot;/&gt;&lt;circle r=&quot;16&quot; fill=&quot;#2e65aa&quot; stroke=&quot;white&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M0 -10L-7 7 0 3 7 7Z&quot; fill=&quot;#fff&quot;/&gt;&lt;text text-anchor=&quot;middle&quot; y=&quot;40&quot;&gt;当前位置&lt;/text&gt;&lt;/g&gt;
+&lt;g id=&quot;target&quot;&gt;&lt;/g&gt;&lt;/svg&gt;
+&lt;div class=&quot;legend small&quot;&gt;&lt;span&gt;&lt;i style=&quot;background:#2e65aa&quot;&gt;&lt;/i&gt;当前视角&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:#839b96&quot;&gt;&lt;/i&gt;经过的区域&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:#00796b&quot;&gt;&lt;/i&gt;事件与建议路线&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:#ab5629&quot;&gt;&lt;/i&gt;首次穿过&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;mapnote small&quot;&gt;两条路线走过同样的区域，结束时位置和朝向也一样。图中虚线只表示走过哪里。选择“事件图”可显示先后次序。&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;给规划器看什么？&lt;/h2&gt;&lt;div id=&quot;repr&quot; class=&quot;choices&quot; style=&quot;margin-top:12px&quot;&gt;&lt;button data-m=&quot;0&quot;&gt;简短摘要&lt;/button&gt;&lt;button data-m=&quot;1&quot;&gt;静态 BEV&lt;/button&gt;&lt;button data-m=&quot;2&quot;&gt;事件图&lt;/button&gt;&lt;button data-m=&quot;3&quot;&gt;等信息文本&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;source&quot;&gt;&lt;/div&gt;&lt;div id=&quot;evidence&quot;&gt;&lt;/div&gt;&lt;div class=&quot;outcome&quot; aria-live=&quot;polite&quot;&gt;&lt;b id=&quot;decision&quot;&gt;&lt;/b&gt;&lt;div id=&quot;reason&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lower&quot;&gt;&lt;h2&gt;再试一个变化&lt;/h2&gt;&lt;div class=&quot;choices&quot; id=&quot;issue&quot;&gt;&lt;button data-i=&quot;0&quot;&gt;正常&lt;/button&gt;&lt;button data-i=&quot;1&quot;&gt;对面被遮挡&lt;/button&gt;&lt;button data-i=&quot;2&quot;&gt;指代含糊&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;note&quot; style=&quot;margin:10px 0 12px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;go&quot; class=&quot;primary&quot;&gt;&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;重新演示&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;这是一个按规则切换的示意图，没有调用 VLM 或读取真实轨迹。左图是读者的俯视示意，右侧说明规划器实际可用的信息。静态 BEV 仅编码地图和无序足迹，若另存带时间戳的位姿，同样可以恢复穿门次序。这里不比较模型准确率。&lt;/footer&gt;&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id);
+let r=0,m=2,i=0,t=0;
+function render(){document.querySelector('.intro').textContent='“从休息区绕一圈回来，再穿过 E 门。到走廊中点，停在正对'+(i===2?'刚才那扇门':'你第一次穿过的门')+'的那个入口。”';
+ const first=r?'B':'A', second=r?'A':'B', x=r?440:190, y=r?190:440, end=r?'D':'C';
+ const ordered=m&gt;=2, needsAsk=i===2, needsLook=i&gt;0, read=t&gt;=1, answered=!needsAsk||t&gt;=2, observed=!needsLook||t&gt;=(needsAsk?3:2), done=ordered&amp;&amp;read&amp;&amp;observed&amp;&amp;answered;
+ const button=(key,sel)=&gt;document.querySelectorAll('[data-'+key+']').forEach(el=&gt;el.setAttribute('aria-pressed',el.dataset[key]==sel));
+ button('r',r);button('m',m);button('i',i);
+ const clear='图内可辨认 A 对 C、B 对 D。', occluded='地图只知道对面有两个入口，遮挡使入口标志和位置对应关系还不可靠。';
+ const geo=observed?clear:occluded;
+ $('source').textContent=['只保留高频地点和物体名','只保留几何、实例和无序足迹','地图按地点索引，事件按穿越时刻排序','给文本保留相同的事件和空间关系'][m];
+ $('evidence').innerHTML=[
+ '&lt;p&gt;“机器人经过休息区、走廊和门 A、B、E，最后位于走廊中间。”&lt;/p&gt;&lt;p&gt;这条摘要省略了方向和顺序。&lt;/p&gt;',
+ '&lt;p&gt;&lt;b&gt;空间&lt;/b&gt;　'+geo+'&lt;/p&gt;&lt;p&gt;&lt;b&gt;足迹&lt;/b&gt;　A、B、E 都被穿过。切换两条路线，这些字段完全相同。&lt;/p&gt;',
+ '&lt;p&gt;&lt;b&gt;①&lt;/b&gt;　穿过 '+first+'，休息区 → 走廊&lt;/p&gt;&lt;p&gt;&lt;b&gt;②&lt;/b&gt;　穿过 '+second+'，走廊 → 休息区&lt;/p&gt;&lt;p&gt;&lt;b&gt;③&lt;/b&gt;　穿过 E，休息区 → 走廊&lt;/p&gt;&lt;p&gt;'+geo+'&lt;/p&gt;',
+ '&lt;p&gt;“先从 '+first+' 出休息区，经 '+second+' 回来，又从 E 出去。'+geo+'”&lt;/p&gt;&lt;p&gt;文本能保留次序。它还能直接说明对面关系，执行路线时仍需几何信息。&lt;/p&gt;'][m];
+ const path=(d)=&gt;'&lt;path d=&quot;'+d+'&quot; stroke=&quot;#00796b&quot; stroke-width=&quot;3.5&quot; fill=&quot;none&quot; marker-end=&quot;url(#arr)&quot;/&gt;';
+ $('history').innerHTML=m===2?path('M315 368H'+x+'V310')+path('M'+x+' 257V210H'+y+'V251')+path('M'+y+' 307V363H'+(r?298:332))+path('M315 374H570V310')+path('M570 257V210H344')+[[x,1],[y,2],[570,3]].map(([q,k])=&gt;'&lt;text x=&quot;'+(q+16)+'&quot; y=&quot;259&quot; style=&quot;font-size:21px;fill:#00796b&quot;&gt;'+['','①','②','③'][k]+'&lt;/text&gt;').join(''):'';
+ for (const key of ['a','b','c','d']) $(key).setAttribute('fill',m===2&amp;&amp;key===first.toLowerCase()?'#ab5629':(done&amp;&amp;key===end.toLowerCase()?'#00796b':'#284c4a'));
+ $('target').innerHTML=done?path('M315 190V172H'+x+'V149')+'&lt;circle cx=&quot;'+x+'&quot; cy=&quot;124&quot; r=&quot;24&quot; fill=&quot;none&quot; stroke=&quot;#00796b&quot; stroke-width=&quot;3&quot;/&gt;':(!observed?'&lt;rect x=&quot;100&quot; y=&quot;36&quot; width=&quot;435&quot; height=&quot;112&quot; rx=&quot;5&quot; fill=&quot;#d6dedb&quot;/&gt;&lt;text x=&quot;318&quot; y=&quot;98&quot; text-anchor=&quot;middle&quot;&gt;遮挡区 · 入口编号待核实&lt;/text&gt;':'');
+ const instr=needsAsk?'“刚才”可能指两次不同的经过。这里假设用户能描述自己指的那一趟。':(i===1?'穿门次序明确，但对面标志被屏风遮挡。':'正常情形只需要查历史。');
+ let heading,why,btn,note=instr;
+ if(!ordered){heading='仅凭这份记录，无法区分两条路线';why='看见同一组门，不能还原哪扇先穿过。重看当前走廊也无法恢复当时的先后次序。';btn='切换至保留事件的地图';note='这里假设没有另外保留原始轨迹。点击切换表示重放另一套记录方式。'}
+ else if(!read){heading='先查首个有方向的穿门事件';why=needsAsk?'先找出指令可能回指的几次经过，才能问清楚。':'这里需要知道曾经做过什么。查历史不用移动，也不用打扰用户。';btn='检索穿门记录'}
+ else if(!answered){heading='询问用户指的是哪次经过';why='“你指的是第一次出休息区的门，还是返回休息区的门？” 两个意图通向不同目标。';btn='模拟回复“第一次出去的”';note='假设 E 已被排除。先出 '+first+'、后经 '+second+' 返回。再看房间也不能推断用户心里的选择。'}
+ else if(!observed){heading='已锁定 '+first+'，还要核对对面的入口';why='转头仍有遮挡。选择能看清标志、可返回的侧向观察点，读到入口编号后再规划。';btn='模拟侧移核对入口';note=(needsAsk?'用户确认“第一次出去的”。':'')+'查到的首个穿越事件指向 '+first+'。图中不会预先揭示遮挡后的编号。'}
+ else{heading='目标为入口 '+end;why='起效的是穿过 '+first+' 这次事件。'+first+' 正对 '+end+'，条件已足够，下一步向入口行进。';btn='换另一条历史';note='本次用到　检索'+(needsAsk?' → 询问':'')+(needsLook?' → 探索':'')+' → 导航。绿色折线仅表示目标方向。'}
+ $('decision').textContent=heading;$('reason').textContent=why;$('note').textContent=note;$('go').textContent=btn;
+ $('go').onclick=()=&gt;{if(!ordered){m=2;t=0}else if(done){r=1-r;t=0}else t++;render()};
+}
+document.querySelectorAll('[data-r],[data-i],[data-m]').forEach(el=&gt;el.onclick=()=&gt;{const d=el.dataset;if('r'in d)r=+d.r;if('m'in d)m=+d.m;if('i'in d)i=+d.i;t=0;render()});
+$('reset').onclick=()=&gt;{t=0;render()};render();
+&lt;/script&gt;&lt;script&gt;new ResizeObserver(()=&gt;parent.postMessage({tab:&quot;door&quot;,h:Math.ceil(document.querySelector(&quot;main&quot;).getBoundingClientRect().height)+10},&quot;*&quot;)).observe(document.querySelector(&quot;main&quot;));&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe><div class="labfoot"><a href="#paper">← 回到研究方案</a><a href="examples/demo.html">单独打开本图 ↗</a></div></section></main><footer>研究提案与合成算例　·　无真实机器人或 Habitat 成绩　·　2026 年 12 月</footer><script>const saved={"joint_revisit.py":"IiIiQSB0aW55LCBkZXRlcm1pbmlzdGljIHJvdXRlLWluc3BlY3Rpb24gZXhhbXBsZS4gTm8gbW9kZWwgb3IgSGFiaXRhdCBuZWVkZWQuClJ1biB3aXRoIFB5dGhvbiAzLjEwKy4gUG9zaXRpb25zIGFyZSBjZWxsczsgaGVhZGluZ3MgRSwgTiwgVywgUy4gT25lIHR1cm4gb2YKOTAgZGVncmVlcywgYSBmb3J3YXJkIHN0ZXAgb3IgYSBzY2FuIGNvc3RzIG9uZSBpbnNwZWN0aW9uIHVuaXQgb24gYSBkZXRvdXIuCkRldG91cnMgcmV0dXJuIHRvIHRoZSBzYW1lIHBvc2UgSU5DTFVESU5HIGhlYWRpbmcuIFRoZSBwbGFubmVkIHJvdXRlIHN0ZXAKeCAtPiB5IGlzIGNoYXJnZWQgc2VwYXJhdGVseSBhbmQgZXF1YWxseSBmb3IgZXZlcnkgbWV0aG9kLiBUaGlzIG9uZS1zdGVwCmV4YW1wbGUgYXNzdW1lcyBjb3JyZWN0IHZpc2liaWxpdHkgZm9yZWNhc3RzLCBzdGF0aWMgbGFuZG1hcmtzLCBhIHJlbGlhYmxlCnJlcGx5IGJlZm9yZSBmaW5hbCB2ZXJpZmljYXRpb24sIGtub3duIGdlb21ldHJ5IGFuZCBzdWZmaWNpZW50IG90aGVyIGJ1ZGdldHMuCk5vIHNvdXJjZSBvZiB1bm9ic2VydmVkIGF0dHJpYnV0ZXMgaXMgYXZhaWxhYmxlIHRvIHRoZSBzZWFyY2guCiIiIgpmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBkZXF1ZQpmcm9tIGl0ZXJ0b29scyBpbXBvcnQgY29tYmluYXRpb25zCmZyb20gZnVuY3Rvb2xzIGltcG9ydCBscnVfY2FjaGUKZnJvbSB0eXBpbmcgaW1wb3J0IE5hbWVkVHVwbGUKaW1wb3J0IGpzb24KCkRJUkVDVElPTlMgPSBbKDEsMCksICgwLDEpLCAoLTEsMCksICgwLC0xKV0KWCA9ICgwLDAsMCkKWSA9ICgxLDAsMCkKRU1QVFkgPSBmcm96ZW5zZXQoKQpJTkYgPSBmbG9hdCgiaW5mIikKCgpkZWYgbWFza3ModmFsdWVzLCBtYXhfc2l6ZSk6CiAgICBzZXEgPSBzb3J0ZWQodmFsdWVzKQogICAgZm9yIG4gaW4gcmFuZ2UobWluKG1heF9zaXplLCBsZW4oc2VxKSkgKyAxKToKICAgICAgICBmb3IgaXRlbXMgaW4gY29tYmluYXRpb25zKHNlcSwgbik6CiAgICAgICAgICAgIHlpZWxkIGZyb3plbnNldChpdGVtcykKCgpkZWYgYnVpbGRfd2Fsa3MoY2VsbHMsIHZpc2libGUpOgogICAgIiIiVW5pdC1jb3N0IEJGUyBvdmVyIHBvc2UgYW5kIGNvdmVyYWdlLiBLZWVwIGEgc2hvcnRlc3QgY2xvc2VkIHdhbGsgcGVyIHNldC4iIiIKICAgIEBscnVfY2FjaGUoTm9uZSkKICAgIGRlZiB3YWxrcyhzdGFydCk6CiAgICAgICAgdG9kbyA9IGRlcXVlKFsoc3RhcnQsIEVNUFRZLCAoKSldKQogICAgICAgIHNlZW4gPSB7KHN0YXJ0LCBFTVBUWSl9CiAgICAgICAgY2xvc2VkID0ge30KICAgICAgICB3aGlsZSB0b2RvOgogICAgICAgICAgICBwb3NlLCBoYXZlLCBhY3Rpb25zID0gdG9kby5wb3BsZWZ0KCkKICAgICAgICAgICAgaWYgcG9zZSA9PSBzdGFydDoKICAgICAgICAgICAgICAgIGNsb3NlZC5zZXRkZWZhdWx0KGhhdmUsIGFjdGlvbnMpCiAgICAgICAgICAgIHgsIHksIGggPSBwb3NlCiAgICAgICAgICAgIGR4LCBkeSA9IERJUkVDVElPTlNbaF0KICAgICAgICAgICAgY2FuZGlkYXRlcyA9IFsoIkwiLCAoeCx5LChoKzEpJTQpLCBoYXZlKSwgKCJSIiwgKHgseSwoaC0xKSU0KSwgaGF2ZSldCiAgICAgICAgICAgIGlmICh4K2R4LCB5K2R5KSBpbiBjZWxsczoKICAgICAgICAgICAgICAgIGNhbmRpZGF0ZXMuYXBwZW5kKCgiRiIsKHgrZHgseStkeSxoKSxoYXZlKSkKICAgICAgICAgICAgb2JzZXJ2ZWQgPSB2aXNpYmxlLmdldChwb3NlLCBFTVBUWSkKICAgICAgICAgICAgaWYgb2JzZXJ2ZWQgLSBoYXZlOgogICAgICAgICAgICAgICAgY2FuZGlkYXRlcy5hcHBlbmQoKCJzY2FuOiIrIiIuam9pbihzb3J0ZWQob2JzZXJ2ZWQpKSwgcG9zZSwgaGF2ZSB8IG9ic2VydmVkKSkKICAgICAgICAgICAgZm9yIGFjdGlvbiwgbmV3X3Bvc2UsIG5ld19zZWVuIGluIGNhbmRpZGF0ZXM6CiAgICAgICAgICAgICAgICBzdGF0ZSA9IG5ld19wb3NlLCBuZXdfc2VlbgogICAgICAgICAgICAgICAgaWYgc3RhdGUgbm90IGluIHNlZW46CiAgICAgICAgICAgICAgICAgICAgdG9kby5hcHBlbmQoKG5ld19wb3NlLG5ld19zZWVuLGFjdGlvbnMrKGFjdGlvbiwpKSkKICAgICAgICAgICAgICAgICAgICBzZWVuLmFkZChzdGF0ZSkKICAgICAgICByZXR1cm4gY2xvc2VkCiAgICByZXR1cm4gd2Fsa3MKCgpkZWYgdG91cihjbG9zZWQsIG5lZWRlZCk6CiAgICByZXR1cm4gbWluKCgobGVuKHNlcSksIHNlcSkgZm9yIGNvdmVyZWQsIHNlcSBpbiBjbG9zZWQuaXRlbXMoKQogICAgICAgICAgICAgICAgaWYgbmVlZGVkIDw9IGNvdmVyZWQpLCBkZWZhdWx0PShJTkYsICgpKSkKCgpjbGFzcyBQbGFuKE5hbWVkVHVwbGUpOgogICAgZWFybHlfYWN0aW9uczogdHVwbGUKICAgIHN0b3JlZDogdHVwbGUKICAgIGVzdGltYXRlZF9yZXZpc2l0OiB0dXBsZQogICAgYWN0dWFsX2pvaW50X2Nvc3RzX2lmX3JlYWRzX3N1Y2NlZWQ6IHR1cGxlCiAgICBmZWFzaWJsZTogYm9vbAoKCmRlZiBjaG9vc2Uod2Fsa3MsIHJlcXVpcmVtZW50cywgaW5pdGlhbCwgY2FwYWNpdHksIHJlbWFpbmluZywgaW5kZXBlbmRlbnQ9RmFsc2UpOgogICAgb3B0aW9ucyA9IFtdCiAgICBlYXJseSwgbGF0ZSA9IHdhbGtzKFgpLCB3YWxrcyhZKQogICAgZm9yIGNvdmVyZWQsIGFjdGlvbnMgaW4gZWFybHkuaXRlbXMoKToKICAgICAgICBpZiBsZW4oYWN0aW9ucykgPiByZW1haW5pbmc6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgZm9yIHN0b3JlZCBpbiBtYXNrcyhpbml0aWFsIHwgY292ZXJlZCwgY2FwYWNpdHkpOgogICAgICAgICAgICBlc3RpbWF0ZXMsIHJlYWwgPSBbXSwgW10KICAgICAgICAgICAgZm9yIGdyb3VwIGluIHJlcXVpcmVtZW50czoKICAgICAgICAgICAgICAgIG1pc3NpbmcgPSBncm91cCAtIHN0b3JlZAogICAgICAgICAgICAgICAgam9pbnQgPSB0b3VyKGxhdGUsIG1pc3NpbmcpWzBdIGlmIGxlbihncm91cCkgPD0gY2FwYWNpdHkgZWxzZSBJTkYKICAgICAgICAgICAgICAgIHNpbmdsZSA9IG1heCgodG91cihsYXRlLCB7a2V5fSlbMF0gZm9yIGtleSBpbiBtaXNzaW5nKSwgZGVmYXVsdD0wKQogICAgICAgICAgICAgICAgZXN0aW1hdGVzLmFwcGVuZChzaW5nbGUgaWYgaW5kZXBlbmRlbnQgYW5kIGxlbihncm91cCkgPD0gY2FwYWNpdHkgZWxzZSBqb2ludCkKICAgICAgICAgICAgICAgIHJlYWwuYXBwZW5kKGpvaW50KQogICAgICAgICAgICBpZiBsZW4oYWN0aW9ucykgKyBtYXgoZXN0aW1hdGVzKSA8PSByZW1haW5pbmc6CiAgICAgICAgICAgICAgICByYW5rID0gKGxlbihhY3Rpb25zKSwgbWF4KGVzdGltYXRlcyksIC1sZW4oc3RvcmVkKSwgdHVwbGUoc29ydGVkKHN0b3JlZCkpLCBhY3Rpb25zKQogICAgICAgICAgICAgICAgcGxhbiA9IFBsYW4oYWN0aW9ucywgdHVwbGUoc29ydGVkKHN0b3JlZCkpLCB0dXBsZShlc3RpbWF0ZXMpLCB0dXBsZShyZWFsKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxlbihhY3Rpb25zKSttYXgocmVhbCkgPD0gcmVtYWluaW5nKQogICAgICAgICAgICAgICAgb3B0aW9ucy5hcHBlbmQoKHJhbmssIHBsYW4pKQogICAgcmV0dXJuIG1pbihvcHRpb25zKVsxXSBpZiBvcHRpb25zIGVsc2UgTm9uZQoKCmRlZiBwb2ludF9kaXN0YW5jZShjZWxscywgc3RhcnQsIGVuZCk6CiAgICAiIiJJbmRlcGVuZGVudCBwb3NlLW9ubHkgc2VhcmNoLCBubyBtZW1vcnkgc3RhdGVzIG9yIGNvdmVyYWdlIG1hc2tzLiIiIgogICAgc2VlbiA9IHNldCgpCiAgICB0b2RvID0gZGVxdWUoWyhzdGFydCwgMCldKQogICAgd2hpbGUgdG9kbzoKICAgICAgICBwLCBjb3N0ID0gdG9kby5wb3BsZWZ0KCkKICAgICAgICBpZiBwID09IGVuZDoKICAgICAgICAgICAgcmV0dXJuIGNvc3QKICAgICAgICBpZiBwIGluIHNlZW46CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgc2Vlbi5hZGQocCkKICAgICAgICB4LCB5LCBhbmdsZSA9IHAKICAgICAgICBmb3IgdHVybiBpbiAoLTEsIDEpOgogICAgICAgICAgICB0b2RvLmFwcGVuZCgoKHgsIHksIChhbmdsZSArIHR1cm4pICUgNCksIGNvc3QrMSkpCiAgICAgICAgdHggPSB4ICsgKDEsIDAsIC0xLCAwKVthbmdsZV0KICAgICAgICB0eSA9IHkgKyAoMCwgMSwgMCwgLTEpW2FuZ2xlXQogICAgICAgIGlmICh0eCwgdHkpIGluIGNlbGxzOgogICAgICAgICAgICB0b2RvLmFwcGVuZCgoKHR4LCB0eSwgYW5nbGUpLCBjb3N0KzEpKQogICAgcmV0dXJuIElORgoKCmRlZiBjcm9zc2NoZWNrKGNlbGxzKToKICAgICIiIkluZGVwZW5kZW50bHkgZW51bWVyYXRlIHNjYW4gb3JkZXJzIGZvciBzaW5nbGV0b24tdmlzaWJpbGl0eSBsb2NhdGlvbnMuIiIiCiAgICBmcm9tIGl0ZXJ0b29scyBpbXBvcnQgcGVybXV0YXRpb25zLCBwcm9kdWN0CiAgICB0b3RhbCA9IDAKICAgIGZvciBoMSwgaDIgaW4gcHJvZHVjdChyYW5nZSg0KSwgcmVwZWF0PTIpOgogICAgICAgIHNpdGVzID0geygwLDAsaDEpOmZyb3plbnNldCgiYSIpLCAoMSwyLGgyKTpmcm96ZW5zZXQoImIiKX0KICAgICAgICBjbG9zZWQgPSBidWlsZF93YWxrcyhjZWxscywgc2l0ZXMpKFkpCiAgICAgICAgZm9yIHRleHQgaW4gKCJhIiwgImIiLCAiYWIiKToKICAgICAgICAgICAgbmVlZCA9IHNldCh0ZXh0KQogICAgICAgICAgICByZXF1aXJlZCA9IFtwIGZvciBwLCBrZXlzIGluIHNpdGVzLml0ZW1zKCkgaWYga2V5cyAmIG5lZWRdCiAgICAgICAgICAgIGNhbmRpZGF0ZXMgPSBbXQogICAgICAgICAgICBmb3Igb3JkZXIgaW4gcGVybXV0YXRpb25zKHJlcXVpcmVkKToKICAgICAgICAgICAgICAgIHJvdXRlID0gKFksKSArIG9yZGVyICsgKFksKQogICAgICAgICAgICAgICAgdmFsdWUgPSBsZW4ob3JkZXIpICsgc3VtKHBvaW50X2Rpc3RhbmNlKGNlbGxzLCBwLCBxKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGZvciBwLCBxIGluIHppcChyb3V0ZSwgcm91dGVbMTpdKSkKICAgICAgICAgICAgICAgIGNhbmRpZGF0ZXMuYXBwZW5kKHZhbHVlKQogICAgICAgICAgICBhc3NlcnQgbWluKGNhbmRpZGF0ZXMpID09IHRvdXIoY2xvc2VkLCBuZWVkKVswXQogICAgICAgICAgICB0b3RhbCArPSAxCiAgICByZXR1cm4gdG90YWwKCgpkZWYgYnVkZ2V0X3RhYmxlKHdhbGtzLCBzaGFyZWQpOgogICAgIiIiRGF0YSB1c2VkIGluIHRvdXIuaHRtbC4gQ29sdW1uczogZWFybHkgY29zdCwgZm9yZWNhc3QsIGpvaW50IGNvc3QsIHJldGFpbmVkLiIiIgogICAgcm93cyA9IHt9CiAgICBmb3IgbW9kZSwgc29sdmVyLCBzZXRzIGluICgoInRvZ2V0aGVyIiwgd2Fsa3MsICgiYWIiLCAiYyIpKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoInNhbWV2aWV3Iiwgc2hhcmVkLCAoImFiIiwgImMiKSksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKCJvbmUiLCB3YWxrcywgKCJhIiwgImIiLCAiYyIpKSk6CiAgICAgICAgcm93c1ttb2RlXSA9IHt9CiAgICAgICAgZm9yIHIgaW4gcmFuZ2UoNiwgMTcpOgogICAgICAgICAgICB2YXJpYW50cyA9IFtdCiAgICAgICAgICAgIGZvciBuYWl2ZSBpbiAoRmFsc2UsIFRydWUpOgogICAgICAgICAgICAgICAgcCA9IGNob29zZShzb2x2ZXIsIFtmcm96ZW5zZXQoZykgZm9yIGcgaW4gc2V0c10sCiAgICAgICAgICAgICAgICAgICAgICAgICAgIGZyb3plbnNldCgiYyIpLCAyLCByLCBuYWl2ZSkKICAgICAgICAgICAgICAgIHZhcmlhbnRzLmFwcGVuZChbbGVuKHAuZWFybHlfYWN0aW9ucyksIG1heChwLmVzdGltYXRlZF9yZXZpc2l0KSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgbWF4KHAuYWN0dWFsX2pvaW50X2Nvc3RzX2lmX3JlYWRzX3N1Y2NlZWQpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiIi5qb2luKHAuc3RvcmVkKV0gaWYgcCBlbHNlIE5vbmUpCiAgICAgICAgICAgIHJvd3NbbW9kZV1bc3RyKHIpXSA9IHZhcmlhbnRzCiAgICByZXR1cm4gcm93cwoKCmRlZiBtYWluKCk6CiAgICAjIEEgc3RhdGljIGF0dHJpYnV0ZSB3YXMgbmVlZGVkIGF0IGVhY2ggb2YgdmlzaXRzIGEgYW5kIGIgZm9yIG9uZSBwb3NzaWJsZQogICAgIyByZXF1ZXN0LCBhbmQgYXQgYyBmb3IgYW5vdGhlci4gVGhlIG9sZCBwYWNrZXQgYyBjYW5ub3QgYmUgcmVhY3F1aXJlZC4KICAgICMgVGhlc2UgYXJlIHByZS1yZWdpc3RlcmVkIHNpdGVzLCBub3QgcHJpdmlsZWdlZCBmdXR1cmUgZGV0ZWN0aW9ucy4KICAgIGNlbGxzID0geygwLDApLCgxLDApLCgxLDEpLCgxLDIpfQogICAgdmlzaXRzID0gW2Zyb3plbnNldCgiYWIiKSwgZnJvemVuc2V0KCJjIildCiAgICBzYXZlZCwgY2FwYWNpdHksIGJ1ZGdldCA9IGZyb3plbnNldCgiYyIpLCAyLCAxMgogICAgc2VwYXJhdGUgPSB7KDAsMCwxKTpmcm96ZW5zZXQoImEiKSwgKDEsMiwxKTpmcm96ZW5zZXQoImIiKX0KICAgIGpvaW50X3ZpZXcgPSBkaWN0KHNlcGFyYXRlKQogICAgam9pbnRfdmlld1sxLDIsMV0gPSBmcm96ZW5zZXQoImFiIikKICAgIHdhbGtzID0gYnVpbGRfd2Fsa3MoY2VsbHMsIHNlcGFyYXRlKQogICAgc2hhcmVkID0gYnVpbGRfd2Fsa3MoY2VsbHMsIGpvaW50X3ZpZXcpCiAgICBjb3N0cyA9IHtrOnRvdXIod2Fsa3MoWSksc2V0KGspKSBmb3IgayBpbiAoImEiLCJiIiwiYWIiKX0KICAgIGFzc2VydCBbY29zdHNba11bMF0gZm9yIGsgaW4gKCJhIiwiYiIsImFiIildID09IFs3LDksMTRdCiAgICBmdWxsID0gY2hvb3NlKHdhbGtzLHZpc2l0cyxzYXZlZCxjYXBhY2l0eSxidWRnZXQpCiAgICBuYWl2ZSA9IGNob29zZSh3YWxrcyx2aXNpdHMsc2F2ZWQsY2FwYWNpdHksYnVkZ2V0LGluZGVwZW5kZW50PVRydWUpCiAgICBjb250cm9sID0gY2hvb3NlKHNoYXJlZCx2aXNpdHMsc2F2ZWQsY2FwYWNpdHksYnVkZ2V0KQogICAgYXNzZXJ0IGZ1bGwuZmVhc2libGUgYW5kIGZ1bGwuZWFybHlfYWN0aW9ucyA9PSAoIkwiLCJzY2FuOmEiLCJSIikKICAgIGFzc2VydCBmdWxsLnN0b3JlZCA9PSAoImEiLCJjIikgYW5kIG1heChmdWxsLmVzdGltYXRlZF9yZXZpc2l0KSA9PSA5CiAgICBhc3NlcnQgbmFpdmUuZWFybHlfYWN0aW9ucyA9PSAoKSBhbmQgbm90IG5haXZlLmZlYXNpYmxlIGFuZCBtYXgobmFpdmUuZXN0aW1hdGVkX3JldmlzaXQpID09IDkKICAgIGFzc2VydCBjb250cm9sLmVhcmx5X2FjdGlvbnMgPT0gKCkgYW5kIGNvbnRyb2wuZmVhc2libGUgYW5kIG1heChjb250cm9sLmVzdGltYXRlZF9yZXZpc2l0KSA9PSA5CiAgICBhYnVuZGFudCA9IGNob29zZSh3YWxrcyx2aXNpdHMsc2F2ZWQsY2FwYWNpdHksMTQpCiAgICBhc3NlcnQgYWJ1bmRhbnQuZmVhc2libGUgYW5kIG5vdCBhYnVuZGFudC5lYXJseV9hY3Rpb25zCiAgICBzcGxpdCA9IGNob29zZSh3YWxrcyxbZnJvemVuc2V0KGspIGZvciBrIGluICJhYmMiXSxzYXZlZCxjYXBhY2l0eSxidWRnZXQpCiAgICBhc3NlcnQgc3BsaXQuZmVhc2libGUgYW5kIG5vdCBzcGxpdC5lYXJseV9hY3Rpb25zCiAgICBhc3NlcnQgY2hvb3NlKHdhbGtzLHZpc2l0cyxzYXZlZCxjYXBhY2l0eSwxMSkgaXMgTm9uZQogICAgYXNzZXJ0IGNob29zZSh3YWxrcyx2aXNpdHMsc2F2ZWQsMSxidWRnZXQpIGlzIE5vbmUKICAgICMgSW5mb3JtYXRpb24gdGhhdCBvbmx5IGEgdXNlciBjYW4gc3VwcGx5LiBUaGUgc2Nhbm5lciBjYW5ub3QgbmFycm93IEguCiAgICBvbmx5X2MgPSBjaG9vc2Uod2Fsa3MsW3Zpc2l0c1sxXV0sc2F2ZWQsY2FwYWNpdHksMTEpCiAgICBhc3NlcnQgb25seV9jLmZlYXNpYmxlIGFuZCBub3Qgb25seV9jLmVhcmx5X2FjdGlvbnMKICAgICMgQSBmb3JlY2FzdCBpcyBub3QgYSBwYWNrZXQuIFdpdGggYSBmYWlsZWQgc2NhbiB0aGUgcGxhbm5lZCBlYXJseSByZWFkCiAgICAjIGNhbm5vdCBlbnRlciBzdG9yYWdlLiBUaGUgbG9zdCB0aHJlZSBhY3Rpb25zIG11c3Qgc3RpbGwgYmUgcGFpZCBmb3IuCiAgICBub19yZWFkID0gY2hvb3NlKGJ1aWxkX3dhbGtzKGNlbGxzLHsoMSwyLDEpOmZyb3plbnNldCgiYiIpfSksdmlzaXRzLAogICAgICAgICAgICAgICAgICAgICBzYXZlZCxjYXBhY2l0eSxidWRnZXQtbGVuKGZ1bGwuZWFybHlfYWN0aW9ucykpCiAgICBhc3NlcnQgbm9fcmVhZCBpcyBOb25lCiAgICAjIEFuIGV4aXN0aW5nIHBhY2tldCBmb3IgYSBjYW5ub3QgYmUgcmVjb3ZlcmVkIGxhdGVyIG9uIHRoaXMgbWFwLgogICAgIyBUaGUgcHJvcG9zYWwgcG9vbCBpbmNsdWRlcyBhIGxpdmUgb2JzZXJ2YXRpb24gaW4gYWRkaXRpb24gdG8gdGhlIHR3bwogICAgIyBzdG9yZWQgcGFja2V0cy4gUmV0YWluIGEgYW5kIGMgYXQgZGVwYXJ0dXJlLiBUaGUgb3RoZXIgY2FuIGJlIHJlc2Nhbm5lZC4KICAgIGV2aWN0ID0gY2hvb3NlKGJ1aWxkX3dhbGtzKGNlbGxzLHsoMSwyLDEpOmZyb3plbnNldCgiYiIpfSksdmlzaXRzLAogICAgICAgICAgICAgICAgICAgZnJvemVuc2V0KCJhYmMiKSxjYXBhY2l0eSxidWRnZXQpCiAgICBhc3NlcnQgZXZpY3Quc3RvcmVkID09ICgiYSIsImMiKQogICAgcmVzdWx0cyA9IHsKICAgICAgICAiYXNzdW1wdGlvbnMiOiAiU3ludGhldGljLCBvbmUgcm91dGUgc3RlcCwgcmV0dXJuIHRvIHNhbWUgcG9zZSwgdW5pdCBhY3Rpb25zLCBubyBWTE0iLAogICAgICAgICJSIjogYnVkZ2V0LCAiTSI6IGNhcGFjaXR5LCAic3Vic2V0c19mcm9tX3kiOiBjb3N0cywKICAgICAgICAiam9pbnQiOiBmdWxsLl9hc2RpY3QoKSwgImluZGVwZW5kZW50IjogbmFpdmUuX2FzZGljdCgpLAogICAgICAgICJvbmVfc2Nhbl9zZWVzX2JvdGgiOiBjb250cm9sLl9hc2RpY3QoKSwKICAgICAgICAic2VwYXJhdGVfdXNlcl9jaG9pY2VzIjogc3BsaXQuX2FzZGljdCgpLAogICAgICAgICJsYXJnZXJfYnVkZ2V0IjogYWJ1bmRhbnQuX2FzZGljdCgpLAogICAgICAgICJzbWFsbGVyX2J1ZGdldCI6IE5vbmUsICJzbWFsbGVyX2J1ZGdldF9pZl91c2VyX2Nob29zZXNfYyI6IG9ubHlfYy5fYXNkaWN0KCksCiAgICAgICAgIm9uX2ZhaWxlZF9yZWFkIjogbm9fcmVhZCwgInJldGVudGlvbl90ZXN0IjogZXZpY3QuX2FzZGljdCgpLAogICAgICAgICJpbmRlcGVuZGVudF9jb3N0c19jcm9zc2NoZWNrZWQiOiBjcm9zc2NoZWNrKGNlbGxzKSwKICAgICAgICAiYnVkZ2V0X3RhYmxlIjogYnVkZ2V0X3RhYmxlKHdhbGtzLCBzaGFyZWQpLAogICAgfQogICAgcHJpbnQoanNvbi5kdW1wcyhyZXN1bHRzLCBpbmRlbnQ9MiwgYWxsb3dfbmFuPUZhbHNlKSkKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgbWFpbigpCgo=","revisit_result.json":"ew0KICAiYXNzdW1wdGlvbnMiOiAiU3ludGhldGljLCBvbmUgcm91dGUgc3RlcCwgcmV0dXJuIHRvIHNhbWUgcG9zZSwgdW5pdCBhY3Rpb25zLCBubyBWTE0iLA0KICAiUiI6IDEyLA0KICAiTSI6IDIsDQogICJzdWJzZXRzX2Zyb21feSI6IHsNCiAgICAiYSI6IFsNCiAgICAgIDcsDQogICAgICBbDQogICAgICAgICJMIiwNCiAgICAgICAgIkwiLA0KICAgICAgICAiRiIsDQogICAgICAgICJSIiwNCiAgICAgICAgInNjYW46YSIsDQogICAgICAgICJSIiwNCiAgICAgICAgIkYiDQogICAgICBdDQogICAgXSwNCiAgICAiYiI6IFsNCiAgICAgIDksDQogICAgICBbDQogICAgICAgICJMIiwNCiAgICAgICAgIkYiLA0KICAgICAgICAiRiIsDQogICAgICAgICJzY2FuOmIiLA0KICAgICAgICAiTCIsDQogICAgICAgICJMIiwNCiAgICAgICAgIkYiLA0KICAgICAgICAiRiIsDQogICAgICAgICJMIg0KICAgICAgXQ0KICAgIF0sDQogICAgImFiIjogWw0KICAgICAgMTQsDQogICAgICBbDQogICAgICAgICJMIiwNCiAgICAgICAgIkYiLA0KICAgICAgICAiRiIsDQogICAgICAgICJzY2FuOmIiLA0KICAgICAgICAiTCIsDQogICAgICAgICJMIiwNCiAgICAgICAgIkYiLA0KICAgICAgICAiRiIsDQogICAgICAgICJSIiwNCiAgICAgICAgIkYiLA0KICAgICAgICAiUiIsDQogICAgICAgICJzY2FuOmEiLA0KICAgICAgICAiUiIsDQogICAgICAgICJGIg0KICAgICAgXQ0KICAgIF0NCiAgfSwNCiAgImpvaW50Ijogew0KICAgICJlYXJseV9hY3Rpb25zIjogWw0KICAgICAgIkwiLA0KICAgICAgInNjYW46YSIsDQogICAgICAiUiINCiAgICBdLA0KICAgICJzdG9yZWQiOiBbDQogICAgICAiYSIsDQogICAgICAiYyINCiAgICBdLA0KICAgICJlc3RpbWF0ZWRfcmV2aXNpdCI6IFsNCiAgICAgIDksDQogICAgICAwDQogICAgXSwNCiAgICAiYWN0dWFsX2pvaW50X2Nvc3RzX2lmX3JlYWRzX3N1Y2NlZWQiOiBbDQogICAgICA5LA0KICAgICAgMA0KICAgIF0sDQogICAgImZlYXNpYmxlIjogdHJ1ZQ0KICB9LA0KICAiaW5kZXBlbmRlbnQiOiB7DQogICAgImVhcmx5X2FjdGlvbnMiOiBbXSwNCiAgICAic3RvcmVkIjogWw0KICAgICAgImMiDQogICAgXSwNCiAgICAiZXN0aW1hdGVkX3JldmlzaXQiOiBbDQogICAgICA5LA0KICAgICAgMA0KICAgIF0sDQogICAgImFjdHVhbF9qb2ludF9jb3N0c19pZl9yZWFkc19zdWNjZWVkIjogWw0KICAgICAgMTQsDQogICAgICAwDQogICAgXSwNCiAgICAiZmVhc2libGUiOiBmYWxzZQ0KICB9LA0KICAib25lX3NjYW5fc2Vlc19ib3RoIjogew0KICAgICJlYXJseV9hY3Rpb25zIjogW10sDQogICAgInN0b3JlZCI6IFsNCiAgICAgICJjIg0KICAgIF0sDQogICAgImVzdGltYXRlZF9yZXZpc2l0IjogWw0KICAgICAgOSwNCiAgICAgIDANCiAgICBdLA0KICAgICJhY3R1YWxfam9pbnRfY29zdHNfaWZfcmVhZHNfc3VjY2VlZCI6IFsNCiAgICAgIDksDQogICAgICAwDQogICAgXSwNCiAgICAiZmVhc2libGUiOiB0cnVlDQogIH0sDQogICJzZXBhcmF0ZV91c2VyX2Nob2ljZXMiOiB7DQogICAgImVhcmx5X2FjdGlvbnMiOiBbXSwNCiAgICAic3RvcmVkIjogWw0KICAgICAgImMiDQogICAgXSwNCiAgICAiZXN0aW1hdGVkX3JldmlzaXQiOiBbDQogICAgICA3LA0KICAgICAgOSwNCiAgICAgIDANCiAgICBdLA0KICAgICJhY3R1YWxfam9pbnRfY29zdHNfaWZfcmVhZHNfc3VjY2VlZCI6IFsNCiAgICAgIDcsDQogICAgICA5LA0KICAgICAgMA0KICAgIF0sDQogICAgImZlYXNpYmxlIjogdHJ1ZQ0KICB9LA0KICAibGFyZ2VyX2J1ZGdldCI6IHsNCiAgICAiZWFybHlfYWN0aW9ucyI6IFtdLA0KICAgICJzdG9yZWQiOiBbDQogICAgICAiYyINCiAgICBdLA0KICAgICJlc3RpbWF0ZWRfcmV2aXNpdCI6IFsNCiAgICAgIDE0LA0KICAgICAgMA0KICAgIF0sDQogICAgImFjdHVhbF9qb2ludF9jb3N0c19pZl9yZWFkc19zdWNjZWVkIjogWw0KICAgICAgMTQsDQogICAgICAwDQogICAgXSwNCiAgICAiZmVhc2libGUiOiB0cnVlDQogIH0sDQogICJzbWFsbGVyX2J1ZGdldCI6IG51bGwsDQogICJzbWFsbGVyX2J1ZGdldF9pZl91c2VyX2Nob29zZXNfYyI6IHsNCiAgICAiZWFybHlfYWN0aW9ucyI6IFtdLA0KICAgICJzdG9yZWQiOiBbDQogICAgICAiYyINCiAgICBdLA0KICAgICJlc3RpbWF0ZWRfcmV2aXNpdCI6IFsNCiAgICAgIDANCiAgICBdLA0KICAgICJhY3R1YWxfam9pbnRfY29zdHNfaWZfcmVhZHNfc3VjY2VlZCI6IFsNCiAgICAgIDANCiAgICBdLA0KICAgICJmZWFzaWJsZSI6IHRydWUNCiAgfSwNCiAgIm9uX2ZhaWxlZF9yZWFkIjogbnVsbCwNCiAgInJldGVudGlvbl90ZXN0Ijogew0KICAgICJlYXJseV9hY3Rpb25zIjogW10sDQogICAgInN0b3JlZCI6IFsNCiAgICAgICJhIiwNCiAgICAgICJjIg0KICAgIF0sDQogICAgImVzdGltYXRlZF9yZXZpc2l0IjogWw0KICAgICAgOSwNCiAgICAgIDANCiAgICBdLA0KICAgICJhY3R1YWxfam9pbnRfY29zdHNfaWZfcmVhZHNfc3VjY2VlZCI6IFsNCiAgICAgIDksDQogICAgICAwDQogICAgXSwNCiAgICAiZmVhc2libGUiOiB0cnVlDQogIH0sDQogICJpbmRlcGVuZGVudF9jb3N0c19jcm9zc2NoZWNrZWQiOiA0OCwNCiAgImJ1ZGdldF90YWJsZSI6IHsNCiAgICAidG9nZXRoZXIiOiB7DQogICAgICAiNiI6IFsNCiAgICAgICAgbnVsbCwNCiAgICAgICAgbnVsbA0KICAgICAgXSwNCiAgICAgICI3IjogWw0KICAgICAgICBudWxsLA0KICAgICAgICBudWxsDQogICAgICBdLA0KICAgICAgIjgiOiBbDQogICAgICAgIG51bGwsDQogICAgICAgIG51bGwNCiAgICAgIF0sDQogICAgICAiOSI6IFsNCiAgICAgICAgbnVsbCwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICAxNCwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxMCI6IFsNCiAgICAgICAgbnVsbCwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICAxNCwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxMSI6IFsNCiAgICAgICAgbnVsbCwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICAxNCwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxMiI6IFsNCiAgICAgICAgWw0KICAgICAgICAgIDMsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJhYyINCiAgICAgICAgXSwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICAxNCwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxMyI6IFsNCiAgICAgICAgWw0KICAgICAgICAgIDMsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJhYyINCiAgICAgICAgXSwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICAxNCwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxNCI6IFsNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgMTQsDQogICAgICAgICAgMTQsDQogICAgICAgICAgImMiDQogICAgICAgIF0sDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgMTQsDQogICAgICAgICAgImMiDQogICAgICAgIF0NCiAgICAgIF0sDQogICAgICAiMTUiOiBbDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDE0LA0KICAgICAgICAgIDE0LA0KICAgICAgICAgICJjIg0KICAgICAgICBdLA0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDE0LA0KICAgICAgICAgICJjIg0KICAgICAgICBdDQogICAgICBdLA0KICAgICAgIjE2IjogWw0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICAxNCwNCiAgICAgICAgICAxNCwNCiAgICAgICAgICAiYyINCiAgICAgICAgXSwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICAxNCwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXQ0KICAgIH0sDQogICAgInNhbWV2aWV3Ijogew0KICAgICAgIjYiOiBbDQogICAgICAgIG51bGwsDQogICAgICAgIG51bGwNCiAgICAgIF0sDQogICAgICAiNyI6IFsNCiAgICAgICAgbnVsbCwNCiAgICAgICAgbnVsbA0KICAgICAgXSwNCiAgICAgICI4IjogWw0KICAgICAgICBudWxsLA0KICAgICAgICBudWxsDQogICAgICBdLA0KICAgICAgIjkiOiBbDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXSwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdDQogICAgICBdLA0KICAgICAgIjEwIjogWw0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0sDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxMSI6IFsNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdLA0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0NCiAgICAgIF0sDQogICAgICAiMTIiOiBbDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXSwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdDQogICAgICBdLA0KICAgICAgIjEzIjogWw0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0sDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxNCI6IFsNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdLA0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0NCiAgICAgIF0sDQogICAgICAiMTUiOiBbDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXSwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdDQogICAgICBdLA0KICAgICAgIjE2IjogWw0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0sDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXQ0KICAgIH0sDQogICAgIm9uZSI6IHsNCiAgICAgICI2IjogWw0KICAgICAgICBudWxsLA0KICAgICAgICBudWxsDQogICAgICBdLA0KICAgICAgIjciOiBbDQogICAgICAgIG51bGwsDQogICAgICAgIG51bGwNCiAgICAgIF0sDQogICAgICAiOCI6IFsNCiAgICAgICAgbnVsbCwNCiAgICAgICAgbnVsbA0KICAgICAgXSwNCiAgICAgICI5IjogWw0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0sDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxMCI6IFsNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdLA0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0NCiAgICAgIF0sDQogICAgICAiMTEiOiBbDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXSwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdDQogICAgICBdLA0KICAgICAgIjEyIjogWw0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0sDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxMyI6IFsNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdLA0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0NCiAgICAgIF0sDQogICAgICAiMTQiOiBbDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXSwNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdDQogICAgICBdLA0KICAgICAgIjE1IjogWw0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0sDQogICAgICAgIFsNCiAgICAgICAgICAwLA0KICAgICAgICAgIDksDQogICAgICAgICAgOSwNCiAgICAgICAgICAiYyINCiAgICAgICAgXQ0KICAgICAgXSwNCiAgICAgICIxNiI6IFsNCiAgICAgICAgWw0KICAgICAgICAgIDAsDQogICAgICAgICAgOSwNCiAgICAgICAgICA5LA0KICAgICAgICAgICJjIg0KICAgICAgICBdLA0KICAgICAgICBbDQogICAgICAgICAgMCwNCiAgICAgICAgICA5LA0KICAgICAgICAgIDksDQogICAgICAgICAgImMiDQogICAgICAgIF0NCiAgICAgIF0NCiAgICB9DQogIH0NCn0NCg==","door_events.py":"IiIiVG95IGdlb21ldHJ5IGZvciBhIHN0cm9uZyBiYXNlbGluZS4gTm8gbW9kZWwsIGltYWdlIHBlcmNlcHRpb24sIG9yIHNpbXVsYXRvci4KQWxsIHVuaXRzIGFyZSBtZXRyZXMuIElucHV0cyBhcmUgb3JkZXJlZCBvZG9tZXRyeSBzYW1wbGVzIGFuZCBhbHJlYWR5IGFzc29jaWF0ZWQKZG9vciBvcGVuaW5ncyBpbiBvbmUgcmlnaWQgbG9jYWwgc3VibWFwLiBUaGUgcHJvamVjdGlvbiBoZWxwZXIgc2hvd3MgYSByaWdpZAptYXAgY29ycmVjdGlvbiwgbm90IGEgU0xBTSBpbXBsZW1lbnRhdGlvbi4gU2VlIHRoZSBhY2NvbXBhbnlpbmcgcmVzZWFyY2ggbm90ZS4KIiIiCmZyb20gZGF0YWNsYXNzZXMgaW1wb3J0IGFzZGljdCwgZGF0YWNsYXNzCmZyb20gbWF0aCBpbXBvcnQgY29zLCBzaW4sIHBpLCBoeXBvdApmcm9tIHR5cGluZyBpbXBvcnQgT3B0aW9uYWwKaW1wb3J0IGpzb24KClBvaW50ID0gdHVwbGVbZmxvYXQsIGZsb2F0XQoKCkBkYXRhY2xhc3MoZnJvemVuPVRydWUpCmNsYXNzIEdhdGU6CiAgICBpbnN0YW5jZV9pZDogc3RyCiAgICBjZW50ZXI6IFBvaW50CiAgICAjIE9yaWVudGVkIHRvd2FyZCB0aGUgY29ycmlkb3IsIG5vcm1hbGl6ZWQgaW4gdGhlIGNhbGN1bGF0aW9uLgogICAgbm9ybWFsOiBQb2ludAogICAgaGFsZl93aWR0aDogZmxvYXQKICAgIHN1Ym1hcDogc3RyID0gIlMxIgoKCkBkYXRhY2xhc3MoZnJvemVuPVRydWUpCmNsYXNzIFNhbXBsZToKICAgIHQ6IGludAogICAgeHk6IFBvaW50CiAgICByZWxpYWJsZTogYm9vbCA9IFRydWUKCgpAZGF0YWNsYXNzKGZyb3plbj1UcnVlKQpjbGFzcyBFdmVudDoKICAgIGV2ZW50X2lkOiBzdHIKICAgIGluc3RhbmNlX2lkOiBzdHIKICAgIGRpcmVjdGlvbjogc3RyCiAgICBpbnRlcnZhbDogdHVwbGVbaW50LCBpbnRdCiAgICBzdWJtYXA6IHN0cgogICAgbG9jYWxfY3Jvc3Npbmc6IFBvaW50CiAgICBldmlkZW5jZV90eXBlOiBzdHIgPSAidHdvX3NpZGVkX3RyYWNrIgoKCmNsYXNzIENyb3NzaW5nTW9uaXRvcjoKICAgICIiIlJlcXVpcmUgY29uZmlybWVkIHNhbXBsZXMgb24gYm90aCBzaWRlcyBhbmQgYW4gYWN0dWFsIG9wZW5pbmcgaW50ZXJzZWN0aW9uLgoKICAgIFRoZSBkZWFkIGJhbmQgYXZvaWRzIHJlcGVhdGVkIGNvdW50aW5nIGFyb3VuZCB0aGUgcGxhbmUuIEEgY29uZmlkZW5jZSBnYXAsCiAgICBub25jb25zZWN1dGl2ZSB0aW1lLCBvciBhIGxhcmdlIGRpc2NvbnRpbnVpdHkgaW52YWxpZGF0ZXMgdGhlIHBlbmRpbmcgZXZlbnQuCiAgICBUaGUgY2hvc2VuIG51bWVyaWMgdmFsdWVzIGJlbG9uZyBvbmx5IHRvIHRoaXMgc3ludGhldGljIHRlc3QuCiAgICAiIiIKICAgIGRlZiBfX2luaXRfXyhzZWxmLCBnYXRlLCBtYXJnaW49MC4xMiwgbWF4X3N0ZXA9MC44KToKICAgICAgICBzZWxmLmcgPSBnYXRlCiAgICAgICAgc2VsZi5tYXJnaW4sIHNlbGYubWF4X3N0ZXAgPSBtYXJnaW4sIG1heF9zdGVwCiAgICAgICAgc2l6ZSA9IGh5cG90KCpnYXRlLm5vcm1hbCkKICAgICAgICBpZiBzaXplID09IDAgb3IgZ2F0ZS5oYWxmX3dpZHRoIDw9IDAgb3IgbWFyZ2luIDw9IDAgb3IgbWF4X3N0ZXAgPD0gMDoKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiaW52YWxpZCBnYXRlIG9yIG1hcmdpbiIpCiAgICAgICAgc2VsZi5uID0gdHVwbGUodiAvIHNpemUgZm9yIHYgaW4gZ2F0ZS5ub3JtYWwpCiAgICAgICAgc2VsZi5zaWRlID0gMAogICAgICAgIHNlbGYubGFzdDogT3B0aW9uYWxbU2FtcGxlXSA9IE5vbmUKICAgICAgICBzZWxmLnByb29mID0gTm9uZQogICAgICAgIHNlbGYuc2VxID0gMAoKICAgIGRlZiBkaXN0YW5jZShzZWxmLCB4eSk6CiAgICAgICAgcmV0dXJuIHN1bSh2ICogKHogLSBjKSBmb3IgdiwgeiwgYyBpbiB6aXAoc2VsZi5uLCB4eSwgc2VsZi5nLmNlbnRlcikpCgogICAgZGVmIHVwZGF0ZShzZWxmLCBzOiBTYW1wbGUpIC0+IE9wdGlvbmFsW0V2ZW50XToKICAgICAgICBsYXN0ID0gc2VsZi5sYXN0CiAgICAgICAgaWYgbm90IHMucmVsaWFibGU6CiAgICAgICAgICAgIHNlbGYuc2lkZSwgc2VsZi5wcm9vZiwgc2VsZi5sYXN0ID0gMCwgTm9uZSwgTm9uZQogICAgICAgICAgICByZXR1cm4gTm9uZQogICAgICAgIGQgPSBzZWxmLmRpc3RhbmNlKHMueHkpCiAgICAgICAgbm93ID0gKDEgaWYgZCA+PSBzZWxmLm1hcmdpbiBlbHNlIC0xIGlmIGQgPD0gLXNlbGYubWFyZ2luIGVsc2UgMCkKICAgICAgICBzZWxmLmxhc3QgPSBzCiAgICAgICAgaWYgKGxhc3QgaXMgTm9uZSBvciBzLnQgIT0gbGFzdC50ICsgMSBvcgogICAgICAgICAgICAgICAgaHlwb3QoKihiIC0gYSBmb3IgYSwgYiBpbiB6aXAobGFzdC54eSwgcy54eSkpKSA+IHNlbGYubWF4X3N0ZXApOgogICAgICAgICAgICBzZWxmLnNpZGUsIHNlbGYucHJvb2YgPSBub3csIE5vbmUKICAgICAgICAgICAgcmV0dXJuIE5vbmUKICAgICAgICBiZWZvcmUgPSBzZWxmLmRpc3RhbmNlKGxhc3QueHkpCiAgICAgICAgaWYgc2VsZi5zaWRlIGFuZCBzZWxmLnNpZGUgKiBiZWZvcmUgPj0gMCBhbmQgc2VsZi5zaWRlICogZCA8IDA6CiAgICAgICAgICAgIGYgPSBiZWZvcmUgLyAoYmVmb3JlIC0gZCkKICAgICAgICAgICAgaGl0ID0gdHVwbGUoYSArIGYgKiAoYi1hKSBmb3IgYSwgYiBpbiB6aXAobGFzdC54eSwgcy54eSkpCiAgICAgICAgICAgIGluc2lkZSA9IGh5cG90KCooYS1iIGZvciBhLCBiIGluIHppcChoaXQsIHNlbGYuZy5jZW50ZXIpKSkgPD0gc2VsZi5nLmhhbGZfd2lkdGgKICAgICAgICAgICAgc2VsZi5wcm9vZiA9ICgobGFzdC50LCBzLnQpLCBoaXQpIGlmIGluc2lkZSBlbHNlIE5vbmUKICAgICAgICBpZiBub3Qgbm93OgogICAgICAgICAgICByZXR1cm4gTm9uZQogICAgICAgIGV2ZW50ID0gTm9uZQogICAgICAgIGlmIHNlbGYuc2lkZSBhbmQgc2VsZi5zaWRlICE9IG5vdyBhbmQgc2VsZi5wcm9vZiBpcyBub3QgTm9uZToKICAgICAgICAgICAgaW50ZXJ2YWwsIGxvYyA9IHNlbGYucHJvb2YKICAgICAgICAgICAgc2VsZi5zZXEgKz0gMQogICAgICAgICAgICBldmVudCA9IEV2ZW50KGYie3NlbGYuZy5zdWJtYXB9L3tzZWxmLmcuaW5zdGFuY2VfaWR9L3tzZWxmLnNlcX0iLAogICAgICAgICAgICAgICAgICAgICAgICAgIHNlbGYuZy5pbnN0YW5jZV9pZCwgIm91dCIgaWYgbm93ID4gMCBlbHNlICJpbiIsIGludGVydmFsLAogICAgICAgICAgICAgICAgICAgICAgICAgIHNlbGYuZy5zdWJtYXAsIGxvYykKICAgICAgICBzZWxmLnNpZGUsIHNlbGYucHJvb2YgPSBub3csIE5vbmUKICAgICAgICByZXR1cm4gZXZlbnQKCgpkZWYgcHJvamVjdChldmVudCwgdHgsIHR5LCBhbmdsZSk6CiAgICB4LCB5ID0gZXZlbnQubG9jYWxfY3Jvc3NpbmcKICAgIGMsIHMgPSBjb3MoYW5nbGUpLCBzaW4oYW5nbGUpCiAgICByZXR1cm4gdHgrYyp4LXMqeSwgdHkrcyp4K2MqeQoKCmRlZiByZXBsYXkodHJhY2ssIGdhdGVzLCBtaXNzaW5nPSgpKToKICAgIHJlc3VsdCA9IFtdCiAgICBtb25pdG9ycyA9IFtDcm9zc2luZ01vbml0b3IoZykgZm9yIGcgaW4gZ2F0ZXNdCiAgICBmb3IgdCwgcCBpbiBlbnVtZXJhdGUodHJhY2spOgogICAgICAgIGZvciBtIGluIG1vbml0b3JzOgogICAgICAgICAgICBldmVudCA9IG0udXBkYXRlKFNhbXBsZSh0LCBwLCB0IG5vdCBpbiBtaXNzaW5nKSkKICAgICAgICAgICAgaWYgZXZlbnQ6CiAgICAgICAgICAgICAgICByZXN1bHQuYXBwZW5kKGV2ZW50KQogICAgcmV0dXJuIHJlc3VsdAoKCmRlZiBzZWxmX3Rlc3QoKToKICAgIGdhdGVzID0gW0dhdGUobmFtZSwgKHgsIDApLCAoMCwgMSksIDAuMzYpCiAgICAgICAgICAgICBmb3IgbmFtZSwgeCBpbiAoKCJBIiwgMCksICgiQiIsIDEpLCAoIkUiLCAyKSldCiAgICBkZWYgdHJpcChhLCBiKToKICAgICAgICAjIFNhbWUgc2V0IG9mIHZpc2l0ZWQgcG9pbnRzLCBkaWZmZXJlbnQgb3JkZXIuIE9ic2VydmF0aW9ucyBhdCB0aGUKICAgICAgICAjIGVuZCBjYW4gaGF2ZSB0aGUgc2FtZSBwb3NlIGFuZCBvcmllbnRhdGlvbiBpbiBhIHN0YXRpYyB3b3JsZC4KICAgICAgICByZXR1cm4gKFsoMC41LC0uMyksIChhLC0uMyksIChhLDApLCAoYSwuMyksICguNSwuMyksIChiLC4zKSwKICAgICAgICAgICAgICAgICAoYiwwKSwgKGIsLS4zKSwgKC41LC0uMyksICgxLC0uMyksICgxLjUsLS4zKSwgKDIsLS4zKSwKICAgICAgICAgICAgICAgICAoMiwwKSwgKDIsLjMpLCAoMS41LC4zKSwgKDEsLjMpLCAoLjUsLjMpLCAoLjUsLjQpXSkKICAgIHBhdGhzID0gdHJpcCgwLDEpLCB0cmlwKDEsMCkKICAgIHJvdXRlcyA9IFtyZXBsYXkocGF0aCwgZ2F0ZXMpIGZvciBwYXRoIGluIHBhdGhzXQogICAgYXNzZXJ0IHNldChwYXRoc1swXSkgPT0gc2V0KHBhdGhzWzFdKSBhbmQgcGF0aHNbMF1bLTI6XSA9PSBwYXRoc1sxXVstMjpdCiAgICBhc3NlcnQgW1tlLmluc3RhbmNlX2lkIGZvciBlIGluIGxpbmVdIGZvciBsaW5lIGluIHJvdXRlc10gPT0gW2xpc3QoIkFCRSIpLCBsaXN0KCJCQUUiKV0KICAgIGFzc2VydCBhbGwoW2UuZGlyZWN0aW9uIGZvciBlIGluIGxpbmVdID09IFsib3V0IiwiaW4iLCJvdXQiXSBmb3IgbGluZSBpbiByb3V0ZXMpCiAgICBhc3NlcnQgWyJDIiBpZiBsaW5lWzBdLmluc3RhbmNlX2lkID09ICJBIiBlbHNlICJEIiBmb3IgbGluZSBpbiByb3V0ZXNdID09IFsiQyIsIkQiXQogICAgIyBKaXR0ZXIsIGNyb3NzaW5nIG91dHNpZGUgdGhlIGFwZXJ0dXJlLCBwb3NlIGdhcHMgYW5kIG5vIHN0YWJsZSBpbml0aWFsIHNpZGUuCiAgICBhc3NlcnQgbm90IHJlcGxheShbKDAsZCkgZm9yIGQgaW4gWy0uMiwuMDIsLS4wNCwuMDUsLS4zXV0sIGdhdGVzKQogICAgYXNzZXJ0IG5vdCByZXBsYXkoWyguNSwtLjMpLCguNSwuMyldLCBnYXRlcykKICAgIGFzc2VydCBub3QgcmVwbGF5KFsoMCwtLjIpLCgwLDApLCgwLC4yKV0sIGdhdGVzLCBtaXNzaW5nPSgxLCkpCiAgICBhc3NlcnQgbm90IHJlcGxheShbKDAsLTEpLCgwLDEpXSwgZ2F0ZXMpCiAgICBhc3NlcnQgbm90IHJlcGxheShbKDAsMCksKDAsLjIpXSwgZ2F0ZXMpCiAgICByZXBlYXQgPSByZXBsYXkoWygwLGQpIGZvciBkIGluIFstLjI1LC4yLC0uMjMsLjIxXV0sIGdhdGVzKQogICAgYXNzZXJ0IGxlbih7ZS5ldmVudF9pZCBmb3IgZSBpbiByZXBlYXR9KSA9PSAzIGFuZCBsZW4oe2UuaW5zdGFuY2VfaWQgZm9yIGUgaW4gcmVwZWF0fSkgPT0gMQogICAgZXZlbnQgPSByb3V0ZXNbMV1bMF0KICAgIGFzc2VydCBwcm9qZWN0KGV2ZW50LCA0LCA1LCBwaS8yKSA9PSAoNC4wLCA2LjApCiAgICBhc3NlcnQgZXZlbnQubG9jYWxfY3Jvc3NpbmcgPT0gKDEuMCwgMC4wKQogICAgcHJpbnQoanNvbi5kdW1wcyh7InN5bnRoZXRpYyI6IFRydWUsICJjaGVja3MiOiAicGFzc2VkIiwKICAgICAgICAgICJvcmRlcmVkX3JvdXRlcyI6IFtbYXNkaWN0KGUpIGZvciBlIGluIGxpbmVdIGZvciBsaW5lIGluIHJvdXRlc119LCBpbmRlbnQ9MikpCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIHNlbGZfdGVzdCgpCgo=","cue_pairs.csv":"77u/c3BsaXQsdHJhamVjdG9yeV9pZCxjdWVfZXBpc29kZSxvdGhlcl9lcGlzb2RlDQp0cmFpbiwxMjMsMTg1LDE4NA0KdHJhaW4sMTIzLDE4NSwxODYNCnRyYWluLDE3NCwyNjQsMjYyDQp0cmFpbiwxNzQsMjY0LDI2Mw0KdHJhaW4sNDk0LDc1OSw3NTgNCnRyYWluLDQ5NCw3NTksNzYwDQp0cmFpbiw3NTYsMTIxMCwxMjExDQp0cmFpbiw3NTYsMTIxMCwxMjEyDQp0cmFpbiw5MTAsMTQ1MywxNDUxDQp0cmFpbiw5MTAsMTQ1MywxNDUyDQp0cmFpbiwxMTgwLDE4MzIsMTgzMw0KdHJhaW4sMTE4MCwxODMyLDE4MzQNCnRyYWluLDEzMTMsMjAzNSwyMDMzDQp0cmFpbiwxMzEzLDIwMzUsMjAzNA0KdHJhaW4sMTYxMywyNTAyLDI1MDENCnRyYWluLDE2MTMsMjUwMiwyNTAzDQp0cmFpbiwyNTQ2LDM4NTcsMzg1OA0KdHJhaW4sMjU0NiwzODU3LDM4NTkNCnRyYWluLDI2MTksMzk3OCwzOTc3DQp0cmFpbiwyNjE5LDM5NzgsMzk3OQ0KdHJhaW4sMzI3NSw0OTg0LDQ5ODINCnRyYWluLDMyNzUsNDk4NCw0OTgzDQp0cmFpbiwzMzE1LDUwNTMsNTA1MQ0KdHJhaW4sMzMxNSw1MDUzLDUwNTINCnRyYWluLDM5OTUsNjA1OSw2MDYwDQp0cmFpbiwzOTk1LDYwNTksNjA2MQ0KdHJhaW4sNDA2Nyw2MTYwLDYxNTgNCnRyYWluLDQwNjcsNjE2MCw2MTU5DQp0cmFpbiw0MjcwLDY0ODEsNjQ3OQ0KdHJhaW4sNDI3MCw2NDgxLDY0ODANCnRyYWluLDUxNzEsNzc1MSw3NzUyDQp0cmFpbiw1MTcxLDc3NTEsNzc1Mw0KdHJhaW4sNTgwOSw4NjkyLDg2OTANCnRyYWluLDU4MDksODY5Miw4NjkxDQp0cmFpbiw2MDMzLDkwMTYsOTAxNA0KdHJhaW4sNjAzMyw5MDE2LDkwMTUNCnRyYWluLDYzMDQsOTQwMCw5Mzk4DQp0cmFpbiw2MzA0LDk0MDAsOTM5OQ0KdHJhaW4sNjUyOCw5NzI4LDk3MjkNCnRyYWluLDY1MjgsOTcyOCw5NzMwDQp0cmFpbiw2NjAwLDk4MzEsOTgzMA0KdHJhaW4sNjYwMCw5ODMxLDk4MzINCnRyYWluLDcyNjQsMTA3NDUsMTA3NDYNCnRyYWluLDcyNjQsMTA3NDUsMTA3NDcNCnZhbF9zZWVuLDczNCw2MSw2Mg0KdmFsX3NlZW4sNzM0LDYxLDYzDQp2YWxfc2VlbiwzNjkyLDM2NSwzNjYNCnZhbF9zZWVuLDM2OTIsMzY1LDM2Nw0KdmFsX3Vuc2Vlbiw0OTgsMTM0LDEzMw0KdmFsX3Vuc2Vlbiw0OTgsMTM0LDEzNQ0KdmFsX3Vuc2VlbiwxMzM1LDM0NCwzNDMNCnZhbF91bnNlZW4sMTMzNSwzNDQsMzQ1DQp2YWxfdW5zZWVuLDI2MTMsNjI1LDYyNg0KdmFsX3Vuc2VlbiwyNjEzLDYyNSw2MjcNCnZhbF91bnNlZW4sMzcwOSw5MTAsOTExDQp2YWxfdW5zZWVuLDM3MDksOTEwLDkxMg0KdmFsX3Vuc2Vlbiw0NTM0LDExMzIsMTEzMw0KdmFsX3Vuc2Vlbiw0NTM0LDExMzIsMTEzNA0KdmFsX3Vuc2Vlbiw1ODgwLDE0OTEsMTQ4OQ0KdmFsX3Vuc2Vlbiw1ODgwLDE0OTEsMTQ5MA0K","screen_r2r.py":"IiIiRmlsdGVyIGV4cGxpY2l0IGxpbmd1aXN0aWMgY3VlcyBpbiBSMlItQ0UgdjEtMy4gRGVzY3JpcHRpdmUgb25seSwgbm90IGdyb3VuZCB0cnV0aC4KVXNhZ2U6IHB5dGhvbiBzY3JlZW5fcjJyLnB5IFtwYXRoL3RvL1IyUl9WTE5DRV92MS0zLnppcF0KUHVibGljIGFyY2hpdmUgZnJvbSBodHRwczovL2dpdGh1Yi5jb20vamFjb2JrcmFudHovVkxOLUNFIChFcGlzb2RlcyAvIFJvb20tdG8tUm9vbSkuCk5vIHByaXZhdGUgbWF0ZXJpYWwsIG5ldHdvcmsgYWNjZXNzLCBleHRyYWN0aW9uLCBvciBkZXBlbmRlbmNpZXMuIFRlc3Qgc2V0IGV4Y2x1ZGVkLgoiIiIKaW1wb3J0IGFyZ3BhcnNlLCBjc3YsIGd6aXAsIGhhc2hsaWIsIGpzb24sIHJlLCB6aXBmaWxlCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKUlVMRVMgPSB7CiAgICAicHJpb3JfY3Jvc3Npbmdfb3JfcGxhY2UiOiByIlxiKD86ZG9vcig/OndheSk/cz98c3RhaXJzP3xzdGFpcmNhc2V8ZW50cmFuY2V8YXJjaHdheXxyb29tfGhhbGx3YXl8Z2F0ZXxzdHJ1Y3R1cmV8b25lKVxzKyg/Oig/OnRoYXR8d2hpY2gpXHMrKT95b3VccysoPzooPzpqdXN0fGZpcnN0fHByZXZpb3VzbHl8b3JpZ2luYWxseXxpbml0aWFsbHl8YWxyZWFkeXxoYWQpXHMrKXswLDJ9KD86d2Fsa2VkfGNhbWV8d2VudHxlbnRlcmVkfGV4aXRlZHxwYXNzZWR8dG9va3xjbGltYmVkfGNyb3NzZWR8bGVmdHx1c2VkfGRlc2NlbmRlZClcYiIsCiAgICAic3RhcnRfcmVmZXJlbmNlIjogciJcYig/OmZyb20gd2hlcmUgeW91ICg/OmJlZ2FufHN0YXJ0ZWQpfHlvdXIgc3RhcnRpbmcgKD86cG9pbnR8cG9zaXRpb258bG9jYXRpb24pfHdoZXJlIHlvdSAoPzpvcmlnaW5hbGx5ICk/KD86c3RhcnRlZHxiZWdhbikpXGIiLAogICAgImNvbmRpdGlvbmFsIjogciJcYmlmICg/OnlvdXx0aGVyZXxpdClcYiIsCn0KU1BMSVRTID0gKCJ0cmFpbiIsICJ2YWxfc2VlbiIsICJ2YWxfdW5zZWVuIikKSEVSRSA9IFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnQKCgpkZWYgbWFpbigpOgogICAgcGFyc2VyID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoZGVzY3JpcHRpb249X19kb2NfXykKICAgIHBhcnNlci5hZGRfYXJndW1lbnQoImFyY2hpdmUiLCB0eXBlPVBhdGgsIG5hcmdzPSI/IiwKICAgICAgICAgICAgICAgICAgICAgICAgZGVmYXVsdD1IRVJFLnBhcmVudCAvICJjb250ZXh0L1IyUl9WTE5DRV92MS0zLnppcCIpCiAgICBhcmNoaXZlID0gcGFyc2VyLnBhcnNlX2FyZ3MoKS5hcmNoaXZlCiAgICBzdW1tYXJ5ID0geyJzaGEyNTYiOiBoYXNobGliLnNoYTI1NihhcmNoaXZlLnJlYWRfYnl0ZXMoKSkuaGV4ZGlnZXN0KCksCiAgICAgICAgICAgICAgICJ1bml0IjogImVwaXNvZGVfaWQgd2l0aGluIHNwbGl0IiwgInJ1bGVzIjogUlVMRVMsICJjb3VudHMiOiB7fX0KICAgIHJvd3MsIHBhaXJzID0gW10sIFtdCiAgICB3aXRoIHppcGZpbGUuWmlwRmlsZShhcmNoaXZlKSBhcyB6OgogICAgICAgIGZvciBzcGxpdCBpbiBTUExJVFM6CiAgICAgICAgICAgIHBhdGggPSBmIlIyUl9WTE5DRV92MS0zL3tzcGxpdH0ve3NwbGl0fS5qc29uLmd6IgogICAgICAgICAgICBlcGlzb2RlcyA9IGpzb24ubG9hZHMoZ3ppcC5kZWNvbXByZXNzKHoucmVhZChwYXRoKSkpWyJlcGlzb2RlcyJdCiAgICAgICAgICAgIGFzc2VydCBsZW4oe3N0cihlWyJlcGlzb2RlX2lkIl0pIGZvciBlIGluIGVwaXNvZGVzfSkgPT0gbGVuKGVwaXNvZGVzKQogICAgICAgICAgICBjb3VudGVyID0gZGljdC5mcm9ta2V5cyhSVUxFUywgMCkKICAgICAgICAgICAgYW55X2hpdCA9IHNldCgpCiAgICAgICAgICAgIGZvciBlIGluIGVwaXNvZGVzOgogICAgICAgICAgICAgICAgZm9yIGxhYmVsLCBwYXR0ZXJuIGluIFJVTEVTLml0ZW1zKCk6CiAgICAgICAgICAgICAgICAgICAgaGl0ID0gcmUuc2VhcmNoKHBhdHRlcm4sIGVbImluc3RydWN0aW9uIl1bImluc3RydWN0aW9uX3RleHQiXSwgcmUuSSkKICAgICAgICAgICAgICAgICAgICBpZiBoaXQ6CiAgICAgICAgICAgICAgICAgICAgICAgIGNvdW50ZXJbbGFiZWxdICs9IDEKICAgICAgICAgICAgICAgICAgICAgICAgYW55X2hpdC5hZGQoZVsiZXBpc29kZV9pZCJdKQogICAgICAgICAgICAgICAgICAgICAgICByb3dzLmFwcGVuZChbc3BsaXQsIGVbImVwaXNvZGVfaWQiXSwgZVsidHJhamVjdG9yeV9pZCJdLCBsYWJlbF0pCiAgICAgICAgICAgICMgU2VsZWN0IG9ubHkgcmVhbCBhbHRlcm5hdGUgaW5zdHJ1Y3Rpb25zIG9uIGFuIGV4YWN0IHBhdGggYW5kIGlkZW50aWNhbCBzdGFydC4KICAgICAgICAgICAgZ3JvdXBzID0ge30KICAgICAgICAgICAgZm9yIGUgaW4gZXBpc29kZXM6CiAgICAgICAgICAgICAgICBwYXRoX2tleSA9IChlWyJzY2VuZV9pZCJdLCBzdHIoZVsidHJhamVjdG9yeV9pZCJdKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGpzb24uZHVtcHMoW2VbInN0YXJ0X3Bvc2l0aW9uIl0sIGVbInN0YXJ0X3JvdGF0aW9uIl0sCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBlWyJyZWZlcmVuY2VfcGF0aCJdLCBlWyJnb2FscyJdXSwgc29ydF9rZXlzPVRydWUpKQogICAgICAgICAgICAgICAgZ3JvdXBzLnNldGRlZmF1bHQocGF0aF9rZXksIFtdKS5hcHBlbmQoZVsiZXBpc29kZV9pZCJdKQogICAgICAgICAgICBmb3IgKF8sIHRyYWplY3RvcnksIF8pLCBpZHMgaW4gZ3JvdXBzLml0ZW1zKCk6CiAgICAgICAgICAgICAgICBmb3IgaSBpbiBpZHM6CiAgICAgICAgICAgICAgICAgICAgaWYgaSBpbiBhbnlfaGl0OgogICAgICAgICAgICAgICAgICAgICAgICBmb3IgaiBpbiBpZHM6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBpZiBqIG5vdCBpbiBhbnlfaGl0OgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHBhaXJzLmFwcGVuZChbc3BsaXQsIHRyYWplY3RvcnksIGksIGpdKQogICAgICAgICAgICBzdW1tYXJ5WyJjb3VudHMiXVtzcGxpdF0gPSBkaWN0KGVwaXNvZGVzPWxlbihlcGlzb2RlcyksIGFueV9ydWxlPWxlbihhbnlfaGl0KSwgKipjb3VudGVyKQogICAgc3VtbWFyeVsidW5pcXVlX2hpdHMiXSA9IHN1bSh4WyJhbnlfcnVsZSJdIGZvciB4IGluIHN1bW1hcnlbImNvdW50cyJdLnZhbHVlcygpKQogICAgc3VtbWFyeVsiZXBpc29kZXMiXSA9IHN1bSh4WyJlcGlzb2RlcyJdIGZvciB4IGluIHN1bW1hcnlbImNvdW50cyJdLnZhbHVlcygpKQogICAgc3VtbWFyeVsid2FybmluZyJdID0gKCJFeHBsb3JhdG9yeSwgbWFudWFsbHkgY2hvc2VuIHBhdHRlcm5zLiBUaGV5IG1pc3MgcGFyYXBocmFzZXMgYW5kIG1heSBtYXRjaCAiCiAgICAgICAgICAgICAgICAgICAgICAgICAgImlycmVsZXZhbnQgbGFuZ3VhZ2UuIFRleHQgaGl0cyBkbyBub3QgZXN0YWJsaXNoIHRhc2sgZGlmZmljdWx0eSwgZnJlcXVlbmN5ICIKICAgICAgICAgICAgICAgICAgICAgICAgICAib2YgcmVxdWlyZWQgbWVtb3J5IHVzZSwgb3IgbmF2aWdhdGlvbiBwZXJmb3JtYW5jZS4iKQogICAgd2l0aCAoSEVSRSAvICJjdWVfaWRzLmNzdiIpLm9wZW4oInciLCBlbmNvZGluZz0idXRmLTgtc2lnIiwgbmV3bGluZT0iIikgYXMgZjoKICAgICAgICB3ID0gY3N2LndyaXRlcihmKQogICAgICAgIHcud3JpdGVyb3coWyJzcGxpdCIsICJlcGlzb2RlX2lkIiwgInRyYWplY3RvcnlfaWQiLCAiY3VlIl0pCiAgICAgICAgdy53cml0ZXJvd3Mocm93cykKICAgIHdpdGggKEhFUkUgLyAiY3VlX3BhaXJzLmNzdiIpLm9wZW4oInciLCBlbmNvZGluZz0idXRmLTgtc2lnIiwgbmV3bGluZT0iIikgYXMgZjoKICAgICAgICB3ID0gY3N2LndyaXRlcihmKQogICAgICAgIHcud3JpdGVyb3coWyJzcGxpdCIsICJ0cmFqZWN0b3J5X2lkIiwgImN1ZV9lcGlzb2RlIiwgIm90aGVyX2VwaXNvZGUiXSkKICAgICAgICB3LndyaXRlcm93cyhwYWlycykKICAgIHN1bW1hcnlbIm9yZGVyZWRfY3VlX2NvbnRyb2xfcGFpcnMiXSA9IGxlbihwYWlycykKICAgIHN1bW1hcnlbIm1hdGNoZWRfZXBpc29kZXMiXSA9IGxlbihzZXQoKHBbMF0sIHBbMl0pIGZvciBwIGluIHBhaXJzKSkKICAgIHN1bW1hcnlbInBhdGhfZ3JvdXBzIl0gPSBsZW4oc2V0KChwWzBdLCBwWzFdKSBmb3IgcCBpbiBwYWlycykpCiAgICAoSEVSRSAvICJjdWVfY291bnRzLmpzb24iKS53cml0ZV90ZXh0KGpzb24uZHVtcHMoc3VtbWFyeSwgaW5kZW50PTIpICsgIlxuIiwgZW5jb2Rpbmc9InV0Zi04IikKICAgIHByaW50KHN1bW1hcnlbImNvdW50cyJdLCBzdW1tYXJ5WyJ1bmlxdWVfaGl0cyJdLCAiLyIsIHN1bW1hcnlbImVwaXNvZGVzIl0pCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIG1haW4oKQoK","cue_ids.csv":"77u/c3BsaXQsZXBpc29kZV9pZCx0cmFqZWN0b3J5X2lkLGN1ZQ0KdHJhaW4sMTg1LDEyMyxwcmlvcl9jcm9zc2luZ19vcl9wbGFjZQ0KdHJhaW4sMjY0LDE3NCxwcmlvcl9jcm9zc2luZ19vcl9wbGFjZQ0KdHJhaW4sNzU5LDQ5NCxwcmlvcl9jcm9zc2luZ19vcl9wbGFjZQ0KdHJhaW4sMTIxMCw3NTYsY29uZGl0aW9uYWwNCnRyYWluLDE0NTMsOTEwLHByaW9yX2Nyb3NzaW5nX29yX3BsYWNlDQp0cmFpbiwxODMyLDExODAscHJpb3JfY3Jvc3Npbmdfb3JfcGxhY2UNCnRyYWluLDIwMzUsMTMxMyxwcmlvcl9jcm9zc2luZ19vcl9wbGFjZQ0KdHJhaW4sMjUwMiwxNjEzLHByaW9yX2Nyb3NzaW5nX29yX3BsYWNlDQp0cmFpbiwzODU3LDI1NDYsc3RhcnRfcmVmZXJlbmNlDQp0cmFpbiwzOTc4LDI2MTksc3RhcnRfcmVmZXJlbmNlDQp0cmFpbiw0OTg0LDMyNzUsY29uZGl0aW9uYWwNCnRyYWluLDUwNTMsMzMxNSxzdGFydF9yZWZlcmVuY2UNCnRyYWluLDYwNTksMzk5NSxzdGFydF9yZWZlcmVuY2UNCnRyYWluLDYxNjAsNDA2Nyxwcmlvcl9jcm9zc2luZ19vcl9wbGFjZQ0KdHJhaW4sNjQ4MSw0MjcwLGNvbmRpdGlvbmFsDQp0cmFpbiw3NzUxLDUxNzEsc3RhcnRfcmVmZXJlbmNlDQp0cmFpbiw4NjkyLDU4MDkscHJpb3JfY3Jvc3Npbmdfb3JfcGxhY2UNCnRyYWluLDkwMTYsNjAzMyxwcmlvcl9jcm9zc2luZ19vcl9wbGFjZQ0KdHJhaW4sOTQwMCw2MzA0LHByaW9yX2Nyb3NzaW5nX29yX3BsYWNlDQp0cmFpbiw5NzI4LDY1Mjgsc3RhcnRfcmVmZXJlbmNlDQp0cmFpbiw5ODMxLDY2MDAsc3RhcnRfcmVmZXJlbmNlDQp0cmFpbiwxMDc0NSw3MjY0LHN0YXJ0X3JlZmVyZW5jZQ0KdmFsX3NlZW4sNjEsNzM0LGNvbmRpdGlvbmFsDQp2YWxfc2VlbiwzNjUsMzY5Mixjb25kaXRpb25hbA0KdmFsX3Vuc2VlbiwxMzQsNDk4LGNvbmRpdGlvbmFsDQp2YWxfdW5zZWVuLDM0NCwxMzM1LHByaW9yX2Nyb3NzaW5nX29yX3BsYWNlDQp2YWxfdW5zZWVuLDYyNSwyNjEzLGNvbmRpdGlvbmFsDQp2YWxfdW5zZWVuLDkxMCwzNzA5LGNvbmRpdGlvbmFsDQp2YWxfdW5zZWVuLDExMzIsNDUzNCxzdGFydF9yZWZlcmVuY2UNCnZhbF91bnNlZW4sMTQ5MSw1ODgwLHN0YXJ0X3JlZmVyZW5jZQ0K","cue_counts.json":"ew0KICAic2hhMjU2IjogImUyYTgxMzMxNTI0YTZjYTlhOTg3ZDAxNGExYWZmY2IzYjcxNzQyNDBjZmFlMzY0NzUzMmJiYWY2OGVmMTg0MDQiLA0KICAidW5pdCI6ICJlcGlzb2RlX2lkIHdpdGhpbiBzcGxpdCIsDQogICJydWxlcyI6IHsNCiAgICAicHJpb3JfY3Jvc3Npbmdfb3JfcGxhY2UiOiAiXFxiKD86ZG9vcig/OndheSk/cz98c3RhaXJzP3xzdGFpcmNhc2V8ZW50cmFuY2V8YXJjaHdheXxyb29tfGhhbGx3YXl8Z2F0ZXxzdHJ1Y3R1cmV8b25lKVxccysoPzooPzp0aGF0fHdoaWNoKVxccyspP3lvdVxccysoPzooPzpqdXN0fGZpcnN0fHByZXZpb3VzbHl8b3JpZ2luYWxseXxpbml0aWFsbHl8YWxyZWFkeXxoYWQpXFxzKyl7MCwyfSg/OndhbGtlZHxjYW1lfHdlbnR8ZW50ZXJlZHxleGl0ZWR8cGFzc2VkfHRvb2t8Y2xpbWJlZHxjcm9zc2VkfGxlZnR8dXNlZHxkZXNjZW5kZWQpXFxiIiwNCiAgICAic3RhcnRfcmVmZXJlbmNlIjogIlxcYig/OmZyb20gd2hlcmUgeW91ICg/OmJlZ2FufHN0YXJ0ZWQpfHlvdXIgc3RhcnRpbmcgKD86cG9pbnR8cG9zaXRpb258bG9jYXRpb24pfHdoZXJlIHlvdSAoPzpvcmlnaW5hbGx5ICk/KD86c3RhcnRlZHxiZWdhbikpXFxiIiwNCiAgICAiY29uZGl0aW9uYWwiOiAiXFxiaWYgKD86eW91fHRoZXJlfGl0KVxcYiINCiAgfSwNCiAgImNvdW50cyI6IHsNCiAgICAidHJhaW4iOiB7DQogICAgICAiZXBpc29kZXMiOiAxMDgxOSwNCiAgICAgICJhbnlfcnVsZSI6IDIyLA0KICAgICAgInByaW9yX2Nyb3NzaW5nX29yX3BsYWNlIjogMTEsDQogICAgICAic3RhcnRfcmVmZXJlbmNlIjogOCwNCiAgICAgICJjb25kaXRpb25hbCI6IDMNCiAgICB9LA0KICAgICJ2YWxfc2VlbiI6IHsNCiAgICAgICJlcGlzb2RlcyI6IDc3OCwNCiAgICAgICJhbnlfcnVsZSI6IDIsDQogICAgICAicHJpb3JfY3Jvc3Npbmdfb3JfcGxhY2UiOiAwLA0KICAgICAgInN0YXJ0X3JlZmVyZW5jZSI6IDAsDQogICAgICAiY29uZGl0aW9uYWwiOiAyDQogICAgfSwNCiAgICAidmFsX3Vuc2VlbiI6IHsNCiAgICAgICJlcGlzb2RlcyI6IDE4MzksDQogICAgICAiYW55X3J1bGUiOiA2LA0KICAgICAgInByaW9yX2Nyb3NzaW5nX29yX3BsYWNlIjogMSwNCiAgICAgICJzdGFydF9yZWZlcmVuY2UiOiAyLA0KICAgICAgImNvbmRpdGlvbmFsIjogMw0KICAgIH0NCiAgfSwNCiAgInVuaXF1ZV9oaXRzIjogMzAsDQogICJlcGlzb2RlcyI6IDEzNDM2LA0KICAid2FybmluZyI6ICJFeHBsb3JhdG9yeSwgbWFudWFsbHkgY2hvc2VuIHBhdHRlcm5zLiBUaGV5IG1pc3MgcGFyYXBocmFzZXMgYW5kIG1heSBtYXRjaCBpcnJlbGV2YW50IGxhbmd1YWdlLiBUZXh0IGhpdHMgZG8gbm90IGVzdGFibGlzaCB0YXNrIGRpZmZpY3VsdHksIGZyZXF1ZW5jeSBvZiByZXF1aXJlZCBtZW1vcnkgdXNlLCBvciBuYXZpZ2F0aW9uIHBlcmZvcm1hbmNlLiIsDQogICJvcmRlcmVkX2N1ZV9jb250cm9sX3BhaXJzIjogNjAsDQogICJtYXRjaGVkX2VwaXNvZGVzIjogMzAsDQogICJwYXRoX2dyb3VwcyI6IDMwDQp9DQo="};
+const panels=Array.from(document.querySelectorAll('.pane'));
+function selectPage(){
+ const full=location.hash.slice(1)||'paper',key=full.split('-')[0];
+ const page=panels.find(e=>e.id===key)||panels[0];
+ for(const p of panels)p.hidden=p!==page;
+ for(const el of document.querySelectorAll('a[data-page]')){const active=el.dataset.page===page.id;el.classList.toggle('current',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+ const target=document.getElementById(full);
+ if(target&&target!==page)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',selectPage);
+window.addEventListener('message',e=>{
+ const v=e.data;if(!v||!['door','tour','sign'].includes(v.tab))return;
+ const frame=document.querySelector('#'+v.tab+' iframe');
+ if(e.source===frame.contentWindow&&v.h>210&&v.h<6000)frame.style.height=(v.h+5)+'px'
+});
+document.querySelectorAll('[data-save]').forEach(el=>{
+ const x=el.dataset.save,plain=Uint8Array.from(atob(saved[x]),c=>c.charCodeAt(0));
+ el.href=URL.createObjectURL(new Blob([plain],{type:'application/octet-stream'}));el.setAttribute('download',x)
+});selectPage();</script></body></html>

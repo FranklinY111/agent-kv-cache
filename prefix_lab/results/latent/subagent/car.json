@@ -1,0 +1,680 @@
+{
+  "domain": "car",
+  "tools": 70,
+  "read_tools": 28,
+  "dev_tasks": 300,
+  "test_tasks": 700,
+  "test_calls": 6323,
+  "seconds": 13.775,
+  "proof_dev": {
+    "solver": "latent_agglomerative",
+    "candidates": 32,
+    "objective": 317.65367890655915
+  },
+  "proof_zs": {
+    "solver": "latent_agglomerative",
+    "candidates": 39,
+    "objective": 410.91261816652525
+  },
+  "arms": {
+    "scoped_car_dev": {
+      "leaves": 29,
+      "copies": 0,
+      "fresh_per_ep": 1414.25,
+      "fresh_per_call": 156.5672940060098,
+      "switches": 2660,
+      "zero_switch_rate": 0.526942913035746,
+      "switch_lcp_ratio": 0.15316168577909242,
+      "mean_width": 2.7630871421793453,
+      "core_intra_key_cos": 0.2539596681043235,
+      "core_intra_pol_cos": 0.2195602011563433,
+      "latent_silhouette": -0.2872232845676424,
+      "rw_mixed_cores": 11,
+      "subsystem_purity": 0.8421052631578947,
+      "peak_tokens": 718
+    },
+    "subagent_zero_trace": {
+      "leaves": 39,
+      "copies": 30,
+      "fresh_per_ep": 2384.0142857142855,
+      "fresh_per_call": 263.9269334176815,
+      "switches": 4158,
+      "zero_switch_rate": 0.26053707985061353,
+      "switch_lcp_ratio": 0.13216899704740412,
+      "mean_width": 3.2600031630555115,
+      "core_intra_key_cos": 0.686219898572429,
+      "core_intra_pol_cos": 0.5917864897990037,
+      "latent_silhouette": 0.04556091544492297,
+      "rw_mixed_cores": 0,
+      "subsystem_purity": 1.0,
+      "peak_tokens": 854
+    },
+    "subagent_core_only": {
+      "leaves": 32,
+      "copies": 0,
+      "fresh_per_ep": 1685.82,
+      "fresh_per_call": 186.63197849122253,
+      "switches": 3390,
+      "zero_switch_rate": 0.39711897563578163,
+      "switch_lcp_ratio": 0.14567874509062,
+      "mean_width": 2.3879487585007118,
+      "core_intra_key_cos": 0.6499209271987946,
+      "core_intra_pol_cos": 0.5077639298809945,
+      "latent_silhouette": 0.05049998795668709,
+      "rw_mixed_cores": 0,
+      "subsystem_purity": 0.9444444444444444,
+      "peak_tokens": 854
+    },
+    "subagent_flat_order": {
+      "leaves": 32,
+      "copies": 14,
+      "fresh_per_ep": 1828.0757142857142,
+      "fresh_per_call": 202.380673730824,
+      "switches": 2843,
+      "zero_switch_rate": 0.49439800818068647,
+      "switch_lcp_ratio": 0.11584858676503257,
+      "mean_width": 2.8062628499130158,
+      "core_intra_key_cos": 0.6499209271987946,
+      "core_intra_pol_cos": 0.5077639298809945,
+      "latent_silhouette": 0.05049998795668709,
+      "rw_mixed_cores": 0,
+      "subsystem_purity": 0.9444444444444444,
+      "peak_tokens": 1219
+    },
+    "subagent_full": {
+      "leaves": 32,
+      "copies": 14,
+      "fresh_per_ep": 1420.9185714285713,
+      "fresh_per_call": 157.3055511624229,
+      "switches": 2843,
+      "zero_switch_rate": 0.49439800818068647,
+      "switch_lcp_ratio": 0.36125533633321794,
+      "mean_width": 2.8062628499130158,
+      "core_intra_key_cos": 0.6499209271987946,
+      "core_intra_pol_cos": 0.5077639298809945,
+      "latent_silhouette": 0.05049998795668709,
+      "rw_mixed_cores": 0,
+      "subsystem_purity": 0.9444444444444444,
+      "peak_tokens": 1219
+    }
+  },
+  "agents": [
+    {
+      "id": 0,
+      "owned": [
+        "get_distance_by_soc",
+        "calculate_charging_time_by_soc",
+        "calculate_charging_soc_by_time"
+      ],
+      "shared_prefix": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination"
+      ],
+      "order": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination",
+        "get_distance_by_soc",
+        "calculate_charging_time_by_soc",
+        "calculate_charging_soc_by_time"
+      ],
+      "subsystems": [
+        "ev",
+        "navigation"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 1,
+      "owned": [
+        "calculate_datetime",
+        "convert_route_distance_and_time",
+        "calculate_math"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "calculate_datetime",
+        "convert_route_distance_and_time",
+        "calculate_math"
+      ],
+      "subsystems": [
+        "ev",
+        "navigation"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 2,
+      "owned": [
+        "call_phone_by_number",
+        "delete_current_navigation"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "call_phone_by_number",
+        "delete_current_navigation"
+      ],
+      "subsystems": [
+        "communication_info",
+        "navigation"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 3,
+      "owned": [
+        "control_media",
+        "update_media_queue",
+        "play_media_playlist",
+        "set_media_favorite"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "control_media",
+        "update_media_queue",
+        "play_media_playlist",
+        "set_media_favorite"
+      ],
+      "subsystems": [],
+      "has_write": true
+    },
+    {
+      "id": 4,
+      "owned": [
+        "get_ambient_light_status_and_color",
+        "get_car_color"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_ambient_light_status_and_color",
+        "get_car_color"
+      ],
+      "subsystems": [
+        "lights"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 5,
+      "owned": [
+        "get_charging_specs_and_status"
+      ],
+      "shared_prefix": [
+        "get_current_navigation_state",
+        "get_distance_by_soc"
+      ],
+      "order": [
+        "get_current_navigation_state",
+        "get_distance_by_soc",
+        "get_charging_specs_and_status"
+      ],
+      "subsystems": [
+        "ev",
+        "navigation"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 6,
+      "owned": [
+        "get_climate_settings",
+        "get_temperature_inside_car",
+        "get_vehicle_window_positions"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_climate_settings",
+        "get_temperature_inside_car",
+        "get_vehicle_window_positions"
+      ],
+      "subsystems": [
+        "body_openings",
+        "climate"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 7,
+      "owned": [
+        "get_contact_id_by_contact_name",
+        "get_contact_information"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_contact_id_by_contact_name",
+        "get_contact_information"
+      ],
+      "subsystems": [
+        "communication_info"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 8,
+      "owned": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination",
+        "get_location_id_by_location_name"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination",
+        "get_location_id_by_location_name"
+      ],
+      "subsystems": [
+        "communication_info",
+        "ev",
+        "navigation"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 9,
+      "owned": [
+        "get_entries_from_calendar"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_entries_from_calendar"
+      ],
+      "subsystems": [
+        "communication_info"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 10,
+      "owned": [
+        "get_weather",
+        "get_exterior_lights_status",
+        "get_sunroof_and_sunshade_position"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_weather",
+        "get_exterior_lights_status",
+        "get_sunroof_and_sunshade_position"
+      ],
+      "subsystems": [
+        "body_openings",
+        "communication_info",
+        "lights",
+        "navigation"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 11,
+      "owned": [
+        "get_fuel_information",
+        "get_reading_lights_status",
+        "get_trunk_door_position"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_fuel_information",
+        "get_reading_lights_status",
+        "get_trunk_door_position"
+      ],
+      "subsystems": [
+        "body_openings"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 12,
+      "owned": [
+        "get_media_playlists",
+        "get_media_queue",
+        "get_media_status"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_media_playlists",
+        "get_media_queue",
+        "get_media_status"
+      ],
+      "subsystems": [],
+      "has_write": true
+    },
+    {
+      "id": 13,
+      "owned": [
+        "get_seats_occupancy",
+        "get_seat_heating_level",
+        "get_steering_wheel_heating_level"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_seats_occupancy",
+        "get_seat_heating_level",
+        "get_steering_wheel_heating_level"
+      ],
+      "subsystems": [
+        "climate",
+        "lights"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 14,
+      "owned": [
+        "get_user_preferences"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "get_user_preferences"
+      ],
+      "subsystems": [
+        "body_openings",
+        "climate",
+        "communication_info",
+        "ev",
+        "lights",
+        "navigation"
+      ],
+      "has_write": false
+    },
+    {
+      "id": 15,
+      "owned": [
+        "planning_tool",
+        "navigation_add_one_waypoint"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "planning_tool",
+        "navigation_add_one_waypoint"
+      ],
+      "subsystems": [
+        "ev",
+        "navigation"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 16,
+      "owned": [
+        "navigation_delete_waypoint",
+        "navigation_delete_destination"
+      ],
+      "shared_prefix": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination"
+      ],
+      "order": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination",
+        "navigation_delete_waypoint",
+        "navigation_delete_destination"
+      ],
+      "subsystems": [
+        "ev",
+        "navigation"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 17,
+      "owned": [
+        "navigation_replace_one_waypoint",
+        "navigation_replace_final_destination"
+      ],
+      "shared_prefix": [
+        "get_current_navigation_state"
+      ],
+      "order": [
+        "get_current_navigation_state",
+        "navigation_replace_one_waypoint",
+        "navigation_replace_final_destination"
+      ],
+      "subsystems": [
+        "ev",
+        "navigation"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 18,
+      "owned": [
+        "open_close_sunroof",
+        "open_close_sunshade"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "open_close_sunroof",
+        "open_close_sunshade"
+      ],
+      "subsystems": [
+        "body_openings"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 19,
+      "owned": [
+        "open_close_trunk_door"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "open_close_trunk_door"
+      ],
+      "subsystems": [
+        "body_openings"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 20,
+      "owned": [
+        "open_close_window"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "open_close_window"
+      ],
+      "subsystems": [
+        "body_openings",
+        "climate"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 21,
+      "owned": [
+        "search_poi_along_the_route",
+        "search_poi_at_location",
+        "search_media"
+      ],
+      "shared_prefix": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination"
+      ],
+      "order": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination",
+        "search_poi_along_the_route",
+        "search_poi_at_location",
+        "search_media"
+      ],
+      "subsystems": [
+        "ev",
+        "navigation"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 22,
+      "owned": [
+        "set_media_volume",
+        "think",
+        "seek_media",
+        "sim_advance_navigation"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "set_media_volume",
+        "think",
+        "seek_media",
+        "sim_advance_navigation"
+      ],
+      "subsystems": [],
+      "has_write": true
+    },
+    {
+      "id": 23,
+      "owned": [
+        "send_email"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "send_email"
+      ],
+      "subsystems": [
+        "communication_info"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 24,
+      "owned": [
+        "set_air_circulation",
+        "set_playback_mode"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "set_air_circulation",
+        "set_playback_mode"
+      ],
+      "subsystems": [
+        "climate"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 25,
+      "owned": [
+        "set_window_defrost",
+        "set_fan_airflow_direction",
+        "set_air_conditioning"
+      ],
+      "shared_prefix": [
+        "get_climate_settings"
+      ],
+      "order": [
+        "get_climate_settings",
+        "set_window_defrost",
+        "set_fan_airflow_direction",
+        "set_air_conditioning"
+      ],
+      "subsystems": [
+        "climate"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 26,
+      "owned": [
+        "set_ambient_lights"
+      ],
+      "shared_prefix": [
+        "get_seats_occupancy"
+      ],
+      "order": [
+        "get_seats_occupancy",
+        "set_ambient_lights"
+      ],
+      "subsystems": [
+        "lights"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 27,
+      "owned": [
+        "set_climate_temperature",
+        "set_fan_speed"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "set_climate_temperature",
+        "set_fan_speed"
+      ],
+      "subsystems": [
+        "climate"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 28,
+      "owned": [
+        "set_head_lights_high_beams",
+        "set_head_lights_low_beams",
+        "set_fog_lights"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "set_head_lights_high_beams",
+        "set_head_lights_low_beams",
+        "set_fog_lights"
+      ],
+      "subsystems": [
+        "lights"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 29,
+      "owned": [
+        "set_new_navigation"
+      ],
+      "shared_prefix": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination"
+      ],
+      "order": [
+        "get_current_navigation_state",
+        "get_routes_from_start_to_destination",
+        "set_new_navigation"
+      ],
+      "subsystems": [
+        "ev",
+        "navigation"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 30,
+      "owned": [
+        "set_reading_light"
+      ],
+      "shared_prefix": [
+        "get_seats_occupancy"
+      ],
+      "order": [
+        "get_seats_occupancy",
+        "set_reading_light"
+      ],
+      "subsystems": [
+        "lights"
+      ],
+      "has_write": true
+    },
+    {
+      "id": 31,
+      "owned": [
+        "set_seat_heating",
+        "set_steering_wheel_heating"
+      ],
+      "shared_prefix": [],
+      "order": [
+        "set_seat_heating",
+        "set_steering_wheel_heating"
+      ],
+      "subsystems": [
+        "climate"
+      ],
+      "has_write": true
+    }
+  ]
+}

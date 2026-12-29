@@ -1,0 +1,10 @@
+{
+  "contract_version": 2,
+  "request_id": "deterministic",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_generate\\phase2_generate_output.json": "5d4ce2de2d55367eea0c894ae60118f1d58f6b10dba805f11a22075248bc2559"
+  },
+  "outputs_sha256": {
+    "phase3_collision\\collision_hits.json": "e08f7a5bbf6f14696d6c4d54ccf47cb73e97c5df87648cf42d33461cc97592b1"
+  }
+}

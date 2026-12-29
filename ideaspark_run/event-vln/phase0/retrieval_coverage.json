@@ -1,0 +1,81 @@
+{
+  "phase": "phase0",
+  "mode": "real",
+  "empty_windows": [],
+  "missing_jobs": [
+    "0-6mo: arxiv (unavailable)",
+    "0-6mo: openreview (unavailable)",
+    "6-24mo: openalex (unavailable)"
+  ],
+  "windows": [
+    {
+      "window": "0-6mo",
+      "records": 30,
+      "ok": [
+        "ss_recent"
+      ],
+      "missing": [
+        "arxiv (unavailable)",
+        "openreview (unavailable)"
+      ]
+    },
+    {
+      "window": "6-24mo",
+      "records": 30,
+      "ok": [
+        "semanticscholar"
+      ],
+      "missing": [
+        "openalex (unavailable)"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "job": "arxiv",
+      "connector": "arxiv",
+      "window": "0-6mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "ss_recent",
+      "connector": "semanticscholar",
+      "window": "0-6mo",
+      "status": "ok",
+      "records": 30,
+      "role": "primary",
+      "queries": 5,
+      "failed_queries": 0,
+      "errors": []
+    },
+    {
+      "job": "openalex",
+      "connector": "openalex",
+      "window": "6-24mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    },
+    {
+      "job": "semanticscholar",
+      "connector": "semanticscholar",
+      "window": "6-24mo",
+      "status": "ok",
+      "records": 30,
+      "role": "primary",
+      "queries": 5,
+      "failed_queries": 0,
+      "errors": []
+    },
+    {
+      "job": "openreview",
+      "connector": "openreview",
+      "window": "0-6mo",
+      "status": "unavailable",
+      "records": 0,
+      "role": "primary"
+    }
+  ]
+}

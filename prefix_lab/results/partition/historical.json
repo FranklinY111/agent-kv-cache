@@ -1,0 +1,1040 @@
+{
+  "gpt-4o-airline": {
+    "log": "gpt-4o-airline.json",
+    "trajectories": 200,
+    "excluded": 0,
+    "unknown": {},
+    "tasks": 50,
+    "trials_per_task": [
+      4
+    ],
+    "empty": 18,
+    "calls": 1164,
+    "methods": {
+      "serial": {
+        "sizes": [
+          1882,
+          1565,
+          1583,
+          1497,
+          1760,
+          1589
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2093.065,
+        "total_tokens": 418613,
+        "switches": 396,
+        "mean_switches": 1.98,
+        "ideal_fork_tokens": 1885.26,
+        "score": 3106.825
+      },
+      "balanced_k": {
+        "sizes": [
+          1882,
+          1594,
+          1589,
+          1626,
+          1575,
+          1610
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2339.0,
+        "total_tokens": 467800,
+        "switches": 538,
+        "mean_switches": 2.69,
+        "ideal_fork_tokens": 2011.32,
+        "score": 3716.28
+      },
+      "balanced": {
+        "sizes": [
+          2315,
+          2349
+        ],
+        "max_tokens": 2349,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 4207.875,
+        "total_tokens": 841575,
+        "switches": 403,
+        "mean_switches": 2.015,
+        "ideal_fork_tokens": 2936.315,
+        "score": 5239.555
+      },
+      "auto": {
+        "sizes": [
+          2468,
+          2196
+        ],
+        "max_tokens": 2468,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 4335.82,
+        "total_tokens": 867164,
+        "switches": 433,
+        "mean_switches": 2.165,
+        "ideal_fork_tokens": 2965.36,
+        "score": 5444.3
+      },
+      "uncapped": {
+        "sizes": [
+          1882,
+          1380,
+          1493,
+          1341,
+          1565,
+          1393,
+          1382,
+          1397,
+          1488,
+          1575,
+          1495
+        ],
+        "max_tokens": 1882,
+        "num_slots": 11,
+        "physical": 1,
+        "mean_tokens": 1844.4,
+        "total_tokens": 368880,
+        "switches": 455,
+        "mean_switches": 2.275,
+        "ideal_fork_tokens": 1685.97,
+        "score": 3009.2
+      },
+      "switch_only": {
+        "sizes": [
+          2144,
+          1382,
+          2441
+        ],
+        "max_tokens": 2441,
+        "num_slots": 3,
+        "physical": 1,
+        "mean_tokens": 3409.17,
+        "total_tokens": 681834,
+        "switches": 325,
+        "mean_switches": 1.625,
+        "ideal_fork_tokens": 2568.295,
+        "score": 4241.17
+      },
+      "lexical": {
+        "sizes": [
+          1380,
+          1341,
+          2144,
+          1382,
+          1397,
+          2232
+        ],
+        "max_tokens": 2232,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2970.07,
+        "total_tokens": 594014,
+        "switches": 398,
+        "mean_switches": 1.99,
+        "ideal_fork_tokens": 2384.88,
+        "score": 3988.95
+      },
+      "per_tool": {
+        "sizes": [
+          1882,
+          1380,
+          1362,
+          1365,
+          1372,
+          1341,
+          1433,
+          1435,
+          1393,
+          1382,
+          1397,
+          1488,
+          1575,
+          1495
+        ],
+        "max_tokens": 1882,
+        "num_slots": 14,
+        "physical": 1,
+        "mean_tokens": 1725.415,
+        "total_tokens": 345083,
+        "switches": 622,
+        "mean_switches": 3.11,
+        "ideal_fork_tokens": 1598.415,
+        "score": 3317.735
+      },
+      "balanced_open": {
+        "sizes": [
+          1882,
+          1439,
+          1434,
+          1433,
+          1435,
+          1393,
+          1420,
+          1397,
+          1488,
+          1575,
+          1495
+        ],
+        "max_tokens": 1882,
+        "num_slots": 11,
+        "physical": 1,
+        "mean_tokens": 1809.65,
+        "total_tokens": 361930,
+        "switches": 517,
+        "mean_switches": 2.585,
+        "ideal_fork_tokens": 1652.635,
+        "score": 3133.17
+      }
+    },
+    "contrasts": {
+      "serial_minus_balanced_k": {
+        "tokens": [
+          -245.935,
+          -363.59425,
+          -135.39325000000002
+        ],
+        "switches": [
+          -0.71,
+          -1.045,
+          -0.4
+        ],
+        "percent_saved": [
+          10.514536126549812,
+          26.394052044609662
+        ]
+      },
+      "serial_minus_lexical": {
+        "tokens": [
+          -877.005,
+          -1034.690625,
+          -728.5840000000002
+        ],
+        "switches": [
+          -0.01,
+          -0.22,
+          0.175
+        ],
+        "percent_saved": [
+          29.52809193049322,
+          0.5025125628140725
+        ]
+      },
+      "uncapped_minus_balanced_open": {
+        "tokens": [
+          34.75,
+          9.168875,
+          60.30562499999999
+        ],
+        "switches": [
+          -0.31,
+          -0.465,
+          -0.17
+        ],
+        "percent_saved": [
+          -1.920260823916231,
+          11.992263056092845
+        ]
+      },
+      "uncapped_minus_per_tool": {
+        "tokens": [
+          118.985,
+          90.99875,
+          148.09637499999997
+        ],
+        "switches": [
+          -0.835,
+          -1.045,
+          -0.635
+        ],
+        "percent_saved": [
+          -6.896022116418377,
+          26.848874598070736
+        ]
+      }
+    }
+  },
+  "gpt-4o-retail": {
+    "log": "gpt-4o-retail.json",
+    "trajectories": 460,
+    "excluded": 0,
+    "unknown": {},
+    "tasks": 115,
+    "trials_per_task": [
+      4
+    ],
+    "empty": 0,
+    "calls": 3274,
+    "methods": {
+      "serial": {
+        "sizes": [
+          1636,
+          1468,
+          1811,
+          1699,
+          1805,
+          1591
+        ],
+        "max_tokens": 1811,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2648.241304347826,
+        "total_tokens": 1218191,
+        "switches": 1076,
+        "mean_switches": 2.3391304347826085,
+        "ideal_fork_tokens": 2442.8347826086956,
+        "score": 3845.8760869565217
+      },
+      "balanced_k": {
+        "sizes": [
+          1640,
+          1707,
+          1706,
+          1644,
+          1652,
+          1661
+        ],
+        "max_tokens": 1707,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 3471.145652173913,
+        "total_tokens": 1596727,
+        "switches": 1868,
+        "mean_switches": 4.060869565217391,
+        "ideal_fork_tokens": 3007.863043478261,
+        "score": 5550.310869565217
+      },
+      "balanced": {
+        "sizes": [
+          2519,
+          2523
+        ],
+        "max_tokens": 2523,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 6652.834782608696,
+        "total_tokens": 3060304,
+        "switches": 1478,
+        "mean_switches": 3.2130434782608694,
+        "ideal_fork_tokens": 3753.8434782608697,
+        "score": 8297.91304347826
+      },
+      "auto": {
+        "sizes": [
+          2519,
+          2523
+        ],
+        "max_tokens": 2523,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 4199.086956521739,
+        "total_tokens": 1931580,
+        "switches": 600,
+        "mean_switches": 1.3043478260869565,
+        "ideal_fork_tokens": 3536.24347826087,
+        "score": 4866.913043478261
+      },
+      "uncapped": {
+        "sizes": [
+          1319,
+          1465,
+          1561,
+          1636,
+          1391,
+          1492,
+          1556,
+          1414,
+          1476,
+          1491,
+          1325,
+          1336
+        ],
+        "max_tokens": 1636,
+        "num_slots": 12,
+        "physical": 1,
+        "mean_tokens": 2207.545652173913,
+        "total_tokens": 1015471,
+        "switches": 1093,
+        "mean_switches": 2.376086956521739,
+        "ideal_fork_tokens": 2083.613043478261,
+        "score": 3424.1021739130433
+      },
+      "switch_only": {
+        "sizes": [
+          2541,
+          2501
+        ],
+        "max_tokens": 2541,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 4046.8217391304347,
+        "total_tokens": 1861538,
+        "switches": 543,
+        "mean_switches": 1.1804347826086956,
+        "ideal_fork_tokens": 3481.9826086956523,
+        "score": 4651.204347826087
+      },
+      "lexical": {
+        "sizes": [
+          1319,
+          1312,
+          2199,
+          2519,
+          1325,
+          1336
+        ],
+        "max_tokens": 2519,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 3949.6847826086955,
+        "total_tokens": 1816855,
+        "switches": 896,
+        "mean_switches": 1.9478260869565218,
+        "ideal_fork_tokens": 3247.1239130434783,
+        "score": 4946.971739130435
+      },
+      "per_tool": {
+        "sizes": [
+          1319,
+          1465,
+          1561,
+          1318,
+          1410,
+          1323,
+          1321,
+          1311,
+          1312,
+          1492,
+          1556,
+          1414,
+          1476,
+          1491,
+          1325,
+          1336
+        ],
+        "max_tokens": 1561,
+        "num_slots": 16,
+        "physical": 1,
+        "mean_tokens": 2033.6521739130435,
+        "total_tokens": 935480,
+        "switches": 2100,
+        "mean_switches": 4.565217391304348,
+        "ideal_fork_tokens": 1983.1652173913044,
+        "score": 4371.04347826087
+      },
+      "balanced_open": {
+        "sizes": [
+          1465,
+          1561,
+          1410,
+          1399,
+          1398,
+          1492,
+          1556,
+          1414,
+          1476,
+          1491,
+          1395,
+          1405
+        ],
+        "max_tokens": 1561,
+        "num_slots": 12,
+        "physical": 1,
+        "mean_tokens": 2307.917391304348,
+        "total_tokens": 1061642,
+        "switches": 2080,
+        "mean_switches": 4.521739130434782,
+        "ideal_fork_tokens": 2164.3,
+        "score": 4623.047826086957
+      }
+    },
+    "contrasts": {
+      "serial_minus_balanced_k": {
+        "tokens": [
+          -822.9043478260869,
+          -884.0196195652175,
+          -761.1573369565218
+        ],
+        "switches": [
+          -1.7217391304347827,
+          -1.8565760869565218,
+          -1.5847826086956522
+        ],
+        "percent_saved": [
+          23.706995622921134,
+          42.398286937901496
+        ]
+      },
+      "serial_minus_lexical": {
+        "tokens": [
+          -1301.4434782608696,
+          -1440.1027717391303,
+          -1167.1098369565218
+        ],
+        "switches": [
+          0.391304347826087,
+          0.26521739130434785,
+          0.5239130434782608
+        ],
+        "percent_saved": [
+          32.95056567530155,
+          -20.089285714285722
+        ]
+      },
+      "uncapped_minus_balanced_open": {
+        "tokens": [
+          -100.37173913043478,
+          -128.2088043478261,
+          -71.96701086956523
+        ],
+        "switches": [
+          -2.1456521739130436,
+          -2.256521739130435,
+          -2.0304347826086957
+        ],
+        "percent_saved": [
+          4.3490178421727865,
+          47.45192307692307
+        ]
+      },
+      "uncapped_minus_per_tool": {
+        "tokens": [
+          173.89347826086956,
+          146.09777173913045,
+          204.08842391304344
+        ],
+        "switches": [
+          -2.1891304347826086,
+          -2.2978260869565217,
+          -2.0739130434782607
+        ],
+        "percent_saved": [
+          -8.550797451575654,
+          47.952380952380956
+        ]
+      }
+    }
+  },
+  "sonnet-35-new-airline": {
+    "log": "sonnet-35-new-airline.json",
+    "trajectories": 400,
+    "excluded": 0,
+    "unknown": {},
+    "tasks": 50,
+    "trials_per_task": [
+      8
+    ],
+    "empty": 1,
+    "calls": 2761,
+    "methods": {
+      "serial": {
+        "sizes": [
+          1882,
+          1565,
+          1583,
+          1497,
+          1760,
+          1589
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2216.9225,
+        "total_tokens": 886769,
+        "switches": 776,
+        "mean_switches": 1.94,
+        "ideal_fork_tokens": 2083.7075,
+        "score": 3210.2025
+      },
+      "balanced_k": {
+        "sizes": [
+          1882,
+          1594,
+          1589,
+          1626,
+          1575,
+          1610
+        ],
+        "max_tokens": 1882,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2510.27,
+        "total_tokens": 1004108,
+        "switches": 1160,
+        "mean_switches": 2.9,
+        "ideal_fork_tokens": 2196.86,
+        "score": 3995.07
+      },
+      "balanced": {
+        "sizes": [
+          2315,
+          2349
+        ],
+        "max_tokens": 2349,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 4628.2525,
+        "total_tokens": 1851301,
+        "switches": 890,
+        "mean_switches": 2.225,
+        "ideal_fork_tokens": 3308.205,
+        "score": 5767.4525
+      },
+      "auto": {
+        "sizes": [
+          2468,
+          2196
+        ],
+        "max_tokens": 2468,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 4394.7,
+        "total_tokens": 1757880,
+        "switches": 811,
+        "mean_switches": 2.0275,
+        "ideal_fork_tokens": 3338.18,
+        "score": 5432.78
+      },
+      "uncapped": {
+        "sizes": [
+          1882,
+          1380,
+          1493,
+          1341,
+          1565,
+          1393,
+          1382,
+          1397,
+          1488,
+          1575,
+          1495
+        ],
+        "max_tokens": 1882,
+        "num_slots": 11,
+        "physical": 1,
+        "mean_tokens": 1962.3575,
+        "total_tokens": 784943,
+        "switches": 836,
+        "mean_switches": 2.09,
+        "ideal_fork_tokens": 1866.8975,
+        "score": 3032.4375
+      },
+      "switch_only": {
+        "sizes": [
+          2144,
+          1382,
+          2441
+        ],
+        "max_tokens": 2441,
+        "num_slots": 3,
+        "physical": 1,
+        "mean_tokens": 3512.725,
+        "total_tokens": 1405090,
+        "switches": 515,
+        "mean_switches": 1.2875,
+        "ideal_fork_tokens": 2848.2925,
+        "score": 4171.925
+      },
+      "lexical": {
+        "sizes": [
+          1380,
+          1341,
+          2144,
+          1382,
+          1397,
+          2232
+        ],
+        "max_tokens": 2232,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 3172.2425,
+        "total_tokens": 1268897,
+        "switches": 652,
+        "mean_switches": 1.63,
+        "ideal_fork_tokens": 2663.5925,
+        "score": 4006.8025
+      },
+      "per_tool": {
+        "sizes": [
+          1882,
+          1380,
+          1362,
+          1365,
+          1372,
+          1341,
+          1433,
+          1435,
+          1393,
+          1382,
+          1397,
+          1488,
+          1575,
+          1495
+        ],
+        "max_tokens": 1882,
+        "num_slots": 14,
+        "physical": 1,
+        "mean_tokens": 1864.8725,
+        "total_tokens": 745949,
+        "switches": 1368,
+        "mean_switches": 3.42,
+        "ideal_fork_tokens": 1786.1125,
+        "score": 3615.9125
+      },
+      "balanced_open": {
+        "sizes": [
+          1882,
+          1439,
+          1434,
+          1433,
+          1435,
+          1393,
+          1420,
+          1397,
+          1488,
+          1575,
+          1495
+        ],
+        "max_tokens": 1882,
+        "num_slots": 11,
+        "physical": 1,
+        "mean_tokens": 1918.97,
+        "total_tokens": 767588,
+        "switches": 1075,
+        "mean_switches": 2.6875,
+        "ideal_fork_tokens": 1816.75,
+        "score": 3294.97
+      }
+    },
+    "contrasts": {
+      "serial_minus_balanced_k": {
+        "tokens": [
+          -293.3475,
+          -435.1534375,
+          -179.3210625
+        ],
+        "switches": [
+          -0.96,
+          -1.43,
+          -0.59
+        ],
+        "percent_saved": [
+          11.685894346026526,
+          33.10344827586207
+        ]
+      },
+      "serial_minus_lexical": {
+        "tokens": [
+          -955.32,
+          -1114.0588750000002,
+          -802.3898750000001
+        ],
+        "switches": [
+          0.31,
+          0.18,
+          0.4600624999999991
+        ],
+        "percent_saved": [
+          30.114973871007656,
+          -19.018404907975462
+        ]
+      },
+      "uncapped_minus_balanced_open": {
+        "tokens": [
+          43.3875,
+          -14.628124999999999,
+          85.61243749999997
+        ],
+        "switches": [
+          -0.5975,
+          -1.0325,
+          -0.305
+        ],
+        "percent_saved": [
+          -2.2609785457823772,
+          22.232558139534888
+        ]
+      },
+      "uncapped_minus_per_tool": {
+        "tokens": [
+          97.485,
+          35.5596875,
+          145.49525
+        ],
+        "switches": [
+          -1.33,
+          -1.79,
+          -0.9925
+        ],
+        "percent_saved": [
+          -5.227435119559121,
+          38.888888888888886
+        ]
+      }
+    }
+  },
+  "sonnet-35-new-retail": {
+    "log": "sonnet-35-new-retail.json",
+    "trajectories": 920,
+    "excluded": 0,
+    "unknown": {},
+    "tasks": 115,
+    "trials_per_task": [
+      8
+    ],
+    "empty": 1,
+    "calls": 7086,
+    "methods": {
+      "serial": {
+        "sizes": [
+          1636,
+          1468,
+          1811,
+          1699,
+          1805,
+          1591
+        ],
+        "max_tokens": 1811,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 2644.901086956522,
+        "total_tokens": 2433309,
+        "switches": 2201,
+        "mean_switches": 2.392391304347826,
+        "ideal_fork_tokens": 2488.2989130434785,
+        "score": 3869.8054347826087
+      },
+      "balanced_k": {
+        "sizes": [
+          1640,
+          1707,
+          1706,
+          1644,
+          1652,
+          1661
+        ],
+        "max_tokens": 1707,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 3551.9347826086955,
+        "total_tokens": 3267780,
+        "switches": 3910,
+        "mean_switches": 4.25,
+        "ideal_fork_tokens": 3084.5695652173913,
+        "score": 5727.934782608696
+      },
+      "balanced": {
+        "sizes": [
+          2519,
+          2523
+        ],
+        "max_tokens": 2523,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 6955.066304347826,
+        "total_tokens": 6398661,
+        "switches": 3174,
+        "mean_switches": 3.45,
+        "ideal_fork_tokens": 3781.870652173913,
+        "score": 8721.466304347827
+      },
+      "auto": {
+        "sizes": [
+          2519,
+          2523
+        ],
+        "max_tokens": 2523,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 4066.2445652173915,
+        "total_tokens": 3740945,
+        "switches": 1107,
+        "mean_switches": 1.2032608695652174,
+        "ideal_fork_tokens": 3547.457608695652,
+        "score": 4682.314130434783
+      },
+      "uncapped": {
+        "sizes": [
+          1319,
+          1465,
+          1561,
+          1636,
+          1391,
+          1492,
+          1556,
+          1414,
+          1476,
+          1491,
+          1325,
+          1336
+        ],
+        "max_tokens": 1636,
+        "num_slots": 12,
+        "physical": 1,
+        "mean_tokens": 2197.836956521739,
+        "total_tokens": 2022010,
+        "switches": 2232,
+        "mean_switches": 2.4260869565217393,
+        "ideal_fork_tokens": 2091.61847826087,
+        "score": 3439.99347826087
+      },
+      "switch_only": {
+        "sizes": [
+          2541,
+          2501
+        ],
+        "max_tokens": 2541,
+        "num_slots": 2,
+        "physical": 1,
+        "mean_tokens": 4217.461956521739,
+        "total_tokens": 3880065,
+        "switches": 1211,
+        "mean_switches": 1.316304347826087,
+        "ideal_fork_tokens": 3531.7728260869567,
+        "score": 4891.409782608695
+      },
+      "lexical": {
+        "sizes": [
+          1319,
+          1312,
+          2199,
+          2519,
+          1325,
+          1336
+        ],
+        "max_tokens": 2519,
+        "num_slots": 6,
+        "physical": 1,
+        "mean_tokens": 3744.4347826086955,
+        "total_tokens": 3444880,
+        "switches": 1493,
+        "mean_switches": 1.6228260869565216,
+        "ideal_fork_tokens": 3255.471739130435,
+        "score": 4575.321739130435
+      },
+      "per_tool": {
+        "sizes": [
+          1319,
+          1465,
+          1561,
+          1318,
+          1410,
+          1323,
+          1321,
+          1311,
+          1312,
+          1492,
+          1556,
+          1414,
+          1476,
+          1491,
+          1325,
+          1336
+        ],
+        "max_tokens": 1561,
+        "num_slots": 16,
+        "physical": 1,
+        "mean_tokens": 2025.4380434782609,
+        "total_tokens": 1863403,
+        "switches": 4222,
+        "mean_switches": 4.589130434782609,
+        "ideal_fork_tokens": 1984.6097826086957,
+        "score": 4375.072826086956
+      },
+      "balanced_open": {
+        "sizes": [
+          1465,
+          1561,
+          1410,
+          1399,
+          1398,
+          1492,
+          1556,
+          1414,
+          1476,
+          1491,
+          1395,
+          1405
+        ],
+        "max_tokens": 1561,
+        "num_slots": 12,
+        "physical": 1,
+        "mean_tokens": 2306.6402173913043,
+        "total_tokens": 2122109,
+        "switches": 4193,
+        "mean_switches": 4.557608695652174,
+        "ideal_fork_tokens": 2163.2184782608697,
+        "score": 4640.135869565217
+      }
+    },
+    "contrasts": {
+      "serial_minus_balanced_k": {
+        "tokens": [
+          -907.033695652174,
+          -967.0766032608695,
+          -847.1104347826088
+        ],
+        "switches": [
+          -1.857608695652174,
+          -1.9880434782608696,
+          -1.7239130434782608
+        ],
+        "percent_saved": [
+          25.53632741494225,
+          43.70843989769821
+        ]
+      },
+      "serial_minus_lexical": {
+        "tokens": [
+          -1099.533695652174,
+          -1213.7004076086955,
+          -990.8136956521739
+        ],
+        "switches": [
+          0.7695652173913043,
+          0.6358695652173914,
+          0.9097826086956522
+        ],
+        "percent_saved": [
+          29.3644771370846,
+          -47.421299397186864
+        ]
+      },
+      "uncapped_minus_balanced_open": {
+        "tokens": [
+          -108.80326086956522,
+          -130.81730978260867,
+          -85.4711141304348
+        ],
+        "switches": [
+          -2.131521739130435,
+          -2.226086956521739,
+          -2.032608695652174
+        ],
+        "percent_saved": [
+          4.716958459720965,
+          46.76842356308133
+        ]
+      },
+      "uncapped_minus_per_tool": {
+        "tokens": [
+          172.39891304347827,
+          148.43326086956523,
+          197.93804347826088
+        ],
+        "switches": [
+          -2.1630434782608696,
+          -2.255434782608696,
+          -2.0673913043478263
+        ],
+        "percent_saved": [
+          -8.511685341281506,
+          47.13405968735197
+        ]
+      }
+    }
+  }
+}

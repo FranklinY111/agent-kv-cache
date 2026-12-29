@@ -1,0 +1,12 @@
+{
+  "turns": 3385,
+  "exact_tool_sequence": 3385,
+  "goal_state_match": 3385,
+  "reference_state_match": 3385,
+  "all_tools_succeeded": 3385,
+  "extra_writes": 0,
+  "skills_match": 3385,
+  "first_name": 3385,
+  "names": 3385,
+  "strict": 3385
+}

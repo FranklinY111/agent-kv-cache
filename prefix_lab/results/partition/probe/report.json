@@ -1,0 +1,265 @@
+{
+  "scope": "Prefix-only diagnostic. Reference tool IDs select slots after compilation. No tool calls, user simulation, routing evaluation or success measurement.",
+  "protocol": "First 8 nonempty tasks in file order per domain. Methods rotate per task. Serial cold/warm pair per distinct slot in first-use order. Reset before each pair. Cold observed prefix = prompt_n minus suffix_n. Warm observed prefix = cache_n. wall_ms sums request durations only.",
+  "grammar": "root ::= \"1\"",
+  "suffixes": {
+    "cold": "A | Reply only 1.<|im_end|>\n<|im_start|>assistant\n",
+    "warm": "B | Reply only 1.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "physical_slots": 6,
+  "domains": {
+    "retail": {
+      "task_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "totals": {
+        "mono": {
+          "cold": {
+            "calls": 8,
+            "expected_prefix_n": 30368,
+            "observed_prefix_n": 30368,
+            "abs_error_n": 0,
+            "suffix_n": 96,
+            "input_n": 30464,
+            "cache_n": 0,
+            "prompt_n": 30464,
+            "prompt_ms": 2048.082,
+            "wall_ms": 2296.847699999489,
+            "predicted_n": 16
+          },
+          "warm": {
+            "calls": 8,
+            "expected_prefix_n": 30368,
+            "observed_prefix_n": 30368,
+            "abs_error_n": 0,
+            "suffix_n": 96,
+            "input_n": 30464,
+            "cache_n": 30368,
+            "prompt_n": 96,
+            "prompt_ms": 202.289,
+            "wall_ms": 484.9519999988843,
+            "predicted_n": 16
+          }
+        },
+        "balanced": {
+          "cold": {
+            "calls": 16,
+            "expected_prefix_n": 40272,
+            "observed_prefix_n": 40272,
+            "abs_error_n": 0,
+            "suffix_n": 192,
+            "input_n": 40464,
+            "cache_n": 0,
+            "prompt_n": 40464,
+            "prompt_ms": 2664.848,
+            "wall_ms": 3195.8373000088613,
+            "predicted_n": 32
+          },
+          "warm": {
+            "calls": 16,
+            "expected_prefix_n": 40272,
+            "observed_prefix_n": 40272,
+            "abs_error_n": 0,
+            "suffix_n": 192,
+            "input_n": 40464,
+            "cache_n": 40272,
+            "prompt_n": 192,
+            "prompt_ms": 386.495,
+            "wall_ms": 924.5604999996431,
+            "predicted_n": 32
+          }
+        },
+        "prior": {
+          "cold": {
+            "calls": 16,
+            "expected_prefix_n": 40272,
+            "observed_prefix_n": 40272,
+            "abs_error_n": 0,
+            "suffix_n": 192,
+            "input_n": 40464,
+            "cache_n": 0,
+            "prompt_n": 40464,
+            "prompt_ms": 2663.9210000000003,
+            "wall_ms": 3201.543099996343,
+            "predicted_n": 32
+          },
+          "warm": {
+            "calls": 16,
+            "expected_prefix_n": 40272,
+            "observed_prefix_n": 40272,
+            "abs_error_n": 0,
+            "suffix_n": 192,
+            "input_n": 40464,
+            "cache_n": 40272,
+            "prompt_n": 192,
+            "prompt_ms": 378.1459999999999,
+            "wall_ms": 933.3948000021337,
+            "predicted_n": 32
+          }
+        },
+        "auto": {
+          "cold": {
+            "calls": 16,
+            "expected_prefix_n": 40272,
+            "observed_prefix_n": 40272,
+            "abs_error_n": 0,
+            "suffix_n": 192,
+            "input_n": 40464,
+            "cache_n": 0,
+            "prompt_n": 40464,
+            "prompt_ms": 2654.9869999999996,
+            "wall_ms": 3236.292299996421,
+            "predicted_n": 32
+          },
+          "warm": {
+            "calls": 16,
+            "expected_prefix_n": 40272,
+            "observed_prefix_n": 40272,
+            "abs_error_n": 0,
+            "suffix_n": 192,
+            "input_n": 40464,
+            "cache_n": 40272,
+            "prompt_n": 192,
+            "prompt_ms": 389.209,
+            "wall_ms": 922.9713999993692,
+            "predicted_n": 32
+          }
+        }
+      }
+    },
+    "airline": {
+      "task_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "totals": {
+        "mono": {
+          "cold": {
+            "calls": 8,
+            "expected_prefix_n": 26856,
+            "observed_prefix_n": 26856,
+            "abs_error_n": 0,
+            "suffix_n": 96,
+            "input_n": 26952,
+            "cache_n": 0,
+            "prompt_n": 26952,
+            "prompt_ms": 1810.8709999999999,
+            "wall_ms": 2066.64660000024,
+            "predicted_n": 16
+          },
+          "warm": {
+            "calls": 8,
+            "expected_prefix_n": 26856,
+            "observed_prefix_n": 26856,
+            "abs_error_n": 0,
+            "suffix_n": 96,
+            "input_n": 26952,
+            "cache_n": 26856,
+            "prompt_n": 96,
+            "prompt_ms": 192.19,
+            "wall_ms": 469.60900001067785,
+            "predicted_n": 16
+          }
+        },
+        "balanced": {
+          "cold": {
+            "calls": 8,
+            "expected_prefix_n": 18692,
+            "observed_prefix_n": 18692,
+            "abs_error_n": 0,
+            "suffix_n": 96,
+            "input_n": 18788,
+            "cache_n": 0,
+            "prompt_n": 18788,
+            "prompt_ms": 1268.896,
+            "wall_ms": 1551.3502000030712,
+            "predicted_n": 16
+          },
+          "warm": {
+            "calls": 8,
+            "expected_prefix_n": 18692,
+            "observed_prefix_n": 18692,
+            "abs_error_n": 0,
+            "suffix_n": 96,
+            "input_n": 18788,
+            "cache_n": 18692,
+            "prompt_n": 96,
+            "prompt_ms": 184.977,
+            "wall_ms": 489.03339999742457,
+            "predicted_n": 16
+          }
+        },
+        "prior": {
+          "cold": {
+            "calls": 11,
+            "expected_prefix_n": 25200,
+            "observed_prefix_n": 25200,
+            "abs_error_n": 0,
+            "suffix_n": 132,
+            "input_n": 25332,
+            "cache_n": 0,
+            "prompt_n": 25332,
+            "prompt_ms": 1708.8849999999998,
+            "wall_ms": 2090.60700000191,
+            "predicted_n": 22
+          },
+          "warm": {
+            "calls": 11,
+            "expected_prefix_n": 25200,
+            "observed_prefix_n": 25200,
+            "abs_error_n": 0,
+            "suffix_n": 132,
+            "input_n": 25332,
+            "cache_n": 25200,
+            "prompt_n": 132,
+            "prompt_ms": 255.71599999999998,
+            "wall_ms": 636.3992000005965,
+            "predicted_n": 22
+          }
+        },
+        "auto": {
+          "cold": {
+            "calls": 11,
+            "expected_prefix_n": 25200,
+            "observed_prefix_n": 25200,
+            "abs_error_n": 0,
+            "suffix_n": 132,
+            "input_n": 25332,
+            "cache_n": 0,
+            "prompt_n": 25332,
+            "prompt_ms": 1717.3419999999999,
+            "wall_ms": 2089.9463999994623,
+            "predicted_n": 22
+          },
+          "warm": {
+            "calls": 11,
+            "expected_prefix_n": 25200,
+            "observed_prefix_n": 25200,
+            "abs_error_n": 0,
+            "suffix_n": 132,
+            "input_n": 25332,
+            "cache_n": 25200,
+            "prompt_n": 132,
+            "prompt_ms": 260.522,
+            "wall_ms": 644.0461999991385,
+            "predicted_n": 22
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s_including_startup": 48.152441700000054
+}

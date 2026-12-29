@@ -1,0 +1,137 @@
+{
+  "request_id": "428bd431-388d-4f4a-95cb-24453afb96cd",
+  "artifacts": {
+    "phase3_critique/phase3_critique_output.json": {
+      "paper_pointed_threat": {
+        "threat_paper_id": "arxiv:2512.18571",
+        "threat_source": "collision_hits",
+        "threat_channel": "alias",
+        "subsumption_argument": "ESearch-R1 reports learned recall before clarification under a cost-sensitive trajectory reward. Deferring a question alone therefore overlaps prior behavior. Its cached method does not establish the directed bearing test or the intersection of best first calls across intentions. Comparing with immediate clarification plus greedy visibility changes both decisions at once. This is a local comparison only. Unavailable arXiv, OpenAlex, Semantic Scholar and OpenReview searches weaken coverage of recent competing agents. Neither live signature retrieval nor a cross-domain alias search was performed.",
+        "addressable_via": "Add matched arms to `falsification_prediction` that isolate the contribution of clarification timing and angular separation while retaining the existing comparisons.",
+        "parametric_family_concern": "Decision-theoretic active learning and contingent planning merit a broader search for “equivalence class determination edge cutting” and “common prefix planning under goal uncertainty”."
+      },
+      "falsification_structure_check": {
+        "minimal_experiment_named": "yes",
+        "outcome_metric_named": "yes",
+        "load_bearing_variable": "predicted W rows",
+        "negative_control_target": "outcome_metric",
+        "numeric_bar_provenance": "none",
+        "verdict": "sound",
+        "reasoning": "The paired Habitat-Sim test predicts fewer questions at preserved ordered completion on same-exit forks and higher completion under a forced miss. Within-skill permutation of predicted W tests a fall in route completion while preserving actual observation updates."
+      },
+      "blocking_findings_disposition": [],
+      "verdict": "revise",
+      "verdict_layer": "soft_judgment",
+      "verdict_rationale": "C1–C7 are supported and there are no blocking findings. ESearch-R1 already reports recall before asking, and the current naive comparison confounds timing with view ranking even though the W permutation tests a downstream outcome. For illustration only, with ε = 5°, m = 0 and B = (5 calls, 1 recall, 0 new views, 6 m, 1 question), two feasible archived views showing both rivals at separations of 4° and 16° tie on visibility but score (0,0) and (1,1) on directed coverage, so the ranking alone can change the choice.",
+      "prior_method_grounding": [
+        {
+          "claim_id": "C1",
+          "declared": true,
+          "rows": [
+            {
+              "paper_id": "arxiv:2512.18571",
+              "predicate": "Includes Navigate, Ask and GetMemory actions with a trajectory reward combining sparse task success and accumulated costs.",
+              "status": "holds",
+              "quote": "R(\\tau)=R_{\\text{task}}-\\lambda\\sum_{t=0}^{T}C(a_{t})\n(2)\nHere,\nR\ntask\nR_{\\text{task}}\nis a sparse success reward",
+              "note": "Section III-A.2 lists the three actions. Equation 1 prices each and equation 2 subtracts their total weighted cost from success."
+            }
+          ],
+          "verdict": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "declared": true,
+          "rows": [
+            {
+              "paper_id": "arxiv:2609.27526",
+              "predicate": "Finalizes task-state updates at the retrieval limit even with unresolved questions and selects among waypoint motion, vertical motion, backtracking and stopping.",
+              "status": "holds",
+              "quote": "At the budget limit, the final batch is interpreted before the task-state\nupdates are finalized, even if some questions remain unresolved.",
+              "note": "Section III-C.2 permits unresolved questions at the limit. Sections III-A and III-D pass the assessment to a policy with the four stated motion and termination options."
+            }
+          ],
+          "verdict": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "declared": true,
+          "rows": [
+            {
+              "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+              "predicate": "Includes a route or layout answer derived from a shortest-path clip and occupancy metadata.",
+              "status": "holds",
+              "quote": "the shortest path from the current pose toward the target and occupancy-map metadata",
+              "note": "Section 3.3 combines a rendered clip of the initial path segment and occupancy data into the Type 3 verbal route or layout hint."
+            }
+          ],
+          "verdict": "supported"
+        },
+        {
+          "claim_id": "C4",
+          "declared": true,
+          "rows": [
+            {
+              "paper_id": "arxiv:2605.06223",
+              "predicate": "Splits a candidate pool into nonempty groups using an attribute-value pair and prunes until the target remains.",
+              "status": "holds",
+              "quote": "prunes it with an attribute-value pair that splits the pool into two non-empty groups, until only\nT\n∗\nT^{*}\nremains.",
+              "note": "The method identifies the intended instance by repeatedly partitioning and pruning the pool."
+            }
+          ],
+          "verdict": "supported"
+        },
+        {
+          "claim_id": "C5",
+          "declared": true,
+          "rows": [
+            {
+              "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+              "predicate": "Its high-level intent can select a waypoint or an in-place panoramic preview using memory.",
+              "status": "holds",
+              "quote": "either selects a target waypoint or requests a panoramic preview.",
+              "note": "Section 3.4 conditions intent on three memories in equation 13 and implements preview by rotating in place."
+            }
+          ],
+          "verdict": "supported"
+        },
+        {
+          "claim_id": "C6",
+          "declared": true,
+          "rows": [
+            {
+              "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+              "predicate": "Indexes recall by a previous decision point and view and adds the requested RGB image to the prompt.",
+              "status": "holds",
+              "quote": "R_{t}(p,k)=C_{t}[p,k].\n(9)\nThe requested image is appended to the current prompt.",
+              "note": "Section III-D defines p as a past decision point and k as the view in its RGB cache."
+            }
+          ],
+          "verdict": "supported"
+        },
+        {
+          "claim_id": "C7",
+          "declared": true,
+          "rows": [
+            {
+              "paper_id": "arxiv:2611.36423",
+              "predicate": "Requires a singular resolvable phrase and unique visible grounding in the current frame.",
+              "status": "holds",
+              "quote": "The text-only stage selects singular physical\nintervention targets. The current-view stage verifies visible, unique, and\ngeometrically usable grounding.",
+              "note": "Table 1 and sections 3.1–3.2 require both an unambiguous textual referent and a unique visible match."
+            }
+          ],
+          "verdict": "supported"
+        }
+      ],
+      "revision_targets": [
+        {
+          "target_id": "R1",
+          "scope": "falsification",
+          "field": "falsification_prediction",
+          "issue": "The ESearch-R1 comparison makes attribution important. The naive arm changes both timing and ranking, while shuffling W disturbs visibility and angular separation together.",
+          "fix_direction": "Append only two matched controls. Have one ask immediately on ambiguous instructions and then run the identical W planner. Have the other retain the common-first rule and sequence search but score distinct, noncoincident rivals using visibility of the first endpoint alone, keeping all other zero cases and actual updates. Compare the first on same-exit questions and completion and the second on forced-miss completion over all assigned starts, including those without a retrieval. Keep the same prefixes, costs, budgets and all existing text and controls."
+        }
+      ]
+    }
+  }
+}

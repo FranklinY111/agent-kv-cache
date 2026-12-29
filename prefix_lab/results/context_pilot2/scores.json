@@ -1,0 +1,124 @@
+{
+  "totals": {
+    "rules": {
+      "sessions": 20,
+      "turns": 49,
+      "requests": 0,
+      "model_turns": 0,
+      "session_strict": 20,
+      "session_goal": 20,
+      "final_match": 20,
+      "exact_tool_sequence": 49,
+      "goal_state_match": 49,
+      "reference_state_match": 49,
+      "all_tools_succeeded": 49,
+      "extra_writes": 0,
+      "skills_match": 49,
+      "first_name": 49,
+      "names": 49,
+      "strict": 49,
+      "calls": 188,
+      "elapsed_ms": 383.0484999998589,
+      "interrupted": 0,
+      "model_strict": 0,
+      "turn_p50_ms": 6.02939999953378,
+      "turn_p95_ms": 17.595299999811687
+    },
+    "scoped": {
+      "sessions": 20,
+      "turns": 49,
+      "requests": 30,
+      "model_turns": 30,
+      "session_strict": 16,
+      "session_goal": 16,
+      "final_match": 16,
+      "exact_tool_sequence": 45,
+      "goal_state_match": 45,
+      "reference_state_match": 43,
+      "all_tools_succeeded": 49,
+      "extra_writes": 0,
+      "skills_match": 49,
+      "first_name": 48,
+      "names": 45,
+      "strict": 43,
+      "calls": 181,
+      "elapsed_ms": 2157.1852000051877,
+      "interrupted": 4,
+      "model_strict": 26,
+      "input_n": 5595,
+      "cache_n": 594,
+      "prompt_n": 5001,
+      "predicted_n": 79,
+      "prompt_ms": 635.059,
+      "wall_ms": 1563.1948000082048,
+      "turn_p50_ms": 50.72860000655055,
+      "turn_p95_ms": 100.0350000031176
+    },
+    "shared": {
+      "sessions": 20,
+      "turns": 49,
+      "requests": 30,
+      "model_turns": 30,
+      "session_strict": 15,
+      "session_goal": 15,
+      "final_match": 15,
+      "exact_tool_sequence": 44,
+      "goal_state_match": 44,
+      "reference_state_match": 42,
+      "all_tools_succeeded": 49,
+      "extra_writes": 0,
+      "skills_match": 49,
+      "first_name": 48,
+      "names": 44,
+      "strict": 42,
+      "calls": 179,
+      "elapsed_ms": 1918.1722999928752,
+      "interrupted": 5,
+      "model_strict": 25,
+      "input_n": 7476,
+      "cache_n": 567,
+      "prompt_n": 6909,
+      "predicted_n": 78,
+      "prompt_ms": 674.2429999999998,
+      "wall_ms": 1527.8316000039922,
+      "turn_p50_ms": 49.745600001187995,
+      "turn_p95_ms": 82.60429999791086
+    }
+  },
+  "errors": {
+    "rules": {},
+    "scoped": {
+      "选择与显式约束冲突 温度设给哪个区域？主副驾、前排或两个温区表示两侧。": 4
+    },
+    "shared": {
+      "选择与显式约束冲突 温度设给哪个区域？主副驾、前排或两个温区表示两侧。": 5
+    }
+  },
+  "scoped_vs_shared": {
+    "strict": [
+      0.02040816326530612,
+      0.0,
+      0.06666666666666667
+    ],
+    "session_strict": [
+      0.05,
+      0.0,
+      0.15
+    ],
+    "prompt_n": [
+      0.2761615284411637,
+      0.23732814886821274,
+      0.31797737494888917
+    ],
+    "elapsed_ms": [
+      -0.1246044998216272,
+      -0.3649689952958896,
+      0.012881449455039733
+    ],
+    "prompt_ms": [
+      0.058115545878859656,
+      -0.021481089998821697,
+      0.11562707244729158
+    ]
+  }
+}

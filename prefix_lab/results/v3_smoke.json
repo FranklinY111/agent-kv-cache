@@ -1,0 +1,15 @@
+{
+  "status": "SUCCESS",
+  "result": {
+    "driver_c": 22,
+    "passenger_c": 21,
+    "ac_on": true,
+    "fan_level": 2,
+    "airflow": "HEAD_FEET",
+    "circulation": "AUTO",
+    "defrost": {
+      "FRONT": false,
+      "REAR": false
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "arguments": {
+    "name": "dev01",
+    "domains": [
+      "retail"
+    ],
+    "arms": [
+      "full",
+      "balanced",
+      "hard"
+    ],
+    "split": "dev",
+    "trials": [
+      0
+    ],
+    "ids": [
+      0,
+      1
+    ],
+    "debug": true
+  },
+  "signature": {
+    "code": {
+      "integrated_env": "7df74f412b2a5704bc211f288137340b27713c48fff5824fd4244b7bf4ba7c68",
+      "integrated_plan": "9fa28aaba3b79c13d7fecb24108487a93e00fdfd0428a20f7ec5cc3d2ac6f6bd",
+      "integrated_history": "ebe143448a6024a8af4cf9a2e0fc9320c7e07067eb6d88d1ea03c1e817a33796",
+      "integrated_agent": "5c880765655a7d5e535b5e9a34e773ef8b0278daa71ecb7086612e1c25b4924d",
+      "integrated_kv": "04760e82c42cb6758d0f8bdb490bc3fa77d78dde194ad4699fdbd0d811893cfe",
+      "integrated_live": "45ba8e5af67c478db44e50c7b4a3f9d35f00e017bd9342146e4017d90134c255",
+      "latent_native": "be9995f4ee94b6099079503966a2621991081012a42341b6a1f3878f693d4d85",
+      "latent_shared": "025af49c6ec38785c4feb3877f784aff32e2abad7fd135d200fe3dc3dc09ef30",
+      "latent_subagent": "a4246e574c95c55134216858ffe8e6fd527b675f11c25d448df011967db65b0d",
+      "latent_infer": "78e17b65bfdac5d031a44cba0428afef71e23e08286bea4471d1291869944ade",
+      "latent_embed": "609b836914185785ec1155e97761be8c5c64443d1a2321d6601b43a7cc773701",
+      "latent_train": "4e56ec7867c0f77ea110ee52e9f42d48d5dcfcfea048ebdefd36b71e480859ed",
+      "latent_sets": "17c3de5a613ff8370aad8dacdcbfd5dc018f8f3933118cc2601d57a02983f17d",
+      "latent_exec": "8116e4936919eaa95773b7cc7a1111e9e08261fa8dd4e3e2cd93926875c83731",
+      "orchestrate_layout": "35af0cc3979e573f630688c3619859c255f2598da0c0aff2ddbf6b3abd76156b",
+      "data": "4cef1795bb26b42b30126764104c75a77796ae939a23e6adf640cee550fc904e"
+    },
+    "assets": {
+      "integrated/plans/retail/fold0.json": "dd1293e4e5235d558c39ab18a79ea1be3d73524003723f27aab7ed07c9dece75",
+      "latent/retail/model0.pt": "f3a032fff78d199245569b2fb1698c7f9ae8e272021413b755440a2f77a4a5ef",
+      "scoped/retail/fold0.npz": "78b29674ba4e730d601493e60ac5a5c80e210fab13ac2e223f6e938d344b6664",
+      "integrated/plans/retail/fold1.json": "6a63ac0e7dad82684d216b71d9583b5f908b376961d5f06ea9ac52442cf3fbd1",
+      "latent/retail/model1.pt": "883701333fedff87ad594940e36058f3055c7982ff40a19f5d58636225c684e7",
+      "scoped/retail/fold1.npz": "e5ec5127ef5eafbce1a9f46f58330d2de421bbe3adff2644fba6d4624d78f6e4",
+      "integrated/plans/retail/fold2.json": "f530cfd4ff51169006cf828a5dca104a8f71bba5405d61454da514838f494cf5",
+      "latent/retail/model2.pt": "1f7353089093ff974eb60d0fcdf5f8895821b6754085734ddf052f769fef1912",
+      "scoped/retail/fold2.npz": "3f8605071cca39ca902f2173d41095156de6e8b6023fca644069fe11d3f7be27",
+      "integrated/plans/retail/fold3.json": "50bb1d9f815ac2f7f27aa729aa520205de29683428da46e7f2e05e7f9eabedab",
+      "latent/retail/model3.pt": "25555e86ead7e5923c2fee5b57c992c77e67cc311ce8b39076d1c6a2350cdc40",
+      "scoped/retail/fold3.npz": "3b47d4bbdfb9c07b49fc852c3660af858eaa162419d142e2777b13bd3cb9f8a7",
+      "integrated/plans/retail/fold4.json": "cabebf853229f4c98f70d839f0ce4e1e270d2dd71b78cc59882cd7a6dc349d1b",
+      "latent/retail/model4.pt": "aed71ddcb93d69576304481b4662a99ba60fccde2e84d472cbc896ded81f095e",
+      "scoped/retail/fold4.npz": "58e515e67debc06061860065e944c899e2a6e8c1d2b82d0f6e906fc068abf46a",
+      "retail-thresholds": "919162a3627039577788b0c4bf5bb9c6532a0e69ad22cac765cb34ddfab965a1"
+    },
+    "revision": "59a200c6d575d595120f1cb70fea53cef0632f6b"
+  },
+  "seed": 42,
+  "customer_limit": 192,
+  "customer_temp": 0.5,
+  "customer_top_p": 0.9,
+  "max_steps": 30,
+  "design": {
+    "full": {
+      "menu": "full",
+      "kv": "append",
+      "hist": "exact",
+      "gate": "none",
+      "focus": false,
+      "layout": "front"
+    },
+    "balanced": {
+      "menu": "balanced",
+      "kv": "branch",
+      "hist": "exact",
+      "gate": "soft",
+      "focus": true,
+      "layout": "front"
+    },
+    "hard": {
+      "menu": "balanced",
+      "kv": "branch",
+      "hist": "exact",
+      "gate": "hard",
+      "focus": true,
+      "layout": "front"
+    }
+  },
+  "schedule_hash": "f9f97a10c0831f8f86f8d4c986b459958eb6d1f7742500e2874de39ea1a7b1fc",
+  "jobs": 6
+}

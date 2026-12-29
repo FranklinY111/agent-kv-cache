@@ -1,0 +1,34 @@
+{
+  "contract_version": 2,
+  "request_id": "a6297e5f-3737-44e3-bf15-acd6903f492a",
+  "stage": "plain_derive",
+  "inputs": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\technical_expansion.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\cost_assessment.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\phase4_implementability.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json"
+  ],
+  "outputs": [
+    "phase4/work/derive_map.json"
+  ],
+  "prompts": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\derive_plain.txt"
+  ],
+  "notes": "Audience: reader outside this subfield. Keep necessary explanations; no fixed short-card budget. Derive from this FINAL technical version only.",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\technical_expansion.json": "8340da0ec0e1493f88c5090834854cc2a33c5d9e0df760ebfbbd87a6961d1848",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\cost_assessment.json": "077f3debec46aaf7bfe8204d2f8127c1da55470c45474d203026b0672ebec97a",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\phase4_implementability.json": "3c8ddfb69bcbea19b437e9d38f856d080fa1704aab2fcace7dd89214c9d07b5e",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "6b845ba4dadf7854dc17d1034b21da124c81b8c50f32a5ec75d046dfda62de30",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\derive_plain.txt": "652ee51daecb14dbf153ec8ee50c0bde105850ba78530b78125bec62e829b8ed"
+  },
+  "output_before": {
+    "phase4/work/derive_map.json": null
+  },
+  "candidate_digests": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\technical_expansion.json": "c25dc78415541c6566e36028f5863e5542b171079d10f84d1e97f940505ccad5",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\cost_assessment.json": "2f89bce8ea91508dd229b66dd26ee44f68f5409174c3c0738426651c5f114d5f",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\phase4_implementability.json": "303488b7ba766cba7d1026ba320dc5cefd682f9ff369a448a37736fc58dd16c8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "c55ffc3ab14e47af05a686bff481fac128c644a8335b8a54f8276987f1dc1c9f"
+  }
+}

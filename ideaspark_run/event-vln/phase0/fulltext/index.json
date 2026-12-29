@@ -1,0 +1,227 @@
+{
+  "semanticscholar:b6002cba965799ca2e1973ae9f6479a9668336fb": {
+    "file": "fulltext/semanticscholar_b6002cba965799ca2e1973ae9f6479a9668336fb.md",
+    "title": "SURE: Dual-Source Uncertainty-Aware Historical Memory for Aerial Vision-Language Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5893,
+    "method_chars": 18410,
+    "warning": null
+  },
+  "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813": {
+    "file": "fulltext/semanticscholar_5b8272ba5916f2d9131eb50e6c811fd39cc0d813.md",
+    "title": "Ask When It Pays: Cost-Aware Open-Ended Interaction for Instance Goal Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5598,
+    "method_chars": 12882,
+    "warning": null
+  },
+  "arxiv:2609.14561": {
+    "file": "fulltext/arxiv_2609.14561.md",
+    "title": "GLAM: Training a latent world model over global spatiotemporal memory for active exploration and navigation",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4671,
+    "method_chars": 4113,
+    "warning": null
+  },
+  "arxiv:2611.19912": {
+    "file": "fulltext/arxiv_2611.19912.md",
+    "title": "AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 3123,
+    "method_chars": 13612,
+    "warning": null
+  },
+  "semanticscholar:c337310940d1f8d672d9790fc5ba0894003fdf1a": {
+    "file": "fulltext/semanticscholar_c337310940d1f8d672d9790fc5ba0894003fdf1a.md",
+    "title": "Beyond Episodic Recall: Experience-to-Knowledge Evolution for Lifelong Embodied Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5450,
+    "method_chars": 15822,
+    "warning": null
+  },
+  "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f": {
+    "file": "fulltext/semanticscholar_a3eb4170c9e3cfd26590d88e75851a60201c034f.md",
+    "title": "CoReMem: Coverage-Aware Multi-Resolution Spatial Memory for Vision-Language Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3825,
+    "method_chars": 17211,
+    "warning": null
+  },
+  "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e": {
+    "file": "fulltext/semanticscholar_d0c212558112a44720fb195292748f1ac859d46e.md",
+    "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3608,
+    "method_chars": 14983,
+    "warning": null
+  },
+  "semanticscholar:977f5c219efd2a16f5275c909eddb13d258105d5": {
+    "file": "fulltext/semanticscholar_977f5c219efd2a16f5275c909eddb13d258105d5.md",
+    "title": "Mem-X: A Memory-Dependent Cross-Episode Benchmark for Vision-and-Language Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3722,
+    "method_chars": 11069,
+    "warning": null
+  },
+  "semanticscholar:d60f68a69406c2404f4ea2c63776a195c6e22e36": {
+    "file": "fulltext/semanticscholar_d60f68a69406c2404f4ea2c63776a195c6e22e36.md",
+    "title": "HaltNav: Reactive Visual Halting over Lightweight Topological Priors for Robust Vision-Language Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5200,
+    "method_chars": 16442,
+    "warning": null
+  },
+  "arxiv:2610.15362": {
+    "file": "fulltext/arxiv_2610.15362.md",
+    "title": "LERR-Nav: Learning to Coordinate Exploration, Recovery, and Reminiscing for Object Navigation",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4836,
+    "method_chars": 17849,
+    "warning": null
+  },
+  "semanticscholar:7d908794a772643985e0bb5adbb73e6e06aeb47e": {
+    "file": "fulltext/semanticscholar_7d908794a772643985e0bb5adbb73e6e06aeb47e.md",
+    "title": "From Reactive to Map-Based AI: Tuned Local LLMs for Semantic Zone Inference in Object-Goal Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3889,
+    "method_chars": 6490,
+    "warning": null
+  },
+  "arxiv:2608.28279": {
+    "file": "fulltext/arxiv_2608.28279.md",
+    "title": "STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 5038,
+    "method_chars": 13660,
+    "warning": null
+  },
+  "semanticscholar:393947d258528bdd2c55c932b06b16a1fb0bf39a": {
+    "file": "fulltext/semanticscholar_393947d258528bdd2c55c932b06b16a1fb0bf39a.md",
+    "title": "MaRSNav: Context-Aware Spatial Memory Retrieval and Revisable Task State for Continuous Vision-and-Language Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4883,
+    "method_chars": 15109,
+    "warning": null
+  },
+  "arxiv:2609.02350": {
+    "file": "fulltext/arxiv_2609.02350.md",
+    "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4885,
+    "method_chars": 14735,
+    "warning": null
+  },
+  "semanticscholar:915d326ed1d83227f004cbebd5a08ef73d18af73": {
+    "file": "fulltext/semanticscholar_915d326ed1d83227f004cbebd5a08ef73d18af73.md",
+    "title": "STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4734,
+    "method_chars": 14886,
+    "warning": null
+  },
+  "arxiv:2604.07392": {
+    "file": "fulltext/arxiv_2604.07392.md",
+    "title": "Event-Centric World Modeling with Memory-Augmented Retrieval for Embodied Decision-Making",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 7094,
+    "method_chars": 11956,
+    "warning": null
+  },
+  "semanticscholar:54e9d68476b4667a3c4e083b511c8b7558c36639": {
+    "file": "fulltext/semanticscholar_54e9d68476b4667a3c4e083b511c8b7558c36639.md",
+    "title": "ProCompNav: Proactive Instance Navigation with Comparative Judgment for Ambiguous User Queries",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5021,
+    "method_chars": 1899,
+    "warning": null
+  },
+  "semanticscholar:60a93b1f7ab4d97881a1202e42073c4c3fbc99df": {
+    "file": "fulltext/semanticscholar_60a93b1f7ab4d97881a1202e42073c4c3fbc99df.md",
+    "title": "GoalSwarm: Multi-UAV Semantic Coordination for Open-Vocabulary Object Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 1836,
+    "method_chars": 10011,
+    "warning": null
+  },
+  "semanticscholar:52c0b02d6707b0ef299458a3bc523ee8d3ad81f3": {
+    "file": "fulltext/semanticscholar_52c0b02d6707b0ef299458a3bc523ee8d3ad81f3.md",
+    "title": "RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in Vision-Language Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 6306,
+    "method_chars": 13248,
+    "warning": null
+  },
+  "semanticscholar:a613e0dc7b77ffd5efe954f7b23f81214601375e": {
+    "file": "fulltext/semanticscholar_a613e0dc7b77ffd5efe954f7b23f81214601375e.md",
+    "title": "LifelongCrossNav: Persistent 3D Semantic Memory for Cross-Floor Multi-Object Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4044,
+    "method_chars": 11324,
+    "warning": null
+  },
+  "semanticscholar:20672ad89378e7f09796f5b1d03c3e33a4083ebf": {
+    "file": "fulltext/semanticscholar_20672ad89378e7f09796f5b1d03c3e33a4083ebf.md",
+    "title": "VLN-PE: Memory-Enhanced Task Progress Estimation for Object-Oriented Vision and Language Navigation",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1353,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8": {
+    "file": "fulltext/semanticscholar_f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8.md",
+    "title": "HAM-VLN: Harnessing Hierarchical Agentic Memory for Zero-Shot Vision-and-Language Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4079,
+    "method_chars": 12334,
+    "warning": null
+  },
+  "semanticscholar:e46d97a638b7831a7220bd848f737edfecd1d99d": {
+    "file": "fulltext/semanticscholar_e46d97a638b7831a7220bd848f737edfecd1d99d.md",
+    "title": "GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5303,
+    "method_chars": 14953,
+    "warning": null
+  },
+  "semanticscholar:493c2df764c6f7265576a40236b144d17f8836a2": {
+    "file": "fulltext/semanticscholar_493c2df764c6f7265576a40236b144d17f8836a2.md",
+    "title": "S3-Nav: Structured Spatial-Semantic Decision Making for Language-Guided Robot Navigation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3593,
+    "method_chars": 20251,
+    "warning": null
+  },
+  "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6": {
+    "file": "fulltext/semanticscholar_72fe115d50a99dc753a08ddf9873e33b9b37bad6.md",
+    "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4474,
+    "method_chars": 5059,
+    "warning": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "contract_version": 2,
+  "request_id": "065d9178-6a5f-4659-8fa7-b0ca1a67f2f3",
+  "spec_hash": "cb4768cd72259bbd90823fa1987adc51712621b00e84cfe5711b0ee002f90cda",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_generate\\phase2_generate_output.json": "5d4ce2de2d55367eea0c894ae60118f1d58f6b10dba805f11a22075248bc2559",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_select\\phase2_select_output.json": "ecbfaca2e2ad70d05266c9e7dfe1c5c3ca30b35e2f7a596963abaec2a8e49b1f",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "6b845ba4dadf7854dc17d1034b21da124c81b8c50f32a5ec75d046dfda62de30",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\coherence_trace.txt": "2835ff7edcc6ca5182d350ea52c3e5433824f472ca27f33bdaa8a59c8964e5dc"
+  },
+  "outputs_sha256": {
+    "phase2_coherence/phase2_coherence_output.json": "9b98e7091e6f7e9d0676c488d39764e2865f667618fd81848680e9a9332e202b"
+  }
+}

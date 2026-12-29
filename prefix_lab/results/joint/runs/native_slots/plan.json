@@ -1,0 +1,44 @@
+{
+  "scope": [
+    "retail",
+    "airline",
+    "telecom",
+    "navigation-start",
+    "navigation-add-waypoint",
+    "navigation-replace-waypoint",
+    "ambient-light-color"
+  ],
+  "full": 30470,
+  "requests": [
+    "retail-12",
+    "airline-3027",
+    "telecom-handwritten-1",
+    "car-TRACE-DIALOGUE-0699-v1-0",
+    "retail-57",
+    "airline-1248",
+    "telecom-handwritten-2",
+    "car-TRACE-DIALOGUE-0351-v1-1",
+    "retail-12883",
+    "airline-5446",
+    "telecom-handwritten-3",
+    "car-TRACE-DIALOGUE-0742-v1-1",
+    "retail-8181",
+    "airline-3077",
+    "telecom-handwritten-4",
+    "car-TRACE-DIALOGUE-0298-v1-0"
+  ],
+  "max_tail": 1648,
+  "source_tokens": 22201,
+  "n_tools": 53,
+  "config": "native",
+  "scale": "small",
+  "slots": 4,
+  "arms": [
+    "full",
+    "plain",
+    "joint",
+    "clause"
+  ],
+  "grammar": "root ::= \"{\\\"domain\\\":\\\"\" domain \"\\\",\\\"name\\\":\\\"\" fn \"\\\",\\\"arguments\\\":\" object \"}\"\ndomain ::= \"retail\" | \"airline\" | \"telecom\" | \"car\"\nfn ::= [a-zA-Z_] [a-zA-Z0-9_]{0,62}\nobject ::= \"{\" space (string space \":\" space value (\",\" space string space \":\" space value)*)? \"}\" space\narray ::= \"[\" space (value (\",\" space value)*)? \"]\" space\nvalue ::= object | array | string space | number space | (\"true\" | \"false\" | \"null\") space\nstring ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))* \"\\\"\"\nnumber ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ([eE] [+-]? [0-9]+)?\nspace ::= [ \\t\\n]{0,3}",
+  "limit": 96
+}

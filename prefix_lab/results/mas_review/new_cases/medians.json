@@ -1,0 +1,26 @@
+{
+  "body_directory": {
+    "turns": 16,
+    "passed": 13,
+    "controls": 8,
+    "control_ok": 5,
+    "ms": 2232.8,
+    "recomputed": 5273
+  },
+  "compact": {
+    "turns": 16,
+    "passed": 13,
+    "controls": 8,
+    "control_ok": 5,
+    "ms": 2122.75,
+    "recomputed": 3140
+  },
+  "directory": {
+    "turns": 16,
+    "passed": 14,
+    "controls": 8,
+    "control_ok": 6,
+    "ms": 3166.11,
+    "recomputed": 16559
+  }
+}

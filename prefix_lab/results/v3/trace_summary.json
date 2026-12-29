@@ -1,0 +1,303 @@
+{
+  "seed": 314159,
+  "count": 500,
+  "template": "<|im_start|>system\nSYSTEM_BLOCK<|im_end|>\n<|im_start|>user\nUSER_BLOCK<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "domains": {
+    "导航": {
+      "slot": 0,
+      "skills": [
+        "navigation-add-waypoint",
+        "navigation-change-destination",
+        "navigation-conditional-by-weather",
+        "navigation-remove-destination",
+        "navigation-remove-waypoint",
+        "navigation-replace-waypoint",
+        "navigation-start",
+        "navigation-status",
+        "poi-search"
+      ],
+      "tools": [
+        "calculate_datetime",
+        "call_phone_by_number",
+        "convert_route_distance_and_time",
+        "delete_current_navigation",
+        "get_charging_specs_and_status",
+        "get_current_navigation_state",
+        "get_distance_by_soc",
+        "get_location_id_by_location_name",
+        "get_routes_from_start_to_destination",
+        "get_user_preferences",
+        "get_weather",
+        "navigation_add_one_waypoint",
+        "navigation_delete_destination",
+        "navigation_delete_waypoint",
+        "navigation_replace_final_destination",
+        "navigation_replace_one_waypoint",
+        "search_poi_along_the_route",
+        "search_poi_at_location",
+        "set_new_navigation"
+      ],
+      "header_tokens": 2473,
+      "schema_tokens": 3661,
+      "prefix_tokens": 6148
+    },
+    "温控": {
+      "slot": 1,
+      "skills": [
+        "climate-air-circulation",
+        "climate-air-conditioning",
+        "climate-airflow-direction",
+        "climate-fan-speed",
+        "climate-seat-heating",
+        "climate-steering-wheel-heating",
+        "climate-temperature",
+        "climate-window-defrost"
+      ],
+      "tools": [
+        "get_climate_settings",
+        "get_seat_heating_level",
+        "get_seats_occupancy",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_vehicle_window_positions",
+        "open_close_window",
+        "set_air_circulation",
+        "set_air_conditioning",
+        "set_climate_temperature",
+        "set_fan_airflow_direction",
+        "set_fan_speed",
+        "set_seat_heating",
+        "set_steering_wheel_heating",
+        "set_window_defrost"
+      ],
+      "header_tokens": 1509,
+      "schema_tokens": 1657,
+      "prefix_tokens": 3181
+    },
+    "照明": {
+      "slot": 2,
+      "skills": [
+        "ambient-light-color",
+        "exterior-lights-control",
+        "reading-lights-control"
+      ],
+      "tools": [
+        "get_ambient_light_status_and_color",
+        "get_car_color",
+        "get_exterior_lights_status",
+        "get_seats_occupancy",
+        "get_user_preferences",
+        "get_weather",
+        "set_ambient_lights",
+        "set_fog_lights",
+        "set_head_lights_high_beams",
+        "set_head_lights_low_beams",
+        "set_reading_light"
+      ],
+      "header_tokens": 512,
+      "schema_tokens": 1457,
+      "prefix_tokens": 1983
+    },
+    "能源": {
+      "slot": 3,
+      "skills": [
+        "ev-range-feasibility",
+        "ev-trip-plan"
+      ],
+      "tools": [
+        "calculate_charging_soc_by_time",
+        "calculate_charging_time_by_soc",
+        "convert_route_distance_and_time",
+        "get_charging_specs_and_status",
+        "get_current_navigation_state",
+        "get_distance_by_soc",
+        "get_location_id_by_location_name",
+        "get_routes_from_start_to_destination",
+        "get_user_preferences",
+        "navigation_add_one_waypoint",
+        "navigation_delete_destination",
+        "navigation_delete_waypoint",
+        "navigation_replace_final_destination",
+        "navigation_replace_one_waypoint",
+        "planning_tool",
+        "search_poi_along_the_route",
+        "search_poi_at_location",
+        "set_new_navigation"
+      ],
+      "header_tokens": 740,
+      "schema_tokens": 3981,
+      "prefix_tokens": 4735
+    },
+    "车身": {
+      "slot": 4,
+      "skills": [
+        "sunroof",
+        "sunshade",
+        "trunk-door",
+        "windows-open-and-position"
+      ],
+      "tools": [
+        "get_climate_settings",
+        "get_sunroof_and_sunshade_position",
+        "get_trunk_door_position",
+        "get_user_preferences",
+        "get_vehicle_window_positions",
+        "get_weather",
+        "open_close_sunroof",
+        "open_close_sunshade",
+        "open_close_trunk_door",
+        "open_close_window"
+      ],
+      "header_tokens": 733,
+      "schema_tokens": 1361,
+      "prefix_tokens": 2108
+    },
+    "通信日程": {
+      "slot": 5,
+      "skills": [
+        "calendar-read",
+        "contacts-lookup",
+        "place-phone-call",
+        "send-email"
+      ],
+      "tools": [
+        "call_phone_by_number",
+        "get_contact_id_by_contact_name",
+        "get_contact_information",
+        "get_entries_from_calendar",
+        "get_location_id_by_location_name",
+        "get_user_preferences",
+        "get_weather",
+        "send_email"
+      ],
+      "header_tokens": 882,
+      "schema_tokens": 1329,
+      "prefix_tokens": 2227
+    }
+  },
+  "totals": {
+    "off": {
+      "sessions": 500,
+      "turns": 1152,
+      "requests": 724,
+      "model_turns": 718,
+      "session_strict": 408,
+      "session_goal": 418,
+      "final_match": 418,
+      "exact_tool_sequence": 1040,
+      "goal_state_match": 1056,
+      "reference_state_match": 1036,
+      "all_tools_succeeded": 1152,
+      "extra_writes": 0,
+      "skills_match": 1152,
+      "first_name": 1123,
+      "names": 1040,
+      "strict": 1018,
+      "calls": 4264,
+      "elapsed_ms": 256266.29199999935,
+      "interrupted": 110,
+      "model_strict": 619,
+      "input_n": 3208912,
+      "cache_n": 0,
+      "prompt_n": 3208912,
+      "predicted_n": 1695,
+      "prompt_ms": 220835.91900000008,
+      "wall_ms": 238124.48500000217,
+      "turn_p50_ms": 239.40670000001774,
+      "turn_p95_ms": 520.5605000001015
+    },
+    "on": {
+      "sessions": 500,
+      "turns": 1152,
+      "requests": 724,
+      "model_turns": 718,
+      "session_strict": 418,
+      "session_goal": 428,
+      "final_match": 428,
+      "exact_tool_sequence": 1050,
+      "goal_state_match": 1066,
+      "reference_state_match": 1047,
+      "all_tools_succeeded": 1152,
+      "extra_writes": 0,
+      "skills_match": 1152,
+      "first_name": 1123,
+      "names": 1050,
+      "strict": 1029,
+      "calls": 4294,
+      "elapsed_ms": 210452.16799999343,
+      "interrupted": 100,
+      "model_strict": 629,
+      "input_n": 3208912,
+      "cache_n": 682191,
+      "prompt_n": 2526721,
+      "predicted_n": 1705,
+      "prompt_ms": 174532.44599999976,
+      "wall_ms": 192074.44689999663,
+      "turn_p50_ms": 99.90754999989804,
+      "turn_p95_ms": 512.9815999998755
+    }
+  },
+  "strict_dialogues": {
+    "both": 404,
+    "neither": 78,
+    "only_off": 4,
+    "only_on": 14
+  },
+  "paired_on_vs_off": {
+    "strict": [
+      0.009548611111111112,
+      0.001736111111111111,
+      0.018197573656845753
+    ],
+    "session_strict": [
+      0.02,
+      0.004,
+      0.038
+    ],
+    "prompt_n": [
+      0.21259261706148377,
+      0.18584142230890552,
+      0.2378051104680949
+    ],
+    "elapsed_ms": [
+      0.1787754590838113,
+      0.15623305358879214,
+      0.20110521799599845
+    ],
+    "prompt_ms": [
+      0.2096736491494393,
+      0.18493555863243505,
+      0.23308745109475962
+    ]
+  },
+  "request_pairing": {
+    "same_hash": 724,
+    "same_output": 706,
+    "only_on": 0,
+    "only_off": 0,
+    "hash_mismatch": 0
+  },
+  "matched_totals": {
+    "off": {
+      "input_n": 3208912,
+      "cache_n": 0,
+      "prompt_n": 3208912,
+      "predicted_n": 1695,
+      "prompt_ms": 220835.91900000008,
+      "predicted_ms": 7388.294,
+      "wall_ms": 238124.48500000214,
+      "ttft_ms": 230487.45499999312
+    },
+    "on": {
+      "input_n": 3208912,
+      "cache_n": 682191,
+      "prompt_n": 2526721,
+      "predicted_n": 1705,
+      "prompt_ms": 174532.44599999994,
+      "predicted_ms": 7308.177999999996,
+      "wall_ms": 192074.44689999634,
+      "ttft_ms": 184512.19139998627
+    }
+  },
+  "mismatch_examples": []
+}

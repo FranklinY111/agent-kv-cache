@@ -1,0 +1,112 @@
+[
+  {
+    "paper_id": "2605.26289",
+    "title": "[2605.26289] Stateful Inference for Low-Latency Multi-Agent Tool Calling (https://arxiv.org/abs/2605.26289)",
+    "verification_status": "arXiv",
+    "abstract": "L16: > Abstract:Multi-agent tool calling is becoming the dominant interaction pattern for LLM-based systems, yet existing inference frameworks treat each tool call as an independent request, re-processing the entire conversation from scratch even though 85-95% of the prompt is unchanged from the previous turn. L17: > We present a stateful inference architecture that converts the $O(n_t)$ per-turn cost of conventional serving into an $O(\\Delta_t)$ delta-only cost: a persistent KV cache lives across turns and advances by ingesting only the new tokens, while a radix prefix cache extends this across interleaved multi-agent traffic and a prompt-lookup speculative decoder accelerates structured output. L18: Against vLLM and SGLang on novel, fully-generated workloads, the reference implementation is $2.1\\times$ faster per turn on a 6-turn agentic workflow and $4.2\\times$ on the median turn of a 35-turn one, halving end-to-end wall time. The advantage comes from stateful reuse and speculation, not caching. L19: Subjects:  | Machine Learning (cs.LG)",
+    "source_excerpt": "L11: Authors:【5†Victor Norgren】",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "2608.22708",
+    "title": "[2608.22708] CacheRouter: A Dual-Path Tool Routing Architecture with Cache-Preserving Main-Model Isolation for Long-Tail Tool Discovery (https://arxiv.org/abs/2608.22708)",
+    "verification_status": "arXiv",
+    "abstract": "L16: > Abstract:Progressive tool disclosure reduces prompt length, but inserting retrieved tool definitions into the main model's request can disrupt prefix caching and offset the token savings. We propose CacheRouter, a dual-path architecture that keeps a fixed core tool interface in the main model and delegates long-tail tool retrieval and execution to a separate routing model. L17: Automatic registration and runtime registry updates allow the tool repository to evolve without adding definitions to the main-model interface. In a 30-question comparison, CacheRouter completed all tasks and used approximately half the input tokens of full disclosure while maintaining a comparable token-level cache hit rate, and across the 40 queries of Experiments 1--7 it reached a 90.99\\% hit rate. L18: Relative to append-only progressive disclosure, its hit rate increased from 90.86\\% to 96.40\\%, and its input charge decreased by 43.3\\% at a cache-hit to cache-miss input-price ratio of 1:50. In these runs, the fixed-core path matched full disclosures hit rate at about half the input volume, while the router preserved access to four long-tail tasks. L19: Subjects:  | Artificial Intelligence (cs.AI)",
+    "source_excerpt": "L11: Authors:【6†Donghui Zha】, 【7†Lingwei Xu】, 【8†Linxiao Wu】, 【9†Yixue Dong】, 【10†Haochen Li】",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "2608.25523",
+    "title": "[2608.25523] TOPAS: Workflow-Aware Prefix-State Scheduling for Multi-Agent LLM Serving (https://arxiv.org/abs/2608.25523)",
+    "verification_status": "arXiv",
+    "abstract": "L16: > Abstract:Prefix caching introduces a fundamental tradeoff in multi-agent large language model (LLM) serving: retaining a long system-prompt key-value (KV) cache for an agent accelerates future calls, yet it reduces the GPU memory available for batching concurrent requests. In multi-stage workflows, existing schedulers tend to prioritize either immediate prefix locality or overall workflow progress. L17: However, under a shared KV cache budget, optimizing either objective in isolation can prolong task-level job completion time (JCT) through downstream delays or frequent prefix replacement. To strike a balance, we propose TOPAS, a Task-Oriented Prefix-Aware Scheduler that jointly decides which agent prefixes to keep in the cache and which requests to schedule for execution. L18: TOPAS scores candidate post-decision states by trading off the expected reduction in each task's longest remaining service path against the near-term benefit of downstream prefix reuse, accounting for the costs of prefix movement and preemption. A task-level aging mechanism is also incorporated to prevent starvation. We implement TOPAS within the SGLang framework and assess its performance on three synthetic DAGs and two MetaGPT software-development workflows. L19: Compared with the best performing baseline for each workload and metric, TOPAS reduces the mean/p99 JCT by up to 39.8%/49.4% on the synthetic workloads, while lowering mean JCT by 9.8% on MetaGPT-SOP and mean/p99 JCT by 22.0%/26.6% on MetaGPT-TL.",
+    "source_excerpt": "L11: Authors:【6†Hongqiu Ni】, 【7†Han Tian】, 【8†Chi Zhang】, 【9†Guopeng Li】, 【10†Haisheng Tan】",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "2612.11419",
+    "title": "[2612.11419] Residency Is Not Enough: Where Agent Prompts Lose the Prefix Cache, and What the Serving Layer Can Recover (https://arxiv.org/abs/2612.11419)",
+    "verification_status": "arXiv",
+    "abstract": "L16: > Abstract:A serving engine stores a key/value (KV) cache for each prompt. It reuses the cache of an earlier prompt up to the first token that differs. Agents lose this reuse in two ways. The agent rewrites text it sent earlier, or the engine removes old cache entries when memory is full. We call these losses rewrites and eviction. We measured both losses on the production Claude Code traces that llm-d replays and on other public agent traces. L17: We surveyed the default context management of 19 agent harnesses in source. Production traffic is almost append-only. Each new prompt is usually the previous prompt plus new text, and the remaining losses come from specific agent behaviors. Rewrites and eviction respond differently to cache size. A rewrite breaks reuse even when the cache is unlimited. When the cache is no larger than one node's memory, most misses are evictions. The serving layer can recover a large part of both losses. L18: Our history stabilizer batches an agent's history rewrites, without changing the agent. Alone, it cuts prefill, the compute for prompt tokens, per call by 40% on 100 live SWE-bench tasks, with no measurable change in task success. A residency scheduler keeps an agent's KV cache in memory across tool calls. When both run together, the stabilizer removes 38% of the prefill that the scheduler still leaves, on replays of real agent sessions. L19: We built the history stabilizer and a rewriter for differently spelled tool schemas, both as plugins for the llm-d router.",
+    "source_excerpt": "L11: Authors:【6†Abhishek Malvankar】, 【7†Paul Castro】",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "ACL24-ChatDev",
+    "title": "ChatDev: Communicative Agents for Software Development (https://aclanthology.org/2024.acl-long.810/)",
+    "verification_status": "conference",
+    "abstract": "hatDev: Communicative Agents for Software Development. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 15174–15186, Bangkok, Thailand. Association for Computational Linguistics.\nCite (Informal):\n    ChatDev: Communicative Agents for Software Development (Qian et al., ACL 2024)\nCopy Citation:\n    [Button: More options…]\nPDF:\n    https://aclanthology.org/2024.acl-long.810.pdf\nResource:\n     https://github.com/OpenBMB/ChatDev\nVideo:\n     https://aclanthology.org/2024.acl-long.810.mp4\n\nPDF Resource Cite Video Fix data\n        abstract = \"Software development is a complex task that necessitates cooperation among multiple members with diverse skills. Numerous studies used deep learning to improve specific phases in a waterfall model, such as design, coding, and testing. However, the deep learning model in each phase requires unique designs, leading to technical inconsistencies across various phases, which results in a fragmented and ineffective development process. In this paper, we introduce ChatDev, a chat-powered software development framework in which specialized agents driven by large language models (LLMs) are guided in what to communicate (via chat chain) and how to communicate (via communicative dehallucination). These agents actively contribute to the design, coding, and testing phases through unified language-based communication, with solutions derived from their multi-turn dialogues. We found their utilization of natural language is advantageous for system design, and communicating in programming language proves helpful in debugging. This paradigm demonstrates how linguistic communication facilitates multi-agent collaboration, establishing language as a unifying bridge for autonomous task-solving among LLM agents. The code and data are available at \\url{https://github.com/OpenBMB/ChatDev}.\"",
+    "source_excerpt": "We used ChatGPT-3.5 with a temperature of 0.2",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "EMNLP26-GMR",
+    "title": "Learning What to Retain: Gated-Memory Routing for Efficient Collaboration in Multi-Agent LLM Systems (https://aclanthology.org/2026.emnlp-main.1735/)",
+    "verification_status": "conference",
+    "abstract": "systems tackle complex reasoning by orchestrating how multiple agents are configured and how they collaborate. A central challenge is to adapt orchestration to the evolving collaboration state. Routing from the query alone cannot adapt to intermediate progress or errors, which hurts accuracy. Routing from the complete execution history supplies this missing context, but forces later decisions to process every prior step, including redundant or low-utility ones. This creates an execution-history overload that inflates cost. Effective orchestration instead requires a compact state that captures useful progress without accumulating redundant context. We propose Gated-Memory Routing, which conditions each decision on the query and a learned execution memory. A learned Memory Write Gate commits only non-redundant reasoning steps, and a learned Retrieval Gate supplies each agent a compact, relevant subset, so every decision conditions on a clean, informative state. At each step, the system selects the next role and backbone from this memory, while an Adaptive Halting Controller stops execution once the memory contains sufficient evidence for answering. Across five reasoning and code-generation benchmarks, our framework is both effective and efficient: it attains the best average accuracy, exceeding the strongest baseline by 2.44 points, while reducing HumanEval inference cost by 31.9% relative to that baseline. Code is available at https://github.com/rajibrhasan/gated-memory-routing.\n\nAnthology ID:\n    2026.emnlp-main.1735\nVolume:\n    Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing\nMonth:\n    October\nYear:\n    2026\nAddress:\n    Budapest, Hungary\nEditors:\n    Hung-Yi Lee, Sunipa Dev, Junyi Jessy Li, Desmond Elliott\nVenue:\n    EMNLP\nSIG:\n    SIGDAT\nPublisher:\n    Association for Computational Linguistics\nNote:\n    \nPages:\n    39594–39611",
+    "source_excerpt": "systems tackle complex reasoning by orchestrating how multiple agents are configured and how they collaborate. A central challenge is to ada",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "ICLR24-MetaGPT",
+    "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework (https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html)",
+    "verification_status": "conference",
+    "abstract": "Recently, remarkable progress has been made on automated problem solving through societies of agents based on large language models (LLMs). Previous LLM-based multi-agent systems can already solve simple dialogue tasks. More complex tasks, however, face challenges through logic inconsistencies due to cascading hallucinations caused by naively chaining LLMs. Here we introduce MetaGPT, an innovative meta-programming framework incorporating efficient human workflows into LLM-based multi-agent collaborations. MetaGPT encodes Standardized Operating Procedures (SOPs) into prompt sequences for more streamlined workflows, thus allowing agents with human-like domain expertise to verify intermediate results and reduce errors. MetaGPT utilizes an assembly line paradigm to assign diverse roles to various agents, efficiently breaking down complex tasks into subtasks involving many agents working together. On collaborative software engineering benchmarks, MetaGPT generates more coherent solutions than previous chat-based multi-agent systems.",
+    "source_excerpt": "Recently, remarkable progress has been made on automated problem solving through societies of agents based on large language models (LLMs). ",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "ICML24-LLMCompiler",
+    "title": "An LLM Compiler for Parallel Function Calling (https://proceedings.mlr.press/v235/kim24y.html)",
+    "verification_status": "conference",
+    "abstract": "ecent LLMs enable them to execute external function calls to overcome their inherent limitations, such as knowledge cutoffs, poor arithmetic skills, or lack of access to private data. This development has allowed LLMs to select and coordinate multiple functions based on the context to tackle more complex problems. However, current methods for function calling often require sequential reasoning and acting for each function which can result in high latency, cost, and sometimes inaccurate behavior. To address this, we introduce LLMCompiler, which executes functions in parallel to efficiently orchestrate multiple function calls. Drawing inspiration from the principles of classical compilers, LLMCompiler enables parallel function calling with three components: (i) a Function Calling Planner, formulating execution plans for function calling; (ii) a Task Fetching Unit, dispatching function calling tasks; and (iii) an Executor, executing these tasks in parallel. LLMCompiler automatically generates an optimized orchestration for the function calls and can be used with both open-source and closed-source models. We have benchmarked LLMCompiler on a range of tasks with different patterns of function calling. We observe consistent latency speedup of up to $3.7 \\times$, cost savings of up to $6.7 \\times$, and accuracy improvement of up to $\\sim 9 %$ compared to ReAct.Our code is available at https://github.com/SqueezeAILab/LLMCompiler. `\n\nAPA\n\n`Kim, S., Moon, S., Tabrizi, R., Lee, N., Mahoney, M.W., Keutzer, K. & Gholami, A.. (2024). An LLM Compiler for Parallel Function Calling. Proceedings of the 41st International Conference on Machine Learning, in Proceedings of Machine Learning Research 235:24370-24391 Available from https://proceedings.mlr.press/v235/kim24y.html. `\n\n#### Related Material\n\n  * Download PDF\n  * OpenReview\n\nThis site last compiled Wed, 07 Oct 2026 11:41:07 +0000",
+    "source_excerpt": "ecent LLMs enable them to execute external function calls to overcome their inherent limitations, such as knowledge cutoffs, poor arithmetic",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "NeurIPS24-SGLang",
+    "title": "SGLang: Efficient Execution of Structured Language Model Programs (https://proceedings.neurips.cc/paper_files/paper/2024/hash/724be4472168f31ba1c9ac630f15dec8-Abstract-Conference.html)",
+    "verification_status": "conference",
+    "abstract": "Large language models (LLMs) are increasingly used for complex tasks that require multiple generation calls, advanced prompting techniques, control flow, and structured inputs/outputs. However, efficient systems are lacking for programming and executing these applications. We introduce SGLang, a system for efficient execution of complex language model programs. SGLang consists of a frontend language and a runtime. The frontend simplifies programming with primitives for generation and parallelism control. The runtime accelerates execution with novel optimizations like RadixAttention for KV cache reuse and compressed finite state machines for faster structured output decoding. Experiments show that SGLang achieves up to $6.4\\times$ higher throughput compared to state-of-the-art inference systems on various large language and multi-modal models on tasks including agent control, logical reasoning, few-shot learning benchmarks, JSON decoding, retrieval-augmented generation pipelines, and multi-turn chat. The code is publicly available at https://github.com/sgl-project/sglang.",
+    "source_excerpt": "Large language models (LLMs) are increasingly used for complex tasks that require multiple generation calls, advanced prompting techniques, ",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "NeurIPS25-KVCOMM",
+    "title": "KVCOMM: Online Cross-context KV-cache Communication for Efficient LLM-based Multi-agent Systems (https://proceedings.neurips.cc/paper_files/paper/2025/hash/1a074a28c3a6f2056562d00649ae6416-Abstract-Conference.html)",
+    "verification_status": "conference",
+    "abstract": "Multi-agent large language model (LLM) systems are increasingly adopted for complex language processing tasks that require communication and coordination among agents. However, these systems often suffer substantial overhead from repeated reprocessing of overlapping contexts across agents. In typical pipelines, once an agent receives a message from its predecessor, the full context-including prior turns-must be reprocessed from scratch, leading to inefficient processing. While key-value (KV) caching is an effective solution for avoiding redundant computation in single-agent settings where prefixes remain unchanged, it cannot be directly reused in multi-agent scenarios due to diverging prefixes introduced by agent-specific context extensions. We identify that the core challenge lies in the offset variance of KV-caches across agents. To address this, we propose KVCOMM, a training-free framework that enables efficient prefilling in multi-agent inference by reusing KV-caches and aligning cache offsets of overlapping contexts under diverse prefix contexts. KVCOMM estimates and adjusts KV-caches for shared content by referencing a pool of cached examples—termed anchors—that store observed cache deviations under varying prefixes. The anchor pool is maintained and updated online, allowing dynamic adaptation to distinct user requests and context structures. KVCOMM achieves over 70% reuse rate across diverse multi- agent workloads, including retrieval-augmented generation, math reasoning, and collaborative coding tasks, all without quality degradation. Particularly, when each fully-connected agent receives 1K input tokens with 512 prefix tokens and 512 output tokens under a five-agent setting, KVCOMM achieves up to 7.8× speedup compared to the standard prefill pipeline, reducing TTFT from ∼430ms to ∼55ms. Code is available at https://github.com/FastMAS/KVCOMM.",
+    "source_excerpt": "Multi-agent large language model (LLM) systems are increasingly adopted for complex language processing tasks that require communication and",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  },
+  {
+    "paper_id": "NSDI26-Agentix",
+    "title": "Agentix: An Efficient Serving Engine for {LLM} Agents as General Programs (https://www.usenix.org/conference/nsdi26/presentation/luo)",
+    "verification_status": "conference",
+    "abstract": ", missing significant opportunities for optimization. Our analysis reveals that programs submitted to LLM serving engines experience long cumulative wait times, primarily due to head-of-line blocking at both the individual LLM request and the program.\n\nTo address this, we introduce Agentix, an LLM serving system that treats programs as first-class citizens to minimize their end-to-end latencies. Agentix intercepts LLM calls submitted by programs, enriching schedulers with program-level context. We propose two scheduling algorithms—for single-threaded and distributed programs—that preempt and prioritize LLM calls based on their programs' previously completed calls. Our evaluation demonstrates that across diverse LLMs and agentic workloads, Agentix improves throughput of programs by 4-15× at the same latency compared to state-of-the-art systems, such as vLLM.\n\nNSDI '26 Open Access Sponsored by\nKing Abdullah University of Science and Technology (KAUST)\n\n## Open Access Media\n\nUSENIX is committed to Open Access to the research presented at our events. Papers and proceedings are freely available to everyone once the event begins. Any video, audio, and/or slides that are posted after the event are also free and open to everyone. Support USENIX and our commitment to Open Access.\n\nBibTeX\n\n@inproceedings {316108,\nauthor = {Michael Luo and Xiaoxiang Shi and Colin Cai and Tianjun Zhang and Justin Wong and Yichuan Wang and Chi Wang and Yanping Huang and Zhifeng Chen and Joseph E. Gonzalez and Ion Stoica},\ntitle = {Agentix: An Efficient Serving Engine for {LLM} Agents as General Programs},\nbooktitle = {23rd USENIX Symposium on Networked Systems Design and Implementation (NSDI 26)},\nyear = {2026},\nisbn = {978-1-939133-54-0},\naddress = {Renton, WA},\npages = {2443--2459},\nurl = {https://www.usenix.org/conference/nsdi26/presentation/luo},\npublisher = {USENIX Association},\nmonth = may\n}",
+    "source_excerpt": "Authors: ",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "available"
+  }
+]

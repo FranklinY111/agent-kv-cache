@@ -1,0 +1,46 @@
+[
+  {
+    "paper_id": "2106.08696",
+    "title": "High-Quality Hypergraph Partitioning",
+    "verification_status": "arXiv abstract page read",
+    "abstract": "L16: > Abstract:This paper considers the balanced hypergraph partitioning problem, which asks for partitioning the vertices into $k$ disjoint blocks of bounded size while minimizing an objective function over the hyperedges. Here, we consider the most commonly used connectivity metric. We describe our open source hypergraph partitioner KaHyPar which is based on the successful multi-level approach -- driving it to the extreme of one level for (almost) every vertex.\nL17: Using carefully designed data structures and dynamic update techniques, this approach offers a very good time-quality tradeoff. We present two preprocessing techniques -- pin sparsification using locality sensitive hashing and community detection based on the Louvain algorithm. The community structure is used to guide the coarsening process that incrementally contracts vertices. Portfolio-based partitioning of the contracted hypergraph already achieves good initial solutions.\nL18: While reversing the contractions, a combination of highly-localized direct $k$-way local search and flow-based techniques that take a more global view, refine the partition to achieve high quality. Optionally, a memetic algorithm evolves a pool of solution candidates to obtain even higher quality.\nL19: > We evaluate KaHyPar on a large set of instances from a wide range of application domains. With respect to quality, KaHyPar outperforms all previously considered systems that can handle large hypergraphs such as hMETIS, PaToH, Mondriaan, or Zoltan. KaHyPar is also faster than most of these systems except for PaToH which represents a different speed-quality tradeoff. The results even extend to the special case of graph partitioning, where specialized systems such as KaHIP should have an advantage.",
+    "source_excerpt": "L8: [Submitted on 16 Jun 2021]\nL11: Authors:【5†Sebastian Schlag】, 【6†Tobias Heuer】, 【7†Lars Gottesbüren】, 【8†Yaroslav Akhremtsev】, 【9†Christian Schulz】, 【10†Peter Sanders】\nL20: Subjects:  | Data Structures and Algorithms (cs.DS)",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "abstract",
+    "url": "https://arxiv.org/abs/2106.08696"
+  },
+  {
+    "paper_id": "2607.25718",
+    "title": "Tools Are Not Islands: Set-Level Tool Retrieval for LLM Agents via Query-Conditioned Hyperedge Prediction",
+    "verification_status": "arXiv abstract page read",
+    "abstract": "L16: > Abstract:Large language model (LLM) agents increasingly rely on invoking external tools to complete real-world tasks. Tool retrieval, which selects a small task-relevant subset from a library of thousands of tools before the agent acts, has therefore become a critical component of LLM agent pipelines. However, existing retrievers either score each tool in isolation or assemble the tool set sequentially, so the joint utility of a candidate set is never evaluated as a whole.\nL17: In this paper, we propose HYSET, short for HYperedge-based SEt-level Tool retrieval.\nL18: Our contributions are threefold: (i) we formulate tool retrieval as query-conditioned hyperedge prediction on a tool co-invocation hypergraph, under which the tool set itself becomes the unit of scoring and most existing retrieval paradigms reduce to restricted instances; (ii) we capture size-dependent tool compatibility through cardinality-specific interactions; and (iii) we design HYSET as a pre-selection module requiring no modification to the downstream agent.\nL19: Experiments on ToolBench demonstrate that HYSET consistently outperforms state-of-the-art baselines in both tool retrieval performance and end-to-end task success. Beyond the in-domain setting, HYSET further supports zero-shot/few-shot transfer, generalizing to held-out tools/categories and unseen domains with minimal supervision.",
+    "source_excerpt": "L8: [Submitted on 28 Jul 2026 (【5†v1】), last revised 29 Jul 2026 (this version, v2)]\nL11: Authors:【6†Xinyi Hong】, 【7†Pinjun Dong】, 【8†Xinyang Yu】, 【9†Binyan Jiang】\nL20: Comments:  | 9 pages, 2 figures, 3 tables",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "abstract",
+    "url": "https://arxiv.org/abs/2607.25718"
+  },
+  {
+    "paper_id": "2608.22708",
+    "title": "CacheRouter: A Dual-Path Tool Routing Architecture with Cache-Preserving Main-Model Isolation for Long-Tail Tool Discovery",
+    "verification_status": "arXiv abstract page read",
+    "abstract": "L16: > Abstract:Progressive tool disclosure reduces prompt length, but inserting retrieved tool definitions into the main model's request can disrupt prefix caching and offset the token savings. We propose CacheRouter, a dual-path architecture that keeps a fixed core tool interface in the main model and delegates long-tail tool retrieval and execution to a separate routing model.\nL17: Automatic registration and runtime registry updates allow the tool repository to evolve without adding definitions to the main-model interface. In a 30-question comparison, CacheRouter completed all tasks and used approximately half the input tokens of full disclosure while maintaining a comparable token-level cache hit rate, and across the 40 queries of Experiments 1--7 it reached a 90.99\\% hit rate.\nL18: Relative to append-only progressive disclosure, its hit rate increased from 90.86\\% to 96.40\\%, and its input charge decreased by 43.3\\% at a cache-hit to cache-miss input-price ratio of 1:50. In these runs, the fixed-core path matched full disclosures hit rate at about half the input volume, while the router preserved access to four long-tail tasks.\nL19: Subjects:  | Artificial Intelligence (cs.AI)",
+    "source_excerpt": "L8: [Submitted on 24 Aug 2026 (【5†v1】), last revised 3 Dec 2026 (this version, v2)]\nL11: Authors:【6†Donghui Zha】, 【7†Lingwei Xu】, 【8†Linxiao Wu】, 【9†Yixue Dong】, 【10†Haochen Li】\nL20: MSC (Mathematical Subject Classification) classes:  | 68T42, 68T50",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "abstract",
+    "url": "https://arxiv.org/abs/2608.22708"
+  },
+  {
+    "paper_id": "2608.25523",
+    "title": "TOPAS: Workflow-Aware Prefix-State Scheduling for Multi-Agent LLM Serving",
+    "verification_status": "arXiv abstract page read",
+    "abstract": "L16: > Abstract:Prefix caching introduces a fundamental tradeoff in multi-agent large language model (LLM) serving: retaining a long system-prompt key-value (KV) cache for an agent accelerates future calls, yet it reduces the GPU memory available for batching concurrent requests. In multi-stage workflows, existing schedulers tend to prioritize either immediate prefix locality or overall workflow progress.\nL17: However, under a shared KV cache budget, optimizing either objective in isolation can prolong task-level job completion time (JCT) through downstream delays or frequent prefix replacement. To strike a balance, we propose TOPAS, a Task-Oriented Prefix-Aware Scheduler that jointly decides which agent prefixes to keep in the cache and which requests to schedule for execution.\nL18: TOPAS scores candidate post-decision states by trading off the expected reduction in each task's longest remaining service path against the near-term benefit of downstream prefix reuse, accounting for the costs of prefix movement and preemption. A task-level aging mechanism is also incorporated to prevent starvation. We implement TOPAS within the SGLang framework and assess its performance on three synthetic DAGs and two MetaGPT software-development workflows.\nL19: Compared with the best performing baseline for each workload and metric, TOPAS reduces the mean/p99 JCT by up to 39.8%/49.4% on the synthetic workloads, while lowering mean JCT by 9.8% on MetaGPT-SOP and mean/p99 JCT by 22.0%/26.6% on MetaGPT-TL.",
+    "source_excerpt": "L8: [Submitted on 26 Aug 2026 (【5†v1】), last revised 7 Dec 2026 (this version, v2)]\nL11: Authors:【6†Hongqiu Ni】, 【7†Han Tian】, 【8†Chi Zhang】, 【9†Guopeng Li】, 【10†Haisheng Tan】\nL20: Comments:  | Accepted at AAAI-27. This version includes the technical appendix and expanded ablation results",
+    "local_pdf_path": null,
+    "local_note_paths": [],
+    "evidence_status": "abstract",
+    "url": "https://arxiv.org/abs/2608.25523"
+  }
+]

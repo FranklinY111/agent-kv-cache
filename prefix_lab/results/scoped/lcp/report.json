@@ -1,0 +1,452 @@
+{
+  "scope": "Single-slot forced output for prefix accounting only. No tool calls or latency claims.",
+  "model": "Qwen3-1.7B-Q4_K_M.gguf",
+  "model_sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "slots": 1,
+  "erase_before_each_pair": true,
+  "suffixes": {
+    "cold": "A | Reply only 1.<|im_end|>\n<|im_start|>assistant\n",
+    "warm": "B | Reply only 1.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "grammar": "root ::= \"1\"",
+  "pairs": 12,
+  "requests": 24,
+  "results": [
+    {
+      "domain": "cockpit",
+      "leaves": [
+        "navigation-start",
+        "navigation-replace-waypoint"
+      ],
+      "method": "role_first",
+      "lcp": 22,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1470,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1482,
+          "expected_static_rewrite": 1470,
+          "observed_static_rewrite": 1470,
+          "output": "1",
+          "sha256": "f82fe06431a0e47544f5a640eb8c82857c1fa6b4ca1dd6ccc781964253b39fb3"
+        },
+        {
+          "phase": "warm",
+          "static": 1433,
+          "dynamic": 12,
+          "expected_cache": 22,
+          "observed_cache": 22,
+          "observed_prefill": 1423,
+          "expected_static_rewrite": 1411,
+          "observed_static_rewrite": 1411,
+          "output": "1",
+          "sha256": "36300878154d9ccb0fa56c5264236f782207171938d8045725bcc868c086c016"
+        }
+      ]
+    },
+    {
+      "domain": "cockpit",
+      "leaves": [
+        "navigation-start",
+        "navigation-replace-waypoint"
+      ],
+      "method": "tools_alpha",
+      "lcp": 926,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1470,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1482,
+          "expected_static_rewrite": 1470,
+          "observed_static_rewrite": 1470,
+          "output": "1",
+          "sha256": "16b2bb32d5a7543ed307d941a96448af1b37010e840d33e311ad835b43da2b99"
+        },
+        {
+          "phase": "warm",
+          "static": 1433,
+          "dynamic": 12,
+          "expected_cache": 926,
+          "observed_cache": 926,
+          "observed_prefill": 519,
+          "expected_static_rewrite": 507,
+          "observed_static_rewrite": 507,
+          "output": "1",
+          "sha256": "e5458771aaeff05be4b4e7a3e1e62ca568d00492969f58d911875f67d9afcd4b"
+        }
+      ]
+    },
+    {
+      "domain": "cockpit",
+      "leaves": [
+        "navigation-start",
+        "navigation-replace-waypoint"
+      ],
+      "method": "tools_by_skill_count",
+      "lcp": 926,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1470,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1482,
+          "expected_static_rewrite": 1470,
+          "observed_static_rewrite": 1470,
+          "output": "1",
+          "sha256": "b9a3ff5f65807b28cf4929dbb45a1ac5c34607b8ff67c2ec6c0f152ff3623540"
+        },
+        {
+          "phase": "warm",
+          "static": 1433,
+          "dynamic": 12,
+          "expected_cache": 926,
+          "observed_cache": 926,
+          "observed_prefill": 519,
+          "expected_static_rewrite": 507,
+          "observed_static_rewrite": 507,
+          "output": "1",
+          "sha256": "a2b627cdf3a1ce79a3d0e79bcaffba84b7ba11997c1af91a59cc229ea3f6a9fb"
+        }
+      ]
+    },
+    {
+      "domain": "cockpit",
+      "leaves": [
+        "navigation-start",
+        "navigation-replace-waypoint"
+      ],
+      "method": "tools_dp",
+      "lcp": 926,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1470,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1482,
+          "expected_static_rewrite": 1470,
+          "observed_static_rewrite": 1470,
+          "output": "1",
+          "sha256": "600414036fc29fb2adc7914fa1bcedc169e5ae88e83f85a76a2f1939f9a9bd77"
+        },
+        {
+          "phase": "warm",
+          "static": 1433,
+          "dynamic": 12,
+          "expected_cache": 926,
+          "observed_cache": 926,
+          "observed_prefill": 519,
+          "expected_static_rewrite": 507,
+          "observed_static_rewrite": 507,
+          "output": "1",
+          "sha256": "7df8a04f005415302b69be92ccb7a37b4e202f374b5b692d65e238e63a462bd1"
+        }
+      ]
+    },
+    {
+      "domain": "cockpit",
+      "leaves": [
+        "navigation-start",
+        "navigation-change-destination"
+      ],
+      "method": "role_first",
+      "lcp": 22,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1470,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1482,
+          "expected_static_rewrite": 1470,
+          "observed_static_rewrite": 1470,
+          "output": "1",
+          "sha256": "f82fe06431a0e47544f5a640eb8c82857c1fa6b4ca1dd6ccc781964253b39fb3"
+        },
+        {
+          "phase": "warm",
+          "static": 3147,
+          "dynamic": 12,
+          "expected_cache": 22,
+          "observed_cache": 22,
+          "observed_prefill": 3137,
+          "expected_static_rewrite": 3125,
+          "observed_static_rewrite": 3125,
+          "output": "1",
+          "sha256": "aa3e55619403b486e44ad1eb28a0d7e90fb00b28536ac48c605bc7b398af2dd8"
+        }
+      ]
+    },
+    {
+      "domain": "cockpit",
+      "leaves": [
+        "navigation-start",
+        "navigation-change-destination"
+      ],
+      "method": "tools_alpha",
+      "lcp": 23,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1470,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1482,
+          "expected_static_rewrite": 1470,
+          "observed_static_rewrite": 1470,
+          "output": "1",
+          "sha256": "16b2bb32d5a7543ed307d941a96448af1b37010e840d33e311ad835b43da2b99"
+        },
+        {
+          "phase": "warm",
+          "static": 3147,
+          "dynamic": 12,
+          "expected_cache": 23,
+          "observed_cache": 23,
+          "observed_prefill": 3136,
+          "expected_static_rewrite": 3124,
+          "observed_static_rewrite": 3124,
+          "output": "1",
+          "sha256": "71b848c3207280d5465d3bdad769cfe7d5e48eb59526765429c8b40aab4a67b2"
+        }
+      ]
+    },
+    {
+      "domain": "cockpit",
+      "leaves": [
+        "navigation-start",
+        "navigation-change-destination"
+      ],
+      "method": "tools_by_skill_count",
+      "lcp": 923,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1470,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1482,
+          "expected_static_rewrite": 1470,
+          "observed_static_rewrite": 1470,
+          "output": "1",
+          "sha256": "b9a3ff5f65807b28cf4929dbb45a1ac5c34607b8ff67c2ec6c0f152ff3623540"
+        },
+        {
+          "phase": "warm",
+          "static": 3147,
+          "dynamic": 12,
+          "expected_cache": 923,
+          "observed_cache": 923,
+          "observed_prefill": 2236,
+          "expected_static_rewrite": 2224,
+          "observed_static_rewrite": 2224,
+          "output": "1",
+          "sha256": "e1f19feeae0f7eb168a321c1805e398ca21719d6d90446228c7ad293724eb89f"
+        }
+      ]
+    },
+    {
+      "domain": "cockpit",
+      "leaves": [
+        "navigation-start",
+        "navigation-change-destination"
+      ],
+      "method": "tools_dp",
+      "lcp": 1075,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1470,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1482,
+          "expected_static_rewrite": 1470,
+          "observed_static_rewrite": 1470,
+          "output": "1",
+          "sha256": "600414036fc29fb2adc7914fa1bcedc169e5ae88e83f85a76a2f1939f9a9bd77"
+        },
+        {
+          "phase": "warm",
+          "static": 3147,
+          "dynamic": 12,
+          "expected_cache": 1075,
+          "observed_cache": 1075,
+          "observed_prefill": 2084,
+          "expected_static_rewrite": 2072,
+          "observed_static_rewrite": 2072,
+          "output": "1",
+          "sha256": "b86b9e0c57d75607df2a851980d801ad8a8f44c055cd3ca1cc54073f7ac900ea"
+        }
+      ]
+    },
+    {
+      "domain": "retail",
+      "fold": 0,
+      "leaves": [
+        2,
+        3
+      ],
+      "method": "flat",
+      "common": [
+        "get_order_details"
+      ],
+      "lcp": 1237,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1562,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1574,
+          "expected_static_rewrite": 1562,
+          "observed_static_rewrite": 1562,
+          "output": "1",
+          "sha256": "260b286f2d6cb5333a2a6ae931f0d046d3cd2b196ab1504a2a7d9ab2797247d0"
+        },
+        {
+          "phase": "warm",
+          "static": 1723,
+          "dynamic": 12,
+          "expected_cache": 1237,
+          "observed_cache": 1237,
+          "observed_prefill": 498,
+          "expected_static_rewrite": 486,
+          "observed_static_rewrite": 486,
+          "output": "1",
+          "sha256": "a84a60d4996ee6e69b04aafd4fd2a01e231d5f786f7a2b4e81578b9890345b16"
+        }
+      ]
+    },
+    {
+      "domain": "retail",
+      "fold": 0,
+      "leaves": [
+        2,
+        3
+      ],
+      "method": "prefix",
+      "common": [
+        "get_order_details"
+      ],
+      "lcp": 1318,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1562,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1574,
+          "expected_static_rewrite": 1562,
+          "observed_static_rewrite": 1562,
+          "output": "1",
+          "sha256": "6ff9349187c9db1a485b20316ff16b79dd0dedd602b328e81a2bb6e3b1f33733"
+        },
+        {
+          "phase": "warm",
+          "static": 1723,
+          "dynamic": 12,
+          "expected_cache": 1318,
+          "observed_cache": 1318,
+          "observed_prefill": 417,
+          "expected_static_rewrite": 405,
+          "observed_static_rewrite": 405,
+          "output": "1",
+          "sha256": "6ade159de44ce642dd819b71a652a7f595146136d6d352dcbdec1a88eb6c573f"
+        }
+      ]
+    },
+    {
+      "domain": "airline",
+      "fold": 0,
+      "leaves": [
+        1,
+        2
+      ],
+      "method": "flat",
+      "common": [
+        "search_onestop_flight"
+      ],
+      "lcp": 1298,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1723,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1735,
+          "expected_static_rewrite": 1723,
+          "observed_static_rewrite": 1723,
+          "output": "1",
+          "sha256": "db6f8cb0b2b3e69f46daa61a0791206a7e6df24d4062818b810d1bbedc10ee5f"
+        },
+        {
+          "phase": "warm",
+          "static": 2016,
+          "dynamic": 12,
+          "expected_cache": 1298,
+          "observed_cache": 1298,
+          "observed_prefill": 730,
+          "expected_static_rewrite": 718,
+          "observed_static_rewrite": 718,
+          "output": "1",
+          "sha256": "51675bbb4468265ede6c3ed8ecef9aa44a983d03eb139e58d37af7582b7c3f8c"
+        }
+      ]
+    },
+    {
+      "domain": "airline",
+      "fold": 0,
+      "leaves": [
+        1,
+        2
+      ],
+      "method": "prefix",
+      "common": [
+        "search_onestop_flight"
+      ],
+      "lcp": 1430,
+      "requests": [
+        {
+          "phase": "cold",
+          "static": 1723,
+          "dynamic": 12,
+          "expected_cache": 0,
+          "observed_cache": 0,
+          "observed_prefill": 1735,
+          "expected_static_rewrite": 1723,
+          "observed_static_rewrite": 1723,
+          "output": "1",
+          "sha256": "7a3ed6deff6c84b035821bff9b2402a290f730a264c63ec45db351011218ce05"
+        },
+        {
+          "phase": "warm",
+          "static": 2016,
+          "dynamic": 12,
+          "expected_cache": 1430,
+          "observed_cache": 1430,
+          "observed_prefill": 598,
+          "expected_static_rewrite": 586,
+          "observed_static_rewrite": 586,
+          "output": "1",
+          "sha256": "4731a5f264d5c5fd08ee241bc7e8d72a53061507e16fb3238b95a0c2dc8acb6b"
+        }
+      ]
+    }
+  ]
+}

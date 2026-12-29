@@ -1,0 +1,7 @@
+{
+ "queries": 5,
+ "failed_queries": 0,
+ "errors": [],
+ "local_snapshot": true,
+ "corpus_size": 75
+}

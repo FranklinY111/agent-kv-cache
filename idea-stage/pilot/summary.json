@@ -1,0 +1,338 @@
+{
+  "measurements": {
+    "scope": "Synthetic decisions, fixed preprocessing, no user simulator or tool loop, no learned routing.",
+    "n_pairs": 24,
+    "n_cases": 72,
+    "n_model_requests": 432,
+    "distinct_prompt_texts": 384,
+    "modes": {
+      "joint": {
+        "n_both_correct": 0,
+        "both_correct_pct": 0,
+        "by_condition": {
+          "available": 0,
+          "fallback": 0,
+          "keep": 0
+        },
+        "both_counterfactuals_correct": 0,
+        "prediction_flips": 0,
+        "avg_input": 505.4,
+        "avg_generated": 2.39,
+        "most_common": [
+          [
+            "AB",
+            72
+          ]
+        ]
+      },
+      "inline": {
+        "n_both_correct": 0,
+        "both_correct_pct": 0,
+        "by_condition": {
+          "available": 0,
+          "fallback": 0,
+          "keep": 0
+        },
+        "both_counterfactuals_correct": 0,
+        "prediction_flips": 0,
+        "avg_input": 1011.81,
+        "avg_generated": 4,
+        "most_common": [
+          [
+            "AB",
+            72
+          ]
+        ]
+      },
+      "fresh": {
+        "n_both_correct": 1,
+        "both_correct_pct": 1.39,
+        "by_condition": {
+          "available": 1,
+          "fallback": 0,
+          "keep": 0
+        },
+        "both_counterfactuals_correct": 0,
+        "prediction_flips": 8,
+        "avg_input": 992.81,
+        "avg_generated": 4,
+        "most_common": [
+          [
+            "AA",
+            34
+          ],
+          [
+            "AI",
+            33
+          ],
+          [
+            "AB",
+            5
+          ]
+        ]
+      },
+      "slice": {
+        "n_both_correct": 1,
+        "both_correct_pct": 1.39,
+        "by_condition": {
+          "available": 1,
+          "fallback": 0,
+          "keep": 0
+        },
+        "both_counterfactuals_correct": 0,
+        "prediction_flips": 1,
+        "avg_input": 581.4,
+        "avg_generated": 4,
+        "most_common": [
+          [
+            "AA",
+            65
+          ],
+          [
+            "AI",
+            4
+          ],
+          [
+            "AL",
+            3
+          ]
+        ]
+      }
+    },
+    "edges": {
+      "fresh minus inline": {
+        "win": 1,
+        "loss": 0,
+        "tie": 71,
+        "pp": 1.39,
+        "paired_cluster_bootstrap95_pp": [
+          0.0,
+          4.17
+        ],
+        "degenerate_resampling": false
+      },
+      "slice minus inline": {
+        "win": 1,
+        "loss": 0,
+        "tie": 71,
+        "pp": 1.39,
+        "paired_cluster_bootstrap95_pp": [
+          0.0,
+          4.17
+        ],
+        "degenerate_resampling": false
+      },
+      "inline minus joint": {
+        "win": 0,
+        "loss": 0,
+        "tie": 72,
+        "pp": 0,
+        "paired_cluster_bootstrap95_pp": [
+          0.0,
+          0.0
+        ],
+        "degenerate_resampling": true
+      },
+      "slice minus fresh": {
+        "win": 0,
+        "loss": 0,
+        "tie": 72,
+        "pp": 0,
+        "paired_cluster_bootstrap95_pp": [
+          0.0,
+          0.0
+        ],
+        "degenerate_resampling": true
+      },
+      "slice minus joint": {
+        "win": 1,
+        "loss": 0,
+        "tie": 71,
+        "pp": 1.39,
+        "paired_cluster_bootstrap95_pp": [
+          0.0,
+          4.17
+        ],
+        "degenerate_resampling": false
+      }
+    }
+  },
+  "choices": {
+    "scope": "Synthetic decisions, fixed preprocessing, no user simulator or tool loop, no learned routing.",
+    "n_pairs": 12,
+    "n_cases": 48,
+    "n_model_requests": 288,
+    "distinct_prompt_texts": 252,
+    "modes": {
+      "joint": {
+        "n_both_correct": 11,
+        "both_correct_pct": 22.92,
+        "by_condition": {
+          "available": 8,
+          "fallback": 3,
+          "keep": 0,
+          "unspecified": 0
+        },
+        "both_counterfactuals_correct": 0,
+        "prediction_flips": 5,
+        "avg_input": 132.67,
+        "avg_generated": 5.88,
+        "most_common": [
+          [
+            "primary,primary",
+            22
+          ],
+          [
+            "primary,backup",
+            8
+          ],
+          [
+            "keep,keep",
+            7
+          ]
+        ]
+      },
+      "inline": {
+        "n_both_correct": 11,
+        "both_correct_pct": 22.92,
+        "by_condition": {
+          "available": 4,
+          "fallback": 3,
+          "keep": 1,
+          "unspecified": 3
+        },
+        "both_counterfactuals_correct": 1,
+        "prediction_flips": 9,
+        "avg_input": 268,
+        "avg_generated": 5.1,
+        "most_common": [
+          [
+            "keep,keep",
+            10
+          ],
+          [
+            "keep,ask",
+            10
+          ],
+          [
+            "primary,ask",
+            7
+          ]
+        ]
+      },
+      "fresh": {
+        "n_both_correct": 5,
+        "both_correct_pct": 10.42,
+        "by_condition": {
+          "available": 0,
+          "fallback": 1,
+          "keep": 3,
+          "unspecified": 1
+        },
+        "both_counterfactuals_correct": 1,
+        "prediction_flips": 8,
+        "avg_input": 248.75,
+        "avg_generated": 5.79,
+        "most_common": [
+          [
+            "keep,keep",
+            10
+          ],
+          [
+            "primary,keep",
+            10
+          ],
+          [
+            "keep,backup",
+            9
+          ]
+        ]
+      },
+      "slice": {
+        "n_both_correct": 0,
+        "both_correct_pct": 0,
+        "by_condition": {
+          "available": 0,
+          "fallback": 0,
+          "keep": 0,
+          "unspecified": 0
+        },
+        "both_counterfactuals_correct": 0,
+        "prediction_flips": 11,
+        "avg_input": 209.67,
+        "avg_generated": 4.27,
+        "most_common": [
+          [
+            "keep,keep",
+            24
+          ],
+          [
+            "backup,keep",
+            9
+          ],
+          [
+            "keep,ask",
+            5
+          ]
+        ]
+      }
+    },
+    "edges": {
+      "fresh minus inline": {
+        "win": 2,
+        "loss": 8,
+        "tie": 38,
+        "pp": -12.5,
+        "paired_cluster_bootstrap95_pp": [
+          -27.08,
+          0.0
+        ],
+        "degenerate_resampling": false
+      },
+      "slice minus inline": {
+        "win": 0,
+        "loss": 11,
+        "tie": 37,
+        "pp": -22.92,
+        "paired_cluster_bootstrap95_pp": [
+          -39.58,
+          -8.33
+        ],
+        "degenerate_resampling": false
+      },
+      "inline minus joint": {
+        "win": 5,
+        "loss": 5,
+        "tie": 38,
+        "pp": 0.0,
+        "paired_cluster_bootstrap95_pp": [
+          -14.58,
+          14.58
+        ],
+        "degenerate_resampling": false
+      },
+      "slice minus fresh": {
+        "win": 0,
+        "loss": 5,
+        "tie": 43,
+        "pp": -10.42,
+        "paired_cluster_bootstrap95_pp": [
+          -22.92,
+          0.0
+        ],
+        "degenerate_resampling": false
+      },
+      "slice minus joint": {
+        "win": 0,
+        "loss": 11,
+        "tie": 37,
+        "pp": -22.92,
+        "paired_cluster_bootstrap95_pp": [
+          -31.25,
+          -14.58
+        ],
+        "degenerate_resampling": false
+      }
+    }
+  }
+}

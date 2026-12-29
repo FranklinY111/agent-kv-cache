@@ -1,0 +1,135 @@
+{
+  "model": "Qwen3-1.7B-Q4_K_M.gguf",
+  "model_sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "server_sha256": "86acb3118f9b8ebe206c73a16a8112200388b39fed1355aa6c8ff9e9fb266f20",
+  "requests": 342,
+  "scope": "One delegated next-tool decision, no execution or feedback.",
+  "domains": {
+    "retail": {
+      "n": 64,
+      "users": 40,
+      "qwen": {
+        "covered": 24,
+        "correct": 21,
+        "first": 6,
+        "mean_tools": 3.0
+      },
+      "linear": {
+        "covered": 59,
+        "correct": 39,
+        "first": 54,
+        "mean_tools": 3.0
+      },
+      "compiled": {
+        "covered": 54,
+        "correct": 43,
+        "first": null,
+        "mean_tools": 2.40625
+      },
+      "qwen_minus_linear": {
+        "coverage": {
+          "difference": -0.546875,
+          "ci95": [
+            -0.6666666666666666,
+            -0.4142857142857143
+          ],
+          "gained": 2,
+          "lost": 37
+        },
+        "accuracy": {
+          "difference": -0.28125,
+          "ci95": [
+            -0.4,
+            -0.16393442622950818
+          ],
+          "gained": 2,
+          "lost": 20
+        }
+      }
+    },
+    "airline": {
+      "n": 50,
+      "users": 34,
+      "qwen": {
+        "covered": 24,
+        "correct": 20,
+        "first": 5,
+        "mean_tools": 3.0
+      },
+      "linear": {
+        "covered": 46,
+        "correct": 27,
+        "first": 33,
+        "mean_tools": 3.0
+      },
+      "compiled": {
+        "covered": 39,
+        "correct": 33,
+        "first": null,
+        "mean_tools": 2.86
+      },
+      "qwen_minus_linear": {
+        "coverage": {
+          "difference": -0.44,
+          "ci95": [
+            -0.6122448979591837,
+            -0.28256102212051937
+          ],
+          "gained": 2,
+          "lost": 24
+        },
+        "accuracy": {
+          "difference": -0.14,
+          "ci95": [
+            -0.3333333333333333,
+            0.038461538461538464
+          ],
+          "gained": 7,
+          "lost": 14
+        }
+      }
+    },
+    "pooled": {
+      "n": 114,
+      "users": 74,
+      "qwen": {
+        "covered": 48,
+        "correct": 41,
+        "first": 11,
+        "mean_tools": 3.0
+      },
+      "linear": {
+        "covered": 105,
+        "correct": 66,
+        "first": 87,
+        "mean_tools": 3.0
+      },
+      "compiled": {
+        "covered": 93,
+        "correct": 76,
+        "first": null,
+        "mean_tools": 2.6052631578947367
+      },
+      "qwen_minus_linear": {
+        "coverage": {
+          "difference": -0.5,
+          "ci95": [
+            -0.5984266881412551,
+            -0.39823008849557523
+          ],
+          "gained": 4,
+          "lost": 61
+        },
+        "accuracy": {
+          "difference": -0.21929824561403508,
+          "ci95": [
+            -0.3302772771952818,
+            -0.1111111111111111
+          ],
+          "gained": 9,
+          "lost": 34
+        }
+      }
+    }
+  }
+}

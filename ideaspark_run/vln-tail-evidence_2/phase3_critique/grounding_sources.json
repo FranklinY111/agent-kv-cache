@@ -1,0 +1,40 @@
+{
+  "contract_version": 2,
+  "papers": {
+    "arxiv:2512.18571": {
+      "status": "cached",
+      "method_chars": 5059,
+      "file": "phase0/fulltext/arxiv_2512.18571.md"
+    },
+    "arxiv:2605.06223": {
+      "status": "cached",
+      "method_chars": 1899,
+      "file": "phase0/fulltext/arxiv_2605.06223.md"
+    },
+    "arxiv:2609.27526": {
+      "status": "cached",
+      "method_chars": 14053,
+      "file": "phase0/fulltext/arxiv_2609.27526.md"
+    },
+    "arxiv:2611.36423": {
+      "status": "cached",
+      "method_chars": 8186,
+      "file": "phase0/fulltext/arxiv_2611.36423.md"
+    },
+    "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6": {
+      "status": "cached",
+      "method_chars": 16276,
+      "file": "phase0/fulltext/semanticscholar_326859d7521c131d54271859d7fa3cee5f85b5a6.md"
+    },
+    "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0": {
+      "status": "cached",
+      "method_chars": 7211,
+      "file": "phase0/fulltext/semanticscholar_34593867c84d9e075bfdf14a04b253f143543ce0.md"
+    },
+    "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813": {
+      "status": "cached",
+      "method_chars": 12882,
+      "file": "phase0/fulltext/semanticscholar_5b8272ba5916f2d9131eb50e6c811fd39cc0d813.md"
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "orders": {
+    "ambient-light-color": [
+      "get_ambient_light_status_and_color",
+      "get_car_color",
+      "get_user_preferences",
+      "set_ambient_lights"
+    ],
+    "calendar-read": [
+      "get_entries_from_calendar"
+    ],
+    "climate-air-circulation": [
+      "get_climate_settings",
+      "get_user_preferences",
+      "set_air_circulation"
+    ],
+    "climate-air-conditioning": [
+      "get_climate_settings",
+      "get_temperature_inside_car",
+      "get_vehicle_window_positions",
+      "open_close_window",
+      "set_air_conditioning",
+      "set_fan_speed"
+    ],
+    "climate-airflow-direction": [
+      "get_climate_settings",
+      "get_user_preferences",
+      "set_fan_airflow_direction"
+    ],
+    "climate-fan-speed": [
+      "get_climate_settings",
+      "get_user_preferences",
+      "set_fan_speed"
+    ],
+    "climate-seat-heating": [
+      "get_seat_heating_level",
+      "get_seats_occupancy",
+      "get_user_preferences",
+      "set_seat_heating"
+    ],
+    "climate-steering-wheel-heating": [
+      "get_seat_heating_level",
+      "get_user_preferences",
+      "set_steering_wheel_heating"
+    ],
+    "climate-temperature": [
+      "get_climate_settings",
+      "get_seat_heating_level",
+      "get_temperature_inside_car",
+      "get_user_preferences",
+      "set_climate_temperature"
+    ],
+    "climate-window-defrost": [
+      "get_climate_settings",
+      "get_user_preferences",
+      "get_vehicle_window_positions",
+      "open_close_window",
+      "set_air_conditioning",
+      "set_fan_airflow_direction",
+      "set_fan_speed",
+      "set_window_defrost"
+    ],
+    "contacts-lookup": [
+      "get_contact_id_by_contact_name",
+      "get_contact_information",
+      "get_user_preferences"
+    ],
+    "ev-range-feasibility": [
+      "calculate_charging_time_by_soc",
+      "get_charging_specs_and_status",
+      "get_current_navigation_state",
+      "get_distance_by_soc",
+      "get_location_id_by_location_name",
+      "get_routes_from_start_to_destination",
+      "get_user_preferences",
+      "search_poi_along_the_route",
+      "search_poi_at_location"
+    ],
+    "ev-trip-plan": [
+      "calculate_charging_soc_by_time",
+      "calculate_charging_time_by_soc",
+      "convert_route_distance_and_time",
+      "get_charging_specs_and_status",
+      "get_current_navigation_state",
+      "get_distance_by_soc",
+      "get_location_id_by_location_name",
+      "get_routes_from_start_to_destination",
+      "get_user_preferences",
+      "navigation_add_one_waypoint",
+      "navigation_delete_destination",
+      "navigation_delete_waypoint",
+      "navigation_replace_final_destination",
+      "navigation_replace_one_waypoint",
+      "planning_tool",
+      "search_poi_along_the_route",
+      "search_poi_at_location",
+      "set_new_navigation"
+    ],
+    "exterior-lights-control": [
+      "get_exterior_lights_status",
+      "get_weather",
+      "set_fog_lights",
+      "set_head_lights_high_beams",
+      "set_head_lights_low_beams"
+    ],
+    "navigation-remove-waypoint": [
+      "get_current_navigation_state",
+      "get_location_id_by_location_name",
+      "get_routes_from_start_to_destination",
+      "navigation_delete_destination",
+      "navigation_delete_waypoint"
+    ],
+    "navigation-add-waypoint": [
+      "get_current_navigation_state",
+      "get_location_id_by_location_name",
+      "get_user_preferences",
+      "get_routes_from_start_to_destination",
+      "navigation_add_one_waypoint"
+    ],
+    "navigation-replace-waypoint": [
+      "get_current_navigation_state",
+      "get_location_id_by_location_name",
+      "get_user_preferences",
+      "get_routes_from_start_to_destination",
+      "navigation_replace_one_waypoint"
+    ],
+    "navigation-change-destination": [
+      "get_current_navigation_state",
+      "get_location_id_by_location_name",
+      "get_user_preferences",
+      "get_routes_from_start_to_destination",
+      "set_new_navigation",
+      "call_phone_by_number",
+      "delete_current_navigation",
+      "get_charging_specs_and_status",
+      "get_distance_by_soc",
+      "navigation_delete_destination",
+      "navigation_delete_waypoint",
+      "navigation_replace_final_destination",
+      "navigation_replace_one_waypoint",
+      "search_poi_along_the_route",
+      "search_poi_at_location"
+    ],
+    "navigation-start": [
+      "get_current_navigation_state",
+      "get_location_id_by_location_name",
+      "get_user_preferences",
+      "get_routes_from_start_to_destination",
+      "set_new_navigation"
+    ],
+    "poi-search": [
+      "get_current_navigation_state",
+      "get_location_id_by_location_name",
+      "get_user_preferences",
+      "convert_route_distance_and_time",
+      "get_distance_by_soc",
+      "search_poi_along_the_route",
+      "search_poi_at_location"
+    ],
+    "navigation-conditional-by-weather": [
+      "calculate_datetime",
+      "get_location_id_by_location_name",
+      "get_routes_from_start_to_destination",
+      "get_weather",
+      "navigation_replace_final_destination",
+      "search_poi_at_location",
+      "set_new_navigation"
+    ],
+    "navigation-remove-destination": [
+      "get_current_navigation_state",
+      "get_location_id_by_location_name",
+      "navigation_delete_destination"
+    ],
+    "navigation-status": [
+      "get_current_navigation_state"
+    ],
+    "place-phone-call": [
+      "call_phone_by_number"
+    ],
+    "reading-lights-control": [
+      "get_seats_occupancy",
+      "set_reading_light"
+    ],
+    "send-email": [
+      "get_location_id_by_location_name",
+      "get_user_preferences",
+      "get_weather",
+      "send_email"
+    ],
+    "sunroof": [
+      "get_sunroof_and_sunshade_position",
+      "get_user_preferences",
+      "get_weather",
+      "open_close_sunroof",
+      "open_close_sunshade"
+    ],
+    "sunshade": [
+      "get_sunroof_and_sunshade_position",
+      "get_user_preferences",
+      "get_weather",
+      "open_close_sunshade"
+    ],
+    "trunk-door": [
+      "get_trunk_door_position",
+      "get_weather",
+      "open_close_trunk_door"
+    ],
+    "windows-open-and-position": [
+      "get_climate_settings",
+      "get_vehicle_window_positions",
+      "open_close_window"
+    ]
+  },
+  "token_lengths": {
+    "calculate_charging_soc_by_time": 199,
+    "calculate_charging_time_by_soc": 233,
+    "calculate_datetime": 221,
+    "call_phone_by_number": 63,
+    "convert_route_distance_and_time": 118,
+    "delete_current_navigation": 56,
+    "get_ambient_light_status_and_color": 72,
+    "get_car_color": 45,
+    "get_charging_specs_and_status": 106,
+    "get_climate_settings": 68,
+    "get_contact_id_by_contact_name": 115,
+    "get_contact_information": 99,
+    "get_current_navigation_state": 162,
+    "get_distance_by_soc": 141,
+    "get_entries_from_calendar": 112,
+    "get_exterior_lights_status": 60,
+    "get_location_id_by_location_name": 90,
+    "get_routes_from_start_to_destination": 207,
+    "get_seat_heating_level": 51,
+    "get_seats_occupancy": 49,
+    "get_sunroof_and_sunshade_position": 55,
+    "get_temperature_inside_car": 50,
+    "get_trunk_door_position": 50,
+    "get_user_preferences": 441,
+    "get_vehicle_window_positions": 49,
+    "get_weather": 271,
+    "navigation_add_one_waypoint": 293,
+    "navigation_delete_destination": 112,
+    "navigation_delete_waypoint": 189,
+    "navigation_replace_final_destination": 151,
+    "navigation_replace_one_waypoint": 272,
+    "open_close_sunroof": 109,
+    "open_close_sunshade": 109,
+    "open_close_trunk_door": 80,
+    "open_close_window": 158,
+    "planning_tool": 485,
+    "search_poi_along_the_route": 373,
+    "search_poi_at_location": 272,
+    "send_email": 153,
+    "set_air_circulation": 92,
+    "set_air_conditioning": 80,
+    "set_ambient_lights": 159,
+    "set_climate_temperature": 139,
+    "set_fan_airflow_direction": 106,
+    "set_fan_speed": 84,
+    "set_fog_lights": 77,
+    "set_head_lights_high_beams": 87,
+    "set_head_lights_low_beams": 82,
+    "set_new_navigation": 160,
+    "set_reading_light": 140,
+    "set_seat_heating": 122,
+    "set_steering_wheel_heating": 88,
+    "set_window_defrost": 116
+  },
+  "transition_counts": "development only"
+}

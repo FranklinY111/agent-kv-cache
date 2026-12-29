@@ -1,0 +1,214 @@
+[
+  {
+    "title": "Ask When It Pays: Cost-Aware Open-Ended Interaction for Instance Goal Navigation",
+    "title_norm": "ask when it pays cost aware open ended interaction for instance goal navigation",
+    "abstract": "Instance Goal Navigation (IGN) requires an embodied agent to find a specific object instance among distractors from an under-specified natural-language description. Such ambiguity often cannot be resolved from perception and language alone, making interaction with an oracle a natural mechanism for disambiguation. Prior interactive methods allow oracle queries but treat lightweight clarification and route-level guidance alike, letting agents boost success rate through repeated high-information questions rather than by resolving the underlying ambiguity efficiently. We recast interactive IGN as a cost-sensitive uncertainty-reduction problem, where the agent should ask the question whose answer provides the largest reduction in navigation uncertainty relative to its penalty. To this end, we apply an information-gain analysis on existing navigation corpora to identify which cues reduce navigation uncertainty, yielding a compact set of question types and data-derived weights. However, existing interactive navigation benchmarks do not model the cost of different question types or evaluate how efficiently agents use interaction, making them unsuitable for studying cost-sensitive interaction. Based on this taxonomy, we construct a benchmark for diagnosing interaction behavior and efficiency, together with a Weighted Success Rate metric that penalizes each query by its derived cost. We further propose a zero-shot MLLM navigator that selectively queries at each decision step only when the expected uncertainty reduction justifies the interaction cost.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Xun-Yi Zhao",
+      "Si-Hao Lin",
+      "Geng-Ze Zhou",
+      "Ze-Rui Li",
+      "Shi-Jie Li",
+      "Weizhi Tao"
+    ],
+    "citations": 4,
+    "source": "semanticscholar",
+    "source_id": "5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "doi": "10.48550/arXiv.2606.03175",
+    "arxiv_id": "2606.03175",
+    "dblp_key": "journals/corr/abs-2606-03175",
+    "paper_url": "https://www.semanticscholar.org/paper/5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "published_iso": "2026-06-02",
+    "from_query": [
+      "interactive navigation clarification questions"
+    ],
+    "year_month": "2026-06",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "CoReMem: Coverage-Aware Multi-Resolution Spatial Memory for Vision-Language Navigation",
+    "title_norm": "coremem coverage aware multi resolution spatial memory for vision language navig",
+    "abstract": "Vision-language navigation (VLN) requires agents to integrate spatial information across time under partial observability. However, accumulated environmental information poses a challenge to the bounded context of vision-language models (VLMs), making it difficult to balance global spatial coverage and fine-grained local geometry. We propose CoReMem, a coverage-aware multi-resolution spatial memory framework that enables effective utilization of long-term spatial information under a fixed representation budget through structured bird's-eye-view (BEV) representations and adaptive spatial organization. CoReMem incrementally fuses cross-view RGB-depth (RGB-D) observations in a unified world coordinate system to construct persistent multi-resolution BEV memory. We introduce a coverage-guided coarse-to-fine spatial allocation mechanism that preserves the structure of explored environments while adaptively refining local geometry within a fixed node budget. In addition, an object-centric semantic memory with ownership-consistent region organization, together with a type-aware spatial interaction encoder, integrates multi-scale geometric structures and cross-view semantic relationships into compact spatial representations that condition a frozen vision-language navigation policy. Experiments on Room-to-Room Continuous Environments (R2R-CE) and Room-Across-Room (RxR-CE) unseen validation splits achieve success rate/path-length-weighted success (SR/SPL) of 63.8%/57.6% and 61.8%/53.5%, respectively.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Han Zhou",
+      "Rui-Qi Zeng",
+      "Lucy Jiao",
+      "Zhe-Jia Wen",
+      "Jian-Ya Guo",
+      "Teng-Teng Pan"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "a3eb4170c9e3cfd26590d88e75851a60201c034f",
+    "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+    "doi": "",
+    "arxiv_id": "2612.01187",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/a3eb4170c9e3cfd26590d88e75851a60201c034f",
+    "published_iso": "2026-12-01",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+    "title_norm": "recurnav a vision language navigation harness with recursively evolving spatio t",
+    "abstract": "Reliable vision-language navigation requires tracking instruction progress during execution and using past failures to improve subsequent decisions. We present RecurNav, a training-free navigation harness that combines spatio-temporal route memory with recursively evolving experience memory for a frozen vision-language model (VLM). Within an attempt, route memory organizes task progress, visual history, and local geometry around the active subgoal. Together with measured motion, this memory enables the navigator to assess progress and correct its course during waypoint execution. Across attempts, recursive self-improvement (RSI) distills failed trajectories into conditional lessons and reviews them against the same trajectory observations and event records used for distillation. The harness retrieves relevant cases and lessons to guide verification of subgoal completion and stopping. Unresolved routes are retried with the updated memory, and their latest failures inform the next round of distillation and review. With GPT-6.1-sol, RecurNav achieves 76% success on OpenNav-100 and 67% on a 100-route RxR-CE subset, using 37% fewer tokens than MIP Minimal on RxR-CE. With Qwen3.8-27B, experience-guided retries increase cumulative success on OpenNav-100 about 15%.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [
+      "Review"
+    ],
+    "authors": [
+      "Zhi-Kai Wang",
+      "Yu-Hang Peng",
+      "Jing-Zhi Huang",
+      "Yu-Hao Wu",
+      "Yu-Tong Du",
+      "Xiao-Ji Zheng"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "d0c212558112a44720fb195292748f1ac859d46e",
+    "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+    "doi": "",
+    "arxiv_id": "2611.39306",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/d0c212558112a44720fb195292748f1ac859d46e",
+    "published_iso": "2026-11-29",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-11",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+    "title_norm": "esearch r1 learning cost aware mllm agents for interactive embodied search via r",
+    "abstract": "Multimodal Large Language Models (MLLMs) have empowered embodied agents with remarkable capabilities in planning and reasoning. However, when facing ambiguous natural language instructions (e.g.,\"fetch the tool\"in a cluttered room), current agents often fail to balance the high cost of physical exploration against the cognitive cost of human interaction. They typically treat disambiguation as a passive perception problem, lacking the strategic reasoning to minimize total task execution costs. To bridge this gap, we propose ESearch-R1, a cost-aware embodied reasoning framework that unifies interactive dialogue (Ask), episodic memory retrieval (GetMemory), and physical navigation (Navigate) into a single decision process. We introduce HC-GRPO (Heterogeneous Cost-Aware Group Relative Policy Optimization). Unlike traditional PPO which relies on a separate value critic, HC-GRPO optimizes the MLLM by sampling groups of reasoning trajectories and reinforcing those that achieve the optimal trade-off between information gain and heterogeneous costs (e.g., navigate time, and human attention). Extensive experiments in AI2-THOR demonstrate that ESearch-R1 significantly outperforms standard ReAct-based agents. It improves task success rates while reducing total operational costs by approximately 50\\%, validating the effectiveness of GRPO in aligning MLLM agents with physical world constraints.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Weijie Zhou",
+      "Xuangtang Xiong",
+      "Ye Tian",
+      "Li-Jun Yue",
+      "Xin-Yu Wu",
+      "Wei Li"
+    ],
+    "citations": 2,
+    "source": "semanticscholar",
+    "source_id": "72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+    "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+    "doi": "10.48550/arXiv.2512.18571",
+    "arxiv_id": "2512.18571",
+    "dblp_key": "journals/corr/abs-2512-18571",
+    "paper_url": "https://www.semanticscholar.org/paper/72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+    "published_iso": "2025-12-21",
+    "from_query": [
+      "embodied navigation episodic memory retrieval"
+    ],
+    "year_month": "2025-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+    "title_norm": "lookstep efficient vision language navigation with linguistic foresight and even",
+    "year": 2026,
+    "published_iso": "2026-09-02",
+    "authors": [
+      "Yu, Kun-Yang",
+      "Li, Yingzhe",
+      "Xu, Hongyu",
+      "Tian, Shi-Yu",
+      "Zhou, Zhi",
+      "Chen, Yang"
+    ],
+    "source": "arxiv",
+    "source_id": "2609.02350",
+    "arxiv_id": "2609.02350",
+    "venue": "arXiv",
+    "abstract": "Vision-Language Navigation (VLN) requires an embodied agent to follow natural-language instructions in unseen environments. Recent progress has been largely driven by Multimodal Large Language Models (MLLMs). Existing methods follow a next-step action prediction paradigm, supervising only the expert action, which requires a high quantity of data for training. They also rely on cognitive maps, accumulated historical frames, or external 3D tools to maintain states, leading to high computational and memory overhead. To realize resource efficiency VLN, we propose LookStep, a unified end-to-end framework that combines Language Centric Future State Modeling and Event Driven Rolling Memory that uses language labels to generate coarse-grained navigation progress and future states for each candidate action, while autonomously deciding whether to write each observation into a bounded rolling memory with a semantic role. We validate LookStep empirically. On VLN-CE tasks, LookStep outperforms existing methods under the same training settings, achieving a 49.7\\% success rate on R2R-CE Val-Unseen with better memory efficiency and less data usage. Code and model is available at this https URL .",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2609.02350",
+    "retrieved_via": "host_web",
+    "host_why": "2026-09，直接将语言预判与事件驱动记忆用于 VLN，是判断何时写入导航记忆的首要对照。",
+    "relevance": "core",
+    "paper_id": "arxiv:2609.02350"
+  },
+  {
+    "title": "STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation",
+    "title_norm": "stegnav spatio temporal event graph reasoning for multimodal lifelong object nav",
+    "year": 2026,
+    "published_iso": "2026-08-28",
+    "authors": [
+      "Chen, Yang",
+      "Huang, Zhenyu",
+      "Fu, Wenbo",
+      "Peng, Danyang",
+      "Tian, Shi-Yu",
+      "Yu, Kun-Yang"
+    ],
+    "source": "arxiv",
+    "source_id": "2608.28279",
+    "arxiv_id": "2608.28279",
+    "venue": "arXiv",
+    "abstract": "Multimodal lifelong navigation requires an agent to autonomously explore unseen environments while sequentially completing navigation tasks specified by object categories, language descriptions, or reference images. Existing methods primarily accomplish these tasks by constructing state-centric semantic scene graphs. By treating scene graphs as persistent repositories of semantic observations, these methods struggle to distinguish similar instances, jointly represent semantic targets and exploration frontiers, and effectively exploit navigation memory and trajectory experience. To address these limitations, we propose Spatio-Temporal Event Graph Navigation (STEGNav), a training-free framework that extends conventional scene graphs into spatio-temporal event graphs along complementary spatial and temporal axes. The spatial axis performs query-conditioned instance grounding and jointly represents semantic targets and occupancy-aware exploration frontiers characterized by reachability, path cost, and exploration utility. The temporal axis employs trajectory-aware dual-window memory to retain recent decision--trajectory events and verified cross-subtask navigation outcomes. A VLM-based navigation agent reasons over the resulting spatio-temporal event graph and selects either a target instance or an exploration frontier as its next navigation goal. STEGNav achieves 66.3% SR and 39.7 SPL on GOAT-Bench, as well as SR scores of 64.0% and 69.4% on HM3Dv1 and HM3Dv2, respectively. Ablation studies and error analyses validate the complementary effects of the two axes, demonstrating that event-driven spatio-temporal representations improve navigation reliability and cross-subtask experience reuse.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2608.28279",
+    "retrieved_via": "host_web",
+    "host_why": "2026-08，时空事件图直接对应导航记忆中事件、地点与时间关系的组织和推理。",
+    "relevance": "core",
+    "paper_id": "arxiv:2608.28279"
+  },
+  {
+    "title": "LERR-Nav: Learning to Coordinate Exploration, Recovery, and Reminiscing for Object Navigation",
+    "title_norm": "lerr nav learning to coordinate exploration recovery and reminiscing for object ",
+    "year": 2026,
+    "published_iso": "2026-10-11",
+    "authors": [
+      "Huang, Jingzhi",
+      "Huang, Junkai",
+      "Peng, Yuhang",
+      "Mu, Keyu",
+      "Huang, Hailong",
+      "Yang, Haoyang"
+    ],
+    "source": "arxiv",
+    "source_id": "2610.15362",
+    "arxiv_id": "2610.15362",
+    "venue": "arXiv",
+    "abstract": "Object Navigation in unseen environments remains a fundamental challenge in embodied AI, as it requires agents to generalize visual and spatial reasoning to novel layouts. While recent advances in large language model (LLM) and vision-language model (VLM) have enhanced semantic mapping, spatial memory, and waypoint selecting for navigation, successful navigation requires more than selecting the next promising waypoint. A robot must also recognize stalled progress, escape unproductive behaviors, and revisit overlooked target cues. Addressing these challenges requires both specialized navigation strategies and a high-level policy that coordinates their execution. Motivated by the analysis of failed navigation episodes, we propose LERR-Nav, an object navigation framework that coordinates exploration, recovery, and reminiscing through a learned high-level policy. The framework comprises four complementary navigation strategies: value-function-guided exploration, LLM-guided exploration, recovery from stalled or repetitive behavior, and memory-guided reminiscing. To support history-aware coordination, we maintain the execution memory that preserves textual summaries of all strategy executions alongside a sliding window of map sequences. To learn the coordination policy, we initialize a high-level vision-language agent from Qwen2.5-VL-7B-Instruct and train it through a two-stage curriculum. The first stage uses map-centric supervised fine-tuning (SFT) to establish spatial grounding. The second stage performs SFT on variable-length navigation segments to learn which navigation strategy to invoke next based on current maps and the hybrid execution memory. Experiments on HM3D and MP3D demonstrate state-of-the-art navigation performance, while ablation studies validate the contributions of individual components.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2610.15362",
+    "retrieved_via": "host_web",
+    "host_why": "2026-10，直接研究探索、纠错与回忆的协调，可用于检验加入询问动作后能解决哪些额外决策难题。",
+    "relevance": "core",
+    "paper_id": "arxiv:2610.15362"
+  }
+]

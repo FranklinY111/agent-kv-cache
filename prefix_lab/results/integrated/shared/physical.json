@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "domain": "retail",
+      "family": "complete",
+      "step": 0,
+      "similarity": 0.9999999403953552,
+      "previous": 0,
+      "fresh": 3942,
+      "ids": 3911,
+      "generation": 8
+    },
+    {
+      "domain": "retail",
+      "family": "complete",
+      "step": 1,
+      "similarity": 0.9989433288574219,
+      "previous": 3911,
+      "fresh": 58,
+      "ids": 3938,
+      "generation": 8
+    },
+    {
+      "domain": "retail",
+      "family": "signature",
+      "step": 0,
+      "similarity": 0.9999999403953552,
+      "previous": 0,
+      "fresh": 1746,
+      "ids": 1715,
+      "generation": 8
+    },
+    {
+      "domain": "retail",
+      "family": "signature",
+      "step": 1,
+      "similarity": 0.9985453486442566,
+      "previous": 1715,
+      "fresh": 58,
+      "ids": 1742,
+      "generation": 8
+    },
+    {
+      "domain": "retail",
+      "family": "register",
+      "step": 0,
+      "similarity": 1.0,
+      "previous": 0,
+      "fresh": 1702,
+      "ids": 1356,
+      "generation": 8
+    },
+    {
+      "domain": "retail",
+      "family": "register",
+      "step": 1,
+      "similarity": 0.9990459084510803,
+      "previous": 1671,
+      "fresh": 58,
+      "ids": 1698,
+      "generation": 8
+    },
+    {
+      "domain": "airline",
+      "family": "complete",
+      "step": 0,
+      "similarity": 1.0,
+      "previous": 0,
+      "fresh": 3503,
+      "ids": 3472,
+      "generation": 8
+    },
+    {
+      "domain": "airline",
+      "family": "complete",
+      "step": 1,
+      "similarity": 0.9990831017494202,
+      "previous": 3472,
+      "fresh": 58,
+      "ids": 3499,
+      "generation": 8
+    },
+    {
+      "domain": "airline",
+      "family": "signature",
+      "step": 0,
+      "similarity": 1.0,
+      "previous": 0,
+      "fresh": 1830,
+      "ids": 1799,
+      "generation": 8
+    },
+    {
+      "domain": "airline",
+      "family": "signature",
+      "step": 1,
+      "similarity": 0.9988210797309875,
+      "previous": 1799,
+      "fresh": 58,
+      "ids": 1826,
+      "generation": 8
+    },
+    {
+      "domain": "airline",
+      "family": "register",
+      "step": 0,
+      "similarity": 0.9999999403953552,
+      "previous": 0,
+      "fresh": 2119,
+      "ids": 1417,
+      "generation": 8
+    },
+    {
+      "domain": "airline",
+      "family": "register",
+      "step": 1,
+      "similarity": 0.9987608790397644,
+      "previous": 2088,
+      "fresh": 58,
+      "ids": 2115,
+      "generation": 8
+    }
+  ],
+  "bounds": {
+    "retail": [
+      {
+        "complete": 3897,
+        "signature": 1701,
+        "register": 1342
+      },
+      4276
+    ],
+    "airline": [
+      {
+        "complete": 3458,
+        "signature": 1785,
+        "register": 1403
+      },
+      3789
+    ]
+  }
+}

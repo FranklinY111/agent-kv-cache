@@ -1,0 +1,26 @@
+{
+  "primary": 642,
+  "drop": 10,
+  "top_different": 0,
+  "focus_different": 0,
+  "proto_different": 0,
+  "required_different": 0,
+  "mode_different": 0,
+  "false_dispatch": 959,
+  "count": 7128,
+  "calls": 3925,
+  "primary_calls": 282,
+  "tool_hits": 2564,
+  "dispatch_hit": 2809,
+  "episodes": 600,
+  "unique_users": 34,
+  "primary_episodes": 50,
+  "longest_history": 16778,
+  "longest_route": 2470,
+  "max_abs_head_diff": 1.3998620946864548e-06,
+  "data": {
+    "gpt-4o-airline.json": "e9e6c0297660c537f83d4fd9c476ce7a9a86ecd2784874b7bfc13be598e37bfa",
+    "sonnet-35-new-airline.json": "fe62fcd514b855b36f156dd4c3c7748597b392b006aff739b53337a9f3ba94d1"
+  },
+  "access_hash": "9d4815b762744fb787b10046fc3a225f76b9b14d6350c5657d69e71300d1cdca"
+}

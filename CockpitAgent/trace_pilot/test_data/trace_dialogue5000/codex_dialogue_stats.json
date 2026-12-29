@@ -1,0 +1,14 @@
+{
+  "turns": 11450,
+  "tool_calls": 45080,
+  "records": 5000,
+  "unique_supervisions": 1000,
+  "model_requests": 0,
+  "model_completion_tokens": 0,
+  "generation_modes": {
+    "codex_authored_realization": 11450
+  },
+  "model": "Codex-authored supervised Chinese realization",
+  "dataset_size_bytes": 230814862,
+  "sha256": "efe8db342f1605d6ae3c5c2d7e1c83c8ed6d8116a89f3829999839ca7abcba29"
+}

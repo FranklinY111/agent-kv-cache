@@ -1,0 +1,1679 @@
+{
+  "revision": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "domains": {
+    "retail": {
+      "tasks": 115,
+      "users": 53,
+      "original": "5a4b2cb59f4d12dea7e4adff24a7f8fada510ead49372ea4a729a82bbb5f49b5",
+      "db_change": 104,
+      "requires_output": 37,
+      "neither": 7,
+      "reference_errors": 24,
+      "reference_checks": 115.0,
+      "records": [
+        {
+          "task": 0,
+          "user": 51,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 1,
+          "user": 51,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 2,
+          "user": 51,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 3,
+          "user": 51,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 4,
+          "user": 51,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 5,
+          "user": 34,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 6,
+          "user": 34,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 7,
+          "user": 34,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 8,
+          "user": 34,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 9,
+          "user": 34,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 10,
+          "user": 36,
+          "fold": 2,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": true
+        },
+        {
+          "task": 11,
+          "user": 36,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 12,
+          "user": 36,
+          "fold": 2,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": true
+        },
+        {
+          "task": 13,
+          "user": 36,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 14,
+          "user": 36,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 15,
+          "user": 15,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 16,
+          "user": 15,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 17,
+          "user": 15,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 18,
+          "user": 33,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 19,
+          "user": 33,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 20,
+          "user": 14,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 21,
+          "user": 14,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 3,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 22,
+          "user": 14,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 23,
+          "user": 41,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 24,
+          "user": 41,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 25,
+          "user": 19,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 26,
+          "user": 19,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": true
+        },
+        {
+          "task": 27,
+          "user": 19,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 28,
+          "user": 19,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 29,
+          "user": 19,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 30,
+          "user": 39,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 31,
+          "user": 39,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 32,
+          "user": 39,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 33,
+          "user": 38,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 34,
+          "user": 38,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 35,
+          "user": 2,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 36,
+          "user": 10,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 37,
+          "user": 10,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 38,
+          "user": 10,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 39,
+          "user": 16,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 40,
+          "user": 20,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 41,
+          "user": 35,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 42,
+          "user": 35,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 43,
+          "user": 31,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 44,
+          "user": 0,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 45,
+          "user": 9,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 46,
+          "user": 9,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 2,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 47,
+          "user": 9,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 2,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 48,
+          "user": 9,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 49,
+          "user": 0,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 50,
+          "user": 8,
+          "fold": 1,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": true
+        },
+        {
+          "task": 51,
+          "user": 42,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 52,
+          "user": 42,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 53,
+          "user": 42,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 54,
+          "user": 4,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 55,
+          "user": 4,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 56,
+          "user": 21,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 57,
+          "user": 21,
+          "fold": 3,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 58,
+          "user": 21,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 59,
+          "user": 52,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 60,
+          "user": 6,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 61,
+          "user": 6,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 62,
+          "user": 6,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 63,
+          "user": 6,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 64,
+          "user": 18,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 65,
+          "user": 25,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 66,
+          "user": 1,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 67,
+          "user": 37,
+          "fold": 3,
+          "db_change": false,
+          "requires_output": true,
+          "errors": 2,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 68,
+          "user": 37,
+          "fold": 3,
+          "db_change": false,
+          "requires_output": true,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 69,
+          "user": 13,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 70,
+          "user": 41,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 71,
+          "user": 23,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 72,
+          "user": 23,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 73,
+          "user": 17,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 74,
+          "user": 26,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 75,
+          "user": 28,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 76,
+          "user": 5,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 77,
+          "user": 22,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 78,
+          "user": 46,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 79,
+          "user": 12,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 80,
+          "user": 3,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 81,
+          "user": 24,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 82,
+          "user": 7,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 83,
+          "user": 7,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 84,
+          "user": 7,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 85,
+          "user": 49,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 86,
+          "user": 49,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 87,
+          "user": 49,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 88,
+          "user": 11,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 89,
+          "user": 40,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 90,
+          "user": 12,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 91,
+          "user": 32,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 92,
+          "user": 32,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 93,
+          "user": 27,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 94,
+          "user": 27,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 95,
+          "user": 27,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 96,
+          "user": 27,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 97,
+          "user": 50,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 98,
+          "user": 50,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 99,
+          "user": 42,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 100,
+          "user": 42,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 101,
+          "user": 29,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 102,
+          "user": 37,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 103,
+          "user": 37,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 104,
+          "user": 30,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 105,
+          "user": 30,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 106,
+          "user": 0,
+          "fold": 4,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 1,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 107,
+          "user": 43,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 108,
+          "user": 45,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 109,
+          "user": 48,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 110,
+          "user": 44,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 111,
+          "user": 44,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 112,
+          "user": 47,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 113,
+          "user": 47,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 114,
+          "user": 46,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        }
+      ]
+    },
+    "airline": {
+      "tasks": 50,
+      "users": 34,
+      "original": "4587e6b48ad2b2c4f3e1fecb40aabec7bb2286513273b8f8cec3f5865222f290",
+      "db_change": 30,
+      "requires_output": 4,
+      "neither": 19,
+      "reference_errors": 0,
+      "reference_checks": 50.0,
+      "records": [
+        {
+          "task": 0,
+          "user": 20,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 1,
+          "user": 24,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 2,
+          "user": 25,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 3,
+          "user": 29,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 4,
+          "user": 26,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 5,
+          "user": 26,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 6,
+          "user": 1,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 7,
+          "user": 1,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 8,
+          "user": 22,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 9,
+          "user": 22,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 10,
+          "user": 19,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 11,
+          "user": 11,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 12,
+          "user": 4,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 13,
+          "user": 13,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": true
+        },
+        {
+          "task": 14,
+          "user": 6,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 15,
+          "user": 14,
+          "fold": 1,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 16,
+          "user": 10,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 17,
+          "user": 16,
+          "fold": 3,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 18,
+          "user": 3,
+          "fold": 4,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 19,
+          "user": 27,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 20,
+          "user": 15,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 21,
+          "user": 7,
+          "fold": 4,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 22,
+          "user": 12,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 23,
+          "user": 33,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 24,
+          "user": 33,
+          "fold": 3,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 25,
+          "user": 0,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 26,
+          "user": 0,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 27,
+          "user": 0,
+          "fold": 2,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 28,
+          "user": 2,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 29,
+          "user": 2,
+          "fold": 4,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 30,
+          "user": 30,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 31,
+          "user": 21,
+          "fold": 3,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 32,
+          "user": 31,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 33,
+          "user": 31,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 34,
+          "user": 8,
+          "fold": 0,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 35,
+          "user": 32,
+          "fold": 1,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": true
+        },
+        {
+          "task": 36,
+          "user": 32,
+          "fold": 1,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": true
+        },
+        {
+          "task": 37,
+          "user": 18,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 38,
+          "user": 31,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": true
+        },
+        {
+          "task": 39,
+          "user": 31,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 40,
+          "user": 31,
+          "fold": 0,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 41,
+          "user": 5,
+          "fold": 1,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 42,
+          "user": 5,
+          "fold": 1,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 43,
+          "user": 5,
+          "fold": 1,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 44,
+          "user": 5,
+          "fold": 1,
+          "db_change": false,
+          "requires_output": true,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 45,
+          "user": 23,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 46,
+          "user": 23,
+          "fold": 4,
+          "db_change": true,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 47,
+          "user": 28,
+          "fold": 2,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 48,
+          "user": 17,
+          "fold": 4,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        },
+        {
+          "task": 49,
+          "user": 9,
+          "fold": 1,
+          "db_change": false,
+          "requires_output": false,
+          "errors": 0,
+          "reference": 1.0,
+          "ref_transfer": false
+        }
+      ]
+    }
+  }
+}

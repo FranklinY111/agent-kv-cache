@@ -1,0 +1,20 @@
+{
+  "phase": "phase3_collision",
+  "used": [
+    "local_snapshot"
+  ],
+  "skipped": [
+    "arxiv",
+    "openalex",
+    "semanticscholar",
+    "openreview"
+  ],
+  "missing_jobs": [
+    "0-10mo: arxiv (unavailable)",
+    "0-10mo: openalex (unavailable)",
+    "0-10mo: semanticscholar (unavailable)",
+    "0-10mo: openreview (unavailable)",
+    "No live signature or alias search: local comparison only"
+  ],
+  "empty_windows": []
+}

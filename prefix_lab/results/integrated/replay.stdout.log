@@ -1,0 +1,52 @@
+airline True 0 600 0.68
+airline True 100 600 4.55
+airline True 200 600 7.58
+airline True 300 600 11.1
+airline True 400 600 14.53
+airline True 500 600 18.05
+airline calls reproduction {'partition': {'ref_hits': 2972, 'observed': 2972, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'scoped': {'ref_hits': 3067, 'observed': 3067, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'balanced': {'ref_hits': 3203, 'observed': 3203, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'flat': {'ref_hits': 3203, 'observed': 3203, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'compact': {'ref_hits': 2974, 'observed': 2974, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'expanded': {'ref_hits': 3892, 'observed': 3892, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'prototype': {'ref_hits': 3081, 'observed': 3081, 'delta': {'hits': 0}}}
+airline calls full 3925 3925 0 14.0 511.9 448.8 31.0 991.7 0
+airline calls fullstatic 3925 3925 0 14.0 511.9 2012.6 31.0 2555.5 0
+airline calls fullcold 3925 3925 0 14.0 3458.0 2012.6 31.0 5501.6 0
+airline calls partition 3925 2972 2206 3.1 326.8 891.5 38.6 1256.8 0
+airline calls scoped 3925 3067 2274 3.0 318.4 872.4 38.6 1229.4 0
+airline calls top3 3925 3347 2441 3.0 456.3 1473.1 38.6 1968.0 0
+airline calls prototype 3925 3081 2230 3.3 343.7 1033.2 31.0 1407.9 0
+airline calls conformal 3925 3925 2809 14.0 511.9 448.8 38.6 999.3 0
+airline calls compact 3925 2974 2209 2.2 316.4 981.1 38.6 1336.0 0
+airline calls expanded 3925 3892 2777 10.6 497.9 531.3 38.6 1067.8 0
+airline calls balanced 3925 3203 2347 3.4 338.2 935.6 38.6 1312.4 0
+airline calls flat 3925 3203 2347 3.4 378.0 935.6 38.6 1352.2 0
+airline calls single 3925 3203 2347 3.4 361.3 1060.0 38.6 1459.8 0
+airline calls static 3925 3203 2347 3.4 361.3 2012.6 38.6 2412.5 0
+airline calls cold 3925 3203 2347 3.4 1792.7 2012.6 38.6 3843.9 0
+airline calls mask 3925 3203 2347 3.4 511.9 448.8 38.6 999.3 0
+airline calls late 3925 3203 2347 3.4 198.8 448.8 493.2 1140.9 0
+airline calls window 3925 3203 2347 3.4 336.3 849.1 38.6 1224.0 0
+airline calls anchors 3925 3203 2347 3.4 336.9 687.6 38.6 1063.0 0
+airline calls checkpoint 3925 3203 2347 3.4 336.9 797.0 38.6 1172.4 0
+retail True 0 1380 0.72
+retail True 100 1380 5.3
+retail True 200 1380 8.92
+retail True 300 1380 12.8
+retail True 400 1380 16.65
+retail True 500 1380 20.6
+retail True 600 1380 24.48
+retail True 700 1380 28.42
+retail True 800 1380 32.4
+retail True 900 1380 35.81
+retail True 1000 1380 39.54
+retail True 1100 1380 43.64
+retail True 1200 1380 47.79
+retail True 1300 1380 51.78
+retail calls reproduction {'partition': {'ref_hits': 8771, 'observed': 8771, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'scoped': {'ref_hits': 8794, 'observed': 8794, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'balanced': {'ref_hits': 9520, 'observed': 9520, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'flat': {'ref_hits': 9520, 'observed': 9520, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'compact': {'ref_hits': 9077, 'observed': 9077, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'expanded': {'ref_hits': 9916, 'observed': 9916, 'delta': {'hits': 0, 'tokens': 0, 'width': 0, 'switches': 0}}, 'prototype': {'ref_hits': 9067, 'observed': 9067, 'delta': {'hits': 0}}}
+retail calls full 10360 10360 0 16.0 518.7 471.1 31.0 1020.8 0
+retail calls fullstatic 10360 10360 0 16.0 518.7 1703.9 31.0 2253.6 0
+retail calls fullcold 10360 10360 0 16.0 3897.0 1703.9 31.0 5631.9 0
+retail calls partition 10360 8771 7437 3.5 337.9 1019.1 46.4 1403.4 0
+retail calls scoped 10360 8794 7429 2.5 305.8 969.3 46.4 1321.5 0
+retail calls top3 10360 9778 8053 3.0 465.5 1395.5 46.4 1907.4 0
+retail calls prototype 10360 9067 7478 3.6 349.6 1065.3 31.0 1445.9 0
+retail calls conformal 10360 9654 7930 2.6 481.2 1425.0 46.4 1952.6 0
+retail calls compact 10360 9077 7641 2.3 328.7 995.5 46.4 1370.6 0
+retail calls expanded 10360 9916 8112

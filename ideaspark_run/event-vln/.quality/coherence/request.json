@@ -1,0 +1,31 @@
+{
+  "contract_version": 2,
+  "request_id": "f9fec17f-7c48-4d64-86ec-aa0693a26692",
+  "stage": "coherence",
+  "inputs": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_generate\\phase2_generate_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_select\\phase2_select_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\run_contract.json"
+  ],
+  "outputs": [
+    "phase2_coherence/phase2_coherence_output.json"
+  ],
+  "prompts": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\coherence_trace.txt"
+  ],
+  "notes": "Write the coherence report only; blocking_findings and any refined candidate are deterministic derivatives. Patches need contract_version=2 and base_candidate_sha256 equal to the canonical JSON digest in request candidate_digests. No novelty redesign. Execute the candidate's own rules on synthetic inputs; never simulate a learned component. A blocking finding needs tag=structural and a derivation; untagged ones become notes. DEPTH=idea: the candidate declares variables, not constants. Instantiate them with your OWN illustrative values and say which. A finding that holds only for particular values, while some admissible assignment lets the rule compute and the claim hold, is tag=parameter: a note, never blocking, never a revision target on its own. Never fault a missing number, window, sample size or threshold.",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_generate\\phase2_generate_output.json": "32b40baacc1519e21bbd734eac55cc08e7329ee6e0405263f4ab446a690daff3",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_select\\phase2_select_output.json": "50c658e8434e35b2fcb713d8683294293868a56b124e1a5d33b8397e6b5bc4f6",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\run_contract.json": "1d996672941af46c4927fae1f02db4fe3fbbb4dd0f5e6c6e1b99c3148b5d91c8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\coherence_trace.txt": "2835ff7edcc6ca5182d350ea52c3e5433824f472ca27f33bdaa8a59c8964e5dc"
+  },
+  "output_before": {
+    "phase2_coherence/phase2_coherence_output.json": null
+  },
+  "candidate_digests": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_generate\\phase2_generate_output.json": "969da0ab4735ed065c7a361793055dfe5fb67a7e05c9896808566014ded8548e",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_select\\phase2_select_output.json": "0e956b22cb4c3379bbf27ecb0559c35e3b03a4329338f7f41972500cea0011e8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\run_contract.json": "4edbbda97d121a4b1493ff64d786ab65398d85d2003d8d170a768edee124a983"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "totals": {
+    "rules": {
+      "sessions": 20,
+      "turns": 49,
+      "requests": 0,
+      "model_turns": 0,
+      "session_strict": 20,
+      "session_goal": 20,
+      "final_match": 20,
+      "exact_tool_sequence": 49,
+      "goal_state_match": 49,
+      "reference_state_match": 49,
+      "all_tools_succeeded": 49,
+      "extra_writes": 0,
+      "skills_match": 49,
+      "first_name": 49,
+      "names": 49,
+      "strict": 49,
+      "calls": 188,
+      "elapsed_ms": 577.0080999791389,
+      "interrupted": 0,
+      "model_strict": 0,
+      "turn_p50_ms": 6.068200000299839,
+      "turn_p95_ms": 22.053199998481432
+    },
+    "scoped": {
+      "sessions": 20,
+      "turns": 49,
+      "requests": 28,
+      "model_turns": 28,
+      "session_strict": 13,
+      "session_goal": 15,
+      "final_match": 15,
+      "exact_tool_sequence": 40,
+      "goal_state_match": 39,
+      "reference_state_match": 36,
+      "all_tools_succeeded": 49,
+      "extra_writes": 0,
+      "skills_match": 49,
+      "first_name": 49,
+      "names": 40,
+      "strict": 34,
+      "calls": 167,
+      "elapsed_ms": 1565.3945000121894,
+      "interrupted": 9,
+      "model_strict": 18,
+      "input_n": 4137,
+      "cache_n": 241,
+      "prompt_n": 3896,
+      "predicted_n": 61,
+      "prompt_ms": 464.4380000000001,
+      "wall_ms": 1190.0502999997116,
+      "turn_p50_ms": 44.56720000234782,
+      "turn_p95_ms": 58.586899998772424
+    },
+    "shared": {
+      "sessions": 20,
+      "turns": 49,
+      "requests": 28,
+      "model_turns": 28,
+      "session_strict": 13,
+      "session_goal": 14,
+      "final_match": 14,
+      "exact_tool_sequence": 40,
+      "goal_state_match": 38,
+      "reference_state_match": 35,
+      "all_tools_succeeded": 49,
+      "extra_writes": 0,
+      "skills_match": 49,
+      "first_name": 49,
+      "names": 40,
+      "strict": 34,
+      "calls": 166,
+      "elapsed_ms": 1561.1761000291153,
+      "interrupted": 9,
+      "model_strict": 18,
+      "input_n": 5702,
+      "cache_n": 402,
+      "prompt_n": 5300,
+      "predicted_n": 60,
+      "prompt_ms": 497.56,
+      "wall_ms": 1194.3216000108805,
+      "turn_p50_ms": 42.95629999978701,
+      "turn_p95_ms": 56.64170000090962
+    }
+  },
+  "errors": {
+    "rules": {},
+    "scoped": {
+      "选择与显式约束冲突 按时间最快还是距离最短选路线？": 6,
+      "选择与显式约束冲突 使用哪种循环？": 1,
+      "缺少原路线": 2
+    },
+    "shared": {
+      "选择与显式约束冲突 按时间最快还是距离最短选路线？": 7,
+      "缺少原路线": 2
+    }
+  },
+  "scoped_vs_shared": {
+    "strict": [
+      0.0,
+      -0.061224489795918366,
+      0.0625
+    ],
+    "session_strict": [
+      0.0,
+      -0.15,
+      0.15
+    ],
+    "prompt_n": [
+      0.26490566037735847,
+      0.2060114085125055,
+      0.3299738708473311
+    ],
+    "elapsed_ms": [
+      -0.0027020654383546985,
+      -0.06520901580568803,
+      0.05714528465876231
+    ],
+    "prompt_ms": [
+      0.06656885601736477,
+      -0.023233884680785317,
+      0.13750358753493847
+    ]
+  }
+}

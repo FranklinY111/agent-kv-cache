@@ -1,0 +1,116 @@
+{
+  "16384": {
+    "lru": {
+      "input_n": 12978689,
+      "hit": 5179126,
+      "miss": 7799563,
+      "hit_rate": 0.39904847092029094,
+      "peak": 16383,
+      "anchors_removed": 1017,
+      "admissions_rejected": 57
+    },
+    "domain": {
+      "input_n": 12978689,
+      "hit": 5237446,
+      "miss": 7741243,
+      "hit_rate": 0.4035419910285238,
+      "peak": 16383,
+      "anchors_removed": 1017,
+      "admissions_rejected": 98
+    },
+    "forecast_only": {
+      "input_n": 12978689,
+      "hit": 5707693,
+      "miss": 7270996,
+      "hit_rate": 0.4397742329753028,
+      "peak": 16335,
+      "anchors_removed": 1024,
+      "admissions_rejected": 507
+    },
+    "joint": {
+      "input_n": 12978689,
+      "hit": 5902906,
+      "miss": 7075783,
+      "hit_rate": 0.45481527448573583,
+      "peak": 16383,
+      "anchors_removed": 1001,
+      "admissions_rejected": 420
+    }
+  },
+  "32768": {
+    "lru": {
+      "input_n": 12978689,
+      "hit": 6974993,
+      "miss": 6003696,
+      "hit_rate": 0.537418918043263,
+      "peak": 32758,
+      "anchors_removed": 902,
+      "admissions_rejected": 0
+    },
+    "domain": {
+      "input_n": 12978689,
+      "hit": 7071078,
+      "miss": 5907611,
+      "hit_rate": 0.5448222081598534,
+      "peak": 32758,
+      "anchors_removed": 892,
+      "admissions_rejected": 51
+    },
+    "forecast_only": {
+      "input_n": 12978689,
+      "hit": 7592586,
+      "miss": 5386103,
+      "hit_rate": 0.5850040786091724,
+      "peak": 32768,
+      "anchors_removed": 868,
+      "admissions_rejected": 269
+    },
+    "joint": {
+      "input_n": 12978689,
+      "hit": 7647024,
+      "miss": 5331665,
+      "hit_rate": 0.5891984930064971,
+      "peak": 32768,
+      "anchors_removed": 863,
+      "admissions_rejected": 235
+    }
+  },
+  "65536": {
+    "lru": {
+      "input_n": 12978689,
+      "hit": 8849884,
+      "miss": 4128805,
+      "hit_rate": 0.6818781157326445,
+      "peak": 65533,
+      "anchors_removed": 721,
+      "admissions_rejected": 0
+    },
+    "domain": {
+      "input_n": 12978689,
+      "hit": 8690097,
+      "miss": 4288592,
+      "hit_rate": 0.6695666257200554,
+      "peak": 65536,
+      "anchors_removed": 709,
+      "admissions_rejected": 21
+    },
+    "forecast_only": {
+      "input_n": 12978689,
+      "hit": 9088350,
+      "miss": 3890339,
+      "hit_rate": 0.7002517742739656,
+      "peak": 65536,
+      "anchors_removed": 701,
+      "admissions_rejected": 218
+    },
+    "joint": {
+      "input_n": 12978689,
+      "hit": 9151618,
+      "miss": 3827071,
+      "hit_rate": 0.7051265347370601,
+      "peak": 65531,
+      "anchors_removed": 700,
+      "admissions_rejected": 217
+    }
+  }
+}

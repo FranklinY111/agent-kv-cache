@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这一眼值得回头看吗？ · VLN</title>
+<style>
+
+:root{--ink:#173533;--muted:#536965;--paper:#f6f6f0;--line:#d7e0d9;--teal:#006d63;--wine:#984c2b;--soft:#e3f0eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1250px;margin:auto;padding:26px 36px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #c4d3cb;padding-bottom:12px;color:var(--muted);font-size:13px}
+header b{letter-spacing:2px;color:var(--teal)}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4;margin-top:21px;letter-spacing:-.5px}h2{font-size:18px}
+.intro{font-size:16px;margin:8px 0 20px;color:var(--muted)}.stage{display:grid;grid-template-columns:1.42fr 1fr;gap:19px;align-items:start}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);padding:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#f2f6f3;border:1px solid transparent;cursor:pointer;border-radius:8px;padding:7px 12px;transition:background .12s}
+button[aria-pressed=true],button.primary{background:var(--teal);color:white}button:hover{box-shadow:0 0 0 2px #80b5aa}button:focus-visible{outline:3px solid #df9338;outline-offset:3px}button:disabled{opacity:.45;cursor:default;box-shadow:none}.choices{display:flex;gap:5px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted)}.map{display:block;width:100%;margin:9px auto}svg text{font:16px "Microsoft YaHei UI",sans-serif;fill:var(--ink)}svg text.tag{font-weight:bold;fill:white;font-size:16px;text-anchor:middle}
+.mapnote{border-top:1px solid var(--line);padding-top:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 7px}.legend i{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:50%;margin-right:5px}
+#evidence{margin:16px 0;font-size:15px;min-height:111px}#evidence p{margin-bottom:7px}#evidence b{color:var(--teal)}
+.outcome{background:var(--soft);padding:13px 16px;border-radius:10px;margin-top:16px}.outcome b{display:block;color:var(--teal);font-size:18px;margin-bottom:3px}
+#source{margin:12px 0 3px;font-size:14px;color:var(--muted)}.lower{padding:17px 0;border-top:1px solid var(--line);margin-top:19px}.lower h2{font-size:16px;margin-bottom:7px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px;padding:13px 0 0}code{font-family:Consolas,monospace;color:var(--teal);font-size:.96em}
+@media(max-width:890px){main{padding:18px 16px}.stage{grid-template-columns:1fr}#evidence{min-height:0}.panel{padding:14px}.intro{font-size:15px}.choices button{font-size:13px;padding:7px 9px}}
+
+a{color:var(--teal);text-underline-offset:4px}.intro{margin-bottom:14px}
+.bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 15px}.inline{display:flex;gap:9px;align-items:center}.inline span{font-size:14px}
+.bev{background:#edf2f0;width:100%;display:block;border-radius:10px;margin:12px 0}.bev text{font-size:17px}.key{font-size:13px;letter-spacing:1px;color:var(--muted)}
+.mem{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:6px}.mem strong{font-size:14px;color:var(--muted)}.mem span{font-size:15px}
+#tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}#tools button:not(.primary){border:1px solid var(--line);background:white}#tools button[hidden]{display:none}
+#tools button:disabled{color:#60756f;background:#eef2f0}#log{font-weight:500;word-break:break-word}#fix{color:var(--wine)}.over{background:#fbecdf}.over b{color:#9a4820}.stamp{color:var(--teal);font-size:13px}
+svg .sub{font-size:14px;fill:#526660}.outcome{font-size:14px}details{padding:12px 0;border-top:1px solid var(--line);margin-top:16px}summary{cursor:pointer;font-weight:bold;color:var(--teal)}
+</style></head><body><main>
+<header><b>VLN  /  MEMORY MAP</b><a href="demo.html">换一个例子　看同一路线的穿门次序 ↗</a></header>
+<h1>到岔口才问清目标，路上的侧牌还看得到吗？</h1>
+<p class="intro">“沿走廊到岔口，走通往我负责的展厅的路。” 用户只知道自己的展厅用什么颜色的牌。走廊里的侧牌写有颜色和厅号的对应关系。</p>
+<div class="bar"><div class="inline"><span>场景</span><div class="choices"><button data-w="0">甲</button><button data-w="1">乙</button></div></div>
+<div class="inline"><span>回程预算</span><div class="choices"><button data-b="0">无法折返</button><button data-b="1">够往返一次</button></div></div>
+<div class="inline"><span>用户意图</span><div class="choices"><button data-u="0">蓝牌</button><button data-u="1">橙牌</button></div></div>
+<button id="reset">重置</button></div>
+<section class="stage">
+<div class="panel"><div class="row"><h2>局部 BEV 语义地图</h2><span class="stamp" id="location"></span></div>
+<svg class="bev" viewBox="0 0 640 370" role="img" aria-label="向东的通道在尽头分成去 A 和 B 的两支，南侧凹槽里有一块只能从邻近点看清的牌。">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#769d94" stroke-opacity=".14" fill="none"/></pattern></defs>
+<path d="M20 132H428V23H545V346H428V236H292V297H178V236H20Z" fill="#fcfcf7" stroke="#335554" stroke-linejoin="round" stroke-width="5"/>
+<path d="M427 22H547 M427 346H547" stroke="#fcfcf7" stroke-width="12"/>
+<path d="M20 132H428V23H545V346H428V236H292V297H178V236H20Z" fill="url(#grid)"/>
+<path stroke="#a8bcb5" stroke-width="3" stroke-dasharray="5 5" fill="none" d="M47 184H486V46M486 184V321"/>
+<rect x="463" y="22" width="46" height="35" rx="7" fill="#264742"/><text x="486" y="45" class="tag">A</text>
+<rect x="463" y="311" width="46" height="35" rx="7" fill="#264742"/><text x="486" y="334" class="tag">B</text>
+<text x="568" y="46">北厅</text><text x="568" y="335">南厅</text>
+<g fill="#32504c"><circle cx="235" cy="184" r="5"/><circle cx="486" cy="184" r="5"/></g>
+<text x="235" y="110" text-anchor="middle">可读侧牌的位置</text><text x="595" y="190" text-anchor="middle">岔口</text>
+<text class="sub" x="68" y="169" text-anchor="middle">来路</text>
+<g id="trace"></g><g id="sign"></g><g id="bot"></g>
+<g transform="translate(22,22)"><rect width="122" height="65" rx="9" fill="#fff"/><circle cx="19" cy="21" r="5" fill="#316db2"/><text class="sub" x="32" y="26">当前位姿</text><circle cx="19" cy="44" r="5" fill="#00796b"/><text class="sub" x="32" y="49">历史证据</text></g>
+</svg>
+<p class="small">地图已知 A、B 的通路，未知颜色对应的厅号。浅蓝扇形表示前视方向。地图上的牌面只显示当前或已留存的观测。上方场景与用户意图是供读者切换的隐藏条件。</p>
+<div class="mapnote" style="margin-top:13px"><div class="key">操作记录</div><div id="log"></div></div></div>
+<div class="panel"><div class="row"><h2>这一步有什么依据？</h2><span id="steps" class="small"></span></div>
+<div class="mem"><strong>短时视野</strong><span id="obs"></span></div>
+<div class="mem"><strong>事件记忆</strong><span id="mem"></span></div>
+<div class="mem"><strong>用户回复</strong><span id="answer"></span></div>
+<div class="mem"><strong>当前判断</strong><span id="plan"></span></div>
+<div id="tools">
+<button data-action="look">转头看侧牌</button><button data-action="save">写入记录</button><button data-action="ask">询问颜色</button>
+<button data-action="move">走到岔口</button><button data-action="retrieve">查历史</button><button data-action="back">折返补看</button>
+<button data-action="finish">走向目标</button>
+</div>
+<div class="outcome" id="out" aria-live="polite"><b id="advice"></b><div id="why"></div></div>
+</div></section>
+<details open><summary>可以这样比较</summary>
+<p>① 直接走到岔口，问颜色，再查历史。切换场景甲、乙重试。两次得到的消息相同，但正确目的地互换。<br>
+② 在侧牌处转头、写入、继续走，到岔口查历史并询问。也可以先问再看，把已经确定的厅号保存在计划里，比较需要带走多少信息。<br>
+③ 允许折返，试试不事先保存。损失可能由无法决定变为多走一趟。两种安排是否划算取决于侧看、存储、询问和折返各自的代价。</p></details>
+<footer>手工场景 · 规则演示。未运行 VLM、SLAM 或真实环境。地图已知、读牌可靠、用户愿意回答。短时画面在离开时清空，保留目标厅号也算使用记忆。允许折返时一次往返计两段额外路程。演示不比较算法性能。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),colors=['蓝','橙'];let world=0,user=0,budget=0,s;
+const names={look:'转头看侧牌',save:'写入记录',ask:'询问颜色',move:'走到岔口',retrieve:'查历史',back:'折返补看',finish:'走向目标'};
+function start(){s={here:true,focus:false,stored:false,read:false,asked:false,back:0,checks:0,goal:'',done:false,log:[]};draw()}
+function act(a){
+ if(s.done||!valid(a))return;
+ s.log.push(names[a]);
+ if(a==='look')s.focus=true;
+ if(a==='save')s.stored=true;
+ if(a==='ask')s.asked=true;
+ if(a==='move'){s.here=false;s.focus=false;s.read=false;s.checks=0}
+ if(a==='retrieve'){s.read=s.stored;s.checks++}
+ if(a==='back'){s.here=true;s.back++;s.focus=false;s.read=false}
+ if(a==='finish')s.done=true;
+ if(s.asked&&(s.focus||s.read))s.goal=world===user?'A':'B';
+ draw()
+}
+function valid(a){return {look:s.here&&!s.focus,save:s.focus&&!s.stored,ask:!s.asked,move:s.here,retrieve:!s.here&&!s.goal&&!s.checks,back:!s.here&&!s.goal&&s.back<budget,finish:!s.here&&!!s.goal}[a]}
+function draw(){
+ for(let key of ['w','b','u']) document.querySelectorAll('[data-'+key+']').forEach(e=>e.setAttribute('aria-pressed',e.dataset[key]==({w:world,b:budget,u:user}[key])));
+ const loc=s.here?235:486;
+ const label='A '+colors[world]+' · B '+colors[1-world];
+ $('location').textContent=s.done?'已选择 '+s.goal+' 厅':(s.here?'侧牌附近':'抵达岔口');
+ $('bot').innerHTML='<g transform="translate('+loc+' 184) rotate('+(s.focus?90:0)+')"><path d="M0 0L90 -42Q112 0 90 42Z" fill="#5182c3" opacity=".17"/><circle r="16" stroke="white" stroke-width="3" fill="#316db2"/><path d="M10 0L-7 -7 -4 0 -7 7Z" fill="white"/></g>';
+ $('sign').innerHTML='<path d="M188 291H282" stroke="'+(s.stored?'#00796b':'#5f746d')+'" stroke-width="8"/><text x="235" y="328" text-anchor="middle">'+((s.focus||s.stored)?label:'侧牌 · 未读')+'</text>'+(s.stored?'<circle cx="235" cy="272" r="12" fill="#00796b"/><text x="235" y="277" class="tag">1</text>':'');
+ $('trace').innerHTML='<path d="M47 184H'+loc+(s.done?'V'+(s.goal==='A'?64:304):'')+'" stroke="#00796b" stroke-width="4" fill="none"/>';
+ $('obs').textContent=s.focus?label:s.here?'前方是走廊，侧牌在视野外':'北去 A 厅，南去 B 厅。看不到侧牌';
+ $('mem').textContent=s.read?'查到侧牌记录，'+label:s.stored?'已保存侧牌图和位置，可供检索':s.checks?'检索为空，无法还原牌面':'没有保存侧牌';
+ $('answer').textContent=s.asked?'“我负责的是'+colors[user]+'牌展厅。”':'尚未询问';
+ $('plan').textContent=s.goal?'计划中已有目标 '+s.goal+' 厅':(s.here?'两种解释都可以继续往东':'A 与 B 的正确方向不同');
+ $('steps').textContent=s.log.length+' 次操作';$('log').textContent=s.log.length?s.log.join(' → '):'尚未操作';
+ document.querySelectorAll('[data-action]').forEach(el=>{
+  const a=el.dataset.action;el.hidden=s.done||!valid(a);
+  const recommended=s.here?(s.goal||s.stored?'move':s.focus?'save':'look'):(s.goal?'finish':(!s.checks?'retrieve':!s.asked?'ask':'back'));
+  el.className=a===recommended?'primary':'';el.textContent=a==='finish'?'走向 '+s.goal+' 厅':names[a]
+ });
+ let a,b,warn=false;
+ if(s.done){a='已确认路线，去 '+s.goal+' 厅';b='本次询问 '+Number(s.asked)+' 次，查看侧牌 '+s.log.filter(q=>q===names.look).length+' 次，主动保存 '+Number(s.stored)+' 次，折返 '+s.back+' 次。计划中也保留了目标厅号。'}
+ else if(s.goal){a='已有足够信息';b='颜色与厅号都已核对。保留计划中的目标厅号，继续前往目标。'}
+ else if(s.here&&s.stored){a='证据已经和位置绑定';b='可以先走，到岔口再查。换个顺序也可以现在就问清颜色。'}
+ else if(s.here&&s.focus){a='刚看到的牌，离开就不在短时视野里了';b='可以保存这条记录，或现在询问，把两条信息合成目标厅号。直接走会丢失颜色对应关系。'}
+ else if(s.here){a=s.back?'折返后重新观察':'当前向前走没问题，但会失去一个视角';b='侧牌在右手边，正前方的画面里没有它。可以转头查看，也可以先问用户再观察。'}
+ else if(s.read){a='已知道颜色和厅号的对应关系';b='环境无法替用户决定他负责哪一间。问一句“您的展厅是蓝牌还是橙牌？”'}
+ else if(s.stored){a='查一次历史，就能恢复侧牌信息';b='记录仍在，不需要返回走廊。'}
+ else if(s.back<budget){a='可以折返，补回缺失的证据';b='询问能确定颜色，无法确定厅号。走回侧牌处，再转头看一次。';warn=true}
+ else{a='缺少颜色与地点的对应关系';b='如果交换两块牌，当前地图、前视和回复都不变，正确路线却会改变。此刻无法可靠选路，继续问颜色也无济于事。可重置，试试离开前先看一眼。';warn=true}
+ $('advice').textContent=a;$('why').textContent=b;$('out').className='outcome'+(warn?' over':'');
+}
+document.querySelectorAll('[data-action]').forEach(el=>el.onclick=()=>act(el.dataset.action));
+document.querySelectorAll('[data-w],[data-u],[data-b]').forEach(el=>el.onclick=()=>{const d=el.dataset;if('w'in d)world=+d.w;if('u'in d)user=+d.u;if('b'in d)budget=+d.b;start()});
+$('reset').onclick=start;start();
+</script></body></html>

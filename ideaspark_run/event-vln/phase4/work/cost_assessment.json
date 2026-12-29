@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "969da0ab4735ed065c7a361793055dfe5fb67a7e05c9896808566014ded8548e",
+  "user_budget": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+  "original_estimate": "Local frozen-weight inference only, with no paid API calls. Estimate campaign GPU-days G by profiling complete paired rollouts on the available 80GB-class hardware including repeat runs, map updates and controls before setting scope. Count CPU search latency and manual route, reply and stop-region checks separately. Feasibility depends on profiling, scene access and eligible route yield.",
+  "current_estimate": "Unknown total GPU-days. Illustratively, 10,000 complete rollouts at 2–30 GPU-minutes each would take about 14–208 GPU-days. Paid API cost is zero.",
+  "status": "unknown",
+  "basis": "Repeated local Qwen calls across prefixes, legal intents, reply schedules, controls and repeat runs drive GPU time. At 10,000 rollouts the inferred 150 GPU-day ceiling allows 21.6 GPU-minutes per rollout before development overhead. These are sensitivity examples. Neither rollout count nor throughput has been measured. Profile full runs with map updates and account separately for exponential CPU search, scene access and manual checks of routes, replies and stop regions.",
+  "change_reason": "The local model and full comparison scope are unchanged. The illustration gives a break-even point while hardware profiling and eligible route yield remain outstanding."
+}

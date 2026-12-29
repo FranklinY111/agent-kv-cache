@@ -1,0 +1,24 @@
+{
+  "stream": {
+    "n": 114,
+    "extra_requests": 9,
+    "before": 49,
+    "after": 49,
+    "wins": 1,
+    "losses": 1,
+    "invalid_after": 6,
+    "missing_after": 14,
+    "execution_authorized": false
+  },
+  "stream_fusion": {
+    "n": 114,
+    "extra_requests": 7,
+    "before": 51,
+    "after": 50,
+    "wins": 0,
+    "losses": 1,
+    "invalid_after": 7,
+    "missing_after": 13,
+    "execution_authorized": false
+  }
+}

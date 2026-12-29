@@ -1,0 +1,78 @@
+0.00.107.414 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.555.254 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.164.590 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.06.080.749 W slot   operator(): id  4 | task 259 | need to evaluate at least 1 token for each active slot (n_past = 341, task.n_tokens() = 341)
+0.06.080.757 W slot   operator(): id  4 | task 259 | n_past was set to 340
+0.06.209.124 W slot   operator(): id  7 | task 268 | need to evaluate at least 1 token for each active slot (n_past = 307, task.n_tokens() = 307)
+0.06.209.130 W slot   operator(): id  7 | task 268 | n_past was set to 306
+0.06.424.425 W slot   operator(): id  6 | task 280 | need to evaluate at least 1 token for each active slot (n_past = 366, task.n_tokens() = 366)
+0.06.424.430 W slot   operator(): id  6 | task 280 | n_past was set to 365
+0.07.722.920 W slot   operator(): id  3 | task 330 | need to evaluate at least 1 token for each active slot (n_past = 356, task.n_tokens() = 356)
+0.07.722.929 W slot   operator(): id  3 | task 330 | n_past was set to 355
+0.08.575.229 W slot   operator(): id  2 | task 382 | need to evaluate at least 1 token for each active slot (n_past = 314, task.n_tokens() = 314)
+0.08.575.235 W slot   operator(): id  2 | task 382 | n_past was set to 313
+0.10.622.575 W slot   operator(): id  5 | task 528 | need to evaluate at least 1 token for each active slot (n_past = 468, task.n_tokens() = 468)
+0.10.622.580 W slot   operator(): id  5 | task 528 | n_past was set to 467
+0.11.260.438 W slot   operator(): id  5 | task 579 | need to evaluate at least 1 token for each active slot (n_past = 468, task.n_tokens() = 468)
+0.11.260.443 W slot   operator(): id  5 | task 579 | n_past was set to 467
+0.13.576.795 W slot   operator(): id  0 | task 702 | need to evaluate at least 1 token for each active slot (n_past = 299, task.n_tokens() = 299)
+0.13.576.801 W slot   operator(): id  0 | task 702 | n_past was set to 298
+0.20.963.674 W slot   operator(): id  3 | task 1018 | need to evaluate at least 1 token for each active slot (n_past = 427, task.n_tokens() = 427)
+0.20.963.679 W slot   operator(): id  3 | task 1018 | n_past was set to 426
+0.23.987.013 W slot   operator(): id  3 | task 1228 | need to evaluate at least 1 token for each active slot (n_past = 443, task.n_tokens() = 443)
+0.23.987.017 W slot   operator(): id  3 | task 1228 | n_past was set to 442
+0.00.123.406 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.562.292 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.216.521 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.00.119.098 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.542.978 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.222.340 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.22.389.200 W slot   operator(): id  6 | task 1128 | need to evaluate at least 1 token for each active slot (n_past = 285, task.n_tokens() = 285)
+0.22.389.207 W slot   operator(): id  6 | task 1128 | n_past was set to 284
+0.00.112.427 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.536.242 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.215.129 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+2.36.451.983 W slot   operator(): id  6 | task 1364 | need to evaluate at least 1 token for each active slot (n_past = 249, task.n_tokens() = 249)
+2.36.451.993 W slot   operator(): id  6 | task 1364 | n_past was set to 248
+3.24.083.125 W slot   operator(): id  5 | task 1787 | need to evaluate at least 1 token for each active slot (n_past = 266, task.n_tokens() = 266)
+3.24.083.130 W slot   operator(): id  5 | task 1787 | n_past was set to 265
+3.42.641.624 W slot   operator(): id  0 | task 1961 | need to evaluate at least 1 token for each active slot (n_past = 209, task.n_tokens() = 209)
+3.42.641.628 W slot   operator(): id  0 | task 1961 | n_past was set to 208
+3.51.676.907 W slot   operator(): id 14 | task 2042 | need to evaluate at least 1 token for each active slot (n_past = 298, task.n_tokens() = 298)
+3.51.676.913 W slot   operator(): id 14 | task 2042 | n_past was set to 297
+4.03.974.959 W slot   operator(): id 12 | task 2147 | need to evaluate at least 1 token for each active slot (n_past = 310, task.n_tokens() = 310)
+4.03.974.965 W slot   operator(): id 12 | task 2147 | n_past was set to 309
+5.01.665.241 W slot   operator(): id 15 | task 2634 | need to evaluate at least 1 token for each active slot (n_past = 250, task.n_tokens() = 250)
+5.01.665.247 W slot   operator(): id 15 | task 2634 | n_past was set to 249
+6.08.973.342 W slot   operator(): id 16 | task 3191 | need to evaluate at least 1 token for each active slot (n_past = 242, task.n_tokens() = 242)
+6.08.973.349 W slot   operator(): id 16 | task 3191 | n_past was set to 241
+7.50.579.033 W slot   operator(): id 25 | task 4033 | need to evaluate at least 1 token for each active slot (n_past = 278, task.n_tokens() = 278)
+7.50.579.039 W slot   operator(): id 25 | task 4033 | n_past was set to 277
+9.20.605.576 W slot   operator(): id 26 | task 4808 | need to evaluate at least 1 token for each active slot (n_past = 224, task.n_tokens() = 224)
+9.20.605.582 W slot   operator(): id 26 | task 4808 | n_past was set to 223
+10.47.048.179 W slot   operator(): id 23 | task 5594 | need to evaluate at least 1 token for each active slot (n_past = 279, task.n_tokens() = 279)
+10.47.048.185 W slot   operator(): id 23 | task 5594 | n_past was set to 278
+11.09.145.766 W slot   operator(): id  4 | task 5804 | need to evaluate at least 1 token for each active slot (n_past = 247, task.n_tokens() = 247)
+11.09.145.771 W slot   operator(): id  4 | task 5804 | n_past was set to 246
+11.34.207.167 W slot   operator(): id  7 | task 6036 | need to evaluate at least 1 token for each active slot (n_past = 287, task.n_tokens() = 287)
+11.34.207.173 W slot   operator(): id  7 | task 6036 | n_past was set to 286
+11.39.627.626 W slot   operator(): id 30 | task 6088 | need to evaluate at least 1 token for each active slot (n_past = 262, task.n_tokens() = 262)
+11.39.627.631 W slot   operator(): id 30 | task 6088 | n_past was set to 261
+12.27.363.630 W slot   operator(): id 12 | task 6493 | need to evaluate at least 1 token for each active slot (n_past = 245, task.n_tokens() = 245)
+12.27.363.637 W slot   operator(): id 12 | task 6493 | n_past was set to 244
+12.46.356.841 W slot   operator(): id  3 | task 6652 | need to evaluate at least 1 token for each active slot (n_past = 208, task.n_tokens() = 208)
+12.46.356.847 W slot   operator(): id  3 | task 6652 | n_past was set to 207
+13.03.175.477 W slot   operator(): id 29 | task 6797 | need to evaluate at least 1 token for each active slot (n_past = 237, task.n_tokens() = 237)
+13.03.175.482 W slot   operator(): id 29 | task 6797 | n_past was set to 236
+13.03.866.239 W slot   operator(): id 13 | task 6804 | need to evaluate at least 1 token for each active slot (n_past = 248, task.n_tokens() = 248)
+13.03.866.244 W slot   operator(): id 13 | task 6804 | n_past was set to 247
+15.26.862.461 W slot   operator(): id  0 | task 8019 | need to evaluate at least 1 token for each active slot (n_past = 264, task.n_tokens() = 264)
+15.26.862.468 W slot   operator(): id  0 | task 8019 | n_past was set to 263
+15.56.737.472 W slot   operator(): id 10 | task 8286 | need to evaluate at least 1 token for each active slot (n_past = 259, task.n_tokens() = 259)
+15.56.737.479 W slot   operator(): id 10 | task 8286 | n_past was set to 258
+16.54.725.336 W slot   operator(): id  4 | task 8792 | need to evaluate at least 1 token for each active slot (n_past = 210, task.n_tokens() = 210)
+16.54.725.342 W slot   operator(): id  4 | task 8792 | n_past was set to 209
+17.46.273.885 W slot   operator(): id 30 | task 9275 | need to evaluate at least 1 token for each active slot (n_past = 230, task.n_tokens() = 230)
+17.46.273.892 W slot   operator(): id 30 | task 9275 | n_past was set to 229
+17.55.900.666 W slot   operator(): id  0 | task 9367 | need to evaluate at least 1 token for each active slot (n_past = 264, task.n_tokens() = 264)
+17.55.900.672 W slot   operator(): id  0 | task 9367 | n_past was set to 263

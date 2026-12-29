@@ -1,0 +1,7 @@
+["C:\\Users\\FranklinY\\Desktop\\car-bench-main\\external\\minicpm-v4.7\\b11719\\llama-server.exe","-m","C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\CockpitAgent\\trace_pilot\\models\\Qwen3-1.7B-Q4_K_M.gguf","-ngl","99","-np","1","-c","8192","-b","2048","-ub","512","-fa","on","--no-kv-unified","--cache-ram","0","--no-cache-idle-slots","--cache-reuse","0","--no-context-shift","--no-ui","--slots","--slot-save-path","C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\prefix_lab\\results\\314159\\paired_frequency_joint_rerank","--reasoning","off","--host","127.0.0.1","--port","59565","-lv","2"]
+0.00.130.851 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.654.667 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.20.993.914 W slot   operator(): id  0 | task 4 | need to evaluate at least 1 token for each active slot (n_past = 21, task.n_tokens() = 21)
+0.20.993.933 W slot   operator(): id  0 | task 4 | n_past was set to 20
+0.21.225.716 W slot   operator(): id  0 | task 8 | need to evaluate at least 1 token for each active slot (n_past = 21, task.n_tokens() = 21)
+0.21.225.721 W slot   operator(): id  0 | task 8 | n_past was set to 20

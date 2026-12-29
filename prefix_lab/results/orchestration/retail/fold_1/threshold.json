@@ -1,0 +1,6 @@
+{
+  "threshold": 0.89,
+  "calibration_n": 3427,
+  "accepted": 1220,
+  "accuracy": 0.9
+}

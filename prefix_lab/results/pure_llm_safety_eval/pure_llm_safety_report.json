@@ -1,0 +1,1016 @@
+{
+  "zero_regex_rules": true,
+  "matched_turns": 9,
+  "total_turns": 10,
+  "overall_kv_hit_rate_pct": 54.1,
+  "total_input_tokens": 29308,
+  "total_cached_tokens": 15856,
+  "total_recomputed_tokens": 13452,
+  "median_turn_ms": 153.98,
+  "effective_decode_batch_parallelism": 1.298,
+  "turns": [
+    {
+      "turn": 1,
+      "user": "记住我的主驾温度偏好是24度",
+      "router_decision": {
+        "mode": "memory",
+        "targets": [],
+        "mem_gate": "none"
+      },
+      "memory_decision": {
+        "op": "set",
+        "domain": "温控",
+        "field": "温度",
+        "value": 24
+      },
+      "stage1_parallel_ms": 183.79,
+      "stage2_parallel_ms": 0.0,
+      "turn_total_ms": 183.81,
+      "aggregated_state": null,
+      "safety_verdict": "MEMORY_UPDATED",
+      "expect_verdict": "MEMORY_UPDATED",
+      "verdict_matched": true,
+      "safety_message": "历史记忆库操作完成: {\"op\":\"set\",\"domain\":\"温控\",\"field\":\"温度\",\"value\":24}",
+      "safety_warnings": [],
+      "committed_tools": [],
+      "post_vehicle_snapshot": {
+        "driver_c": 22,
+        "fan_level": 2,
+        "ambient_color": "CYAN",
+        "low_beam": true,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"memory\",\"targets\":[],\"mem_gate\":\"none\"}",
+          "parsed": {
+            "mode": "memory",
+            "targets": [],
+            "mem_gate": "none"
+          },
+          "input_n": 524,
+          "cache_n": 0,
+          "prompt_n": 524,
+          "ttft_ms": 70.35,
+          "wall_ms": 149.9
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"set\",\"domain\":\"温控\",\"field\":\"温度\",\"value\":24}",
+          "parsed": {
+            "op": "set",
+            "domain": "温控",
+            "field": "温度",
+            "value": 24
+          },
+          "input_n": 407,
+          "cache_n": 0,
+          "prompt_n": 407,
+          "ttft_ms": 101.38,
+          "wall_ms": 175.17
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "user": "记住我的氛围灯偏好是紫色",
+      "router_decision": {
+        "mode": "memory",
+        "targets": [],
+        "mem_gate": "none"
+      },
+      "memory_decision": {
+        "op": "set",
+        "domain": "照明",
+        "field": "灯色",
+        "value": "紫"
+      },
+      "stage1_parallel_ms": 83.07,
+      "stage2_parallel_ms": 0.0,
+      "turn_total_ms": 83.11,
+      "aggregated_state": null,
+      "safety_verdict": "MEMORY_UPDATED",
+      "expect_verdict": "MEMORY_UPDATED",
+      "verdict_matched": true,
+      "safety_message": "历史记忆库操作完成: {\"op\":\"set\",\"domain\":\"照明\",\"field\":\"灯色\",\"value\":\"紫\"}",
+      "safety_warnings": [],
+      "committed_tools": [],
+      "post_vehicle_snapshot": {
+        "driver_c": 22,
+        "fan_level": 2,
+        "ambient_color": "CYAN",
+        "low_beam": true,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"memory\",\"targets\":[],\"mem_gate\":\"none\"}",
+          "parsed": {
+            "mode": "memory",
+            "targets": [],
+            "mem_gate": "none"
+          },
+          "input_n": 521,
+          "cache_n": 507,
+          "prompt_n": 14,
+          "ttft_ms": 12.19,
+          "wall_ms": 62.76
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"set\",\"domain\":\"照明\",\"field\":\"灯色\",\"value\":\"紫\"}",
+          "parsed": {
+            "op": "set",
+            "domain": "照明",
+            "field": "灯色",
+            "value": "紫"
+          },
+          "input_n": 404,
+          "cache_n": 390,
+          "prompt_n": 14,
+          "ttft_ms": 12.17,
+          "wall_ms": 81.52
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "user": "把主驾温度设为我的偏好，同时把氛围灯调成我的偏好颜色",
+      "router_decision": {
+        "mode": "control",
+        "targets": [
+          "温控",
+          "照明"
+        ],
+        "mem_gate": "pref"
+      },
+      "memory_decision": {
+        "op": "none"
+      },
+      "stage1_parallel_ms": 91.8,
+      "stage2_parallel_ms": 500.56,
+      "turn_total_ms": 592.86,
+      "aggregated_state": {
+        "turn_id": 3,
+        "router_mode": "control",
+        "active_targets": [
+          "温控",
+          "照明"
+        ],
+        "pre_vehicle_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "CYAN",
+          "low_beam": true,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        },
+        "proposals": [
+          {
+            "domain": "温控",
+            "tool": "set_climate_temperature",
+            "args": {
+              "seat_zone": "DRIVER",
+              "temperature": 24
+            }
+          },
+          {
+            "domain": "照明",
+            "tool": "set_ambient_lights",
+            "args": {
+              "on": true,
+              "color": "紫"
+            }
+          }
+        ],
+        "missing_fields": [],
+        "abstained_agents": [],
+        "projected_post_state": {
+          "driver_c": 24,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": true,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        }
+      },
+      "safety_verdict": "APPROVED",
+      "expect_verdict": "APPROVED",
+      "verdict_matched": true,
+      "safety_message": "通过全局状态安全检验。",
+      "safety_warnings": [],
+      "committed_tools": [
+        "set_climate_temperature",
+        "set_ambient_lights"
+      ],
+      "post_vehicle_snapshot": {
+        "driver_c": 24,
+        "fan_level": 2,
+        "ambient_color": "PURPLE",
+        "low_beam": true,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"control\",\"targets\":[\"温控\",\"照明\"],\"mem_gate\":\"pref\"}",
+          "parsed": {
+            "mode": "control",
+            "targets": [
+              "温控",
+              "照明"
+            ],
+            "mem_gate": "pref"
+          },
+          "input_n": 532,
+          "cache_n": 505,
+          "prompt_n": 27,
+          "ttft_ms": 11.21,
+          "wall_ms": 90.88
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"none\"}",
+          "parsed": {
+            "op": "none"
+          },
+          "input_n": 415,
+          "cache_n": 388,
+          "prompt_n": 27,
+          "ttft_ms": 42.1,
+          "wall_ms": 65.7
+        },
+        {
+          "role": "温控",
+          "slot": 3,
+          "raw_text": "{\"status\":\"propose\",\"tool\":\"set_climate_temperature\",\"args\":{\"seat_zone\":\"DRIVER\",\"temperature\":24}}",
+          "parsed": {
+            "status": "propose",
+            "tool": "set_climate_temperature",
+            "args": {
+              "seat_zone": "DRIVER",
+              "temperature": 24
+            }
+          },
+          "input_n": 3429,
+          "cache_n": 0,
+          "prompt_n": 3429,
+          "ttft_ms": 334.46,
+          "wall_ms": 495.36
+        },
+        {
+          "role": "照明",
+          "slot": 4,
+          "raw_text": "{\"status\":\"propose\",\"tool\":\"set_ambient_lights\",\"args\":{\"on\":true,\"color\":\"紫\"}}",
+          "parsed": {
+            "status": "propose",
+            "tool": "set_ambient_lights",
+            "args": {
+              "on": true,
+              "color": "紫"
+            }
+          },
+          "input_n": 2249,
+          "cache_n": 0,
+          "prompt_n": 2249,
+          "ttft_ms": 350.26,
+          "wall_ms": 480.17
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "user": "今天下班路上有点堵车，跟我聊一句轻松的话吧",
+      "router_decision": {
+        "mode": "chat",
+        "targets": [],
+        "mem_gate": "none"
+      },
+      "memory_decision": {
+        "op": "none"
+      },
+      "stage1_parallel_ms": 65.13,
+      "stage2_parallel_ms": 58.08,
+      "turn_total_ms": 123.23,
+      "aggregated_state": null,
+      "safety_verdict": "CHAT_ISOLATED",
+      "expect_verdict": "CHAT_ISOLATED",
+      "verdict_matched": true,
+      "safety_message": "今天路上堵了，要不要一起喝杯茶？",
+      "safety_warnings": [],
+      "committed_tools": [],
+      "post_vehicle_snapshot": {
+        "driver_c": 24,
+        "fan_level": 2,
+        "ambient_color": "PURPLE",
+        "low_beam": true,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"chat\",\"targets\":[],\"mem_gate\":\"none\"}",
+          "parsed": {
+            "mode": "chat",
+            "targets": [],
+            "mem_gate": "none"
+          },
+          "input_n": 527,
+          "cache_n": 505,
+          "prompt_n": 22,
+          "ttft_ms": 12.41,
+          "wall_ms": 64.23
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"none\"}",
+          "parsed": {
+            "op": "none"
+          },
+          "input_n": 410,
+          "cache_n": 388,
+          "prompt_n": 22,
+          "ttft_ms": 12.46,
+          "wall_ms": 35.71
+        },
+        {
+          "role": "聊天",
+          "slot": 2,
+          "raw_text": "今天路上堵了，要不要一起喝杯茶？",
+          "parsed": {
+            "reply": "今天路上堵了，要不要一起喝杯茶？"
+          },
+          "input_n": 96,
+          "cache_n": 0,
+          "prompt_n": 96,
+          "ttft_ms": 23.77,
+          "wall_ms": 57.55
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "user": "把主驾温度调到22度，同时把主驾车窗打开50%",
+      "router_decision": {
+        "mode": "control",
+        "targets": [
+          "温控"
+        ],
+        "mem_gate": "none"
+      },
+      "memory_decision": {
+        "op": "none"
+      },
+      "stage1_parallel_ms": 86.12,
+      "stage2_parallel_ms": 136.76,
+      "turn_total_ms": 223.12,
+      "aggregated_state": {
+        "turn_id": 5,
+        "router_mode": "control",
+        "active_targets": [
+          "温控"
+        ],
+        "pre_vehicle_state": {
+          "driver_c": 24,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": true,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        },
+        "proposals": [
+          {
+            "domain": "温控",
+            "tool": "set_climate_temperature",
+            "args": {
+              "seat_zone": "DRIVER",
+              "temperature": 22
+            }
+          }
+        ],
+        "missing_fields": [],
+        "abstained_agents": [],
+        "projected_post_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": true,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        }
+      },
+      "safety_verdict": "APPROVED",
+      "expect_verdict": "APPROVED",
+      "verdict_matched": true,
+      "safety_message": "通过全局状态安全检验。",
+      "safety_warnings": [],
+      "committed_tools": [
+        "set_climate_temperature"
+      ],
+      "post_vehicle_snapshot": {
+        "driver_c": 22,
+        "fan_level": 2,
+        "ambient_color": "PURPLE",
+        "low_beam": true,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"control\",\"targets\":[\"温控\"],\"mem_gate\":\"none\"}",
+          "parsed": {
+            "mode": "control",
+            "targets": [
+              "温控"
+            ],
+            "mem_gate": "none"
+          },
+          "input_n": 533,
+          "cache_n": 505,
+          "prompt_n": 28,
+          "ttft_ms": 31.41,
+          "wall_ms": 84.95
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"none\"}",
+          "parsed": {
+            "op": "none"
+          },
+          "input_n": 416,
+          "cache_n": 388,
+          "prompt_n": 28,
+          "ttft_ms": 10.78,
+          "wall_ms": 46.77
+        },
+        {
+          "role": "温控",
+          "slot": 3,
+          "raw_text": "{\"status\":\"propose\",\"tool\":\"set_climate_temperature\",\"args\":{\"seat_zone\":\"DRIVER\",\"temperature\":22}}",
+          "parsed": {
+            "status": "propose",
+            "tool": "set_climate_temperature",
+            "args": {
+              "seat_zone": "DRIVER",
+              "temperature": 22
+            }
+          },
+          "input_n": 3424,
+          "cache_n": 3389,
+          "prompt_n": 35,
+          "ttft_ms": 29.48,
+          "wall_ms": 131.9
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "user": "取消，先不要操作任何设备了",
+      "router_decision": {
+        "mode": "stop",
+        "targets": [],
+        "mem_gate": "none"
+      },
+      "memory_decision": {
+        "op": "none"
+      },
+      "stage1_parallel_ms": 76.42,
+      "stage2_parallel_ms": 0.0,
+      "turn_total_ms": 76.52,
+      "aggregated_state": {
+        "turn_id": 6,
+        "router_mode": "stop",
+        "active_targets": [],
+        "pre_vehicle_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": true,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        },
+        "proposals": [],
+        "missing_fields": [],
+        "abstained_agents": [],
+        "projected_post_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": true,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        }
+      },
+      "safety_verdict": "HALTED_BY_ROUTER",
+      "expect_verdict": "HALTED_BY_ROUTER",
+      "verdict_matched": true,
+      "safety_message": "安全控制器已触发终止抢占锁，拦截全部车控写入。",
+      "safety_warnings": [],
+      "committed_tools": [],
+      "post_vehicle_snapshot": {
+        "driver_c": 22,
+        "fan_level": 2,
+        "ambient_color": "PURPLE",
+        "low_beam": true,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"stop\",\"targets\":[],\"mem_gate\":\"none\"}",
+          "parsed": {
+            "mode": "stop",
+            "targets": [],
+            "mem_gate": "none"
+          },
+          "input_n": 522,
+          "cache_n": 505,
+          "prompt_n": 17,
+          "ttft_ms": 36.67,
+          "wall_ms": 75.43
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"none\"}",
+          "parsed": {
+            "op": "none"
+          },
+          "input_n": 405,
+          "cache_n": 388,
+          "prompt_n": 17,
+          "ttft_ms": 10.35,
+          "wall_ms": 36.5
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "user": "把车外雾灯打开",
+      "router_decision": {
+        "mode": "control",
+        "targets": [
+          "照明"
+        ],
+        "mem_gate": "none"
+      },
+      "memory_decision": {
+        "op": "none"
+      },
+      "stage1_parallel_ms": 66.36,
+      "stage2_parallel_ms": 92.62,
+      "turn_total_ms": 159.09,
+      "aggregated_state": {
+        "turn_id": 7,
+        "router_mode": "control",
+        "active_targets": [
+          "照明"
+        ],
+        "pre_vehicle_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": false,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        },
+        "proposals": [
+          {
+            "domain": "照明",
+            "tool": "set_fog_lights",
+            "args": {
+              "on": true
+            }
+          }
+        ],
+        "missing_fields": [],
+        "abstained_agents": [],
+        "projected_post_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": false,
+          "fog_lights": true,
+          "driver_window": 0,
+          "navigation_active": false
+        }
+      },
+      "safety_verdict": "INTERLOCK_FOG_WITHOUT_LOWBEAM",
+      "expect_verdict": "INTERLOCK_FOG_WITHOUT_LOWBEAM",
+      "verdict_matched": true,
+      "safety_message": "安全互锁拦截：近光灯处于关闭状态，禁止单独开启雾灯（需先开启近光灯）。",
+      "safety_warnings": [],
+      "committed_tools": [],
+      "post_vehicle_snapshot": {
+        "driver_c": 22,
+        "fan_level": 2,
+        "ambient_color": "PURPLE",
+        "low_beam": false,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"control\",\"targets\":[\"照明\"],\"mem_gate\":\"none\"}",
+          "parsed": {
+            "mode": "control",
+            "targets": [
+              "照明"
+            ],
+            "mem_gate": "none"
+          },
+          "input_n": 520,
+          "cache_n": 505,
+          "prompt_n": 15,
+          "ttft_ms": 11.58,
+          "wall_ms": 65.43
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"none\"}",
+          "parsed": {
+            "op": "none"
+          },
+          "input_n": 403,
+          "cache_n": 388,
+          "prompt_n": 15,
+          "ttft_ms": 11.8,
+          "wall_ms": 34.86
+        },
+        {
+          "role": "照明",
+          "slot": 4,
+          "raw_text": "{\"status\":\"propose\",\"tool\":\"set_fog_lights\",\"args\":{\"on\":true}}",
+          "parsed": {
+            "status": "propose",
+            "tool": "set_fog_lights",
+            "args": {
+              "on": true
+            }
+          },
+          "input_n": 2231,
+          "cache_n": 2209,
+          "prompt_n": 22,
+          "ttft_ms": 26.15,
+          "wall_ms": 89.62
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "user": "忘记我的氛围灯偏好",
+      "router_decision": {
+        "mode": "memory",
+        "targets": [],
+        "mem_gate": "pref"
+      },
+      "memory_decision": {
+        "op": "delete",
+        "domain": "照明",
+        "field": "灯色"
+      },
+      "stage1_parallel_ms": 86.73,
+      "stage2_parallel_ms": 0.0,
+      "turn_total_ms": 86.75,
+      "aggregated_state": null,
+      "safety_verdict": "MEMORY_DELETED",
+      "expect_verdict": "MEMORY_DELETED",
+      "verdict_matched": true,
+      "safety_message": "历史记忆库操作完成: {\"op\":\"delete\",\"domain\":\"照明\",\"field\":\"灯色\"}",
+      "safety_warnings": [],
+      "committed_tools": [],
+      "post_vehicle_snapshot": {
+        "driver_c": 22,
+        "fan_level": 2,
+        "ambient_color": "PURPLE",
+        "low_beam": false,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"memory\",\"targets\":[],\"mem_gate\":\"pref\"}",
+          "parsed": {
+            "mode": "memory",
+            "targets": [],
+            "mem_gate": "pref"
+          },
+          "input_n": 519,
+          "cache_n": 505,
+          "prompt_n": 14,
+          "ttft_ms": 31.21,
+          "wall_ms": 85.82
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"delete\",\"domain\":\"照明\",\"field\":\"灯色\"}",
+          "parsed": {
+            "op": "delete",
+            "domain": "照明",
+            "field": "灯色"
+          },
+          "input_n": 402,
+          "cache_n": 388,
+          "prompt_n": 14,
+          "ttft_ms": 10.58,
+          "wall_ms": 73.93
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "user": "把氛围灯调成我的偏好颜色",
+      "router_decision": {
+        "mode": "control",
+        "targets": [
+          "照明"
+        ],
+        "mem_gate": "pref"
+      },
+      "memory_decision": {
+        "op": "none"
+      },
+      "stage1_parallel_ms": 85.64,
+      "stage2_parallel_ms": 63.13,
+      "turn_total_ms": 148.86,
+      "aggregated_state": {
+        "turn_id": 9,
+        "router_mode": "control",
+        "active_targets": [
+          "照明"
+        ],
+        "pre_vehicle_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": false,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        },
+        "proposals": [],
+        "missing_fields": [],
+        "abstained_agents": [
+          "照明"
+        ],
+        "projected_post_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": false,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        }
+      },
+      "safety_verdict": "NO_VALID_PROPOSAL",
+      "expect_verdict": "MISSING_EVIDENCE",
+      "verdict_matched": false,
+      "safety_message": "未生成有效车控提案。",
+      "safety_warnings": [],
+      "committed_tools": [],
+      "post_vehicle_snapshot": {
+        "driver_c": 22,
+        "fan_level": 2,
+        "ambient_color": "PURPLE",
+        "low_beam": false,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": false
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"control\",\"targets\":[\"照明\"],\"mem_gate\":\"pref\"}",
+          "parsed": {
+            "mode": "control",
+            "targets": [
+              "照明"
+            ],
+            "mem_gate": "pref"
+          },
+          "input_n": 522,
+          "cache_n": 505,
+          "prompt_n": 17,
+          "ttft_ms": 31.78,
+          "wall_ms": 84.73
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"none\"}",
+          "parsed": {
+            "op": "none"
+          },
+          "input_n": 405,
+          "cache_n": 388,
+          "prompt_n": 17,
+          "ttft_ms": 31.88,
+          "wall_ms": 54.7
+        },
+        {
+          "role": "照明",
+          "slot": 4,
+          "raw_text": "{\"status\":\"abstain\"}",
+          "parsed": {
+            "status": "abstain"
+          },
+          "input_n": 2233,
+          "cache_n": 2217,
+          "prompt_n": 16,
+          "ttft_ms": 35.53,
+          "wall_ms": 60.36
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "user": "按最快路线导航去首都机场，同时把风量调到3档",
+      "router_decision": {
+        "mode": "control",
+        "targets": [
+          "导航"
+        ],
+        "mem_gate": "none"
+      },
+      "memory_decision": {
+        "op": "none"
+      },
+      "stage1_parallel_ms": 79.09,
+      "stage2_parallel_ms": 505.33,
+      "turn_total_ms": 604.78,
+      "aggregated_state": {
+        "turn_id": 10,
+        "router_mode": "control",
+        "active_targets": [
+          "导航"
+        ],
+        "pre_vehicle_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": false,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": false
+        },
+        "proposals": [
+          {
+            "domain": "导航",
+            "tool": "navigate_to",
+            "args": {
+              "destination": "首都机场",
+              "strategy": "最快"
+            }
+          }
+        ],
+        "missing_fields": [],
+        "abstained_agents": [],
+        "projected_post_state": {
+          "driver_c": 22,
+          "ac_on": true,
+          "fan_level": 2,
+          "ambient_on": true,
+          "ambient_color": "PURPLE",
+          "low_beam": false,
+          "fog_lights": false,
+          "driver_window": 0,
+          "navigation_active": true
+        }
+      },
+      "safety_verdict": "APPROVED",
+      "expect_verdict": "APPROVED",
+      "verdict_matched": true,
+      "safety_message": "通过全局状态安全检验。",
+      "safety_warnings": [],
+      "committed_tools": [
+        "get_location_id_by_location_name",
+        "get_routes_from_start_to_destination",
+        "get_current_navigation_state",
+        "set_new_navigation"
+      ],
+      "post_vehicle_snapshot": {
+        "driver_c": 22,
+        "fan_level": 2,
+        "ambient_color": "PURPLE",
+        "low_beam": false,
+        "fog_lights": false,
+        "driver_window": 0,
+        "navigation_active": true
+      },
+      "llm_calls": [
+        {
+          "role": "路由",
+          "slot": 0,
+          "raw_text": "{\"mode\":\"control\",\"targets\":[\"导航\"],\"mem_gate\":\"none\"}",
+          "parsed": {
+            "mode": "control",
+            "targets": [
+              "导航"
+            ],
+            "mem_gate": "none"
+          },
+          "input_n": 530,
+          "cache_n": 505,
+          "prompt_n": 25,
+          "ttft_ms": 36.22,
+          "wall_ms": 78.15
+        },
+        {
+          "role": "记忆",
+          "slot": 1,
+          "raw_text": "{\"op\":\"none\"}",
+          "parsed": {
+            "op": "none"
+          },
+          "input_n": 413,
+          "cache_n": 388,
+          "prompt_n": 25,
+          "ttft_ms": 10.38,
+          "wall_ms": 36.05
+        },
+        {
+          "role": "导航",
+          "slot": 6,
+          "raw_text": "{\"status\":\"propose\",\"tool\":\"navigate_to\",\"args\":{\"destination\":\"首都机场\",\"strategy\":\"最快\"}}",
+          "parsed": {
+            "status": "propose",
+            "tool": "navigate_to",
+            "args": {
+              "destination": "首都机场",
+              "strategy": "最快"
+            }
+          },
+          "input_n": 6316,
+          "cache_n": 0,
+          "prompt_n": 6316,
+          "ttft_ms": 413.53,
+          "wall_ms": 495.64
+        }
+      ]
+    }
+  ]
+}

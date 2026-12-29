@@ -1,0 +1,2 @@
+[('retail', ({'complete': 3897, 'signature': 1701, 'register': 1342}, 4276)), ('airline', ({'complete': 3458, 'signature': 1785, 'register': 1403}, 3789))]
+[('retail', 1380), ('airline', 600)]

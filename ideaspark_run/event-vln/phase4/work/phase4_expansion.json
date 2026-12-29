@@ -1,0 +1,1437 @@
+{
+  "title": "Route Memory That Plans What It Can Afford to Revisit",
+  "title_zh": "路线记忆中的回访规划——剩余额度够补看哪些线索？",
+  "method_name": "Joint Revisit Planning (JRP)",
+  "hook": "A route memory can discard an old observation by planning how to recover it after the user clarifies the destination. We predict fewer wrong stops even when every missing clue is individually affordable to revisit, specifically when checking them together would exceed the remaining allowance.",
+  "abstract_draft": "An indoor navigator can pass the right doorway long before the user clarifies which doorway to return to. By then a side view may be costly to recover. RecurNav supports queries over recorded views and poses, and LookStep learns which events to write, but a front camera can miss a clue and a bounded queue can lose one. Even when every missing clue is individually affordable to inspect, the trip that checks them all may exceed the remaining allowance. We propose Joint Revisit Planning (JRP), which links each possible intent to visits on a semantic map and uses the cost of replacing discarded evidence after a proposed step to choose what to retain and whether to inspect before leaving. On matched unseen R2R-CE route prefixes in Habitat-Sim, we will replace the joint cost with the largest individual trip cost while keeping the execution planner fixed. We predict a larger gain in independently scored correct stops for separate detours that jointly exceed the allowance than for shared viewpoints. A missing split or parity with direct tool choice given explicit pending checks would undermine this explanation. The expected benefit is fewer wrong stops when a late reply selects evidence that would otherwise be too expensive to recover.",
+  "motivation": {
+    "problem_framing": "When a user can clarify a reference partway through a route, the last cheap opportunity to inspect a landmark may precede the first moment the agent knows why it matters. Suppose the agent must reach a lounge and then return to a doorway beside a painting or a plant. The user will say which later. Swapping the decorations can change the correct stop while leaving the view in the lounge, the geometry and every retained record identical. A preference reply alone cannot locate the decoration.\n\nRecurNav makes earlier views and poses searchable, but a front camera records only the headings the agent actually takes. LookStep can select a relevant event and still lose it through queue eviction. STEGNav distinguishes recent decisions, and CoReMem maintains spatial coverage, yet a later reference may depend on an incidental passage through a familiar place. A repeated visit can recover a static detail only if the original passage still points to the right place.\n\nThe controller must decide whether it can afford to move before the reply. ESearch-R1 gives asking, retrieving and moving distinct costs. Here the key question is whether the same remaining allowance pays for all the checks a particular answer would require. Doorways at opposite ends of a corridor could each be affordable to revisit alone while their combined trip is too long. A shared viewpoint could instead settle several checks with a single scan.",
+    "why_now": "STEGNav and LookStep provide concrete ways to distinguish recent events and select writes. More recently, RecurNav exposes route history to a frozen vision-language model (VLM), and CoReMem separates a budgeted map representation from visual history. These interfaces make it possible to isolate the decision to discard evidence from the choice of map or language summary. With a local frozen VLM and a simulator that charges for changes of view, the proposed comparison can vary how the controller prices a future revisit while holding the execution planner fixed.",
+    "why_prior_stopped": [
+      {
+        "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+        "venue_year": "arXiv 2026-11",
+        "what_they_did": "RecurNav records a view and camera pose at each physical step and lets the agent query earlier events, evidence or frames.",
+        "what_they_did_not_do": "The described queries leave open which clues to capture or preserve before a later clarification under paid front-camera turns.",
+        "structural_reason_they_stopped": "A history query can return only what the camera captured and the agent kept."
+      },
+      {
+        "paper_id": "arxiv:2609.02350",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "LookStep learns when to write an event and which role it serves, then removes the oldest entries when memory fills.",
+        "what_they_did_not_do": "Its eviction rule does not test whether the agent could recheck all the lost details for a given reply.",
+        "structural_reason_they_stopped": "Entry age gives no measure of the travel shared by several inspections or the detours needed to reach them."
+      },
+      {
+        "paper_id": "arxiv:2608.28279",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "STEGNav keeps repeated decisions distinct in recent history and stores positively verified outcomes as long-term anchors.",
+        "what_they_did_not_do": "These rules leave open how to preserve an incidental passage for a later reference before the user chooses a target.",
+        "structural_reason_they_stopped": "A passage can matter after its short-term record expires even though it never qualified as a verified outcome."
+      },
+      {
+        "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+        "venue_year": "arXiv 2026-12",
+        "what_they_did": "CoReMem budgets map tokens for geometry, objects and regions and supplies visual history alongside the map.",
+        "what_they_did_not_do": "Its map budget leaves the cost of retaining or recovering a visit-specific observation outside that allocation.",
+        "structural_reason_they_stopped": "A retained spatial region can support the same map geometry whether or not a past view reveals the requested attribute."
+      },
+      {
+        "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+        "venue_year": "arXiv 2025-12",
+        "what_they_did": "ESearch-R1 assigns distinct costs to navigation, questions and memory access in a common decision space.",
+        "what_they_did_not_do": "The retrieval interface leaves open how to decide whether a future answer will still be actionable after a record is removed.",
+        "structural_reason_they_stopped": "The price of a lookup says little about the physical trip required when the lookup lacks decisive evidence."
+      },
+      {
+        "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+        "venue_year": "arXiv 2026-06",
+        "what_they_did": "TANDEM can request a direction hint derived from a shortest-path clip and occupancy metadata.",
+        "what_they_did_not_do": "That form of assistance leaves open how to obtain the necessary visual evidence when users can only clarify what they mean.",
+        "structural_reason_they_stopped": "The direction service has route information unavailable to a user who knows only the intended reference."
+      },
+      {
+        "paper_id": "arxiv:2610.15362",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "LERR-Nav keeps summaries of completed strategies and reduces the retention budget for older image and map pairs.",
+        "what_they_did_not_do": "Its age rule does not compare older views by how their removal changes the combined trip required after clarification.",
+        "structural_reason_they_stopped": "A strategy summary can survive after the visual detail that distinguishes a particular visit has disappeared."
+      }
+    ],
+    "what_changes_when_gap_closes": "A RecurNav-style controller could decide to turn for a side view while the clue is still cheap to inspect, or keep moving because the remaining checks share an affordable trip. An interactive agent in the setting studied by ESearch-R1 could identify when a preference question would narrow the checks enough to make that trip feasible."
+  },
+  "core_claim": "Under matched resource caps and delayed clarification, using the joint cost of revisiting missing clues to choose what to retain and when to leave should improve correct stops over pricing each clue separately, especially when each trip fits alone but the combined trip does not.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "While the visit ledger fits and its links remain valid, an unreadable or discarded attribute can remain an explicit pending check for the original passage without changing route order during an inspection.",
+      "supports_which_aspect": "Keeping repeated passages distinct when their immediate route actions agree."
+    },
+    {
+      "id": "c2",
+      "statement": "On the current map, a shared inspection and retention choice can leave different affordable return walks for different replies, provided the user selects an intent before its final checks.",
+      "supports_which_aspect": "Choosing whether to collect evidence before departure when several future references remain possible."
+    },
+    {
+      "id": "c3",
+      "statement": "The predicted correct-stop advantage over the largest individual trip cost should shrink when the missing checks share a viewpoint.",
+      "supports_which_aspect": "Distinguishing the effect of planning a combined trip from the effect of listing pending checks."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "e1",
+      "linked_step_id": "S2",
+      "latex": "Q_h=\\{(i,a_h)\\mid i\\in V_h\\},\\qquad h\\in H",
+      "description": "For each possible intent h, Vₕ contains every registered visit eligible under its clause and landmark class. Pair each visit ID i with the requested attribute aₕ, even when the attribute is unreadable.",
+      "description_zh": "对每个可能的意图 h，Vₕ 收录相应指令片段中所有符合地标类别的经过记录。将每次经过的编号 i 与待核实属性 aₕ 配对，即使当时没看清也保留这一项。"
+    },
+    {
+      "id": "e2",
+      "linked_step_id": "S3",
+      "latex": "M=\\left\\lfloor\\frac{B-b}{p}\\right\\rfloor,\\qquad b\\le B,\\quad p>0",
+      "description": "B is the persistent byte cap, b is the measured space for the semantic layer, plan, ledger and indexes, and p is the fixed packet size in bytes. A ledger that cannot fit leaves the reference unresolved.",
+      "description_zh": "持久存储上限为 B 字节。扣除语义地图、计划、经过记录和索引实际占用的 b 字节，再按每份证据固定占用的 p 字节计算容量 M。若连必要的经过记录都存不下，就标记溢出，保留未决状态。"
+    },
+    {
+      "id": "e3",
+      "linked_step_id": "S5",
+      "latex": "D_h(y,S)=\\min_{W:y\\leadsto y}\\left\\{|W|\\;\\middle|\\;Q_h\\setminus K(S)\\subseteq\\bigcup_{v\\in\\operatorname{scans}(W)} C(v),\\quad |Q_h|\\le M\\right\\}",
+      "description": "K(S) lists the keys represented in the proposed retained packets, including provisional reservations during planning. W must return to the proposed next pose y. Count each turn, forward step and scan once. An empty walk costs zero and an infeasible minimum is infinite. A forecast reserves space only.",
+      "description_zh": "K(S) 表示拟保留的证据对应的核验项，规划时也计入预留位置。行程 W 从下一候选位姿 y 出发并返回原位，转向、前进和扫描逐次计费。无需补看时费用为零，无可行行程时记为无穷大。预留位置仍需实地读到证据才能填入。"
+    },
+    {
+      "id": "e4",
+      "linked_step_id": "S5",
+      "latex": "P:x\\leadsto x,\\qquad |S|\\le M,\\qquad |P|+\\max_{h\\in H}D_h(y,S)\\le R",
+      "description": "The same walk P from the current pose x and the same retained set S must work before the reply. Each possible reply can then use its own joint walk within the remaining inspection allowance R. This assumes the reply can arrive before those checks.",
+      "description_zh": "用户答复前，所有意图共用从当前位姿 x 出发并返回的行程 P 和同一份保留方案 S。若用户能在最后核验前明确意图，各种答复就可以分别安排补看行程。即使是其中最费时的一种，加上 P 也要在剩余核验额度 R 内。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "A frozen VLM proposes a route step and lists the references still consistent with the instruction and any actual replies. The controller links each reference to ordered visits, recorded observations and places where the camera might recover a missing detail. Before moving, it chooses which packets to keep and whether to inspect now by planning what each reply would still require after the step. If the remaining allowance cannot cover every alternative, a question can narrow the list. At a dependent turn or stop, the agent retrieves the evidence, completes necessary checks and acts only on a grounded destination.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Map the views the agent actually takes",
+        "what_changes": "Run Habitat-Sim on a single floor at its motion increments. Use ORB-SLAM3 in RGB-D mode for camera poses and build a common collision map. Project the frozen local Qwen2.5-VL-7B-Instruct model’s landmark boxes with valid depth into a semantic bird’s-eye view (BEV). Give the model the instruction, current view, public reply status, map, visit index, retrieved evidence and remaining budgets. Only the controller commits typed state changes.",
+        "why_this_step": "Localization supplies geometry and corrected poses. The semantic map gives a landmark a place to revisit, while the front camera limits the evidence to executed headings.",
+        "input": "Front RGB-D frames, camera intrinsics, motion feedback, instruction and public task state.",
+        "output": "Observed free space, mapped landmark patches, current pose x and the VLM’s proposal context.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification"
+      },
+      {
+        "step_id": "S2",
+        "title": "Index each passage and its pending checks",
+        "what_changes": "Have the VLM parse ordered route clauses, a finite set H of explicit possible intents and the next waypoint or STOP. Each intent specifies a clause, landmark class and visible attribute. During route progress, open a visit on entry into a landmark’s approach region and close it on exit. Calibrate the radius r on training trajectories to separate consecutive landmarks. Store the clause, traversal order, entry pose, patch in keyframe coordinates and approach waypoint. Tag inspection excursions separately so they cannot advance route ordinals. Reproject after pose corrections and suspend disputed links until rechecked. For each intent, link every eligible registered visit to its attribute test, including those with unknown readings.",
+        "why_this_step": "Returning can reveal a static detail, but the later view alone cannot reconstruct when the agent originally passed it.",
+        "input": "Mapped landmarks, poses, route progress, instruction and replies already received.",
+        "output": "An ordered visit ledger, required key sets Qₕ, links to map patches and a proposed next pose y for a common route step or a pending decision.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S3",
+        "title": "Reserve space for the visit ledger",
+        "what_changes": "Charge the semantic layer, plan, active ledger and indexes against persistent bytes B before deriving the remaining capacity M for fixed-format evidence packets. Store a witnessed match or explicit mismatch with its source crop and pose. Missing, ambiguous or disputed reads remain unknown. Discard redundant packets for the same key first, and retire a finished key only after the last clause that references it. Flag ledger overflow as unresolved. The localizer exposes only geometry and corrected poses, with no searchable image archive.",
+        "why_this_step": "A proposed deletion must expose the actual cost of losing a reading while preserving the visit link needed to replace it.",
+        "input": "Live ledger, semantic layer, plan, indexes, existing packets, current reads and storage cap B.",
+        "output": "Packet capacity M and usable signed readings for retention, or an unresolved overflow.",
+        "linked_component": "engineering",
+        "linked_falsification": "both"
+      },
+      {
+        "step_id": "S4",
+        "title": "Predict which checks a scan could cover",
+        "what_changes": "Build a graph of reachable positions and headings using legal turns and steps through observed free space. For each pose v, put a key in the predicted scan set C(v) only when its mapped patch projects inside the camera frustum, depth rays are clear and projected area exceeds the readability bound A calibrated on training data. Exclude unknown geometry and failed pose–key pairs until the map changes. A doorway can supply a patch while its decoration remains unreadable.",
+        "why_this_step": "A turn in place may expose several details at once, whereas other checks require walking to a different approach. The forecast can be wrong.",
+        "input": "Observed geometry, camera model, linked patches, bound A and failed reads.",
+        "output": "A legal motion graph with predicted coverage C(v) for each candidate scan pose.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S5",
+        "title": "Plan the inspections and the records to keep together",
+        "what_changes": "Run breadth-first search over pose and a bit mask of covered keys. Turns and forward steps change pose. A scan adds all of C(v) at unit cost. From x enumerate walks P that return to x within remaining inspection allowance R, keeping the cheapest per coverage set. At the same pose, prune a state if a superset of its coverage was reached at equal or lower cost, since unwanted packets can be declined. For each P enumerate sets S of at most M packets from existing reads, current reads and provisional reservations for scans on P. From y repeat the closed-walk search for each intent’s remaining keys. After a reply, packets irrelevant to that intent can be dropped. Assign infinite cost if its complete list cannot fit M or no walk fits the allowance left by P. Among feasible choices prefer shorter P, lower worst revisit cost, more retained valid packets and finally stable ID order.",
+        "why_this_step": "The agent must commit to the same records and early inspections before it knows the reply. Once the reply selects a list, all missing checks on that list must fit a single trip. Search grows exponentially with competing keys, limiting this design to short lists.",
+        "input": "Current pose x, proposed pose y, possible intents H and their key sets Qₕ, motion graph, C(v), packet options, M and R.",
+        "output": "Ranked plans with a shared walk P, retained set S and per-intent revisit costs Dₕ, including which alternatives remain affordable if none covers them all.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S6",
+        "title": "Inspect before leaving only when needed",
+        "what_changes": "For a common route step, commit S and advance when the selected P is empty. Otherwise free slots by dropping packets outside S, execute P including its return to x, debit the actions and store only requested actual reads. Mark failed pose–key pairs and finish the planned return after a failed scan. If motion is blocked, interrupt the walk and replan from the actual pose. Recompute with observed outcomes before departure. For an unmapped waypoint, have the VLM select a reachable frontier of known free space toward the clause and apply the same check to each step of the shortest known path.",
+        "why_this_step": "A feasible empty walk permits immediate progress. An inspection can change the map or fail to reveal the expected detail, so a reservation alone cannot justify departure.",
+        "input": "Common VLM step, ranked feasible plan, motion outcomes and camera reads.",
+        "output": "A released step or a fresh planning state with revised evidence, failed reads, pose and counters.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S7",
+        "title": "Ask when clarification could make a plan fit",
+        "what_changes": "If no shared plan covers every alternative, ask which named attribute or reference the user intends when a reply is available, the question budget permits it and the answer could narrow differing lists. Filter H only after an actual answer, then recompute immediately, including any needed scan. Do not repeat an unanswered question until availability changes. Without an answer, maximize the number of affordable alternatives, apply the same tie rules, perform the selected inspection and release a common step with the uncovered risk recorded.",
+        "why_this_step": "A user can identify the relevant checks. The agent must still acquire the corresponding physical evidence, and an unanswered request supplies none.",
+        "input": "Unaffordable alternatives, ranked choices, public reply status, remaining questions U and any actual reply.",
+        "output": "A narrowed set H for replanning or a common action with explicit residual risk.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S8",
+        "title": "Resolve the reference before turning or stopping",
+        "what_changes": "Retrieve evidence by clause, visit order and test key. If all alternatives already imply the same grounded waypoint, pass it to the VLM. Otherwise ask about the unresolved preference when possible, then search from x for the required inspections without deferring any missing check. End inspection when none is missing. A unique witnessed match after checking competing visits releases the waypoint for VLM replanning or permits STOP on verified arrival. Conflicting, absent or unresolved evidence cannot confirm STOP. Report failure when no admissible action remains.",
+        "why_this_step": "A user’s choice identifies the intended attribute, while the observations must distinguish which visit actually matches. The independent target annotation is reserved for scoring.",
+        "input": "Current pose, live alternatives, actual replies, ledger, signed packets, inspection graph, remaining allowances and arrival verification.",
+        "output": "A grounded waypoint, a confirmed STOP or failure.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification"
+      },
+      {
+        "step_id": "S9",
+        "title": "Enforce the same limits throughout each rollout",
+        "what_changes": "Vary persistent storage B, initial inspection allowance R, primitive action limit L, model-call limit F and question limit U within the deployment envelope on development routes, then freeze them for each comparison. Apply the limits from the start. Every turn and translation consumes L. Inspection turns, steps and scans consume R. Every VLM invocation, including scans and reads, consumes F, and each attempted question consumes U. Reject actions over budget and count exhaustion as failure.",
+        "why_this_step": "A policy that inspects early must bear its extra motion and calls, and unsuccessful runs must remain in the comparison.",
+        "input": "Matched deployment caps and the actions, calls, questions and storage commitments issued throughout the route.",
+        "output": "Remaining allowances for each decision and a rollout record including path length, turns, calls, questions, overflows and failures.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification"
+      }
+    ],
+    "design_reasoning_echo": "A separate affordability check for each clue can spend the same remaining allowance repeatedly. JRP instead tests a common choice of retained packets and early inspections against a complete return trip for each potential reply. This assumes static landmarks, surviving visit links, a finite set of explicit alternatives and a reply that can select the relevant list before final checks. The cost describes a predicted opportunity on the current map. Neither future readability nor arrival is guaranteed. To isolate the effect, classify separate detours and shared viewpoints independently on the common prefix before policies diverge. Replay the same observations to the intervention, then let each policy generate its own views. With the controller fixed, compare language summaries, spatial BEV and BEV with visit links. With visits fixed, compare first-in, first-out eviction with planned retention and direct VLM tool choice given explicit pending tests with planned inspection. In the decisive control replace only the predicted joint cost with the largest separate trip cost, keeping the real execution planner unchanged. Pair correct-stop indicators by held-out prefix under matched caps and reply schedules, average equally over legal intents within each prefix, then average the paired differences across eligible prefixes including failures. Score against independently marked target approach regions. Reject the proposed explanation if the predicted difference between route groups disappears or the explicit-test baseline matches JRP. The comparisons test adapted controllers and leave the relative merits of BEV and language summaries open."
+  },
+  "plain_motivation_en": "An indoor navigator may pass its last cheap chance to see a clue before the user tells it which clue matters. For example, suppose it must reach a lounge and then return to the doorway beside either a painting or a plant. The user will choose later. Swap the two decorations and the correct stop changes. If neither detail was recorded, the map geometry, the view from the lounge and every saved record could look identical. Hearing “the painting” still leaves the navigator wondering which door.\n\nRecent systems make it possible to study what to keep while holding the map and the route planner fixed. RecurNav lets a vision-language model (VLM) with fixed weights search past views and camera positions and orientations. CoReMem stores map information separately from visual history. A simulator can charge for turning the front camera, so we can vary how the navigator estimates the cost of looking again.\n\nA search can only find views the camera took and memory kept. LookStep selects events to save but drops the oldest when full. LERR-Nav gives older images and maps less space. STEGNav distinguishes recent decisions, yet an incidental passage may never qualify for long-term storage. Even a detailed map can preserve a doorway without showing its decoration. TANDEM can request a direction hint, but here the user can only clarify a preference. ESearch-R1 charges separately for asking, retrieving and moving. The cost of a lookup still tells us little about the trip needed when a clue is missing.\n\nTwo doors at opposite ends of a corridor might each be within reach, yet checking both could take more actions than remain. Elsewhere one scan might cover both. Estimating the whole trip for each possible reply could tell the navigator when to turn for a side view now, when it can move on and when asking the user might shorten the list enough to finish.",
+  "plain_motivation_zh": "室内导航时，等用户说清要找什么，机器人可能早已错过最省事的观察时机。比如，机器人要先到休息室，再折返回一扇门旁。究竟是旁边有画的门，还是旁边有盆栽的门，用户稍后才会说。如果把画和盆栽对调，正确的停靠地点就变了。可要是先前没记下这两处细节，地图上的空间布局、休息室里的视野和全部记录都可能原封不动。即使用户说“找画”，机器人依然不知道该回哪扇门。\n\n现在可以固定地图和路线规划器，单独研究该保留哪些线索。RecurNav 让视觉语言模型（VLM）查询先前的画面和当时相机的位置、朝向，模型权重保持不变。CoReMem 把地图信息和历史画面分开存放。模拟器还能逐次计算前置相机转向的代价，方便比较不同的回访费用估算方法。\n\n相机没拍到或记忆里没留下的细节，事后都查不到。LookStep 会挑选值得记录的事件，空间一满就删掉最早的记录。LERR-Nav 给较早的图像和地图分配较少空间。STEGNav 能区分近期的多次决策，但顺路经过某处未必够得上长期保存的条件。地图即便标出了门的位置，也可能看不出门旁摆着什么。TANDEM 可以请求方向提示，这里的用户却只能说明自己想找什么。ESearch-R1 分别计算提问、查询和移动的代价，但查一次记忆要花多少，推算不出查不到时要走多远。\n\n假如两扇门分处走廊两端，剩余动作可能够单独检查任意一扇，却不够把两扇都查完。换个位置，也许扫描一次就能看清两扇门。针对每种可能的答复算一遍完整行程，机器人就有望判断何时该趁早转头看一眼，何时可以继续走。它还能判断，问用户一句能否减少待查项目，让剩余额度够用。",
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Use Habitat-Sim’s standard movements on one floor. Feed front camera color and depth images, camera calibration and motion feedback into mapping. Use ORB-SLAM3 to estimate camera position and heading, together called pose x, and build a shared obstacle map. Run Qwen2.5-VL-7B-Instruct locally with fixed weights. Where depth is valid, project its landmark boxes onto an overhead map with landmark labels. Give the model the instruction, current view, public reply status, map, visit index, retrieved evidence and remaining budgets. It proposes actions. Only the controller updates the structured records.",
+      "why_this_makes_sense": "The map shows where to return. The camera supplies evidence only from directions it actually faced."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "Use the instruction and replies so far to identify ordered route clauses, a finite set H of possible intents and the next waypoint or stop action (STOP). For each intent, specify the clause, landmark type and visible feature. Use training routes to choose an approach radius r that separates successive landmarks. Open a visit on entry and close it on exit. Record the clause, order, entry pose, landmark patch relative to a reference frame and approach waypoint. Keep inspection trips out of the route count. After pose corrections, project patches again and suspend disputed links pending verification. For each intent h, pair every eligible visit with the feature to check, even if unreadable. This gives a checklist Qₕ and either a proposed next pose y shared by all intents or a decision still to make.",
+      "why_this_makes_sense": "A return trip may reveal a static detail. Only the visit record ties it to the right passage in the instruction."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "From the persistent storage limit B bytes, subtract the measured size b of the labelled map layer, plan, active visit log and indexes. Count how many whole evidence packets of p bytes each fit in the remaining space. Call this capacity M. Each packet records an observed match or clear mismatch with its image crop and pose. Leave missing, ambiguous or disputed readings unknown. Remove duplicate packets for the same check first. Retire a completed check only after its last referring clause. If the log overflows, flag the reference as unresolved. The localization system supplies only geometry and corrected poses, with no searchable images.",
+      "why_this_makes_sense": "The visit link must survive a deletion so the planner can estimate how to replace the lost evidence."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Connect reachable positions and headings by allowed turns and steps through space observed to be clear. At each pose v, predict which checks one scan could cover. Include a check in C(v) only if its patch falls inside the camera view, depth shows a clear line of sight and its image area exceeds a threshold A calibrated on training data. Exclude unknown geometry and previously failed pose and check combinations until the map changes.",
+      "why_this_makes_sense": "A single turn may expose several clues. Others require walking closer. Even when a doorway is visible, its decoration may still be hard to read."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Starting at x, search in order of increasing action count for trips P that return to x within the remaining inspection allowance R. Track pose and a yes or no flag for each covered check. Each turn, forward step or scan costs one action. A scan adds all predicted checks at that pose. Keep the cheapest trip for each set. At the same pose, skip a state if another already covers at least the same checks for no more cost. Extra readings can be declined.\n\nFor each trip, try every choice S of up to M packets from saved readings, current readings and slots reserved for planned scans. From y, search again for the shortest trip back to y that covers all remaining checks for each possible reply h. Call its cost Dₕ. It is zero if nothing is missing and infinite if the complete list cannot fit in M slots or the trip exceeds what remains of R after P. Once the user chooses, unrelated packets can go. Prefer a plan that works for every reply. Break ties by shorter P, then lower worst return cost, more valid packets kept and finally a fixed identifier order. Record which replies each plan can still accommodate.",
+      "why_this_makes_sense": "The same early trip and records must serve every possible reply. If the user chooses before the final checks, only that reply’s list needs to be completed, but the whole list must fit one trip. The number of combinations grows exponentially, limiting the search to short lists."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "If P is empty, keep S and take the shared step. Otherwise free slots outside S, carry out P, charge its actions and store only requested results actually seen. After a failed scan, mark the failed check at that pose and complete the return to x. If blocked, stop the trip and replan from the actual pose. Recompute before leaving with the updated map, readings and counters. For an unmapped waypoint, have the model choose a reachable edge of known free space toward the goal and check each step of the shortest known path there.",
+      "why_this_makes_sense": "A reservation only sets aside space. A scan can fail or change the map."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "If no plan works for every reply, ask which feature or reference the user means only if a reply is available, the question allowance U permits it and the answer could narrow the lists. Only an actual reply narrows H. Replan immediately on receipt, including any scans needed. Wait for availability to change before repeating an unanswered question. Without a reply, protect as many alternatives as possible, use the same tie rules, perform the selected inspection and take the shared step, recording which alternatives are at risk.",
+      "why_this_makes_sense": "A reply can identify what to check. The navigator still has to see it."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Look up evidence by clause, visit order and check. If all alternatives already point to the same verified waypoint, give it to the model. Otherwise ask about the preference if possible and plan all outstanding inspections from x without further delay. Stop inspecting when none remain. Once competing visits have been checked and exactly one observed match remains, let the model replan toward it or allow STOP after verifying arrival. Missing, conflicting or unresolved evidence cannot justify STOP. Report failure if no allowed action remains.",
+      "why_this_makes_sense": "The observations identify the matching visit. The independently labelled target region is for scoring only."
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "Try different storage limits B, initial inspection allowances R, motion limits L, model call limits F and question limits U on development routes within deployment constraints. Fix the same limits for each comparison from the start. Charge every turn and movement to L, inspection turns, steps and scans to R, every model call including scans and reads to F and every question attempt to U. Reject actions over budget. Log remaining allowances, path length, turns, calls, questions, overflows and failures. Count exhaustion as failure.",
+      "why_this_makes_sense": "Early inspections cost movement and model calls. Unsuccessful runs must count too."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "在 Habitat-Sim 的同一楼层，按模拟器规定的步长和转角移动。用前置相机的彩色图和深度图、相机内参及运动反馈建图。用 ORB-SLAM3 估计相机位置和朝向，合称当前位姿 x，并建立各组共用的障碍物地图。在本地运行权重固定的 Qwen2.5-VL-7B-Instruct。模型框出地标后，用有效深度把地标投影到俯视图上，标明类别。模型根据指令、当前画面、公开的答复状态、地图、经过记录索引、查到的证据和剩余额度提出建议。只有控制器能更新各项记录。",
+      "why_this_makes_sense": "地图告诉机器人可以回哪里看。前置相机只能提供实际朝向过的画面。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "模型根据指令和已有答复，按顺序拆分路线指令，列出有限种可能意图 H，提出下一个途经点或停止动作（STOP）。每种意图都指明一段指令、一类地标和一项可见特征。用训练路线校准接近半径 r，以便区分相邻地标。进入地标附近时开始记录，离开时结束。记下指令片段、经过顺序、进入时的位姿、地标区域在关键帧中的坐标和接近该地标的途经点。专程回去检查不计入经过次数。位姿修正后重新投影地标区域，有争议的关联暂停使用，等待复核。对每种意图 h，把每次符合条件的经过与待查特征配成一项，没看清的也列入清单 Qₕ。若各意图下一步相同，就提出下一位姿 y，否则暂缓决定。",
+      "why_this_makes_sense": "回去还能看清静止的物件，但要知道它对应指令里的第几次经过，还得靠原先的记录。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "持久存储上限为 B 字节。先扣除地图语义层、计划、仍在使用的经过记录和索引实占的 b 字节，再看剩下的空间能放多少份完整证据，记为 M。每份固定占 p 字节，保存明确的吻合或不吻合结论、对应的局部图像和相机位姿。缺失、模糊或有争议的结果一律记为未知。先删同一项的重复证据。已查完的项目要等到最后一段相关指令结束才能移除。经过记录存不下时标记溢出，相关指代仍待确认。定位系统只提供空间结构和修正后的位姿，不能从中检索旧图。",
+      "why_this_makes_sense": "删掉证据后仍要知道它对应哪次经过，才能估算重新核实的代价。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "只在已确认可通行的区域内，按允许的转向和步长连接各个位置与朝向。对每个位姿 v，预测扫描一次能核实哪些项目。只有地标区域落在视野内、深度信息表明中间没有遮挡、投影面积又超过训练数据上校准的阈值 A，才把该项列入 C(v)。地图更新前，排除空间情况未知的区域，也不在曾经失败的位姿重试同一项。",
+      "why_this_makes_sense": "有时转一次头就能看清好几处，有时得走近些。预测也会出错，看得见门，未必看得清门旁的装饰。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "从 x 出发，按动作数从少到多搜索，列出能在剩余核验额度 R 内回到原位姿的行程 P。搜索时记录位姿，并逐项标记是否已覆盖。转向、前进一步、扫描各算一次动作。扫描计入该位姿预计能查清的全部项目。覆盖相同项目的行程只留最省的一条。同一位姿下，如果已有方案花费相同或更少，又涵盖当前方案的全部项目，就跳过当前方案。多看到的结果可以不存。\n\n逐条考察行程，把旧证据、当前读到的结果和计划扫描要预留的位置组合起来，枚举所有不超过 M 份的保留方案 S。再针对每种可能的答复 h，从 y 出发，寻找能补齐该清单并回到 y 的最短行程，代价记为 Dₕ。无需补看时记零。若整份清单放不进 M 个位置，或扣除 P 后额度不够走完，就记为无穷大。用户选定后可删去无关证据。记录每个方案能应对哪些答复，优先选能兼顾所有答复的方案。依次优先考虑 P 更短、最费动作的回访更省、留下的有效证据更多，最后按固定编号顺序选择。",
+      "why_this_makes_sense": "答复前只能执行同一趟检查、保留同一批记录。若用户在最终核验前作出选择，之后只需完成对应的一份清单，但清单上所有缺项都得在一趟行程内补齐。组合数呈指数增长，因此只适合短清单。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "若 P 为空，就按 S 保存证据，执行各意图共用的下一步。否则先清出 S 以外的空间，走完 P，扣除动作开销，只保存计划要求且实际看清的结果。若扫描失败，记下位姿和失败项目，按计划返回 x。若去路受阻，中断行程，从实际位姿重新规划。出发前根据更新后的地图、证据和额度重算。若途经点尚未入图，由模型朝指令所指方向，在已知可通行区域的边界上选一个可达点，沿已知最短路径逐步做同样的检查。",
+      "why_this_makes_sense": "预留空间并不代表已经看清。扫描可能失败，也可能改变地图。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "如果没有方案能兼顾所有答复，只有在用户可以回答、提问额度 U 还有剩余、回答又能缩小核验范围时，才问用户指的是哪项特征或哪个对象。收到实际答复后再缩小 H，立即重算并安排必要的扫描。若没收到回答，在用户可否答复的状态改变前不重复提问。没有答复时，优先让尽可能多种意图仍有足够额度完成核验，同分时沿用原排序。执行选定的检查后迈出共用的一步，并记录哪些意图仍有风险。",
+      "why_this_makes_sense": "用户能指出该查什么，现场证据还要靠机器人自己观察。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "按指令片段、经过顺序和核验项查找证据。若所有可能意图都指向同一个已核实的途经点，就交给模型。否则尽可能询问用户，从 x 出发安排所有未完成的检查，不再推迟，查完即止。核实其他候选经过后，若亲眼确认的匹配项只有一个，就让模型重新规划前往该处的路线，核实已到达后才允许 STOP。证据缺失、矛盾或仍有疑问时不能确认停靠。若没有允许的动作可做，就报告失败。",
+      "why_this_makes_sense": "要靠观察来确定哪次经过符合要求。独立标注的目标区域只用于评分。"
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "在部署条件允许的范围内，用开发路线试设存储上限 B、初始核验额度 R、动作上限 L、模型调用上限 F 和提问上限 U。每次比较都固定各组上限，从起点开始计费。每次转向和平移都扣 L，核验时的转向、前进和扫描都扣 R。每次模型调用都扣 F，包括扫描和读取。每尝试提问一次就扣 U。拒绝超额动作，记录剩余额度、路径长度、转向次数、调用次数、提问次数、溢出和失败情况。额度耗尽计为失败。",
+      "why_this_makes_sense": "提前检查多花的动作和模型调用都要算进去，失败的行程也要计入比较。"
+    }
+  ],
+  "plain_method_modules_en": [
+    {
+      "module_id": "M0",
+      "module_title": "Background",
+      "purpose_oneline": "Map the surroundings from the front camera.",
+      "step_ids": [
+        "S1"
+      ]
+    },
+    {
+      "module_id": "M1",
+      "module_title": "Visit records and evidence storage",
+      "purpose_oneline": "Keep track of what still needs checking for each visit.",
+      "step_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "module_id": "M2",
+      "module_title": "Joint revisit planning",
+      "purpose_oneline": "Choose what to keep by planning how to recover missing evidence.",
+      "step_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "module_id": "M3",
+      "module_title": "Inspections, questions and stopping",
+      "purpose_oneline": "Act on the plan and verify the destination against observations.",
+      "step_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "module_id": "M4",
+      "module_title": "Resource limits for comparison",
+      "purpose_oneline": "Apply equal limits to every policy.",
+      "step_ids": [
+        "S9"
+      ]
+    }
+  ],
+  "plain_method_modules_zh": [
+    {
+      "module_id": "M0",
+      "module_title": "背景",
+      "purpose_oneline": "用前置相机观察到的信息建图。",
+      "step_ids": [
+        "S1"
+      ]
+    },
+    {
+      "module_id": "M1",
+      "module_title": "经过记录与证据存储",
+      "purpose_oneline": "按经过顺序记录待查项目。",
+      "step_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "module_id": "M2",
+      "module_title": "联合回访规划",
+      "purpose_oneline": "先规划怎样补齐线索，再决定保留什么。",
+      "step_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "module_id": "M3",
+      "module_title": "核验、提问与停靠",
+      "purpose_oneline": "执行计划，用实际观察核实目的地。",
+      "step_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "module_id": "M4",
+      "module_title": "对照实验的资源限制",
+      "purpose_oneline": "各策略采用相同上限。",
+      "step_ids": [
+        "S9"
+      ]
+    }
+  ],
+  "falsification_prediction": "Use the same frozen Qwen2.5-VL-7B-Instruct and controller in Habitat-Sim on R2R-CE unseen routes, separately reporting the prevalence of suitable original instructions and results on a small manually checked variant set with a common route prefix, independently annotated landmark approaches and scripted intent-only replies available early or at a public checkpoint. Replay identical observations until the intervention, then let each policy generate its own views, counting correct stops by the independently marked target approach region and reporting path length, turns, calls, questions and overflows under matched caps. With the controller fixed, compare language summaries, spatial BEV and BEV with visit links, then hold the visit representation fixed to compare FIFO versus planned eviction and direct VLM tool selection with explicit pending tests versus planned inspection. For the key intervention replace D_h by the maximum of the separate single-key trip costs over missing keys, keeping the real execution planner and all other inputs unchanged. Predict lower correct-stop rate under this control where independently mapped separate trips each fit but the joint trip exceeds the allowance, with a smaller gap for shared views, and reject the proposed explanation if that split disappears or the explicit-test baseline matches it.",
+  "compute_budget": "Local frozen-weight inference only, with no paid API calls. Estimate campaign GPU-days G by profiling complete paired rollouts on the available 80GB-class hardware including repeat runs, map updates and controls before setting scope. Count CPU search latency and manual route, reply and stop-region checks separately. Feasibility depends on profiling, scene access and eligible route yield.",
+  "almost_prior_paper_id": "arxiv:2608.28279",
+  "almost_prior_venue_year": "arXiv 2026",
+  "what_step_was_missed": "Attach each incidental visit to the checks required by each still-possible user reply, then recompute the joint route for replacing lost evidence after a proposed move and feed that cost back into both retention and departure.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "infeasible",
+      "rationale": "Repeated local Qwen calls across prefixes, legal intents, reply schedules, controls and repeat runs drive GPU time. At 10,000 rollouts the inferred 150 GPU-day ceiling allows 21.6 GPU-minutes per rollout before development overhead. These are sensitivity examples. Neither rollout count nor throughput has been measured. Profile full runs with map updates and account separately for exponential CPU search, scene access and manual checks of routes, replies and stop regions."
+    },
+    "data": {
+      "verdict": "tight",
+      "rationale": "R2R-CE scene access is unverified, and the study must report the prevalence of suitable original instructions separately from results on manually checked variants with common prefixes, independently annotated approaches and stop regions, and scripted intent-only replies available early or at a public checkpoint."
+    },
+    "theoretical": {
+      "verdict": "n/a",
+      "rationale": "The proposal makes an empirical prediction about correct stops under imperfect perception and offers no theorem about future recovery or task success."
+    },
+    "engineering": {
+      "verdict": "tight",
+      "rationale": "The main costs are maintaining visit links through ORB-SLAM3 pose corrections and repeatedly enumerating coverage states and packet subsets, whose exponential growth confines the search to short competing lists."
+    },
+    "falsification": {
+      "verdict": "tight",
+      "rationale": "The cost substitution preserves the execution planner in Habitat-Sim, but the comparison depends on finding and independently classifying suitable common prefixes in both route groups and profiling full paired rollouts."
+    },
+    "overall": "infeasible"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+      "venue_year": "arXiv 2026-11",
+      "delta": "RecurNav logs each step's view and pose and supports historical queries, while this controller decides before leaving whether later intent-specific checks can still be collected under a paid front-camera protocol."
+    },
+    {
+      "paper_id": "arxiv:2609.02350",
+      "venue_year": "arXiv 2026",
+      "delta": "LookStep learns event writes and roles with FIFO eviction, while this method tests removal against the combined cost of recovering all missing readings for each intent."
+    },
+    {
+      "paper_id": "arxiv:2608.28279",
+      "venue_year": "arXiv 2026",
+      "delta": "STEGNav separates repeated decisions in recent trajectories and retains verified long-term outcomes, while this graph links incidental passages to possible clarifications and replacement viewpoints before a target has been chosen."
+    },
+    {
+      "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+      "venue_year": "arXiv 2026-12",
+      "delta": "CoReMem budgets map tokens for geometric and semantic nodes with separate visual history, while the proposed memory charges persistent visit evidence and tests whether a deleted attribute can be reacquired."
+    },
+    {
+      "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+      "venue_year": "arXiv 2025-12",
+      "delta": "ESearch-R1 prices navigation, asking and memory access in a common policy, while this method computes when removing evidence makes later joint checks unaffordable and changes the next tool call."
+    },
+    {
+      "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+      "venue_year": "arXiv 2026-06",
+      "delta": "TANDEM can request route hints derived from path clips and occupancy metadata, while the proposed agent uses only preference replies and must obtain the physical evidence itself."
+    },
+    {
+      "paper_id": "arxiv:2610.15362",
+      "venue_year": "arXiv 2026",
+      "delta": "LERR-Nav keeps strategy summaries and age-sparsified RGB–map pairs, while this method can favor an older view because its loss would break a joint revisit plan."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Paper-pointed threat: semanticscholar:5bd32fc6a39ef4648012f6e0fbc6532b162abc8d (collision_hits). EvoLife already lets an agent move, seek clarification and reuse place-linked observations and dialogue. Its retrieved abstract leaves open whether deleting a record triggers a joint inspection plan for each later answer before the next step. That is the candidate’s testable distinction. STEGNav already connects recent decisions to spatial costs, and the older alias hits on overlapping neighborhoods and two-stage orienteering cover shared visits and recourse separately. None of these excerpts establishes the same retention and departure rule. Semantic Scholar supplied both windows. Unavailable arXiv, OpenAlex and OpenReview searches weaken the recent ten-month check for concurrent work on delayed clarification and eviction. Coverage cannot establish priority.",
+      "severity": "non_blocking",
+      "response": "The distinction in `core_mechanism` is that the controller recomputes the joint inspection cost for each possible reply after a proposed deletion and uses it to choose both the retained set and the next action. The review’s `verdict_rationale` identifies a corridor where the individual and joint decisions differ, and `falsification_prediction` tests whether that difference affects stops. EvoLife already combines interaction with place-linked memory, and the retrieved excerpts and incomplete search coverage leave priority open.",
+      "fields_changed_to_address": []
+    },
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): Check recoverable robust optimization and covering tours under uncertain demand using “recoverable robust covering tour” and “two-stage robust set cover with routing”. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "A targeted review of recoverable robust covering tours and two-stage robust set cover with routing must check whether prior work already couples bounded retention of visit evidence and pre-departure action to the joint replacement trip for each possible reply. The distinction remains unverified until that comparison is made.",
+      "fields_changed_to_address": []
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 47,
+    "pattern_distribution": [
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 16,
+        "share": 0.34,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 13,
+        "share": 0.28,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 12,
+        "share": 0.26,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 8,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 6,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 5,
+        "share": 0.11,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 4,
+        "share": 0.09,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 3,
+        "share": 0.06,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 2,
+        "share": 0.04,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 1,
+        "share": 0.02,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 1,
+        "share": 0.02,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "structural_prior_encoding",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C13 (Encode Structure by Construction)",
+        "saturation_in_domain": "unknown"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "role": "closes Gap 2",
+        "sub_pattern_id": "C25 (Decompose and Delegate to Solvers)",
+        "saturation_in_domain": "unknown"
+      }
+    ],
+    "position_note": "Both structural encoding and delegation to a solver occur with moderate frequency in the surveyed work, and JRP uses the visit graph to supply the missing checks that the route search must cover."
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 49,
+      "n_phase0_on_topic": 49,
+      "n_phase0_outside_taxonomy": 0,
+      "n_phase3_collision": 39
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "adapt_via_conditioning, reframe_as_solvable_object",
+        "pattern_name": "adapt_via_conditioning, reframe_as_solvable_object",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.07392",
+            "title": "Event-Centric World Modeling with Memory-Augmented Retrieval for Embodied Decision-Making",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Online adaptation without retraining"
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "pattern_name": "Substitute the Operator or Representation",
+        "papers": [
+          {
+            "paper_id": "arxiv:2609.02350",
+            "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Costly frame histories and sparse action supervision"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, heterogeneous_decomposition",
+        "pattern_name": "decompose_and_delegate, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "arxiv:2610.15362",
+            "title": "LERR-Nav: Learning to Coordinate Exploration, Recovery, and Reminiscing for Object Navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Stalls and overlooked target cues"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, structural_prior_encoding",
+        "pattern_name": "decompose_and_delegate, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "arxiv:2611.19912",
+            "title": "AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Delayed verification after failed actions"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "arxiv:2411.05831",
+            "title": "To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation",
+            "venue_year": "arXiv 2024",
+            "bottleneck_targeted": "Detecting when instructions lack information"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, heterogeneous_decomposition, adapt_via_conditioning",
+        "pattern_name": "structural_prior_encoding, heterogeneous_decomposition, adapt_via_conditioning",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.28279",
+            "title": "STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Confusable targets and lost cross-task experience"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "arxiv:2609.14561",
+            "title": "GLAM: Training a latent world model over global spatiotemporal memory for active exploration and navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Joint spatial forecasting and waypoint planning"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{adapt_via_conditioning, decompose_and_delegate}",
+        "pattern_name": "{adapt_via_conditioning, decompose_and_delegate}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:dc112d4d3adcfde7a05d239e433c8f7ad3af5eda",
+            "title": "LLM-Guided Zero-Shot Visual Object Navigation with Building Semantic Map",
+            "venue_year": "IEEE/SICE International Symposium on System Integration 2025",
+            "bottleneck_targeted": "Target relevance of unexplored frontiers is uncertain"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{adapt_via_conditioning, heterogeneous_decomposition}",
+        "pattern_name": "{adapt_via_conditioning, heterogeneous_decomposition}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+            "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Route progress and past failures require different memories"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{architectural_operator_substitution, heterogeneous_decomposition}",
+        "pattern_name": "{architectural_operator_substitution, heterogeneous_decomposition}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:e46d97a638b7831a7220bd848f737edfecd1d99d",
+            "title": "GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Repeated frame encoding limits usable history"
+          },
+          {
+            "paper_id": "semanticscholar:4219ddaa846fbf9cf0362c3fca26933ab4a2fbaf",
+            "title": "LightVLN: Efficient Aerial Vision-and-Language Navigation with Compact Memory and History-Guided Local Aggregation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Dense aerial image histories strain onboard compute"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{architectural_operator_substitution}",
+        "pattern_name": "{architectural_operator_substitution}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:393947d258528bdd2c55c932b06b16a1fb0bf39a",
+            "title": "MaRSNav: Context-Aware Spatial Memory Retrieval and Revisable Task State for Continuous Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Dense history raises attention cost and progress errors persist"
+          },
+          {
+            "paper_id": "semanticscholar:60a93b1f7ab4d97881a1202e42073c4c3fbc99df",
+            "title": "GoalSwarm: Multi-UAV Semantic Coordination for Open-Vocabulary Object Navigation",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Full 3D maps strain onboard compute"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{controlled_diagnostic_design}",
+        "pattern_name": "{controlled_diagnostic_design}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:977f5c219efd2a16f5275c909eddb13d258105d5",
+            "title": "Mem-X: A Memory-Dependent Cross-Episode Benchmark for Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "当前探索掩盖历史记忆贡献"
+          },
+          {
+            "paper_id": "semanticscholar:6c4501706c28efb21d3543858bdf2944aa075d88",
+            "title": "DaViNCi: A Dataset Towards Outdoor Vision-and-Language Navigation with Continuous Actions and Dynamic Elements",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Fixed graphs obscure effects of motion granularity and dynamics"
+          },
+          {
+            "paper_id": "semanticscholar:81cee02035a41b7d9b31e1f3967fadf48102aae4",
+            "title": "Memory Feasibility of Quantized On-Device Vision-and-Language Navigation: A Preliminary Study",
+            "venue_year": "Information and Communication Technology Convergence 2026",
+            "bottleneck_targeted": "Runtime differences confound quantization memory estimates"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{decompose_and_delegate, heterogeneous_decomposition}",
+        "pattern_name": "{decompose_and_delegate, heterogeneous_decomposition}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:20678446caaf58bfca67f234b88cab60d460efc0",
+            "title": "Object Navigation with Structure-Semantic Reasoning-Based Multi-level Map and Multimodal Decision-Making LLM",
+            "venue_year": "arXiv 2025-06",
+            "bottleneck_targeted": "Unobserved rooms complicate frontier choice"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{decompose_and_delegate, self_supervised_signal_engineering}",
+        "pattern_name": "{decompose_and_delegate, self_supervised_signal_engineering}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:d60f68a69406c2404f4ea2c63776a195c6e22e36",
+            "title": "HaltNav: Reactive Visual Halting over Lightweight Topological Priors for Robust Vision-Language Navigation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2026",
+            "bottleneck_targeted": "环境变化使拓扑路径失效"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{decompose_and_delegate, structural_prior_encoding}",
+        "pattern_name": "{decompose_and_delegate, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:493c2df764c6f7265576a40236b144d17f8836a2",
+            "title": "S3-Nav: Structured Spatial-Semantic Decision Making for Language-Guided Robot Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Limited decision context can omit relational evidence"
+          },
+          {
+            "paper_id": "semanticscholar:1a9cd7fe06ec63b4abf4c9b065184c87e684d326",
+            "title": "Ali-UI: Enhancing Complex Vision-Language Navigation with Alignment of Unified Map and Instruction Parsing",
+            "venue_year": "ACM Multimedia 2025",
+            "bottleneck_targeted": "Coarse multistep instructions lack scene alignment"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{decompose_and_delegate}",
+        "pattern_name": "{decompose_and_delegate}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:54e9d68476b4667a3c4e083b511c8b7558c36639",
+            "title": "ProCompNav: Proactive Instance Navigation with Comparative Judgment for Ambiguous User Queries",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "相似实例难以消歧"
+          },
+          {
+            "paper_id": "semanticscholar:61db34bfc85f7c3ee6c89b85346223dc5d65baa3",
+            "title": "DM3-Nav: Decentralized Multi-Agent Multimodal Multi-Object Semantic Navigation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2026",
+            "bottleneck_targeted": "Robots duplicate exploration without shared state"
+          },
+          {
+            "paper_id": "semanticscholar:918eb67d20249d38129cdb3e768bb9cc72c47a0d",
+            "title": "OVL-MAP: An Online Visual Language Map Approach for Vision-and-Language Navigation in Continuous Environments",
+            "venue_year": "IEEE Robotics and Automation Letters 2025",
+            "bottleneck_targeted": "Static maps hinder waypoint prediction in unseen scenes"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{generative_process_redesign}",
+        "pattern_name": "{generative_process_redesign}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:12d960f48ac9ca424a48e3bb1be76e930629e25d",
+            "title": "Mem-π: Adaptive Memory through Learning When and What to Generate",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "记忆提示的生成时机与内容选择"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition, adapt_via_conditioning}",
+        "pattern_name": "{heterogeneous_decomposition, adapt_via_conditioning}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8",
+            "title": "HAM-VLN: Harnessing Hierarchical Agentic Memory for Zero-Shot Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "Long histories overload zero-shot decision context"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition, decompose_and_delegate}",
+        "pattern_name": "{heterogeneous_decomposition, decompose_and_delegate}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+            "title": "What Should a Navigator Remember? Spatiotemporal Memory for Zero-Shot Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Lost progress cues cause premature subgoal completion"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition, structural_prior_encoding}",
+        "pattern_name": "{heterogeneous_decomposition, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+            "title": "CoReMem: Coverage-Aware Multi-Resolution Spatial Memory for Vision-Language Navigation",
+            "venue_year": "arXiv 2026-12",
+            "bottleneck_targeted": "固定节点预算限制空间覆盖"
+          },
+          {
+            "paper_id": "semanticscholar:4bfaf6f36b51c64ed7138dcf6299268011bd3f10",
+            "title": "Long-Horizon Vision-Language Navigation by Memory Editing",
+            "venue_year": "Proceedings of the 34th ACM International Conference on Multimedia 2026",
+            "bottleneck_targeted": "Redundant semantics crowd out spatial history"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition, unify_into_shared_representation}",
+        "pattern_name": "{heterogeneous_decomposition, unify_into_shared_representation}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+            "title": "MemoryVLN: From Ego-Aware Memory Representation to Cross-Context Memory Reuse in Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Long histories exhaust tokens and lose spatial alignment"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition}",
+        "pattern_name": "{heterogeneous_decomposition}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c337310940d1f8d672d9790fc5ba0894003fdf1a",
+            "title": "Beyond Episodic Recall: Experience-to-Knowledge Evolution for Lifelong Embodied Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "长期经验存储与知识提炼"
+          },
+          {
+            "paper_id": "semanticscholar:b6002cba965799ca2e1973ae9f6479a9668336fb",
+            "title": "SURE: Dual-Source Uncertainty-Aware Historical Memory for Aerial Vision-Language Navigation",
+            "venue_year": "arXiv 2026-12",
+            "bottleneck_targeted": "历史语义与几何证据可靠度不同"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{outside_taxonomy}",
+        "pattern_name": "{outside_taxonomy}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c2223e7e4a255b0f23b6740314207c280a3f3f9c",
+            "title": "Benefit-cost frontier-aware semantic reasoning for zero-shot object navigation",
+            "venue_year": "Applied intelligence (Boston) 2026",
+            "bottleneck_targeted": "零样本探索收益与成本权衡（据标题）"
+          },
+          {
+            "paper_id": "semanticscholar:e65de3d8a1fe67c1837386506a098ace3c876c33",
+            "title": "ETPNav: robust vision-language navigation via online topological mapping",
+            "venue_year": "Evolutionary Intelligence 2026",
+            "bottleneck_targeted": "Robust VLN via online topology (title only)"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{reframe_as_solvable_object}",
+        "pattern_name": "{reframe_as_solvable_object}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+            "title": "Ask When It Pays: Cost-Aware Open-Ended Interaction for Instance Goal Navigation",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "不同信息量的提问计费相同"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{self_supervised_signal_engineering, structural_prior_encoding}",
+        "pattern_name": "{self_supervised_signal_engineering, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:e879a4e1615a2063bf04538eec583d50dfc370a0",
+            "title": "ETP-R1: Evolving Topological Planning with Reinforcement Fine-tuning for Vision-Language Navigation in Continuous Environments",
+            "venue_year": "arXiv 2025-12",
+            "bottleneck_targeted": "Graph policies lack large-scale instruction supervision"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{structural_prior_encoding, adapt_via_conditioning}",
+        "pattern_name": "{structural_prior_encoding, adapt_via_conditioning}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:85eccd03eb77b4f992771c17ba3e4fb25d70db45",
+            "title": "R4: Retrieval-Augmented Reasoning for Vision-Language Models in 4D Spatio-Temporal Space",
+            "venue_year": "Computer Vision and Pattern Recognition 2025",
+            "bottleneck_targeted": "Semantic retrieval misses where and when events occurred"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{structural_prior_encoding, decompose_and_delegate}",
+        "pattern_name": "{structural_prior_encoding, decompose_and_delegate}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:98898815c4355d9515aad788460d4dea8f2bbc58",
+            "title": "Collaborative Map-Based and Route-Based Policy Learning for Continuous Vision-and-Language Navigation",
+            "venue_year": "IEEE Robotics and Automation Letters 2026",
+            "bottleneck_targeted": "地图与路线策略各有盲点"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{structural_prior_encoding, reframe_as_solvable_object}",
+        "pattern_name": "{structural_prior_encoding, reframe_as_solvable_object}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:cce0e63ed24e94eb9ecfd3f15406a8d3ed63008e",
+            "title": "Enter the Mind Palace: Reasoning and Planning for Long-term Active Embodied Question Answering",
+            "venue_year": "arXiv 2025-07",
+            "bottleneck_targeted": "Agents must decide when to stop recalling or exploring"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{structural_prior_encoding}",
+        "pattern_name": "{structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:7d908794a772643985e0bb5adbb73e6e06aeb47e",
+            "title": "From Reactive to Map-Based AI: Tuned Local LLMs for Semantic Zone Inference in Object-Goal Navigation",
+            "venue_year": "Proceedings of the 23rd International Conference on Informatics in Control, Automation and Robotics 2026",
+            "bottleneck_targeted": "局部观测缺乏区域语义"
+          },
+          {
+            "paper_id": "semanticscholar:20672ad89378e7f09796f5b1d03c3e33a4083ebf",
+            "title": "VLN-PE: Memory-Enhanced Task Progress Estimation for Object-Oriented Vision and Language Navigation",
+            "venue_year": "IEEE Robotics and Automation Letters 2026",
+            "bottleneck_targeted": "冗余观测干扰地标进度估计"
+          },
+          {
+            "paper_id": "semanticscholar:58b1ecb41c503c88782a44c229c0ddfebd8bca18",
+            "title": "Spatial-Aware and Viewpoint-Robust Vision-Language Navigation",
+            "venue_year": "IEEE transactions on circuits and systems for video technology (Print) 2026",
+            "bottleneck_targeted": "Flat maps lose spatial hierarchy across viewpoints"
+          },
+          {
+            "paper_id": "semanticscholar:52c0b02d6707b0ef299458a3bc523ee8d3ad81f3",
+            "title": "RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in Vision-Language Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Stored views retain outdated geometry and pose"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{targeted_self_supervised_objective, structural_prior_encoding}",
+        "pattern_name": "{targeted_self_supervised_objective, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a743002fc38e4463698607bf6acb608fb4ea7cc0",
+            "title": "MemVLN: Streaming Episodic Memory for Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Bounded streaming memory loses route information"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{unify_into_shared_representation, structural_prior_encoding}",
+        "pattern_name": "{unify_into_shared_representation, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a613e0dc7b77ffd5efe954f7b23f81214601375e",
+            "title": "LifelongCrossNav: Persistent 3D Semantic Memory for Cross-Floor Multi-Object Navigation",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Planar memory misses cross-floor connectivity"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{unify_into_shared_representation}",
+        "pattern_name": "{unify_into_shared_representation}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:915d326ed1d83227f004cbebd5a08ef73d18af73",
+            "title": "STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory",
+            "venue_year": "arXiv 2026-12",
+            "bottleneck_targeted": "航拍 RGB 缺少传感器语境"
+          },
+          {
+            "paper_id": "semanticscholar:c8d5f9cd4cd6e2c141420f6a5fa2e2fd1b5e1cf7",
+            "title": "MSM-Nav: Integrating Multi-modal Spatial Map for Zero-shot Open-vocabulary Object-Goal Navigation via LLM-driven Trap Avoidance",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2026",
+            "bottleneck_targeted": "探索振荡与局部困境"
+          },
+          {
+            "paper_id": "semanticscholar:b463cf05017631ee1af9fe7b8579849b76b18836",
+            "title": "Vision-Language Valued Frontier Maps: Integrating Hazard Avoidance in Robot Object Navigation",
+            "venue_year": "2026 IEEE International Conference on Unmanned Systems (ICUS) 2026",
+            "bottleneck_targeted": "Frontier scores omit semantic hazards"
+          },
+          {
+            "paper_id": "semanticscholar:bccda9bcf5313f1184e5f469952a901c37040825",
+            "title": "Multiple Visual Features in Topological Map for Vision-and-Language Navigation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024",
+            "bottleneck_targeted": "Single map representations lose object or spatial detail"
+          },
+          {
+            "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+            "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+            "venue_year": "arXiv 2025-12",
+            "bottleneck_targeted": "Asking, recall and travel incur unequal costs"
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [],
+    "phase3_collision": [
+      {
+        "paper_id": "semanticscholar:f440871809f6b9e31ea9adcd5a400e081d37b304",
+        "title": "Hypothesis Graph Refinement: Hypothesis-Driven Exploration with Cascade Error Correction for Embodied Navigation",
+        "venue_year": "European Conference on Computer Vision 2026"
+      },
+      {
+        "paper_id": "semanticscholar:393947d258528bdd2c55c932b06b16a1fb0bf39a",
+        "title": "MaRSNav: Context-Aware Spatial Memory Retrieval and Revisable Task State for Continuous Vision-and-Language Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:5bd32fc6a39ef4648012f6e0fbc6532b162abc8d",
+        "title": "Ask to Evolve: A Unified Harness for Lifelong Embodied Navigation with Hybrid Action Space and Persistent Memory",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0cd2cdd2619d489f13a598faf0137cfa3c1804dc",
+        "title": "PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:395ff8b0878f0a8dddaec05fe7e5e609f3e28d01",
+        "title": "ReInsVLN: Revisiting Historical Evidence for Training-Free Vision-and-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7bb29f5622f0dedecc307ad51b564a6e5d90b8a1",
+        "title": "Vision-and-Language Navigation: A Component-Centric Survey of Interactions, Coupling, and Deployment",
+        "venue_year": "Applied Sciences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:51ea54f8888e680a8db7a36d74ba6bfbacf9a14f",
+        "title": "LookasideVLN: Direction-Aware Aerial Vision-and-Language Navigation",
+        "venue_year": "Computer Vision and Pattern Recognition 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3a2ad7032b5ac3f02a21c8873865c7bbfc890ae7",
+        "title": "HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1a8a539725fbaee92761ef44ce44dc9ff429eae6",
+        "title": "CMMR-VLN: Vision-and-Language Navigation via Continual Multimodal Memory Retrieval",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a743002fc38e4463698607bf6acb608fb4ea7cc0",
+        "title": "MemVLN: Streaming Episodic Memory for Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3af9fe3a0f51ab80f347f0c92ed1360fd3ff1ff6",
+        "title": "Reliability-Aware Sparse Route Memory for Round-Trip Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+        "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+        "title": "MemoryVLN: From Ego-Aware Memory Representation to Cross-Context Memory Reuse in Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+        "title": "AgenticNav: Zero-Shot Vision-and-Language Navigation as a Tool-Calling Harness",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:36aee748319b807ea1096300b2a383ee71ebca85",
+        "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+        "venue_year": "Conference on Empirical Methods in Natural Language Processing 2026"
+      },
+      {
+        "paper_id": "semanticscholar:915d326ed1d83227f004cbebd5a08ef73d18af73",
+        "title": "STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:1af8b9812d954832d00ab7091f9dbd028dec41d8",
+        "title": "MemVLN: Episodic and Procedural Memory for Vision-and-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:596840fb9643acf0bcc94ea307aca965f1a4f002",
+        "title": "Embodied Navigation in Unknown Environments With Implicit Scene Memory and Target-Aware Memory Retrieval",
+        "venue_year": "IEEE Transactions on Artificial Intelligence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:236ed42880ea747e73733a408241540aee5fc73f",
+        "title": "Enhancing Vision-Language Navigation with Multimodal Event Knowledge from Real-World Indoor Tour Videos",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:f0c4882a8fa257a1bf332f4fbe62b6e8cc0c40f7",
+        "title": "Remember, Replay, Adapt: Learning from Past Experience in Online Vision-and-Language Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:2dffcc85fe532665c9722a03d99e317f05fb246e",
+        "title": "SHIFT: Step-wise History-aware Instruction Focus Tracking for Vision-and-Language Navigation",
+        "venue_year": "Proceedings of the 34th ACM International Conference on Multimedia 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7e121b5e864efebeb14e4f247bc14434a3dbeb0f",
+        "title": "CA-VLN: Collaborative Agents in MLLM-Powered Visual-Language Navigation",
+        "venue_year": "Italian National Conference on Sensors 2026"
+      },
+      {
+        "paper_id": "semanticscholar:5991764f7ab3e0521ce8497ea749317e6a4671f2",
+        "title": "Deploying Foundation Models for Embodied Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:74951c1054a17879ffe5a3e9ceaa15a4e8919de0",
+        "title": "Embodied-Navigator: Point, Think, Memorize, and Align for Efficient Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:69952479ac4eb87d49c933c0651cac28e9683634",
+        "title": "Calibrating Uncertainty Induced by Visual Perceptual Aliasing in Embodied Navigation",
+        "venue_year": "2026 9th International Conference on Artificial Intelligence and Big Data (ICAIBD) 2026"
+      },
+      {
+        "paper_id": "semanticscholar:16058648b5b2d6c14c12cb08422548d7c00fb968",
+        "title": "RecoverFly: A Failure-Aware Reinforcement Learning Post-Training Framework for Aerial Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a9144a30fbeb8b645efa83b903642eb6b6a2c885",
+        "title": "Selective Frame Processing for Accelerating Visual SLAM",
+        "venue_year": "IEEE/IFIP International Conference on Very Large Scale Integration of System-on-Chip 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b91528cee157b39d598ee08bd595f524bc89cc74",
+        "title": "Feature-Driven Next View Planning for Cutting Path Generation in Robotic Metal Scrap Recycling",
+        "venue_year": "IEEE Transactions on Automation Science and Engineering 2024"
+      },
+      {
+        "paper_id": "semanticscholar:a29f12a04d10c5d82bfb52aa7afcd287978fda95",
+        "title": "DAVIS-Ag: A Synthetic Plant Dataset for Prototyping Domain-Inspired Active Vision in Agricultural Robots",
+        "venue_year": "2024 IEEE 20th International Conference on Automation Science and Engineering (CASE) 2023"
+      },
+      {
+        "paper_id": "semanticscholar:d6294147d3ada76fe3eb30535b09c56e8375ce8a",
+        "title": "Multi-View Active Vision System for Robust Surgical Instrument Tracking",
+        "venue_year": "IEEE Transactions on Medical Robotics and Bionics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:87cf4ef78a3068fafb978d6d2795c294f1e6422f",
+        "title": "A two-stage approach to the Multiple-Agent Orienteering Problem with Stochastic Weight and Capacity Constraints",
+        "venue_year": "RAIRO Oper. Res. 2025"
+      },
+      {
+        "paper_id": "semanticscholar:9c01a9ba93e3dc40c53d88f78e1ab6045f550b20",
+        "title": "Active Vision Might Be All You Need: Exploring Active Vision in Bimanual Robotic Manipulation",
+        "venue_year": "IEEE International Conference on Robotics and Automation 2024"
+      },
+      {
+        "paper_id": "semanticscholar:150eba34f600b9257a007188d72b10345319da16",
+        "title": "Active Semantic Localization with Graph Neural Embedding",
+        "venue_year": "Asian Conference on Pattern Recognition 2023"
+      },
+      {
+        "paper_id": "semanticscholar:48da3a8f5900c946a98f4622a062a5fa79ce2b6c",
+        "title": "Optimising Fruit Harvesting Paths: A Mapless, Occlusion-Aware Picking Framework",
+        "venue_year": "Italian National Conference on Sensors 2026"
+      },
+      {
+        "paper_id": "semanticscholar:214a82e149029e2856fb1e2042bd20b138ee6196",
+        "title": "On Solving Close Enough Orienteering Problem with Overlapped Neighborhoods",
+        "venue_year": "European Journal of Operational Research 2023"
+      },
+      {
+        "paper_id": "semanticscholar:c47caf5dc111e26ac40f9d0e4da3054a95e731ca",
+        "title": "TurboMap: GPU-Accelerated Local Mapping for Visual SLAM",
+        "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:3f35a5ad6c003b7d152924b04a6c0e3d8bd53998",
+        "title": "PIPO-SLAM: Lightweight Visual-Inertial SLAM With Preintegration Merging Theory and Pose-Only Descriptions of Multiple View Geometry",
+        "venue_year": "IEEE Transactions on robotics 2024"
+      },
+      {
+        "paper_id": "semanticscholar:8029cb68394eb635f29fcd4f83f57afbbdfa4ac4",
+        "title": "The Stochastic Team Orienteering Problem",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:bc4ce255cce9aee6b5614ae47d0f80d956534944",
+        "title": "An active object detection model with multi-step prediction based on deep q-learning network and innovative training algorithm",
+        "venue_year": "Applied intelligence (Boston) 2024"
+      }
+    ]
+  },
+  "contract_version": 2,
+  "plain_falsification_en": "Use the same fixed Qwen2.5-VL-7B-Instruct model and controller on unseen R2R-CE routes in Habitat-Sim. Report how often original instructions qualify separately from performance on a small set of manually checked variants. Variants share an initial route segment. Independently mark landmark approaches and script replies that clarify only intent, available early or at an announced checkpoint. Replay identical observations until the decision under study, then let each policy obtain its own views. Score the fraction of stops made in the independently marked target approach region across all runs, counting failures. Report path length, turns, calls, questions and overflows under equal limits.\n\nWith the controller fixed, compare language summaries, an overhead spatial map and that map linked to visits. Then hold the visit representation fixed and compare dropping the oldest record with planned removal, and direct model tool choice given explicit pending checks with planned inspection. For the decisive test, change only the forecast for each reply to the largest cost of checking any one missing clue alone. Keep the actual trip planner unchanged. We predict fewer correct stops under this control when independent mapping shows that separate trips each fit but the combined trip exceeds the allowance. The gap should shrink when checks share a view. Reject the explanation if this difference between groups disappears or direct tool choice with explicit checks performs just as well.",
+  "plain_core_claim_en": "We propose Joint Revisit Planning (JRP). Before moving, the navigator estimates what it would take to recover all missing clues for each possible reply and uses that estimate to choose what to keep and whether to inspect now. With equal resource limits and delayed replies, we predict more correct stops than when each clue is priced separately, especially when every individual trip fits but the combined trip does not. This prediction remains untested.",
+  "plain_resource_summary_en": "Feasibility remains unknown. The original plan called for timing complete paired runs with local fixed weights, including map updates, controls and repeats. Total graphics processing unit (GPU) time is still unmeasured. For illustration, 10,000 runs at 2–30 GPU minutes each would take about 14–208 GPU days. The working ceiling is about 150 GPU days over five months on one node with up to eight concurrent 80 GB A100 or H100 GPUs. That allows 21.6 GPU minutes per run in this example before development overhead. The inference and application programming interface (API) budget is about USD 10,000. Local inference incurs zero paid API fees. Both run count and throughput need checking, along with scene access, eligible route yield, processor time for exponential search and manual review of routes, replies and stopping regions.",
+  "plain_open_questions_en": "Which map and visit fields can each comparison use? How should pose corrections trigger a disputed link, and which changes permit retrying a failed scan? Specify how to measure stored bytes as the map grows, how to charge a current view versus another read and whether stationary scans count toward the motion limit. Decide when to fix the missing checks, next pose and allowance for grouping routes, how to break ties between partial plans and which checks to finish or when to fail if no reply arrives. There is no theorem to prove. Whether this improves stopping under imperfect perception remains an empirical question.",
+  "plain_falsification_zh": "在 Habitat-Sim 中使用 R2R-CE 未见路线，各组共用权重固定的 Qwen2.5-VL-7B-Instruct 和同一控制器。单独报告原始指令中符合条件的比例，另报一小批人工核查过的改写任务的表现。这些任务共用开头一段路线，地标附近的接近区域由独立人员标注。预先编写的答复只说明意图，可在早期或公开的检查点获得。比较策略介入前，各组回放完全相同的观察，之后各自行动并获取画面。以全部行程为分母，统计停在独立标注的目标接近区域内的比例，失败也计入分母。在相同上限下报告路径长度、转向次数、调用次数、提问次数和溢出情况。\n\n固定控制器，比较语言摘要、空间俯视图和关联了经过记录的俯视图。再固定经过记录的表示方式，分别比较按时间先删最早记录与按计划删除，以及把待查清单明确交给模型直接选工具与按计划检查。关键对照只改每种答复的回访代价预测，取各个缺项单独核验时的最大行程代价，实际执行时的规划器保持不变。若独立标注表明各项单查都够、合查却超额，预计该对照组的正确停靠率更低。若多个项目共用同一视角，预计差距缩小。若两类路线之间没有这种差异，或模型拿到清单后直接选工具也表现得一样好，就否定这一解释。",
+  "plain_core_claim_zh": "我们提出联合回访规划（JRP）。机器人每走一步前，先针对每种可能的答复估算一次补齐全部缺失线索要花多少动作，据此决定保存哪些记录、是否先检查再走。我们预计，在资源上限相同、用户延迟答复时，这种方法比逐条估算回访代价更常停对地方，尤其是每条线索都能单独补看、合在一起却超出额度时。这个预测尚未经过实验验证。",
+  "plain_resource_summary_zh": "可行性仍未知。原计划在本地用固定权重跑完整的配对实验，实测图形处理器（GPU）用时，把地图更新、对照和重复运行都算进去。目前总量尚未测定。举例来说，若跑 10,000 次，每次占用一块 GPU 2 至 30 分钟，合计约 14 至 208 个 GPU 日。预算上限为五个月约 150 个 GPU 日，单节点最多同时使用 8 块 80 GB 级 A100 或 H100。按上述示例，在扣除开发开销前，每次平均可用 21.6 个 GPU 分钟。推理及应用程序接口（API）预算约为 1 万美元，本地推理的付费 API 开销为零。运行次数和速度都需核实，还要确认场景访问权限、合适路线数量，另计指数级搜索的处理器用时和人工核查路线、答复及停靠区域的工作量。",
+  "plain_open_questions_zh": "各对照组能看哪些地图和经过记录字段？位姿修正后，怎样判定关联有争议？哪些变化允许重试失败的扫描？还需规定地图增长时怎样重算存储字节，当前画面和额外读取怎样计费，以及原地扫描是否占用动作额度。路线分组时要确定何时固定缺项、下一位姿和剩余额度。若方案只能兼顾部分意图，同分时如何取舍？用户一直没回答时，最后必须查完哪些项目，何时判定失败？没有待证明的定理。感知可能出错时能否提高正确停靠率，仍需实验检验。",
+  "implementation_notes": [
+    {
+      "step_id": "S1",
+      "kind": "implementation_choice",
+      "hole": "Map input for the representation controls",
+      "evidence": "The VLM sees the map and visit index. A language-only or spatial-only arm could inadvertently read the full visit history through those fields.",
+      "suggestion": "List the fields exposed in each arm. Share collision geometry and pose corrections and charge each representation for its own persistent state."
+    },
+    {
+      "step_id": "S2",
+      "kind": "implementation_choice",
+      "hole": "Association after pose correction",
+      "evidence": "Nearby entrances may overlap after correction. The text suspends disputed links but leaves the dispute criterion open.",
+      "suggestion": "Fix the acceptance test on training routes and check that a disputed patch cannot silently transfer a read to a neighboring visit."
+    },
+    {
+      "step_id": "S3",
+      "kind": "implementation_choice",
+      "hole": "Byte accounting during a walk",
+      "evidence": "A new map update can reduce the packet capacity between reserving a scan and storing it.",
+      "suggestion": "Define the serialization and remeasure mandatory bytes before committing packets, including any persistent failed-read index."
+    },
+    {
+      "step_id": "S4",
+      "kind": "implementation_choice",
+      "hole": "Expiry of a failed read",
+      "evidence": "An unrelated change to a distant cell could re-enable a failed scan if every map update counts.",
+      "suggestion": "Specify which geometric or pose changes invalidate a failed pose–key record."
+    },
+    {
+      "step_id": "S5",
+      "kind": "implementation_choice",
+      "hole": "Definition of the comparison groups",
+      "evidence": "The set of missing keys changes when a policy chooses its retained records. Grouping by that later set would condition the comparison on the intervention.",
+      "suggestion": "Freeze the reference missing keys, proposed pose and remaining allowance on the shared prefix before either policy chooses records. Use independent visibility annotations only for scoring and grouping."
+    },
+    {
+      "step_id": "S6",
+      "kind": "implementation_choice",
+      "hole": "Current read versus paid inspection",
+      "evidence": "A frame already facing west may supply a result before an explicit scan. The departure decision changes if a second read is free.",
+      "suggestion": "Specify which signs the ordinary proposal returns and charge additional reads and scans consistently in every arm."
+    },
+    {
+      "step_id": "S7",
+      "kind": "implementation_choice",
+      "hole": "Worst cost in a partial plan",
+      "evidence": "If any alternative is unreachable, the worst cost across all alternatives is infinite even when two plans protect the same number of replies.",
+      "suggestion": "State whether tied partial plans compare the worst affordable cost or skip the infinite tie and compare retained packets."
+    },
+    {
+      "step_id": "S8",
+      "kind": "implementation_choice",
+      "hole": "Final checks when the user cannot answer",
+      "evidence": "The text specifies consensus and a selected list. Different live lists with missing evidence leave the required final checks ambiguous if no answer arrives.",
+      "suggestion": "Specify whether all live lists must be checked for consensus and when the agent must report failure. Keep the evaluator’s region hidden from the arrival check."
+    },
+    {
+      "step_id": "S9",
+      "kind": "implementation_choice",
+      "hole": "Stationary scan accounting",
+      "evidence": "Turns and translations explicitly consume the primitive limit. The treatment of a stationary scan under that limit affects comparisons with direct tool choice.",
+      "suggestion": "Declare the primitive charge of a stationary scan in every arm. Debit the inspection allowance and every actual VLM invocation independently."
+    }
+  ],
+  "cost_assessment": {
+    "candidate_sha256": "969da0ab4735ed065c7a361793055dfe5fb67a7e05c9896808566014ded8548e",
+    "user_budget": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+    "original_estimate": "Local frozen-weight inference only, with no paid API calls. Estimate campaign GPU-days G by profiling complete paired rollouts on the available 80GB-class hardware including repeat runs, map updates and controls before setting scope. Count CPU search latency and manual route, reply and stop-region checks separately. Feasibility depends on profiling, scene access and eligible route yield.",
+    "current_estimate": "Unknown total GPU-days. Illustratively, 10,000 complete rollouts at 2–30 GPU-minutes each would take about 14–208 GPU-days. Paid API cost is zero.",
+    "status": "infeasible",
+    "basis": "Repeated local Qwen calls across prefixes, legal intents, reply schedules, controls and repeat runs drive GPU time. At 10,000 rollouts the inferred 150 GPU-day ceiling allows 21.6 GPU-minutes per rollout before development overhead. These are sensitivity examples. Neither rollout count nor throughput has been measured. Profile full runs with map updates and account separately for exponential CPU search, scene access and manual checks of routes, replies and stop regions.",
+    "change_reason": "The local model and full comparison scope are unchanged. The illustration gives a break-even point while hardware profiling and eligible route yield remain outstanding.",
+    "parsed": {
+      "estimate_gpu_days": 208.0,
+      "estimate_span": "14–208 GPU-days",
+      "ceiling_gpu_days": 150.0,
+      "ceiling_span": "150 GPU-days"
+    }
+  },
+  "proposal_status": "Research proposal — not experimentally validated",
+  "prior_method_grounding": [
+    {
+      "claim_id": "C1",
+      "claim": "RecurNav records views and poses per physical step for later queries.",
+      "holds": [
+        "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e"
+      ],
+      "fails": [],
+      "not_in_fulltext": []
+    },
+    {
+      "claim_id": "C2",
+      "claim": "LookStep uses learned event selection with FIFO eviction.",
+      "holds": [
+        "arxiv:2609.02350"
+      ],
+      "fails": [],
+      "not_in_fulltext": []
+    },
+    {
+      "claim_id": "C3",
+      "claim": "STEGNav retains distinct recent decisions and verified long-term events.",
+      "holds": [
+        "arxiv:2608.28279"
+      ],
+      "fails": [],
+      "not_in_fulltext": []
+    },
+    {
+      "claim_id": "C4",
+      "claim": "CoReMem separates its BEV representation budget from visual history.",
+      "holds": [
+        "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f"
+      ],
+      "fails": [],
+      "not_in_fulltext": []
+    },
+    {
+      "claim_id": "C5",
+      "claim": "ESearch-R1 prices navigation, user questions and retrieval together.",
+      "holds": [
+        "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6"
+      ],
+      "fails": [],
+      "not_in_fulltext": []
+    },
+    {
+      "claim_id": "C6",
+      "claim": "TANDEM has access to route-level assistance.",
+      "holds": [
+        "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813"
+      ],
+      "fails": [],
+      "not_in_fulltext": []
+    },
+    {
+      "claim_id": "C7",
+      "claim": "LERR-Nav combines strategy summaries with a sparse visual window.",
+      "holds": [
+        "arxiv:2610.15362"
+      ],
+      "fails": [],
+      "not_in_fulltext": []
+    }
+  ],
+  "retrieval_coverage": [
+    "channels that returned nothing: 0-6mo: arxiv (unavailable); 0-6mo: openreview (unavailable); 6-24mo: openalex (unavailable)",
+    "channels that returned nothing: 0-10mo: arxiv (unavailable); 0-10mo: openalex (unavailable); 0-10mo: openreview (unavailable)"
+  ]
+}

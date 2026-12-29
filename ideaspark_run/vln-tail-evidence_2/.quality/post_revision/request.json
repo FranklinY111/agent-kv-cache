@@ -1,0 +1,45 @@
+{
+  "contract_version": 2,
+  "request_id": "352c82fa-e4c7-4efc-b548-b4e504387a39",
+  "stage": "post_revision",
+  "inputs": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_generate\\phase2_generate_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\phase3_revise_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_critique\\phase3_critique_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_select\\phase2_select_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_coherence\\blocking_findings.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_collision\\collision_hits.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json"
+  ],
+  "outputs": [
+    "phase3_revise/post_revision_audit.json"
+  ],
+  "prompts": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\post_revision_audit.txt"
+  ],
+  "notes": "Required checks: dataflow, dry_run, degenerate_probes, claim_step_map, falsification, novelty, target_resolution. Reviewer is separate from reviser. Check the changed method even if retrieval terms are unchanged. Report confirmed_terms={signature_terms:[],alias_terms:[]}. Field-level inconsistencies alone (a stale number, name or clause in another field) do not need another revision: fix them in consistency_patch and pass. DEPTH=idea: the candidate declares variables, not constants. Instantiate them with your OWN illustrative values and say which. A finding that holds only for particular values, while some admissible assignment lets the rule compute and the claim hold, is tag=parameter: a note, never blocking, never a revision target on its own. Never fault a missing number, window, sample size or threshold.",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_generate\\phase2_generate_output.json": "5d4ce2de2d55367eea0c894ae60118f1d58f6b10dba805f11a22075248bc2559",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json": "d74ea83586974150d5d28af2c46c29a5b650ac8b46e2827869d91834938e5925",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\phase3_revise_output.json": "a39875edf38caf25a76c2c90b999c2cf8696e3b6a88dbd69c00c23e62325056c",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_critique\\phase3_critique_output.json": "2281ca631b87dc4190bc1a74b1644bd092437e8e10cc75dd3f7e8605e9ca7c1e",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_select\\phase2_select_output.json": "ecbfaca2e2ad70d05266c9e7dfe1c5c3ca30b35e2f7a596963abaec2a8e49b1f",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_coherence\\blocking_findings.json": "7cb77394e0f4b63c6fce6a3b9ca6fd1ab6f7bb4c9b9059a129db9b27914e07d4",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_collision\\collision_hits.json": "e08f7a5bbf6f14696d6c4d54ccf47cb73e97c5df87648cf42d33461cc97592b1",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "6b845ba4dadf7854dc17d1034b21da124c81b8c50f32a5ec75d046dfda62de30",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\post_revision_audit.txt": "ac1ec925526244d70bd802fc1fbfbfbfa40de334db2d93a84d66a71f3e543642"
+  },
+  "output_before": {
+    "phase3_revise/post_revision_audit.json": null
+  },
+  "candidate_digests": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_generate\\phase2_generate_output.json": "f307c8857b7c78513bcb29dd6f5513af5ac6366f875b5f289706b00e6d4b41a8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json": "40d87b4cf264d48a6cc235cb0ed6871f5ed2438474b96a2fb19de673b8212450",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\phase3_revise_output.json": "818b52836bf0318546e82bc3de5bf40a640ed25e6c76a4d75544a35f74f88ecb",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_critique\\phase3_critique_output.json": "cb117cd7396424ce982cb497228f99dc0028c91edd6f06b10b5d91ab59014079",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_select\\phase2_select_output.json": "1cf264f4bac91c92f54d5127e2ce5f969a15652f573b6807859e067ee47c8d6f",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_coherence\\blocking_findings.json": "c0925c767d41163c0bfa9cb00114fad53dd3fc3a934d0df6d032e31aa75d4fe7",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "c55ffc3ab14e47af05a686bff481fac128c644a8335b8a54f8276987f1dc1c9f"
+  }
+}

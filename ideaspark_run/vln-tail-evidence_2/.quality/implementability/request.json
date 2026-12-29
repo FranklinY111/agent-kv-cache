@@ -1,0 +1,39 @@
+{
+  "contract_version": 2,
+  "request_id": "7d00f327-009d-4419-8a82-3253e27a0ac7",
+  "stage": "implementability",
+  "inputs": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\technical_expansion.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\mechanism_record.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase1\\phase1_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json"
+  ],
+  "outputs": [
+    "phase4/work/phase4_implementability.json",
+    "phase4/work/cost_assessment.json"
+  ],
+  "prompts": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\implementability_audit.txt"
+  ],
+  "notes": "Two artifacts: the audit-only report and cost_assessment.json bound to candidate_sha256 from request candidate_digests, keeping user budget and original estimate verbatim. DEPTH=idea: list, step by step, what an implementer would still have to decide or what is missing (status instantiated | stopped with the reason). Executing is optional: dry_run.execution.mode may be \"unexecuted\" with reason \"idea depth\". Cost is an order-of-magnitude judgement against the ceiling, with the driver named. Nothing here gates the card; it informs the reader.",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\technical_expansion.json": "8340da0ec0e1493f88c5090834854cc2a33c5d9e0df760ebfbbd87a6961d1848",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json": "d74ea83586974150d5d28af2c46c29a5b650ac8b46e2827869d91834938e5925",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\mechanism_record.json": "c6a4454854e97b07fede45e51e16806ddfcc4237a7f87451a6dc51ed354329c1",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase1\\phase1_output.json": "3d9295fffa58541a43f5e8022d4592065df1b1deb35141e57cd1817db204b2a2",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "6b845ba4dadf7854dc17d1034b21da124c81b8c50f32a5ec75d046dfda62de30",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\implementability_audit.txt": "521871e5323b24694fbf6c2bd6bc5d090e3b9b596dbb8260dcd1ce8fca1b06f6"
+  },
+  "output_before": {
+    "phase4/work/phase4_implementability.json": null,
+    "phase4/work/cost_assessment.json": null
+  },
+  "candidate_digests": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\technical_expansion.json": "c25dc78415541c6566e36028f5863e5542b171079d10f84d1e97f940505ccad5",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase3_revise\\final_candidate.json": "40d87b4cf264d48a6cc235cb0ed6871f5ed2438474b96a2fb19de673b8212450",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\mechanism_record.json": "6a75f9197ab835b135d4d48d0c14d25a530054c986dcc26323613b6718a526b8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase1\\phase1_output.json": "b21b1551d596d4702e4fb5447752910f3fea55e654743838346b3916a7ee49f0",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "c55ffc3ab14e47af05a686bff481fac128c644a8335b8a54f8276987f1dc1c9f"
+  }
+}

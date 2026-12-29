@@ -1,0 +1,1551 @@
+[
+  {
+    "title": "STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory",
+    "title_norm": "stemfly enhancing uav vision language navigation via sensor grounding temporal d",
+    "abstract": "Despite rapid progress in indoor vision-and-language navigation (VLN), its aerial counterpart remains more challenging and underexplored. Unmanned aerial vehicles (UAVs) must interpret free-form instructions and traverse kilometer-scale outdoor environments. Existing UAV-VLN methods often fail to fully exploit contextual signals across modality, time, and prior experience. This limitation manifests in three aspects: predominant reliance on RGB-only inputs, discrete-frame inputs unable to capture temporal dynamics, and lack of episodic memory. To this end, we propose STEMFly, a unified framework grounded in Sensor signals, Temporal diversity, and Episodic Memory. Our framework remedies the above shortcomings with tailored designs. We first incorporate multimodal sensor cues and embed them into semantically grounded language representations to break the reliance on pure RGB inputs. We then select informative observations based on visual diversity to construct temporally enriched sequences and capture underlying temporal dynamics. Finally, we introduce episodic memory retrieval to verify navigation results and produce more reliable termination judgments. Beyond methodological advances, we address systematic annotation inconsistencies in the OpenUAV benchmark and release an updated evaluation protocol. Evaluated on the original OpenUAV benchmark, our approach surpasses the prior state-of-the-art TravelUAV, yielding absolute gains of 7.89% in Success Rate (SR) and 6.32% in Success Weighted by Path Length (SPL), alongside a navigation error reduction of 9.25 meters on the full Test Unseen Object split. Consistent performance improvements are further validated on our rectified benchmark. These results highlight that holistic contextual grounding integrating multimodal sensing, temporal modeling, and episodic memory is essential for advancing UAV-VLN performance.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Guang-Dao Zhu",
+      "Xu Chen",
+      "Shu-Hong Hou",
+      "Wei-Li Guan",
+      "Bin Chen",
+      "Yao-Wei Wang"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "915d326ed1d83227f004cbebd5a08ef73d18af73",
+    "paper_id": "semanticscholar:915d326ed1d83227f004cbebd5a08ef73d18af73",
+    "doi": "",
+    "arxiv_id": "2612.11683",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/915d326ed1d83227f004cbebd5a08ef73d18af73",
+    "published_iso": "2026-12-07",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Beyond Episodic Recall: Experience-to-Knowledge Evolution for Lifelong Embodied Navigation",
+    "title_norm": "beyond episodic recall experience to knowledge evolution for lifelong embodied n",
+    "abstract": "Lifelong embodied navigation requires agents to accumulate experience through continuous interaction and reuse it for subsequent goal searches. Existing memory-enhanced methods typically retain historical observations or construct structured scene representations. However, storing observations or high-dimensional semantic embeddings incurs growing storage costs. Meanwhile, structured representations support retrieval and semantic reasoning but do not explicitly evolve accumulated experience into environment-specific knowledge. To address these limitations, we propose Experience-Evolving Memory (EvoNav), a novel two-timescale memory framework. It organizes semantic observations, spatial relations, and task-feedback cues into sparse experience atoms. During online operation, experience atoms continually consolidate repeated observations and form dynamic links based on transitions. At the slower timescale, EvoNav distills accumulated category co-occurrences and feedback signals into environment-specific structural knowledge without relying on predefined object--room relations. For each new goal, EvoNav combines direct goal evidence from experience atoms with learned structural knowledge to guide goal-directed search on the current traversability map. Experiments on single-goal, sequential multi-floor, and multimodal navigation demonstrate effective experience reuse and improved path efficiency with compact persistent memory, together with successful transfer to a real robot.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Wei-Tao An",
+      "Cheng-Hao Xu",
+      "Xu Yang",
+      "Cheng Deng"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "c337310940d1f8d672d9790fc5ba0894003fdf1a",
+    "paper_id": "semanticscholar:c337310940d1f8d672d9790fc5ba0894003fdf1a",
+    "doi": "",
+    "arxiv_id": "2611.22321",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/c337310940d1f8d672d9790fc5ba0894003fdf1a",
+    "published_iso": "2026-11-17",
+    "from_query": [
+      "embodied navigation episodic memory retrieval"
+    ],
+    "year_month": "2026-11",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Ask When It Pays: Cost-Aware Open-Ended Interaction for Instance Goal Navigation",
+    "title_norm": "ask when it pays cost aware open ended interaction for instance goal navigation",
+    "abstract": "Instance Goal Navigation (IGN) requires an embodied agent to find a specific object instance among distractors from an under-specified natural-language description. Such ambiguity often cannot be resolved from perception and language alone, making interaction with an oracle a natural mechanism for disambiguation. Prior interactive methods allow oracle queries but treat lightweight clarification and route-level guidance alike, letting agents boost success rate through repeated high-information questions rather than by resolving the underlying ambiguity efficiently. We recast interactive IGN as a cost-sensitive uncertainty-reduction problem, where the agent should ask the question whose answer provides the largest reduction in navigation uncertainty relative to its penalty. To this end, we apply an information-gain analysis on existing navigation corpora to identify which cues reduce navigation uncertainty, yielding a compact set of question types and data-derived weights. However, existing interactive navigation benchmarks do not model the cost of different question types or evaluate how efficiently agents use interaction, making them unsuitable for studying cost-sensitive interaction. Based on this taxonomy, we construct a benchmark for diagnosing interaction behavior and efficiency, together with a Weighted Success Rate metric that penalizes each query by its derived cost. We further propose a zero-shot MLLM navigator that selectively queries at each decision step only when the expected uncertainty reduction justifies the interaction cost.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Xun-Yi Zhao",
+      "Si-Hao Lin",
+      "Geng-Ze Zhou",
+      "Ze-Rui Li",
+      "Shi-Jie Li",
+      "Weizhi Tao"
+    ],
+    "citations": 4,
+    "source": "semanticscholar",
+    "source_id": "5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "doi": "10.48550/arXiv.2606.03175",
+    "arxiv_id": "2606.03175",
+    "dblp_key": "journals/corr/abs-2606-03175",
+    "paper_url": "https://www.semanticscholar.org/paper/5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "published_iso": "2026-06-02",
+    "from_query": [
+      "interactive navigation clarification questions"
+    ],
+    "year_month": "2026-06",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "From Reactive to Map-Based AI: Tuned Local LLMs for Semantic Zone Inference in Object-Goal Navigation",
+    "title_norm": "from reactive to map based ai tuned local llms for semantic zone inference in ob",
+    "abstract": "Object-Goal Navigation (ObjectNav) requires an agent to find and navigate to a target object category in unknown environments. While recent Large Language Model (LLM)-based agents exhibit zero-shot reasoning, they often rely on a\"reactive\"paradigm that lacks explicit spatial memory, leading to redundant exploration and myopic behaviors. To address these limitations, we propose a transition from reactive AI to\"Map-Based AI\"by integrating LLM-based semantic inference with a hybrid topological-grid mapping system. Our framework employs a fine-tuned Llama-2 model via Low-Rank Adaptation (LoRA) to infer semantic zone categories and target existence probabilities from verbalized object observations. In this study, a\"zone\"is defined as a functional area described by the set of observed objects, providing crucial semantic co-occurrence cues for finding the target. This semantic information is integrated into a topological graph, enabling the agent to prioritize high-probability areas and perform systematic exploration via Traveling Salesman Problem (TSP) optimization. Evaluations in the AI2-THOR simulator demonstrate that our approach significantly outperforms traditional frontier exploration and reactive LLM baselines, achieving a superior Success Rate (SR) and Success weighted by Path Length (SPL).",
+    "tldr": "",
+    "year": 2026,
+    "venue": "Proceedings of the 23rd International Conference on Informatics in Control, Automation and Robotics",
+    "publication_types": [
+      "JournalArticle",
+      "Conference"
+    ],
+    "authors": [
+      "Yudai Noda",
+      "Kanji Tanaka",
+      "Sosi Tanaka",
+      "Chang-Jun Wang",
+      "Tomoe Hiroki"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "7d908794a772643985e0bb5adbb73e6e06aeb47e",
+    "paper_id": "semanticscholar:7d908794a772643985e0bb5adbb73e6e06aeb47e",
+    "doi": "10.48550/arXiv.2603.08086",
+    "arxiv_id": "2603.08086",
+    "dblp_key": "journals/corr/abs-2603-08086",
+    "paper_url": "https://www.semanticscholar.org/paper/7d908794a772643985e0bb5adbb73e6e06aeb47e",
+    "published_iso": "2026-03-09",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2026-03",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Collaborative Map-Based and Route-Based Policy Learning for Continuous Vision-and-Language Navigation",
+    "title_norm": "collaborative map based and route based policy learning for continuous vision an",
+    "abstract": "Vision-and-Language Navigation in Continuous Environments (VLN-CE) requires an agent to follow language instructions to reach a target in unseen, 3D environments. A powerful VLN-CE agent requires two crucial abilities during cross-modal planning: spatial reasoning to explore towards the target location in partially observable environments, and procedural alignment to match navigation routes with language instructions for sequential guidance. Existing cross-modal planning policies are divided into two types, each focusing on one of these capabilities. The map-based policy promotes spatial reasoning by grounding instructions on graph representations, while the route-based policy favors procedural alignment by aligning sequential observations with language instructions. However, these policies are typically studied independently, making agents that rely on a single crucial ability unable to plan effectively in complex scenes. Inspired by human navigation, we propose a collaborative policy learning framework that integrates the advantages of both policies for cross-modal planning. This framework includes three processes: Spatio-Procedural Topological Mapping, which constructs a multiplex graph to support the learning of map-based and route-based policies; Dual-Stream Encoding, which performs cross-modal encoding for both policies in parallel; and Hierarchical Policy Integration, which fuses both policies via feature-level collaboration and logit-level fusion. Extensive experiments on the VLN-CE datasets confirm the effectiveness of our framework.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "IEEE Robotics and Automation Letters",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Jie-Wen Hou",
+      "Mei-Na Kan",
+      "Li-Xuan Zhang",
+      "Hao Liang",
+      "Shiguang Shan",
+      "Xi-Lin Chen"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "98898815c4355d9515aad788460d4dea8f2bbc58",
+    "paper_id": "semanticscholar:98898815c4355d9515aad788460d4dea8f2bbc58",
+    "doi": "10.1109/LRA.2026.3662659",
+    "arxiv_id": "",
+    "dblp_key": "journals/ral/HouKZLSC26",
+    "paper_url": "https://www.semanticscholar.org/paper/98898815c4355d9515aad788460d4dea8f2bbc58",
+    "published_iso": "2026-04-01",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2026-04",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "SURE: Dual-Source Uncertainty-Aware Historical Memory for Aerial Vision-Language Navigation",
+    "title_norm": "sure dual source uncertainty aware historical memory for aerial vision language ",
+    "abstract": "Aerial vision-and-language navigation (AVLN) relies on historical observations to maintain scene context over long trajectories. However, relevance to an instruction does not guarantee the reliability of an observation. Ambiguous visual correspondences and uncertain geometric evidence can accumulate in historical memory and repeatedly interfere with subsequent target predictions. This paper presents SURE, a dual-source uncertainty-aware historical memory model that addresses explicit semantic uncertainty and implicit geometric uncertainty. Specifically, we propose Semantic Alignment Uncertainty Estimation (SAUE), which quantifies semantic mismatch and correspondence ambiguity through entropy-regularized optimal transport between RGB regions and instruction features, and Geometric Consistency Uncertainty Estimation (GCUE), which assesses geometric uncertainty using instruction-conditioned depth evidence. Both modules are trained with an auxiliary cross-modal ranking objective. Their estimates are fused into a joint reliability score to reduce the contribution of unreliable observations during historical aggregation. Furthermore, we introduce Reliability-Guided Temporal Goal Update (RGTU) to moderate abrupt target changes under low reliability during inference, without introducing trainable parameters. Experiments on the CityNav benchmark demonstrate state-of-the-art navigation performance across all evaluation splits, supporting the effectiveness of uncertainty-aware historical memory.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "He-Yu Sun",
+      "Hao Zhu",
+      "Wentinn Liao",
+      "Xing-Zhou Zhang",
+      "Wei Li",
+      "Tao-Ying Liu"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "b6002cba965799ca2e1973ae9f6479a9668336fb",
+    "paper_id": "semanticscholar:b6002cba965799ca2e1973ae9f6479a9668336fb",
+    "doi": "",
+    "arxiv_id": "2612.03878",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/b6002cba965799ca2e1973ae9f6479a9668336fb",
+    "published_iso": "2026-12-02",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Mem-X: A Memory-Dependent Cross-Episode Benchmark for Vision-and-Language Navigation",
+    "title_norm": "mem x a memory dependent cross episode benchmark for vision and language navigat",
+    "abstract": "Long-term memory enables embodied agents to reuse past observations across tasks. However, existing cross-episode vision-and-language navigation (VLN) benchmarks often leave it unclear whether successful navigation relies on historical memory or current exploration. We introduce Mem-X, a benchmark designed to evaluate memory-dependent cross-episode VLN. Mem-X organizes episodes into sessions in which subsequent instructions refer to objects or routes encountered in earlier episodes. Its three levels evaluate historical-object recall, in-memory localization and episodic indexing, and off-memory relocalization and historical-route reproduction. For the latter two levels, agents receive episode-local poses but no transformations between episode frames, requiring them to establish spatial correspondence with historical memory. Mem-X comprises 2,071 episodes across 710 sessions in 34 scenes, including 1,204 memory-dependent episodes. We also provide MemBridge, a modular baseline that combines semantic scene memory, cross-episode localization, and coarse-to-fine retrieval to support existing VLN agents. Experiments with state-of-the-art VLN methods demonstrate the benefits of MemBridge while revealing substantial room for improvement on memory-dependent navigation. The benchmark and baseline code are available at https://github.com/NJU-R-L-Group-Embodied-Lab/Mem-X.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Zhi-Kang Shi",
+      "Yu Fang",
+      "Hong-Yu Ding",
+      "Zi-Xuan Chen",
+      "Yu-Jin Wang",
+      "Jun-Hui Guo"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "977f5c219efd2a16f5275c909eddb13d258105d5",
+    "paper_id": "semanticscholar:977f5c219efd2a16f5275c909eddb13d258105d5",
+    "doi": "",
+    "arxiv_id": "2611.27166",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/977f5c219efd2a16f5275c909eddb13d258105d5",
+    "published_iso": "2026-11-20",
+    "from_query": [
+      "embodied navigation episodic memory retrieval"
+    ],
+    "year_month": "2026-11",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "ProCompNav: Proactive Instance Navigation with Comparative Judgment for Ambiguous User Queries",
+    "title_norm": "procompnav proactive instance navigation with comparative judgment for ambiguous",
+    "abstract": "In human-robot interaction, agentic robots should resolve ambiguous user requests through proactive clarification while keeping user burden low. We study this challenge in interactive instance navigation, where an agent must identify and reach the user-intended target among similar objects. Existing approaches ask open-ended questions and select a candidate that strongly matches the accumulated user-provided information. However, this process can require lengthy user responses and lead the agent to make premature decisions without distinguishing the target from distractors. To address these limitations, we propose Proactive Instance Navigation with Comparative Judgment (ProCompNav), a two-stage framework that first constructs a candidate pool and then identifies the target through Recursive Comparative Judgment (RCJ). RCJ iteratively narrows the pool by selecting an attribute-value pair that divides the candidates, asking the user a binary question, and removing inconsistent candidates, without requiring an attribute unique to the target. ProCompNav substantially improves Success Rate and reduces Response Length on an interactive navigation benchmark, and achieves the highest Success Rate among evaluated methods on a non-interactive benchmark. In two human studies, participants preferred ProCompNav's binary questions to open-ended questions and its batched delivery to interleaved interaction. Our results highlight the need to jointly consider task performance and user-friendly interaction strategies when designing agentic robots.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Junhyuk Kwon",
+      "Seungjoon Lee",
+      "Hyejin Park",
+      "Kyle Min",
+      "Jungseul Ok"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "54e9d68476b4667a3c4e083b511c8b7558c36639",
+    "paper_id": "semanticscholar:54e9d68476b4667a3c4e083b511c8b7558c36639",
+    "doi": "10.48550/arXiv.2605.06223",
+    "arxiv_id": "2605.06223",
+    "dblp_key": "journals/corr/abs-2605-06223",
+    "paper_url": "https://www.semanticscholar.org/paper/54e9d68476b4667a3c4e083b511c8b7558c36639",
+    "published_iso": "2026-05-07",
+    "from_query": [
+      "interactive navigation clarification questions"
+    ],
+    "year_month": "2026-05",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Benefit-cost frontier-aware semantic reasoning for zero-shot object navigation",
+    "title_norm": "benefit cost frontier aware semantic reasoning for zero shot object navigation",
+    "abstract": "",
+    "tldr": "",
+    "year": 2026,
+    "venue": "Applied intelligence (Boston)",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Han Chen",
+      "Li-Qi Yan",
+      "Qi-Fan Wang",
+      "Jian-Hui Zhang",
+      "Fang-Li Guan",
+      "Pan Li"
+    ],
+    "citations": 3,
+    "source": "semanticscholar",
+    "source_id": "c2223e7e4a255b0f23b6740314207c280a3f3f9c",
+    "paper_id": "semanticscholar:c2223e7e4a255b0f23b6740314207c280a3f3f9c",
+    "doi": "10.1007/s10489-026-07144-x",
+    "arxiv_id": "",
+    "dblp_key": "journals/apin/ChenYWZGL26",
+    "paper_url": "https://www.semanticscholar.org/paper/c2223e7e4a255b0f23b6740314207c280a3f3f9c",
+    "published_iso": "2026-02-01",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2026-02",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "CoReMem: Coverage-Aware Multi-Resolution Spatial Memory for Vision-Language Navigation",
+    "title_norm": "coremem coverage aware multi resolution spatial memory for vision language navig",
+    "abstract": "Vision-language navigation (VLN) requires agents to integrate spatial information across time under partial observability. However, accumulated environmental information poses a challenge to the bounded context of vision-language models (VLMs), making it difficult to balance global spatial coverage and fine-grained local geometry. We propose CoReMem, a coverage-aware multi-resolution spatial memory framework that enables effective utilization of long-term spatial information under a fixed representation budget through structured bird's-eye-view (BEV) representations and adaptive spatial organization. CoReMem incrementally fuses cross-view RGB-depth (RGB-D) observations in a unified world coordinate system to construct persistent multi-resolution BEV memory. We introduce a coverage-guided coarse-to-fine spatial allocation mechanism that preserves the structure of explored environments while adaptively refining local geometry within a fixed node budget. In addition, an object-centric semantic memory with ownership-consistent region organization, together with a type-aware spatial interaction encoder, integrates multi-scale geometric structures and cross-view semantic relationships into compact spatial representations that condition a frozen vision-language navigation policy. Experiments on Room-to-Room Continuous Environments (R2R-CE) and Room-Across-Room (RxR-CE) unseen validation splits achieve success rate/path-length-weighted success (SR/SPL) of 63.8%/57.6% and 61.8%/53.5%, respectively.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Han Zhou",
+      "Rui-Qi Zeng",
+      "Lucy Jiao",
+      "Zhe-Jia Wen",
+      "Jian-Ya Guo",
+      "Teng-Teng Pan"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "a3eb4170c9e3cfd26590d88e75851a60201c034f",
+    "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+    "doi": "",
+    "arxiv_id": "2612.01187",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/a3eb4170c9e3cfd26590d88e75851a60201c034f",
+    "published_iso": "2026-12-01",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Mem-π: Adaptive Memory through Learning When and What to Generate",
+    "title_norm": "mem π adaptive memory through learning when and what to generate",
+    "abstract": "We present Mem-$\\pi$, a framework for adaptive memory in large language model (LLM) agents, where useful guidance is generated on demand rather than retrieved from external memory stores. Existing memory-augmented agents typically rely on similarity-based retrieval from episodic memory banks or skill libraries, returning static entries that often misalign with the current context. In contrast, Mem-$\\pi$ uses a dedicated language or vision-language model with its own parameters, separate from the downstream agent, to generate context-specific guidance for complex tasks. Conditioned on the current agent context, the model jointly decides when to produce guidance and what guidance to produce. We train it with a decision-content decoupled reinforcement learning (RL) objective, enabling it to abstain when generation would not help and otherwise produce concise, useful guidance. Across diverse agentic benchmarks spanning web navigation, terminal-based tool use, and text-based embodied interaction, Mem-$\\pi$ consistently outperforms retrieval-based and prior RL-optimized memory baselines, achieving over 30% relative improvement on web navigation tasks.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Xiaoqiang Wang",
+      "Chao Wang",
+      "Hadi Nekoei",
+      "C. Pal",
+      "Alexandre Lacoste",
+      "Spandana Gella"
+    ],
+    "citations": 5,
+    "source": "semanticscholar",
+    "source_id": "12d960f48ac9ca424a48e3bb1be76e930629e25d",
+    "paper_id": "semanticscholar:12d960f48ac9ca424a48e3bb1be76e930629e25d",
+    "doi": "10.48550/arXiv.2605.21463",
+    "arxiv_id": "2605.21463",
+    "dblp_key": "journals/corr/abs-2605-21463",
+    "paper_url": "https://www.semanticscholar.org/paper/12d960f48ac9ca424a48e3bb1be76e930629e25d",
+    "published_iso": "2026-05-20",
+    "from_query": [
+      "embodied navigation episodic memory retrieval"
+    ],
+    "year_month": "2026-05",
+    "retrieved_via": "semanticscholar",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "MSM-Nav: Integrating Multi-modal Spatial Map for Zero-shot Open-vocabulary Object-Goal Navigation via LLM-driven Trap Avoidance",
+    "title_norm": "msm nav integrating multi modal spatial map for zero shot open vocabulary object",
+    "abstract": "Object Goal Navigation (OGN) requires an agent to locate a target object category within unseen and complex environments based on sensory inputs. Current zero-shot OGN (ZS-OGN) approaches face several challenges, such as inadequate global awareness and difficulties in trap handling, which contribute to inefficient exploration and premature stop in ambiguous areas. This paper proposes MSM-Nav, a novel framework that integrates the multi-modal spatial map (MSM) with a Large Language Model (LLM)-driven trap avoidance policy to enhance exploration robustness and efficiency. The multi-modal spatial map integrates vision-language embeddings and 3D spatial reconstruction, enabling MSM-Nav to efficiently navigate and localize targets. The MSM-Nav unifies frontier-based exploration and semantic guidance, reducing oscillations and facilitating effective cross-region exploration. MSM-Nav demonstrates competitive performance compared with state-of-the-art (SOTA) approaches on the ZS-OGN benchmarks, improving SR by 2.9% on the Habitat-Matterport 3D (HM3D) dataset and SR by 2.1%) on the Matterport 3D (MP3D) dataset. Ablation studies validate the effectiveness of both the LLM-driven trap avoidance policy and the MSM-based navigation strategy, with MSM-Nav demonstrating substantial advancements in open-vocabulary target navigation.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+    "publication_types": [
+      "Conference"
+    ],
+    "authors": [
+      "Jian-Huan Lai",
+      "Hong-Tao Zhang",
+      "Zi-Hao Cui",
+      "Ming-Bo Zhao",
+      "Yuan Gao"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "c8d5f9cd4cd6e2c141420f6a5fa2e2fd1b5e1cf7",
+    "paper_id": "semanticscholar:c8d5f9cd4cd6e2c141420f6a5fa2e2fd1b5e1cf7",
+    "doi": "10.1109/IROS61738.2026.11776853",
+    "arxiv_id": "",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/c8d5f9cd4cd6e2c141420f6a5fa2e2fd1b5e1cf7",
+    "published_iso": "2026-09-01",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2026-09",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "HaltNav: Reactive Visual Halting over Lightweight Topological Priors for Robust Vision-Language Navigation",
+    "title_norm": "haltnav reactive visual halting over lightweight topological priors for robust v",
+    "abstract": "Vision-and-Language Navigation (VLN) is shifting from rigid, step-by-step instruction following toward open-vocabulary, goal-oriented autonomy. Achieving this transition without exhaustive routing prompts requires agents to leverage structural priors. While prior work often assumes computationally heavy 2D/3D metric maps, we instead exploit a lightweight, text-based osmAG (OpenStreetMap Area Graph), a floorplanlevel topological representation that is easy to obtain and maintain. However, global planning over a prior map alone is brittle in real-world deployments, where local connectivity can change (e.g., closed doors or crowded passages), leading to execution-time failures. To address this gap, we propose a hierarchical navigation framework HaltNav that couples the robust global planning of osmAG with the local exploration and instruction-grounding capability of VLN. Our approach features an MLLM-based brain module, which is capable of high-level task grounding and obstruction awareness. Conditioned on osmAG, the brain converts the global route into a sequence of localized execution snippets, providing the VLN executor with prior-grounded, goal-centric sub-instructions. Meanwhile, it detects local anomalies via a mechanism we term Reactive Visual Halting (RVH), which interrupts the local control loop, updates osmAG by invalidating the corresponding topology, and triggers replanning to orchestrate a viable detour. To train this halting capability efficiently, we introduce a data synthesis pipeline that leverages generative models to inject realistic obstacles into otherwise navigable scenes, substantially enriching hard negative samples. Extensive experiments demonstrate that our hierarchical framework outperforms several baseline methods without tedious language instructions, and significantly improves robustness for long-horizon vision-language navigation under environmental changes.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+    "publication_types": [
+      "JournalArticle",
+      "Conference"
+    ],
+    "authors": [
+      "Zi-Hui Yu",
+      "Ping Li",
+      "Bi-Chi Zhang",
+      "Sören Schwertfeger"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "d60f68a69406c2404f4ea2c63776a195c6e22e36",
+    "paper_id": "semanticscholar:d60f68a69406c2404f4ea2c63776a195c6e22e36",
+    "doi": "10.1109/IROS61738.2026.11776329",
+    "arxiv_id": "2603.12696",
+    "dblp_key": "journals/corr/abs-2603-12696",
+    "paper_url": "https://arxiv.org/pdf/2603.12696",
+    "published_iso": "2026-03-13",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2026-03",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "VLN-PE: Memory-Enhanced Task Progress Estimation for Object-Oriented Vision and Language Navigation",
+    "title_norm": "vln pe memory enhanced task progress estimation for object oriented vision and l",
+    "abstract": "In object-oriented Vision and Language Navigation (VLN), embodied agents must autonomously explore unfamiliar environments to localize distant targets using high-level instructions. Beyond basic cross-modal perception, this demands human-like metacognitive decision-making. Specifically, tracking task execution progress to prevent redundant exploration remains a fundamental bottleneck in this domain. To this end, we propose a memory-enhanced VLN model based on task progress estimation (VLN-PE) to improve the agent's navigation performance in previously unseen environments. Specifically, we first propose an adaptive hybrid pooling mechanism that identifies and preserves task-relevant visual cues while suppressing redundant environmental observations, enabling the construction of semantically coherent topological nodes for more robust spatiotemporal memory. Second, inspired by human spatial cognition, we propose a task progress estimation method that aligns visual landmarks with instructions to dynamically evaluate execution progress, thereby improving decision-making and reducing redundant exploration. On the challenging REVERIE and SOON benchmark datasets, VLN-PE outperforms state-of-the-art methods, particularly on the RGSPL metric, demonstrating its ability to accurately locate distant target objects with superior path efficiency.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "IEEE Robotics and Automation Letters",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Peng-Cheng Chen",
+      "Xin-Xin Feng",
+      "Jia-Yuan Lin",
+      "Hai-Feng Zheng"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "20672ad89378e7f09796f5b1d03c3e33a4083ebf",
+    "paper_id": "semanticscholar:20672ad89378e7f09796f5b1d03c3e33a4083ebf",
+    "doi": "10.1109/LRA.2026.3748687",
+    "arxiv_id": "",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/20672ad89378e7f09796f5b1d03c3e33a4083ebf",
+    "published_iso": "2026-12-01",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Vision-Language Valued Frontier Maps: Integrating Hazard Avoidance in Robot Object Navigation",
+    "title_norm": "vision language valued frontier maps integrating hazard avoidance in robot objec",
+    "abstract": "Intelligent localization and navigation in unmanned robotic systems require not only accurate geometric mapping and obstacle avoidance, but also the ability to interpret semantic risk cues in complex operating environments. Existing vision-language object navigation methods improve open-vocabulary exploration by assigning semantic values to candidate frontiers, but safetyrelated semantics are often handled outside the global exploration objective. This paper presents Vision-Language Valued Frontier Maps (VLVFM), a safety-aware navigation system for indoor unmanned robots operating in semantically constrained environments. Built upon the frontier-based value mapping paradigm of VLFM, the proposed system augments target-driven exploration with negative semantic cues that indicate potential hazards, such as warning signs or safety cones. LiDAR-inertial localization and occupancy mapping are used to maintain physically navigable space, while vision-language similarity scores are projected into a semantic value map that jointly considers target relevance and hazard avoidance. The resulting representation guides frontier selection and motion planning toward goal-relevant regions while reducing traversal through semantically risky areas. Realworld experiments on a quadruped robot demonstrate that the proposed system improves navigation robustness and reduces hazard-region intrusion compared with a VLFM-based baseline in representative indoor scenarios. These results suggest that incorporating semantic risk into the exploration objective is a practical direction for intelligent navigation of unmanned robotic systems in complex environments.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "2026 IEEE International Conference on Unmanned Systems (ICUS)",
+    "publication_types": [
+      "Conference"
+    ],
+    "authors": [
+      "Ze-Hao Wu",
+      "Kai Zhang",
+      "Wen-Sheng Liang",
+      "Shou-Bin Chen"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "b463cf05017631ee1af9fe7b8579849b76b18836",
+    "paper_id": "semanticscholar:b463cf05017631ee1af9fe7b8579849b76b18836",
+    "doi": "10.1109/ICUS70319.2026.11801720",
+    "arxiv_id": "",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/b463cf05017631ee1af9fe7b8579849b76b18836",
+    "published_iso": "2026-09-01",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2026-09",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "ETPNav: robust vision-language navigation via online topological mapping",
+    "title_norm": "etpnav robust vision language navigation via online topological mapping",
+    "abstract": "",
+    "tldr": "",
+    "year": 2026,
+    "venue": "Evolutionary Intelligence",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Dharmendra Kumar"
+    ],
+    "citations": 3,
+    "source": "semanticscholar",
+    "source_id": "e65de3d8a1fe67c1837386506a098ace3c876c33",
+    "paper_id": "semanticscholar:e65de3d8a1fe67c1837386506a098ace3c876c33",
+    "doi": "10.1007/s12065-026-01153-y",
+    "arxiv_id": "",
+    "dblp_key": "journals/evi/Kumar26",
+    "paper_url": "https://www.semanticscholar.org/paper/e65de3d8a1fe67c1837386506a098ace3c876c33",
+    "published_iso": "2026-02-17",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2026-02",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+    "title_norm": "recurnav a vision language navigation harness with recursively evolving spatio t",
+    "abstract": "Reliable vision-language navigation requires tracking instruction progress during execution and using past failures to improve subsequent decisions. We present RecurNav, a training-free navigation harness that combines spatio-temporal route memory with recursively evolving experience memory for a frozen vision-language model (VLM). Within an attempt, route memory organizes task progress, visual history, and local geometry around the active subgoal. Together with measured motion, this memory enables the navigator to assess progress and correct its course during waypoint execution. Across attempts, recursive self-improvement (RSI) distills failed trajectories into conditional lessons and reviews them against the same trajectory observations and event records used for distillation. The harness retrieves relevant cases and lessons to guide verification of subgoal completion and stopping. Unresolved routes are retried with the updated memory, and their latest failures inform the next round of distillation and review. With GPT-6.1-sol, RecurNav achieves 76% success on OpenNav-100 and 67% on a 100-route RxR-CE subset, using 37% fewer tokens than MIP Minimal on RxR-CE. With Qwen3.8-27B, experience-guided retries increase cumulative success on OpenNav-100 about 15%.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [
+      "Review"
+    ],
+    "authors": [
+      "Zhi-Kai Wang",
+      "Yu-Hang Peng",
+      "Jing-Zhi Huang",
+      "Yu-Hao Wu",
+      "Yu-Tong Du",
+      "Xiao-Ji Zheng"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "d0c212558112a44720fb195292748f1ac859d46e",
+    "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+    "doi": "",
+    "arxiv_id": "2611.39306",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/d0c212558112a44720fb195292748f1ac859d46e",
+    "published_iso": "2026-11-29",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-11",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "LifelongCrossNav: Persistent 3D Semantic Memory for Cross-Floor Multi-Object Navigation",
+    "title_norm": "lifelongcrossnav persistent 3d semantic memory for cross floor multi object navi",
+    "abstract": "Object-goal navigation has made substantial progress in semantic perception and exploration, yet persistent memory for multi-object navigation and cross-floor navigation are still commonly addressed separately. We present LifelongCrossNav, a framework for sequential multi-object ObjectNav in unknown multi-floor indoor environments. Within each episode, the agent receives an ordered sequence of object-goal queries while continuously maintaining a shared sparse 3D semantic voxel memory. This memory incrementally accumulates geometric structure, traversability states, and vision-language features, allowing subsequent object-goal queries to retrieve previously acquired scene information without rebuilding the map. To support persistent search across floors, LifelongCrossNav combines support-aware 3D traversability mapping, stair-specific perception, and direction-aware stair traversal. A unified navigation policy coordinates same-floor frontier exploration, live and historical point-of-interest retrieval, stair navigation, and target-object search and approach. We further introduce HM3D-MFMON, a benchmark for sequential Multi-Floor Multi-Object Navigation built on HM3D scenes, including a dedicated subset in which completing the full sequence of object-goal subtasks requires at least one floor transition. Experimental results show that LifelongCrossNav consistently outperforms a representative planar persistent semantic-map baseline on HM3D-MFMON, demonstrating that persistent 3D semantic memory and cross-floor traversability modeling effectively support sequential multi-object navigation in multi-floor environments.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Zehui Li",
+      "Zihao Sun",
+      "Jia-Wei Xu",
+      "Zhe-Qi He",
+      "Xiaoqian Zhang",
+      "Jing-Shu Zheng"
+    ],
+    "citations": 3,
+    "source": "semanticscholar",
+    "source_id": "a613e0dc7b77ffd5efe954f7b23f81214601375e",
+    "paper_id": "semanticscholar:a613e0dc7b77ffd5efe954f7b23f81214601375e",
+    "doi": "10.48550/arXiv.2608.07079",
+    "arxiv_id": "2608.07079",
+    "dblp_key": "journals/corr/abs-2608-07079",
+    "paper_url": "https://www.semanticscholar.org/paper/a613e0dc7b77ffd5efe954f7b23f81214601375e",
+    "published_iso": "2026-08-07",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2026-08",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "DaViNCi: A Dataset Towards Outdoor Vision-and-Language Navigation with Continuous Actions and Dynamic Elements",
+    "title_norm": "davinci a dataset towards outdoor vision and language navigation with continuous",
+    "abstract": "Vision-and-Language Navigation (VLN) has progressively expanded from indoor to outdoor environments. However, existing outdoor VLN datasets still rely on fixed discrete topological graphs for construction. It fails to align with the rapidly changing real-world outdoor environments and impedes the sim-to-real transfer of VLN agents. To address this limitation, we propose DaViNCi (\\textbf{D}yn\\textbf{a}mic \\textbf{Vi}sion-and-Language \\textbf{N}avigation in \\textbf{C}ont\\textbf{i}nuous Environment), the first outdoor VLN dataset that simultaneously introduces both continuous and dynamic factors. The agent not only moves in the outdoor environment using continuous actions but is also required to handle unpredictable dynamic elements. The dataset encompasses six distinct maps with a total of 6,933 trajectories. Through comprehensive comparative experiments, we find that the success rate on DaViNCi decreased by more than 10\\% in discrete environments compared to previous datasets. And there is an even greater decline in continuous settings, demonstrating the challenge of DaViNCi. Furthermore, we clarify the impact of action granularity and dynamic elements. These results demonstrate the practical value of DaViNCi in advancing outdoor VLN toward more realistic environments. The website is https://xzh0312.github.io/DaViNCi/.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Zi-Hao Xie",
+      "Ping-Rui Lai",
+      "Yi-Tong Wu",
+      "Hua Yang"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "6c4501706c28efb21d3543858bdf2944aa075d88",
+    "paper_id": "semanticscholar:6c4501706c28efb21d3543858bdf2944aa075d88",
+    "doi": "10.48550/arXiv.2608.11901",
+    "arxiv_id": "2608.11901",
+    "dblp_key": "journals/corr/abs-2608-11901",
+    "paper_url": "https://www.semanticscholar.org/paper/6c4501706c28efb21d3543858bdf2944aa075d88",
+    "published_iso": "2026-08-12",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2026-08",
+    "retrieved_via": "semanticscholar",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "MaRSNav: Context-Aware Spatial Memory Retrieval and Revisable Task State for Continuous Vision-and-Language Navigation",
+    "title_norm": "marsnav context aware spatial memory retrieval and revisable task state for cont",
+    "abstract": "Continuous vision-and-language navigation (VLN) re- quires agents to leverage historical spatial information while accurately tracking their progress through multi- step instructions. However, directly incorporating his- torical observations into vision-language models (VLMs) increases input sequence length and self-attention cost, while errors in task-progress estimation can propagate across navigation decisions. To address these challenges, we propose MaRSNav, a unified framework that inte- grates task-conditioned spatial memory retrieval, revis- able subtask tracking, and grounded navigation predic- tion. A frozen geometry encoder constructs external spatial memory from multi-view history, which the VLM retrieves through context-conditioned decoder-level cross-attention. A persistent subtask state tracks navigation progress, with training-time perturbations encouraging correction of in- accurate estimates. Role-specific queries jointly predict image-space waypoints and local trajectories in a single forward pass, supported by auxiliary future-feature super- vision. Trained solely on R2R-CE and RxR-CE navigation demonstrations, without DAgger or additional navigation training data, MaRSNav achieves success rates of 65.4% and 66.5% on their respective val-unseen splits, outper- forming several methods trained with over 10 million ad- ditional samples.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Cheng-Hao Li",
+      "Sheng-Yin Wang",
+      "Mo-Han Ren",
+      "Zheng-Hao Li",
+      "Hu-Jun Yin",
+      "Xiao-Xiao Cheng"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "393947d258528bdd2c55c932b06b16a1fb0bf39a",
+    "paper_id": "semanticscholar:393947d258528bdd2c55c932b06b16a1fb0bf39a",
+    "doi": "",
+    "arxiv_id": "2611.38940",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/393947d258528bdd2c55c932b06b16a1fb0bf39a",
+    "published_iso": "2026-11-28",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-11",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "DM3-Nav: Decentralized Multi-Agent Multimodal Multi-Object Semantic Navigation",
+    "title_norm": "dm3 nav decentralized multi agent multimodal multi object semantic navigation",
+    "abstract": "We present DM3-Nav, a fully decentralized multi-agent semantic navigation system supporting multimodal open-vocabulary goal specification and multi-object missions. In our setting, decentralization implies operation without a central coordinator, global map aggregation, or shared global state at runtime. Robots operate autonomously and coordinate through ad-hoc pairwise communication, exchanging local maps, goal status, and navigation intent without synchronization. An implicit task allocation mechanism combining intent broadcasting and distance-weighted frontier selection reduces redundant exploration while preserving decentralized operation. Evaluations on HM3DSem scenes using the HM3Dv0.2 and GOAT-Bench datasets demonstrate that DM3-Nav matches or exceeds centralized and shared-map baselines while eliminating single points of failure inherent in centralized architectures. Finally, we validate our approach on two mobile robots in a real-world office, relying entirely on onboard sensing and computation. Code and a video of our real-world experiment are available online.1",
+    "tldr": "",
+    "year": 2026,
+    "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+    "publication_types": [
+      "JournalArticle",
+      "Conference"
+    ],
+    "authors": [
+      "Amin Kashiri",
+      "Atharva Jamsandekar",
+      "Yasin Yazıcıoğlu"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "61db34bfc85f7c3ee6c89b85346223dc5d65baa3",
+    "paper_id": "semanticscholar:61db34bfc85f7c3ee6c89b85346223dc5d65baa3",
+    "doi": "10.1109/IROS61738.2026.11777461",
+    "arxiv_id": "2604.22014",
+    "dblp_key": "journals/corr/abs-2604-22014",
+    "paper_url": "https://arxiv.org/pdf/2604.22014",
+    "published_iso": "2026-04-23",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2026-04",
+    "retrieved_via": "semanticscholar",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "Spatial-Aware and Viewpoint-Robust Vision-Language Navigation",
+    "title_norm": "spatial aware and viewpoint robust vision language navigation",
+    "abstract": "Vision-language navigation (VLN) requires an agent to follow visual observations and language instructions to navigate within a 3D environment. Most prior VLN approaches utilize recurrent units, topological graphs, or grid maps to represent the agent’s previously explored environment. However, these methods face two key limitations: 1) difficulty in accurately and adequately representing multi-level spatial information, and 2) a lack of robustness in semantic feature extraction against viewpoint variations. To overcome these challenges, we design a novel spatial-aware scene representation (SSR) as well as a viewpoint-robust feature extraction method. Specifically, for SSR, we first construct a multi-layer map that models the scene at different granularities, incorporating waypoints, objects, rooms, and floors. We then propose to extract spatial features from this multi-layer map based on a heterogeneous graph transformer and align them with the instructions, effectively guiding the agent’s planning process. As to viewpoint-robust feature extraction, we integrate 3D Gaussian splatting to capture the 3D geometry and visual texture of the environment, enabling novel view object observation and feature extraction. This improves observation coverage and enhances the viewpoint robustness of feature extraction. Extensive experiments demonstrated that our approach achieves state-of-the-art performance on two VLN benchmarks and shows strong performance in real-world scenarios. Source codes will be publicly available upon paper acceptance.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "IEEE transactions on circuits and systems for video technology (Print)",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Zhi-De Zhong",
+      "Jia Lu",
+      "Xiang-Cheng Liu",
+      "Run-Ze Yu",
+      "Xin-Hu Zheng",
+      "Zhe Liu"
+    ],
+    "citations": 4,
+    "source": "semanticscholar",
+    "source_id": "58b1ecb41c503c88782a44c229c0ddfebd8bca18",
+    "paper_id": "semanticscholar:58b1ecb41c503c88782a44c229c0ddfebd8bca18",
+    "doi": "10.1109/TCSVT.2026.3682894",
+    "arxiv_id": "",
+    "dblp_key": "journals/tcsv/ZhongLLYZLWL26",
+    "paper_url": "https://www.semanticscholar.org/paper/58b1ecb41c503c88782a44c229c0ddfebd8bca18",
+    "published_iso": "2026-08-01",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2026-08",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in Vision-Language Navigation",
+    "title_norm": "revolvevln evolving egocentric memory towards spatial intelligence in vision lan",
+    "abstract": "Vision-Language Navigation (VLN) requires spatial memory that evolves with new observations and the agent's changing pose. Geometry-enhanced VLN methods build spatial memory for vision-language models by enriching past frames with features from geometry foundation models. However, these frames remain tied to their original geometry and only implicitly related to the agent, limiting spatial intelligence. We observe that streaming geometry foundation models already offer an untapped opportunity to update them as new observations arrive. We propose RevolveVLN, a framework that turns this opportunity into Evolving Egocentric Memory. At each step, it refreshes representations of past observations with the latest streaming geometry and relates them to the agent's current pose through explicit geometric transformations. Trained only on R2R-CE and RxR-CE with monocular RGB input, RevolveVLN sets a new state of the art under the same training setting; when modestly scaled, it further matches large-scale navigation foundation models like LightNav-0 and Qwen-RobotNav trained on up to $30\\times$ more additional data. Furthermore, it achieves zero-shot gains over all models, including GPT-6.1-sol, on NavSpace, a benchmark for spatial intelligence.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Yi-Lin Jia",
+      "Yang-Yi Zhong",
+      "Hong-Ze Yao",
+      "Mai Liu",
+      "Xiao-Hui Lv",
+      "Shu-Han Tao"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "52c0b02d6707b0ef299458a3bc523ee8d3ad81f3",
+    "paper_id": "semanticscholar:52c0b02d6707b0ef299458a3bc523ee8d3ad81f3",
+    "doi": "",
+    "arxiv_id": "2611.35950",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/52c0b02d6707b0ef299458a3bc523ee8d3ad81f3",
+    "published_iso": "2026-11-26",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-11",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "GoalSwarm: Multi-UAV Semantic Coordination for Open-Vocabulary Object Navigation",
+    "title_norm": "goalswarm multi uav semantic coordination for open vocabulary object navigation",
+    "abstract": "Cooperative visual semantic navigation is a foundational capability for aerial robot teams operating in unknown environments. However, achieving robust open-vocabulary object-goal navigation remains challenging due to the computational constraints of deploying heavy perception models onboard and the complexity of decentralized multi-agent coordination. We present GoalSwarm, a fully decentralized multi-UAV framework for zero-shot semantic object-goal navigation. Each UAV collaboratively constructs a shared, lightweight 2D top-down semantic occupancy map by projecting depth observations from aerial vantage points, eliminating the computational burden of full 3D representations while preserving essential geometric and semantic structure. The core contributions of GoalSwarm are threefold: (1) integration of zero-shot foundation model -- SAM3 for open vocabulary detection and pixel-level segmentation, enabling open-vocabulary target identification without task-specific training; (2) a Bayesian Value Map that fuses multi-viewpoint detection confidences into a per-pixel goal-relevance distribution, enabling informed frontier scoring via Upper Confidence Bound (UCB) exploration; and (3) a decentralized coordination strategy combining semantic frontier extraction, cost-utility bidding with geodesic path costs, and spatial separation penalties to minimize redundant exploration across the swarm.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "M. James",
+      "A. Habel",
+      "Aleksey Fedoseev",
+      "Dzmitry Tsetserokou"
+    ],
+    "citations": 2,
+    "source": "semanticscholar",
+    "source_id": "60a93b1f7ab4d97881a1202e42073c4c3fbc99df",
+    "paper_id": "semanticscholar:60a93b1f7ab4d97881a1202e42073c4c3fbc99df",
+    "doi": "10.48550/arXiv.2603.12908",
+    "arxiv_id": "2603.12908",
+    "dblp_key": "journals/corr/abs-2603-12908",
+    "paper_url": "https://www.semanticscholar.org/paper/60a93b1f7ab4d97881a1202e42073c4c3fbc99df",
+    "published_iso": "2026-03-13",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2026-03",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "HAM-VLN: Harnessing Hierarchical Agentic Memory for Zero-Shot Vision-and-Language Navigation",
+    "title_norm": "ham vln harnessing hierarchical agentic memory for zero shot vision and language",
+    "abstract": "Vision-and-language navigation (VLN) enables robots to follow instructions in previously unseen environments. Recently, a training-free paradigm has emerged: the robot queries a multimodal LLM to understand its observations and plan the next action. However, long-horizon navigation based on either image streams or dense map inevitably introduces a growing memory and reasoning bottleneck. We present HAM-VLN, a decision-coupled, agent-authored memory that equips the robot with a persistent, depth-grounded world graph. In the same model call used to select the next action, HAM-VLN also records semantic and reflective information---including room type, objects, navigation progress, and failure notes. Recent waypoints remain verbatim within a bounded window, while older history re-enters the context only through retrieval scored by relevance, recency, and salience, together with one-hop topological expansion. This design requires no additional LLM calls beyond the per-waypoint decision. Compared to previous methods, HAM-VLN not only improves various navigation metrics but also reduces the context length by more than 65%. Specifically, HAM-VLN achieves 61.0% Success Rate (SR) on VLN-CE R2R, 52.7% SR on VLN-CE RxR, and 79.7% SR on HM3D-v2 ObjectNav without any training.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "An Liu",
+      "Bing-Xi Liu",
+      "Hong-Yu Ding",
+      "Yi-Xuan Jiang",
+      "Ya-Ran Chen",
+      "Fu-Lin Tang"
+    ],
+    "citations": 8,
+    "source": "semanticscholar",
+    "source_id": "f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8",
+    "paper_id": "semanticscholar:f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8",
+    "doi": "10.48550/arXiv.2607.29600",
+    "arxiv_id": "2607.29600",
+    "dblp_key": "journals/corr/abs-2607-29600",
+    "paper_url": "https://www.semanticscholar.org/paper/f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8",
+    "published_iso": "2026-07-31",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2026-07",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind",
+    "title_norm": "glancenav efficient vision and language navigation with streaming memory and cou",
+    "abstract": "Multimodal large language models (MLLMs) have become strong policies for vision-and-language navigation (VLN). However, most of them encode a sample of past frames again at every decision and are trained on isolated decisions, so computation is redundant and the usable history is short. They also learn from their own mistakes through outcome rewards that give one scalar to a whole episode. We ask whether a navigator can encode each frame only once, at a constant cost per step, and still remember what matters and learn efficiently from its mistakes. We present GlanceNav, a streaming navigator built on a hybrid MLLM. Its Gated DeltaNet layers carry a recurrent state through the whole episode, while its attention layers keep a short window of recent observations and a small bank of keyframes, selected by how much each frame changes the recurrent state. This constant-size memory keeps the cost per step fixed and allows training on whole episodes with the same memory as at inference. Because the entire memory can also be copied in constant time, we further propose Counterfactual Rewind (CoRe), a reinforcement learning stage that rewinds a drifting rollout to its closest approach to the goal, lets an expert correct a few actions, and credits decisions by the resulting change in outcome. Trained only on the R2R-CE and RxR-CE training splits, with 1,000 instructions for reinforcement learning, a 4B GlanceNav reaches success rates of 71.9% and 73.6% on R2R-CE and RxR-CE val-unseen. On R2R-CE, it outperforms the strongest previous single-RGB method trained without external data by 9.1 points, while running at 104 ms per step.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Anh Dao",
+      "Q. Phạm",
+      "Danh Vinh Le",
+      "T. P. Le",
+      "Quan Nguyen",
+      "Yu-Zhang Shang"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "e46d97a638b7831a7220bd848f737edfecd1d99d",
+    "paper_id": "semanticscholar:e46d97a638b7831a7220bd848f737edfecd1d99d",
+    "doi": "",
+    "arxiv_id": "2611.30900",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/e46d97a638b7831a7220bd848f737edfecd1d99d",
+    "published_iso": "2026-11-23",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-11",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "S3-Nav: Structured Spatial-Semantic Decision Making for Language-Guided Robot Navigation",
+    "title_norm": "s3 nav structured spatial semantic decision making for language guided robot nav",
+    "abstract": "Language-guided robot navigation under partial observability requires robots to reason over spatial-semantic evidence accumulated across observations, particularly when goals involve spatial relations between objects. This paper presents $S^3$-Nav, a structured spatial-semantic decision-making framework that integrates online mapping, persistent object--relation memory, and goal-conditioned navigation. Using RGB-D observations and SLAM, $S^3$-Nav maintains a persistent object--relation memory containing object records and confirmed relation records alongside an evolving navigation context containing exploration frontiers, without requiring a pre-existing map. A goal-conditioned evidence interface selects task-relevant evidence from this structured state and constructs a capacity-controlled decision view as part of the high-level policy input for exploration, target approach, and stopping decisions. The persistent memory remains available for subsequent reasoning and verification even when some of its records are excluded from the decision view. To ensure grounded execution, provisional policy decisions are independently validated against persistent object--relation memory and current geometric evidence before physical execution or task termination. Evaluations across multiple environments and object- and relation-goal tasks show improved closed-loop navigation reliability and reduced language-model token consumption with capacity-controlled evidence exposure under the evaluated inference configuration.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Chae-Min Lee",
+      "H. Cho"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "493c2df764c6f7265576a40236b144d17f8836a2",
+    "paper_id": "semanticscholar:493c2df764c6f7265576a40236b144d17f8836a2",
+    "doi": "10.48550/arXiv.2610.19431",
+    "arxiv_id": "2610.19431",
+    "dblp_key": "journals/corr/abs-2610-19431",
+    "paper_url": "https://www.semanticscholar.org/paper/493c2df764c6f7265576a40236b144d17f8836a2",
+    "published_iso": "2026-10-14",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2026-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Multiple Visual Features in Topological Map for Vision-and-Language Navigation",
+    "title_norm": "multiple visual features in topological map for vision and language navigation",
+    "abstract": "Vision-and-Language Navigation (VLN) in continuous environments aims to navigate robot agents in unseen environments following natural language instructions. The majority of existing approaches rely on constructing semantic maps or topological maps to record information. However, semantic maps overlook the detailed information of objects and the correspondence among views during navigation, while topological maps lack the spatial representation between entities. To address these limitations, we propose a novel visual feature representation method for continuous VLN, called Multiple Visual Features in Topological Map (MV-Topo). MV-Topo utilizes three distinct visual encoders to extract visual features, which are integrated in the dynamically generated topological map. These fused features actively participate in the subsequent cross-modal planning to derive a long-term path towards a subgoal, effectively guiding the agent to reach the final location. We experimentally demonstrate the effectiveness of our approach and achieve competitive results on the full VLN-CE test splits. Notably, our method outperforms the state-of-the-art by 3.5% in terms of the Navigation Error (NE) metric, indicating that the utilization of multiple visual features significantly enhances the agent’s perception of semantic targets.",
+    "tldr": "",
+    "year": 2024,
+    "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+    "publication_types": [
+      "JournalArticle",
+      "Conference"
+    ],
+    "authors": [
+      "Ruo-Nan Liu",
+      "Ping Kong",
+      "Wei-Dong Zhang"
+    ],
+    "citations": 8,
+    "source": "semanticscholar",
+    "source_id": "bccda9bcf5313f1184e5f469952a901c37040825",
+    "paper_id": "semanticscholar:bccda9bcf5313f1184e5f469952a901c37040825",
+    "doi": "10.1109/IROS58592.2024.10803061",
+    "arxiv_id": "",
+    "dblp_key": "conf/iros/LiuK024",
+    "paper_url": "https://www.semanticscholar.org/paper/bccda9bcf5313f1184e5f469952a901c37040825",
+    "published_iso": "2024-10-14",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2024-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Long-Horizon Vision-Language Navigation by Memory Editing",
+    "title_norm": "long horizon vision language navigation by memory editing",
+    "abstract": "Vision-Language Navigation (VLN) requires an embodied agent to follow natural-language instructions and navigate in previously unseen environments. Despite recent progress in continuous multimodal navigation, long-horizon VLN remains challenging since it requires preserving useful history and maintaining decision consistency under partial observability. In this paper, we address long-horizon VLN by memory editing and propose a dual-memory framework, MemEdit-VLN. Specifically, MemEdit-VLN improves long-horizon VLN through Semantic Memory Consolidation, which compacts redundant semantic observations, and training-free Recallable Spatial Memory Selection, which preserves geometry-grounded spatial history for later navigation decisions. To better evaluate memory-intensive navigation, we construct the R2R Long-Horizon (R2R-LH) dataset from standard VLN-CE episodes, with longer horizons and stronger cross-stage dependencies. Experiments on R2R-LH and standard short-horizon VLN-CE benchmarks demonstrate that MemEdit-VLN outperforms state-of-the-art methods, achieving a remarkable 71.7% relative improvement in success rate for long-horizon VLN.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "Proceedings of the 34th ACM International Conference on Multimedia",
+    "publication_types": [
+      "Book",
+      "Conference"
+    ],
+    "authors": [
+      "Mu-He Ding",
+      "Xing-Yu Xie",
+      "Hao-Xiang Shi",
+      "Shao-Kun Wang",
+      "Jian-Long Wu"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "4bfaf6f36b51c64ed7138dcf6299268011bd3f10",
+    "paper_id": "semanticscholar:4bfaf6f36b51c64ed7138dcf6299268011bd3f10",
+    "doi": "10.1145/3767308.3835854",
+    "arxiv_id": "",
+    "dblp_key": "",
+    "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3767308.3835854",
+    "published_iso": "2026-11-09",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-11",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+    "title_norm": "esearch r1 learning cost aware mllm agents for interactive embodied search via r",
+    "abstract": "Multimodal Large Language Models (MLLMs) have empowered embodied agents with remarkable capabilities in planning and reasoning. However, when facing ambiguous natural language instructions (e.g.,\"fetch the tool\"in a cluttered room), current agents often fail to balance the high cost of physical exploration against the cognitive cost of human interaction. They typically treat disambiguation as a passive perception problem, lacking the strategic reasoning to minimize total task execution costs. To bridge this gap, we propose ESearch-R1, a cost-aware embodied reasoning framework that unifies interactive dialogue (Ask), episodic memory retrieval (GetMemory), and physical navigation (Navigate) into a single decision process. We introduce HC-GRPO (Heterogeneous Cost-Aware Group Relative Policy Optimization). Unlike traditional PPO which relies on a separate value critic, HC-GRPO optimizes the MLLM by sampling groups of reasoning trajectories and reinforcing those that achieve the optimal trade-off between information gain and heterogeneous costs (e.g., navigate time, and human attention). Extensive experiments in AI2-THOR demonstrate that ESearch-R1 significantly outperforms standard ReAct-based agents. It improves task success rates while reducing total operational costs by approximately 50\\%, validating the effectiveness of GRPO in aligning MLLM agents with physical world constraints.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Weijie Zhou",
+      "Xuangtang Xiong",
+      "Ye Tian",
+      "Li-Jun Yue",
+      "Xin-Yu Wu",
+      "Wei Li"
+    ],
+    "citations": 2,
+    "source": "semanticscholar",
+    "source_id": "72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+    "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+    "doi": "10.48550/arXiv.2512.18571",
+    "arxiv_id": "2512.18571",
+    "dblp_key": "journals/corr/abs-2512-18571",
+    "paper_url": "https://www.semanticscholar.org/paper/72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+    "published_iso": "2025-12-21",
+    "from_query": [
+      "embodied navigation episodic memory retrieval"
+    ],
+    "year_month": "2025-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Object Navigation with Structure-Semantic Reasoning-Based Multi-level Map and Multimodal Decision-Making LLM",
+    "title_norm": "object navigation with structure semantic reasoning based multi level map and mu",
+    "abstract": "The zero-shot object navigation (ZSON) in unknown open-ended environments coupled with semantically novel target often suffers from the significant decline in performance due to the neglect of high-dimensional implicit scene information and the long-range target searching task. To address this, we proposed an active object navigation framework with Environmental Attributes Map (EAM) and MLLM Hierarchical Reasoning module (MHR) to improve its success rate and efficiency. EAM is constructed by reasoning observed environments with SBERT and predicting unobserved ones with Diffusion, utilizing human space regularities that underlie object-room correlations and area adjacencies. MHR is inspired by EAM to perform frontier exploration decision-making, avoiding the circuitous trajectories in long-range scenarios to improve path efficiency. Experimental results demonstrate that the EAM module achieves 64.5\\% scene mapping accuracy on MP3D dataset, while the navigation task attains SPLs of 28.4\\% and 26.3\\% on HM3D and MP3D benchmarks respectively - representing absolute improvements of 21.4\\% and 46.0\\% over baseline methods.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Chongshang Yan",
+      "Jia-Xuan He",
+      "De-Lun Li",
+      "Yi Yang",
+      "Wen-Jie Song"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "20678446caaf58bfca67f234b88cab60d460efc0",
+    "paper_id": "semanticscholar:20678446caaf58bfca67f234b88cab60d460efc0",
+    "doi": "10.48550/arXiv.2506.05896",
+    "arxiv_id": "2506.05896",
+    "dblp_key": "journals/corr/abs-2506-05896",
+    "paper_url": "https://www.semanticscholar.org/paper/20678446caaf58bfca67f234b88cab60d460efc0",
+    "published_iso": "2025-06-06",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2025-06",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "What Should a Navigator Remember? Spatiotemporal Memory for Zero-Shot Vision-Language Navigation",
+    "title_norm": "what should a navigator remember spatiotemporal memory for zero shot vision lang",
+    "abstract": "In long-horizon vision-and-language navigation, premature subgoal completion can propagate errors by conditioning subsequent actions on an incorrect estimate of instruction progress. We investigate which aspects of the observation history an 8B zero-shot navigator should retain to estimate that progress. ST-VLN separates instruction-independent observation summarization from instruction-conditioned decision-making. The observer preserves recent visual detail and hierarchically compresses earlier observations into pose-anchored summaries. The decision model integrates this history with measured motion and the current view to assess subgoal completion and select the next waypoint. On R2R-CE val-unseen, hierarchical summaries yield 26.3% success, compared with 19.0% for the last eight observations and 16.7% for token-limited full history. Retaining event descriptions improves success, and explicitly identifying missing evidence corrects premature completion decisions in replay. Relative to a fixed pipeline, autonomous module selection reduces success with a JoyAI observer and a Qwen3-VL-8B navigator but improves it with GPT-6.2-sol in both roles. Real-world trials on a quadruped robot provide evidence of zero-shot transfer to physical environments.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Yu-Hang Peng",
+      "Zhi-Kai Wang",
+      "Zi-Yi Wang",
+      "Jia-Ru Zhong",
+      "Xiao-Ji Zheng",
+      "Jing-Zhi Huang"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "326859d7521c131d54271859d7fa3cee5f85b5a6",
+    "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+    "doi": "10.48550/arXiv.2610.38318",
+    "arxiv_id": "2610.38318",
+    "dblp_key": "journals/corr/abs-2610-38318",
+    "paper_url": "https://www.semanticscholar.org/paper/326859d7521c131d54271859d7fa3cee5f85b5a6",
+    "published_iso": "2026-10-28",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "R4: Retrieval-Augmented Reasoning for Vision-Language Models in 4D Spatio-Temporal Space",
+    "title_norm": "r4 retrieval augmented reasoning for vision language models in 4d spatio tempora",
+    "abstract": "Humans perceive and reason about their surroundings in four dimensions by building persistent, structured internal representations that encode semantic meaning, spatial layout, and temporal dynamics. These multimodal memories enable them to recall past events, infer unobserved states, and integrate new information into context-dependent reasoning. Inspired by this capability, we introduce R4, a training-free framework for retrieval-augmented reasoning in 4D spatio-temporal space that equips vision-language models (VLMs) with structured, lifelong memory. R4 continuously constructs a 4D knowledge database by anchoring object-level semantic descriptions in metric space and time, yielding a persistent world model that can be shared across agents. At inference, natural language queries are decomposed into semantic, spatial, and temporal keys to retrieve relevant observations, which are integrated into the VLM's reasoning. Unlike classical retrieval-augmented generation methods, retrieval in R4 operates directly in 4D space, enabling episodic and collaborative reasoning without training. Experiments on embodied question answering and navigation benchmarks demonstrate that R4 substantially improves retrieval and reasoning over spatio-temporal information compared to baselines, advancing a new paradigm for embodied 4D reasoning in dynamic environments.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "Computer Vision and Pattern Recognition",
+    "publication_types": [
+      "JournalArticle",
+      "Conference"
+    ],
+    "authors": [
+      "Tin Stribor Sohn",
+      "Maximilian Dillitzer",
+      "J. Corso",
+      "E. Sax"
+    ],
+    "citations": 5,
+    "source": "semanticscholar",
+    "source_id": "85eccd03eb77b4f992771c17ba3e4fb25d70db45",
+    "paper_id": "semanticscholar:85eccd03eb77b4f992771c17ba3e4fb25d70db45",
+    "doi": "10.48550/arXiv.2512.15940",
+    "arxiv_id": "2512.15940",
+    "dblp_key": "conf/cvpr/SohnDCS26",
+    "paper_url": "https://www.semanticscholar.org/paper/85eccd03eb77b4f992771c17ba3e4fb25d70db45",
+    "published_iso": "2025-12-17",
+    "from_query": [
+      "embodied navigation episodic memory retrieval"
+    ],
+    "year_month": "2025-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "LLM-Guided Zero-Shot Visual Object Navigation with Building Semantic Map",
+    "title_norm": "llm guided zero shot visual object navigation with building semantic map",
+    "abstract": "This work presents a novel approach to zero-shot visual object goal navigation that leverages the ability of visual Large Language Model (vLLM) for finding target in unknown environment. Our system combines semantic mapping with vLLM-driven decision-making to direct robots towards target objects. The core of our approach lies in using vLLM to generate a value map between explored areas and the target object using cosine similarity based on prompt identically, incorporating both visual and semantic information from RGB-D image observations. This value map, along with a constructed semantic map and extracted movable frontier points, serves as a historic information for the vLLM to select one of the frontiers to explore next. We evaluate our method on two single-floor scenes from the Habitat-Matterport 3D dataset and Habitat Synthetic Scenes Dataset using the Habitat simulator separately. Our experiments demonstrate that the proposed approach has the potential to explore efficiently, particularly excelling when utilizing semantic information from simulator. The results show promise of our method in zero-shot navigation scenarios if overcome the common semantic extraction challenge. This work contributes to the growing field of language-driven exploration and exhibits how advanced large language model can effectively tackle complex navigation tasks.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "IEEE/SICE International Symposium on System Integration",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Jin-Chuan Shi",
+      "Satoshi Yagi",
+      "Satoshi Yamamori",
+      "J. Morimoto"
+    ],
+    "citations": 6,
+    "source": "semanticscholar",
+    "source_id": "dc112d4d3adcfde7a05d239e433c8f7ad3af5eda",
+    "paper_id": "semanticscholar:dc112d4d3adcfde7a05d239e433c8f7ad3af5eda",
+    "doi": "10.1109/SII59315.2025.10870978",
+    "arxiv_id": "",
+    "dblp_key": "conf/sii/ShiYYM25",
+    "paper_url": "https://www.semanticscholar.org/paper/dc112d4d3adcfde7a05d239e433c8f7ad3af5eda",
+    "published_iso": "2025-01-21",
+    "from_query": [
+      "object navigation frontier exploration semantic map"
+    ],
+    "year_month": "2025-01",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "MemVLN: Streaming Episodic Memory for Vision-Language Navigation",
+    "title_norm": "memvln streaming episodic memory for vision language navigation",
+    "abstract": "Vision-language navigation (VLN) requires an embodied agent to follow language instructions through 3D environments. Maintaining persistent episodic memory remains a challenge for VLM-based streaming agents in long-horizon navigation. We present MEMVLN, a streaming episodic memory framework that maintains a bounded bank of compressed perceptual features annotated with timesteps and action-derived relative poses, and produces compact memory tokens via cross-attention. We pair the proposed memory with a frozen pretrained geometry encoder. To learn the memory module, we design a masking-based trajectory summarization task with multi-granularity sub-trajectory decomposition, encouraging route reconstruction exclusively from episodic memory. Under navigation training restricted to the official R2R/RxR trajectories, MEMVLN achieves state-of-the-art performance on most reported metrics on standard VLN-CE benchmarks. Long-horizon analyses further characterize when episodic memory is useful. For physical evaluation, we collect 30 instruction-conditioned episodes in one physical scene, use 24 as demonstrations for post-training, and hold out six for testing. On the held-out episodes, MEMVLN improves success over the VLM baseline from 17% to 40%, and post-training further raises it to 47%.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Yan Wang",
+      "Jiangyong Huang",
+      "Si-Yuan Huang",
+      "Baoxiong Jia"
+    ],
+    "citations": 2,
+    "source": "semanticscholar",
+    "source_id": "a743002fc38e4463698607bf6acb608fb4ea7cc0",
+    "paper_id": "semanticscholar:a743002fc38e4463698607bf6acb608fb4ea7cc0",
+    "doi": "10.48550/arXiv.2610.35066",
+    "arxiv_id": "2610.35066",
+    "dblp_key": "journals/corr/abs-2610-35066",
+    "paper_url": "https://www.semanticscholar.org/paper/a743002fc38e4463698607bf6acb608fb4ea7cc0",
+    "published_iso": "2026-10-26",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Enter the Mind Palace: Reasoning and Planning for Long-term Active Embodied Question Answering",
+    "title_norm": "enter the mind palace reasoning and planning for long term active embodied quest",
+    "abstract": "As robots become increasingly capable of operating over extended periods -- spanning days, weeks, and even months -- they are expected to accumulate knowledge of their environments and leverage this experience to assist humans more effectively. This paper studies the problem of Long-term Active Embodied Question Answering (LA-EQA), a new task in which a robot must both recall past experiences and actively explore its environment to answer complex, temporally-grounded questions. Unlike traditional EQA settings, which typically focus either on understanding the present environment alone or on recalling a single past observation, LA-EQA challenges an agent to reason over past, present, and possible future states, deciding when to explore, when to consult its memory, and when to stop gathering observations and provide a final answer. Standard EQA approaches based on large models struggle in this setting due to limited context windows, absence of persistent memory, and an inability to combine memory recall with active exploration. To address this, we propose a structured memory system for robots, inspired by the mind palace method from cognitive science. Our method encodes episodic experiences as scene-graph-based world instances, forming a reasoning and planning algorithm that enables targeted memory retrieval and guided navigation. To balance the exploration-recall trade-off, we introduce value-of-information-based stopping criteria that determines when the agent has gathered sufficient information. We evaluate our method on real-world experiments and introduce a new benchmark that spans popular simulation environments and actual industrial sites. Our approach significantly outperforms state-of-the-art baselines, yielding substantial gains in both answer accuracy and exploration efficiency.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "M. F. Ginting",
+      "Dong-Ki Kim",
+      "Xiang-Yun Meng",
+      "Andrzej Reinke",
+      "Bandi Jai Krishna",
+      "Navid Kayhani"
+    ],
+    "citations": 39,
+    "source": "semanticscholar",
+    "source_id": "cce0e63ed24e94eb9ecfd3f15406a8d3ed63008e",
+    "paper_id": "semanticscholar:cce0e63ed24e94eb9ecfd3f15406a8d3ed63008e",
+    "doi": "10.48550/arXiv.2507.12846",
+    "arxiv_id": "2507.12846",
+    "dblp_key": "journals/corr/abs-2507-12846",
+    "paper_url": "https://www.semanticscholar.org/paper/cce0e63ed24e94eb9ecfd3f15406a8d3ed63008e",
+    "published_iso": "2025-07-17",
+    "from_query": [
+      "embodied navigation episodic memory retrieval"
+    ],
+    "year_month": "2025-07",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "MemoryVLN: From Ego-Aware Memory Representation to Cross-Context Memory Reuse in Vision-Language Navigation",
+    "title_norm": "memoryvln from ego aware memory representation to cross context memory reuse in ",
+    "abstract": "Large vision-language models (LVLMs) have shown strong potential for embodied vision-language navigation (VLN), yet their performance degrades on long-horizon trajectories due to context-length limits, redundant historical observations, and unstable spatial alignment across time. These issues make it difficult to both compress long navigation histories and reliably reuse past spatial experience. To address these limitations, we propose \\textbf{MemoryVLN}, a unified memory-driven navigation system built around memory construction and management. During memory construction, \\emph{Long Sequence Compression} employs forgetting-curve-inspired temporal sampling to preserve dense recent evidence and sparse yet representative distant observations under a limited token budget. \\emph{Ego-Aware Memory Representation} further integrates 2D semantic tokens, 3D geometric tokens, and 6D agent poses, allowing each memory to encode both what was observed and where it was observed. During memory management, \\emph{Hierarchical Memory Bank} maintains in-episode and context-level memories through cross-context warm-start and confidence-controlled write-back. \\emph{Memory Enhancement} then retrieves the Top-$K$ relevant memories according to the current navigation state and fuses them with the current visual tokens. Together, these mechanisms transform raw navigation history into compact, spatially grounded, selectively retrievable, and reusable navigation experience. Extensive experiments on R2R-CE and RxR-CE demonstrate consistent improvements over the state-of-the-art baselines by a substantial margin (i.e., 2\\% and 6.5\\% in successful rate).",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Xu-Ya Wei",
+      "Yi-Fei Wang",
+      "De-Lun Li",
+      "Shao-An Wang",
+      "Jun-Zhi Yu",
+      "Wen-Jie Song"
+    ],
+    "citations": 3,
+    "source": "semanticscholar",
+    "source_id": "c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+    "paper_id": "semanticscholar:c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+    "doi": "10.48550/arXiv.2610.18478",
+    "arxiv_id": "2610.18478",
+    "dblp_key": "journals/corr/abs-2610-18478",
+    "paper_url": "https://www.semanticscholar.org/paper/c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+    "published_iso": "2026-10-13",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "ETP-R1: Evolving Topological Planning with Reinforcement Fine-tuning for Vision-Language Navigation in Continuous Environments",
+    "title_norm": "etp r1 evolving topological planning with reinforcement fine tuning for vision l",
+    "abstract": "Vision-Language Navigation in Continuous Environments (VLN-CE) requires an embodied agent to navigate towards target in continuous environments, following natural language instructions. While current graph-based methods offer an efficient, structured approach by abstracting the environment into a topological map and simplifying the action space to waypoint selection, they lag behind methods based on Large Vision-Language Models (LVLMs) in leveraging large-scale data and advanced training paradigms. In this paper, we try to bridge this gap by introducing ETP-R1, a framework that applies the paradigm of scaling up data and Reinforcement Fine-Tuning (RFT) to a graph-based VLN-CE model. To build a strong foundation, we first construct a high-quality, large-scale pretraining dataset using the Gemini API. This dataset consists of diverse, low-hallucination instructions for topological trajectories, providing rich supervision for our graph-based policy to map language to topological paths. This foundation is further strengthened by unifying data from both R2R and RxR tasks for joint pretraining. Building on this, we introduce a three-stage training paradigm, which culminates in the first application of closed-loop, online RFT to a graph-based VLN-CE model, powered by the Group Relative Policy Optimization (GRPO) algorithm. Extensive experiments demonstrate that our approach is highly effective, establishing new state-of-the-art performance across all major metrics on both the R2R-CE and RxR-CE benchmarks. Our code is available at https://github.com/Cepillar/ETP-R1.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Shu-Hao Ye",
+      "Si-Tong Mao",
+      "Yu-Xiang Cui",
+      "Xuan Yu",
+      "Shi-Chao Zhai",
+      "Wen Chen"
+    ],
+    "citations": 10,
+    "source": "semanticscholar",
+    "source_id": "e879a4e1615a2063bf04538eec583d50dfc370a0",
+    "paper_id": "semanticscholar:e879a4e1615a2063bf04538eec583d50dfc370a0",
+    "doi": "10.48550/arXiv.2512.20940",
+    "arxiv_id": "2512.20940",
+    "dblp_key": "journals/corr/abs-2512-20940",
+    "paper_url": "https://www.semanticscholar.org/paper/e879a4e1615a2063bf04538eec583d50dfc370a0",
+    "published_iso": "2025-12-24",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2025-12",
+    "retrieved_via": "semanticscholar",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "LightVLN: Efficient Aerial Vision-and-Language Navigation with Compact Memory and History-Guided Local Aggregation",
+    "title_norm": "lightvln efficient aerial vision and language navigation with compact memory and",
+    "abstract": "Aerial vision-and-language navigation (VLN) enables unmanned aerial vehicles to execute long-horizon natural-language instructions from visual observations in complex three-dimensional environments. However, recent aerial VLN models often rely on large-scale vision-language backbones and dense visual histories, imposing substantial computation and memory costs that hinder onboard deployment. We propose LightVLN, a lightweight history-aware aerial VLN framework that combines a compact 0.5B language backbone with compact representations of both historical and current observations. LightVLN compresses each historical frame into a single token using visual features already computed by the policy. It further introduces history- and instruction-conditioned local aggregation to reduce the current observation from 256 to 32 visual tokens while preserving navigation-relevant spatial information. With up to 16 historical frames, the policy uses at most 48 observation-derived tokens. On the public OpenFly dataset, LightVLN achieves 50.93% Test-Seen and 36.14% Test-Unseen success rates (SR), outperforming the evaluated 7B language-backbone baselines on most reported metrics. It also achieves 25.83% SR on AerialVLN-S Val-Seen. In a reconstructed unseen campus, we deploy LightVLN on a DJI M350 RTK with an external Jetson Orin NX 16 GB for closed-loop onboard-compute real-to-sim hardware-in-the-loop (HIL) evaluation, achieving 14.61 Hz model inference and 11.13 Hz end-to-end decision updates. These results demonstrate the effectiveness and efficiency of LightVLN for aerial navigation.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Yi-Ming Zhao",
+      "Tian-Shun Li",
+      "Jing-Lei He",
+      "Ruo-Nan Chai",
+      "Xin-Hu Zheng"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "4219ddaa846fbf9cf0362c3fca26933ab4a2fbaf",
+    "paper_id": "semanticscholar:4219ddaa846fbf9cf0362c3fca26933ab4a2fbaf",
+    "doi": "10.48550/arXiv.2610.05024",
+    "arxiv_id": "2610.05024",
+    "dblp_key": "journals/corr/abs-2610-05024",
+    "paper_url": "https://www.semanticscholar.org/paper/4219ddaa846fbf9cf0362c3fca26933ab4a2fbaf",
+    "published_iso": "2026-10-04",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "Ali-UI: Enhancing Complex Vision-Language Navigation with Alignment of Unified Map and Instruction Parsing",
+    "title_norm": "ali ui enhancing complex vision language navigation with alignment of unified ma",
+    "abstract": "Visual language navigation (VLN) poses challenges in guiding agents through unseen environments based on natural language instructions. Existing methods either rely on imitation learning, for which training across various complex scenarios remains challenging, or leverage large visual language models (LVLMs) for zero-shot object recognition and expert iterative reasoning for improved scene understanding. Although LVLMs enhance target detection generalization, current VLN methods lack robustness in terms of environmental generalization and struggle with multi-step, coarsely directed instructions. Addressing these challenges, we introduce Ali-UI, a novel vision-language navigation approach that enables agents to navigate from random starting points in unvisited scenes and handle complex multi-step instructions. Specifically, we incorporate continuously accumulating global grid maps and local semantic maps as scene memory by employing frontier-based exploration. Multi-step coarsely directed commands are broken down with the assistance of LLaVA and matched with the scene, considering temporal and spatial alignment. Panoramic data are saved in topological form and queried by instruction segments for sequential navigation. Extensive experiments carried out in simulated environments demonstrate that Ali-UI outperforms existing state-of-the-art methods in terms of flexible human instructions and scene generalization, with the success rate improved by 23.37% and the SPL increased by 19.27% in R2R dataset.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "ACM Multimedia",
+    "publication_types": [
+      "JournalArticle",
+      "Book"
+    ],
+    "authors": [
+      "Shanshan Li",
+      "Jiawei Hou",
+      "Da Huang",
+      "Yan-Wei Fu",
+      "Xiang-Yang Xue"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "1a9cd7fe06ec63b4abf4c9b065184c87e684d326",
+    "paper_id": "semanticscholar:1a9cd7fe06ec63b4abf4c9b065184c87e684d326",
+    "doi": "10.1145/3746027.3755232",
+    "arxiv_id": "",
+    "dblp_key": "conf/mm/LiHH0025",
+    "paper_url": "https://www.semanticscholar.org/paper/1a9cd7fe06ec63b4abf4c9b065184c87e684d326",
+    "published_iso": "2025-10-27",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2025-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Memory Feasibility of Quantized On-Device Vision-and-Language Navigation: A Preliminary Study",
+    "title_norm": "memory feasibility of quantized on device vision and language navigation a preli",
+    "abstract": "Vision-and-language navigation (VLN) is moving toward large vision-language models, but representative systems still rely on a remote GPU server and a network connection. As a preliminary step toward onboard execution, this study examines only the memory implications of a quantized representation on a unified-memory edge device. We use StreamVLN, which combines a SigLIP vision encoder and a Qwen2-7B language backbone, as a representative case. Its language backbone is converted to GGUF and quantized to Q8_0 using the standard llama.cpp toolchain. The representation reduces the language checkpoint from 15.24 to 8.10 GB. On Jetson AGX Orin, the released PyTorch BF16 path reaches 20.00 GiB peak resident memory and a 17.46 GiB post-inference level in a single-turn reference run. In a separate matched llama.cpp probe, Q8_0 reduces peak resident memory from 27.64 to 14.82 GiB and steady resident memory from 15.97 to 9.33 GiB. These measurements provide candidate memory operating points, not evidence of a complete onboard StreamVLN implementation or a cross-runtime performance ranking.",
+    "tldr": "",
+    "year": 2026,
+    "venue": "Information and Communication Technology Convergence",
+    "publication_types": [
+      "Conference"
+    ],
+    "authors": [
+      "Seungtae Hong",
+      "Jeong-Si Kim"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "81cee02035a41b7d9b31e1f3967fadf48102aae4",
+    "paper_id": "semanticscholar:81cee02035a41b7d9b31e1f3967fadf48102aae4",
+    "doi": "10.1109/ICTC71249.2026.11796752",
+    "arxiv_id": "",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/81cee02035a41b7d9b31e1f3967fadf48102aae4",
+    "published_iso": "2026-10-01",
+    "from_query": [
+      "vision language navigation memory"
+    ],
+    "year_month": "2026-10",
+    "retrieved_via": "semanticscholar",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "OVL-MAP: An Online Visual Language Map Approach for Vision-and-Language Navigation in Continuous Environments",
+    "title_norm": "ovl map an online visual language map approach for vision and language navigatio",
+    "abstract": "Vision-and-Language Navigation in Continuous Environments (VLN-CE) requires agents to navigate 3D environments based on visual observations and natural language instructions. Existing approaches, focused on topological and semantic maps, often face limitations in accurately understanding and adapting to complex or previously unseen environments, particularly due to static and offline map constructions. To address these challenges, this letter proposes OVL-MAP, an innovative algorithm comprising three key modules: an online vision-and-language map construction module, a waypoint prediction module, and an action decision module. The online map construction module leverages robust open-vocabulary semantic segmentation to dynamically enhance the agent's scene understanding. The waypoint prediction module processes natural language instructions to identify task-relevant regions, predict sub-goal locations, and guide trajectory planning. The action decision module utilizes the DD-PPO strategy for effective navigation. Evaluations on the Robo-VLN and R2R-CE datasets demonstrate that OVL-MAP significantly improves navigation performance and exhibits stronger generalization in unknown environments.",
+    "tldr": "",
+    "year": 2025,
+    "venue": "IEEE Robotics and Automation Letters",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Shu-Huan Wen",
+      "Ziyuan Zhang",
+      "Yu-Xiang Sun",
+      "Zhiwen Wang"
+    ],
+    "citations": 22,
+    "source": "semanticscholar",
+    "source_id": "918eb67d20249d38129cdb3e768bb9cc72c47a0d",
+    "paper_id": "semanticscholar:918eb67d20249d38129cdb3e768bb9cc72c47a0d",
+    "doi": "10.1109/LRA.2025.3540577",
+    "arxiv_id": "",
+    "dblp_key": "journals/ral/WenZSW25",
+    "paper_url": "https://www.semanticscholar.org/paper/918eb67d20249d38129cdb3e768bb9cc72c47a0d",
+    "published_iso": "2025-04-01",
+    "from_query": [
+      "vision language navigation topological map"
+    ],
+    "year_month": "2025-04",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+    "title_norm": "lookstep efficient vision language navigation with linguistic foresight and even",
+    "year": 2026,
+    "published_iso": "2026-09-02",
+    "authors": [
+      "Yu, Kun-Yang",
+      "Li, Yingzhe",
+      "Xu, Hongyu",
+      "Tian, Shi-Yu",
+      "Zhou, Zhi",
+      "Chen, Yang"
+    ],
+    "source": "arxiv",
+    "source_id": "2609.02350",
+    "arxiv_id": "2609.02350",
+    "venue": "arXiv",
+    "abstract": "Vision-Language Navigation (VLN) requires an embodied agent to follow natural-language instructions in unseen environments. Recent progress has been largely driven by Multimodal Large Language Models (MLLMs). Existing methods follow a next-step action prediction paradigm, supervising only the expert action, which requires a high quantity of data for training. They also rely on cognitive maps, accumulated historical frames, or external 3D tools to maintain states, leading to high computational and memory overhead. To realize resource efficiency VLN, we propose LookStep, a unified end-to-end framework that combines Language Centric Future State Modeling and Event Driven Rolling Memory that uses language labels to generate coarse-grained navigation progress and future states for each candidate action, while autonomously deciding whether to write each observation into a bounded rolling memory with a semantic role. We validate LookStep empirically. On VLN-CE tasks, LookStep outperforms existing methods under the same training settings, achieving a 49.7\\% success rate on R2R-CE Val-Unseen with better memory efficiency and less data usage. Code and model is available at this https URL .",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2609.02350",
+    "retrieved_via": "host_web",
+    "host_why": "2026-09，直接将语言预判与事件驱动记忆用于 VLN，是判断何时写入导航记忆的首要对照。",
+    "relevance": "core",
+    "paper_id": "arxiv:2609.02350"
+  },
+  {
+    "title": "STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation",
+    "title_norm": "stegnav spatio temporal event graph reasoning for multimodal lifelong object nav",
+    "year": 2026,
+    "published_iso": "2026-08-28",
+    "authors": [
+      "Chen, Yang",
+      "Huang, Zhenyu",
+      "Fu, Wenbo",
+      "Peng, Danyang",
+      "Tian, Shi-Yu",
+      "Yu, Kun-Yang"
+    ],
+    "source": "arxiv",
+    "source_id": "2608.28279",
+    "arxiv_id": "2608.28279",
+    "venue": "arXiv",
+    "abstract": "Multimodal lifelong navigation requires an agent to autonomously explore unseen environments while sequentially completing navigation tasks specified by object categories, language descriptions, or reference images. Existing methods primarily accomplish these tasks by constructing state-centric semantic scene graphs. By treating scene graphs as persistent repositories of semantic observations, these methods struggle to distinguish similar instances, jointly represent semantic targets and exploration frontiers, and effectively exploit navigation memory and trajectory experience. To address these limitations, we propose Spatio-Temporal Event Graph Navigation (STEGNav), a training-free framework that extends conventional scene graphs into spatio-temporal event graphs along complementary spatial and temporal axes. The spatial axis performs query-conditioned instance grounding and jointly represents semantic targets and occupancy-aware exploration frontiers characterized by reachability, path cost, and exploration utility. The temporal axis employs trajectory-aware dual-window memory to retain recent decision--trajectory events and verified cross-subtask navigation outcomes. A VLM-based navigation agent reasons over the resulting spatio-temporal event graph and selects either a target instance or an exploration frontier as its next navigation goal. STEGNav achieves 66.3% SR and 39.7 SPL on GOAT-Bench, as well as SR scores of 64.0% and 69.4% on HM3Dv1 and HM3Dv2, respectively. Ablation studies and error analyses validate the complementary effects of the two axes, demonstrating that event-driven spatio-temporal representations improve navigation reliability and cross-subtask experience reuse.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2608.28279",
+    "retrieved_via": "host_web",
+    "host_why": "2026-08，时空事件图直接对应导航记忆中事件、地点与时间关系的组织和推理。",
+    "relevance": "core",
+    "paper_id": "arxiv:2608.28279"
+  },
+  {
+    "title": "AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification",
+    "title_norm": "agenticjevnav agentic object search and navigation via event driven verification",
+    "year": 2026,
+    "published_iso": "2026-11-15",
+    "authors": [
+      "Zhang, Shuning",
+      "Zhang, Shuli",
+      "Wang, Yunheng",
+      "Lu, Wei",
+      "Zhang, Jiaxi",
+      "Kang, Yihang"
+    ],
+    "source": "arxiv",
+    "source_id": "2611.19912",
+    "arxiv_id": "2611.19912",
+    "venue": "arXiv",
+    "abstract": "Agentic navigation must maintain goals and adapt actions from incomplete evidence despite execution failures and delayed inference. We present AgenticJevNav, which links goal-directed planning, evidence memory, event-triggered verification, and bounded execution. The Agent plans from RGB, odometry, memory, and feedback, retaining goal ownership while authorizing a bounded action set. Jev reviews structured evidence after blocked/failed execution or two consecutive low-progress segments. Version, freshness, and once-only checks govern decision application. A single executor and independent RGB reflex constrain motion. Goal revisions revoke obsolete requests and actions before replanning. Across six simulated task families, AgenticJevNav achieves 73.33% SR over 60 trials, 21.67 percentage points above the next-best Agent-only aggregate control under differing historical protocols. A real-world GENISOM L1 quadruped deployment achieves 70.0% success over 30 trials, including bounded search reporting. Together, the simulation and physical-robot results demonstrate the effectiveness of the proposed architecture, while remaining failures highlight opportunities to improve grounding, approach planning, and runtime.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2611.19912",
+    "retrieved_via": "host_web",
+    "host_why": "2026-11，可对照智能体在搜索过程中选择何时触发验证、何时继续导航。",
+    "relevance": "core",
+    "paper_id": "arxiv:2611.19912"
+  },
+  {
+    "title": "LERR-Nav: Learning to Coordinate Exploration, Recovery, and Reminiscing for Object Navigation",
+    "title_norm": "lerr nav learning to coordinate exploration recovery and reminiscing for object ",
+    "year": 2026,
+    "published_iso": "2026-10-11",
+    "authors": [
+      "Huang, Jingzhi",
+      "Huang, Junkai",
+      "Peng, Yuhang",
+      "Mu, Keyu",
+      "Huang, Hailong",
+      "Yang, Haoyang"
+    ],
+    "source": "arxiv",
+    "source_id": "2610.15362",
+    "arxiv_id": "2610.15362",
+    "venue": "arXiv",
+    "abstract": "Object Navigation in unseen environments remains a fundamental challenge in embodied AI, as it requires agents to generalize visual and spatial reasoning to novel layouts. While recent advances in large language model (LLM) and vision-language model (VLM) have enhanced semantic mapping, spatial memory, and waypoint selecting for navigation, successful navigation requires more than selecting the next promising waypoint. A robot must also recognize stalled progress, escape unproductive behaviors, and revisit overlooked target cues. Addressing these challenges requires both specialized navigation strategies and a high-level policy that coordinates their execution. Motivated by the analysis of failed navigation episodes, we propose LERR-Nav, an object navigation framework that coordinates exploration, recovery, and reminiscing through a learned high-level policy. The framework comprises four complementary navigation strategies: value-function-guided exploration, LLM-guided exploration, recovery from stalled or repetitive behavior, and memory-guided reminiscing. To support history-aware coordination, we maintain the execution memory that preserves textual summaries of all strategy executions alongside a sliding window of map sequences. To learn the coordination policy, we initialize a high-level vision-language agent from Qwen2.5-VL-7B-Instruct and train it through a two-stage curriculum. The first stage uses map-centric supervised fine-tuning (SFT) to establish spatial grounding. The second stage performs SFT on variable-length navigation segments to learn which navigation strategy to invoke next based on current maps and the hybrid execution memory. Experiments on HM3D and MP3D demonstrate state-of-the-art navigation performance, while ablation studies validate the contributions of individual components.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2610.15362",
+    "retrieved_via": "host_web",
+    "host_why": "2026-10，直接研究探索、纠错与回忆的协调，可用于检验加入询问动作后能解决哪些额外决策难题。",
+    "relevance": "core",
+    "paper_id": "arxiv:2610.15362"
+  },
+  {
+    "title": "Event-Centric World Modeling with Memory-Augmented Retrieval for Embodied Decision-Making",
+    "title_norm": "event centric world modeling with memory augmented retrieval for embodied decisi",
+    "year": 2026,
+    "published_iso": "2026-04-08",
+    "authors": [
+      "Fan, Zhaowen",
+      "Zhang, Rongchao",
+      "Han, Yunxiang"
+    ],
+    "source": "arxiv",
+    "source_id": "2604.07392",
+    "arxiv_id": "2604.07392",
+    "venue": "arXiv",
+    "abstract": "Autonomous agents operating in dynamic environments increasingly demand decision-making systems that are both efficient and interpretable. Hence we propose the Event-Retrieve-Action (ERA) framework, an alternative formulation for embodied decision-making that bridges the gap between black-box imitation and interpretable memory retrieval while enabling online refinement without retraining. The environment is represented as structured semantic events encoded into an interpretable latent representation, and decisions are generated by retrieving relevant prior experiences from a knowledge bank of event-action pairs. Final actions are produced through weighted aggregation of retrieved maneuvers, enabling transparent and physically consistent decision-making. Experiments in UAV navigation demonstrate real-time performance and adaptive behavior in dynamic environments as a representative embodied decision-making application scenario.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2604.07392",
+    "retrieved_via": "host_web",
+    "host_why": "2026-04，可对照具身决策如何从事件表征中检索与当下行动有关的历史证据。",
+    "relevance": "core",
+    "paper_id": "arxiv:2604.07392"
+  },
+  {
+    "title": "GLAM: Training a latent world model over global spatiotemporal memory for active exploration and navigation",
+    "title_norm": "glam training a latent world model over global spatiotemporal memory for active ",
+    "year": 2026,
+    "published_iso": "2026-09-13",
+    "authors": [
+      "Ieong, I-Tak",
+      "Feng, Ruizhi",
+      "Lu, Zhaoyang",
+      "Cao, Yifei",
+      "Zhao, Jiayao",
+      "Li, Leon"
+    ],
+    "source": "arxiv",
+    "source_id": "2609.14561",
+    "arxiv_id": "2609.14561",
+    "venue": "arXiv",
+    "abstract": "Active exploration and semantic navigation require an embodied agent to build memory from partial observations, predict how the evolution of observed spatial memory may support future motion, and convert that prediction into actionable plans. We present GLAM, a goal-conditioned latent world model trained over global spatiotemporal memory, and GLAM NAV, the complete navigation system built around it. Given historical map tokens, a navigation goal, and the current robot pose, GLAM jointly predicts future map representations and robot-centric waypoint latents, allowing future spatial context and navigation intent to be inferred in a shared representation space. The model follows a JEPA-like latent prediction paradigm, operates directly on map-level latent tokens rather than RGB reconstruction, and uses a pretrained waypoint encoder-decoder to supervise and decode navigation plans within GLAM NAV. Training data are collected by replaying ObjectNav expert trajectories in Habitat over HM3D v0.2 scene assets and slicing them into multi-timescale prediction samples. On a controlled HM3D-ObjectNav subset reproduction setting, GLAM NAV improves over a reproduced BSC-Nav baseline in both success rate and success weighted by path length.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2609.14561",
+    "retrieved_via": "host_web",
+    "host_why": "2026-09，将全局时空记忆用于主动探索和导航，可作为选择下一处探索地点时的规划机制对照。",
+    "relevance": "core",
+    "paper_id": "arxiv:2609.14561"
+  },
+  {
+    "title": "To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation",
+    "title_norm": "to ask or not to ask detecting absence of information in vision and language nav",
+    "year": 2024,
+    "published_iso": "2024-11-06",
+    "authors": [
+      "Abraham, Savitha Sam",
+      "Garg, Sourav",
+      "Dayoub, Feras"
+    ],
+    "source": "arxiv",
+    "source_id": "2411.05831",
+    "arxiv_id": "2411.05831",
+    "venue": "arXiv",
+    "abstract": "Recent research in Vision Language Navigation (VLN) has overlooked the development of agents' inquisitive abilities, which allow them to ask clarifying questions when instructions are incomplete. This paper addresses how agents can recognize \"when\" they lack sufficient information, without focusing on \"what\" is missing, particularly in VLN tasks with vague instructions. Equipping agents with this ability enhances efficiency by reducing potential digressions and seeking timely assistance. The challenge in identifying such uncertain points is balancing between being overly cautious (high recall) and overly confident (high precision). We propose an attention-based instruction-vagueness estimation module that learns associations between instructions and the agent's trajectory. By leveraging instruction-to-path alignment information during training, the module's vagueness estimation performance improves by around 52% in terms of precision-recall balance. In our ablative experiments, we also demonstrate the effectiveness of incorporating this additional instruction-to-path attention network alongside the cross-modal attention networks within the navigator module. Our results show that the attention scores from the instruction-to-path attention network serve as better indicators for estimating vagueness.",
+    "citations": null,
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2411.05831",
+    "retrieved_via": "host_web",
+    "host_why": "2024-11，直接面向 VLN 的信息缺失检测，是检验按需询问能否优于单独检测指令缺失的基础对照。",
+    "relevance": "adjacent",
+    "paper_id": "arxiv:2411.05831"
+  }
+]

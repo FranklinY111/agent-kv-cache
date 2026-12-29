@@ -1,0 +1,14 @@
+{
+  "docs": 33,
+  "schemas": 113,
+  "leaves": 44,
+  "node_counts": {
+    "schema": 113,
+    "source": 33,
+    "policy": 150,
+    "boundary": 33,
+    "SOP": 489
+  },
+  "edges": 1677,
+  "full": 119104
+}

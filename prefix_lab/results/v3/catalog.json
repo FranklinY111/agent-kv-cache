@@ -1,0 +1,889 @@
+{
+  "seed": 314159,
+  "repeats": 5,
+  "template": "<|im_start|>system\nSYSTEM_BLOCK<|im_end|>\n<|im_start|>user\nUSER_BLOCK<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "slot": 0,
+  "slot_tokens": 8192,
+  "generate": 8,
+  "guard": 16,
+  "tasks": [
+    "把主驾空调调到23度。请只回答目标温区，选主驾或副驾。",
+    "把主驾空调调到24度。请只回答目标温区，选主驾或副驾。"
+  ],
+  "summary": "median over repeats, except correct and calls are counts",
+  "scope": "header = skill YAML header including tool names, full = entire skill file. Tools count separately supplied full schemas. No tool execution. Role profiles are offline token counts using the same diagnostic prompt.",
+  "profiles": [
+    {
+      "role": "导航",
+      "skills": 9,
+      "tools": 19,
+      "header_tokens": 2473,
+      "full_tokens": 32496,
+      "schema_tokens": 3661,
+      "header_prompt_n": 6191,
+      "full_prompt_n": 36214
+    },
+    {
+      "role": "温控",
+      "skills": 8,
+      "tools": 15,
+      "header_tokens": 1509,
+      "full_tokens": 22950,
+      "schema_tokens": 1657,
+      "header_prompt_n": 3223,
+      "full_prompt_n": 24664
+    },
+    {
+      "role": "照明",
+      "skills": 3,
+      "tools": 11,
+      "header_tokens": 512,
+      "full_tokens": 7872,
+      "schema_tokens": 1457,
+      "header_prompt_n": 2026,
+      "full_prompt_n": 9386
+    },
+    {
+      "role": "能源",
+      "skills": 2,
+      "tools": 18,
+      "header_tokens": 740,
+      "full_tokens": 11838,
+      "schema_tokens": 3981,
+      "header_prompt_n": 4778,
+      "full_prompt_n": 15876
+    },
+    {
+      "role": "车身",
+      "skills": 4,
+      "tools": 10,
+      "header_tokens": 733,
+      "full_tokens": 9308,
+      "schema_tokens": 1361,
+      "header_prompt_n": 2151,
+      "full_prompt_n": 10726
+    },
+    {
+      "role": "通信日程",
+      "skills": 4,
+      "tools": 8,
+      "header_tokens": 882,
+      "full_tokens": 11230,
+      "schema_tokens": 1329,
+      "header_prompt_n": 2268,
+      "full_prompt_n": 12616
+    }
+  ],
+  "cells": [
+    {
+      "scope": "header",
+      "skills": 0,
+      "tools": 5,
+      "skill_ids": [],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 793,
+      "common_n": 767,
+      "status": "fit",
+      "cell": 0,
+      "cold": {
+        "prompt_n": 793,
+        "cache_n": 0,
+        "prompt_ms": 92.716,
+        "ttft_ms": 108.06189999948401,
+        "wall_ms": 123.82909999996627,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 767,
+        "prompt_ms": 29.156,
+        "ttft_ms": 44.100199999775214,
+        "wall_ms": 59.386199999607925,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 5,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 1013,
+      "common_n": 987,
+      "status": "fit",
+      "cell": 1,
+      "cold": {
+        "prompt_n": 1013,
+        "cache_n": 0,
+        "prompt_ms": 95.215,
+        "ttft_ms": 109.14609999963432,
+        "wall_ms": 123.61700000019482,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 987,
+        "prompt_ms": 13.756,
+        "ttft_ms": 26.952799999889976,
+        "wall_ms": 41.61779999958526,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 2,
+      "tools": 5,
+      "skill_ids": [
+        "climate-temperature",
+        "climate-air-circulation"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 1126,
+      "common_n": 1100,
+      "status": "fit",
+      "cell": 2,
+      "cold": {
+        "prompt_n": 1126,
+        "cache_n": 0,
+        "prompt_ms": 114.162,
+        "ttft_ms": 129.5572999997603,
+        "wall_ms": 144.02419999987615,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 1100,
+        "prompt_ms": 14.182,
+        "ttft_ms": 36.09409999990021,
+        "wall_ms": 50.57770000075834,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 4,
+      "tools": 5,
+      "skill_ids": [
+        "climate-temperature",
+        "climate-air-circulation",
+        "climate-air-conditioning",
+        "climate-airflow-direction"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 1461,
+      "common_n": 1435,
+      "status": "fit",
+      "cell": 3,
+      "cold": {
+        "prompt_n": 1461,
+        "cache_n": 0,
+        "prompt_ms": 138.543,
+        "ttft_ms": 153.76039999955537,
+        "wall_ms": 168.3775000001333,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 1435,
+        "prompt_ms": 14.133,
+        "ttft_ms": 32.79770000062854,
+        "wall_ms": 47.9881999999634,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 8,
+      "tools": 5,
+      "skill_ids": [
+        "climate-temperature",
+        "climate-air-circulation",
+        "climate-air-conditioning",
+        "climate-airflow-direction",
+        "climate-fan-speed",
+        "climate-seat-heating",
+        "climate-steering-wheel-heating",
+        "climate-window-defrost"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 2302,
+      "common_n": 2276,
+      "status": "fit",
+      "cell": 4,
+      "cold": {
+        "prompt_n": 2302,
+        "cache_n": 0,
+        "prompt_ms": 224.064,
+        "ttft_ms": 240.3045999999449,
+        "wall_ms": 255.4866000000402,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 2276,
+        "prompt_ms": 14.242,
+        "ttft_ms": 39.39100000025064,
+        "wall_ms": 53.659000000152446,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 0,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [],
+      "input_n": 278,
+      "common_n": 252,
+      "status": "fit",
+      "cell": 5,
+      "cold": {
+        "prompt_n": 278,
+        "cache_n": 0,
+        "prompt_ms": 33.129,
+        "ttft_ms": 48.24910000024829,
+        "wall_ms": 62.65960000018822,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 252,
+        "prompt_ms": 14.42,
+        "ttft_ms": 29.3483000004926,
+        "wall_ms": 43.97659999995085,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 1,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature"
+      ],
+      "input_n": 416,
+      "common_n": 390,
+      "status": "fit",
+      "cell": 6,
+      "cold": {
+        "prompt_n": 416,
+        "cache_n": 0,
+        "prompt_ms": 43.622,
+        "ttft_ms": 58.42899999970541,
+        "wall_ms": 72.29909999932715,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 390,
+        "prompt_ms": 14.232,
+        "ttft_ms": 34.74420000020473,
+        "wall_ms": 48.88500000015483,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 4,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings"
+      ],
+      "input_n": 965,
+      "common_n": 939,
+      "status": "fit",
+      "cell": 7,
+      "cold": {
+        "prompt_n": 965,
+        "cache_n": 0,
+        "prompt_ms": 92.835,
+        "ttft_ms": 108.61540000041714,
+        "wall_ms": 123.10340000021824,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 939,
+        "prompt_ms": 14.663,
+        "ttft_ms": 32.68519999983255,
+        "wall_ms": 46.86249999940628,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 8,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level",
+        "set_air_circulation",
+        "get_vehicle_window_positions",
+        "set_air_conditioning"
+      ],
+      "input_n": 1227,
+      "common_n": 1201,
+      "status": "fit",
+      "cell": 8,
+      "cold": {
+        "prompt_n": 1227,
+        "cache_n": 0,
+        "prompt_ms": 119.969,
+        "ttft_ms": 132.6072000001659,
+        "wall_ms": 148.07130000008328,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 1201,
+        "prompt_ms": 14.708,
+        "ttft_ms": 34.17650000028516,
+        "wall_ms": 48.89050000019779,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 15,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level",
+        "set_air_circulation",
+        "get_vehicle_window_positions",
+        "set_air_conditioning",
+        "set_fan_speed",
+        "open_close_window",
+        "set_fan_airflow_direction",
+        "get_seats_occupancy",
+        "set_seat_heating",
+        "set_steering_wheel_heating",
+        "set_window_defrost"
+      ],
+      "input_n": 1934,
+      "common_n": 1908,
+      "status": "fit",
+      "cell": 9,
+      "cold": {
+        "prompt_n": 1934,
+        "cache_n": 0,
+        "prompt_ms": 187.96,
+        "ttft_ms": 204.86989999972138,
+        "wall_ms": 219.3969999998444,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 1908,
+        "prompt_ms": 15.191,
+        "ttft_ms": 28.47639999981766,
+        "wall_ms": 42.68099999990227,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 32,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level",
+        "set_air_circulation",
+        "get_vehicle_window_positions",
+        "set_air_conditioning",
+        "set_fan_speed",
+        "open_close_window",
+        "set_fan_airflow_direction",
+        "get_seats_occupancy",
+        "set_seat_heating",
+        "set_steering_wheel_heating",
+        "set_window_defrost",
+        "calculate_charging_soc_by_time",
+        "calculate_charging_time_by_soc",
+        "calculate_datetime",
+        "calculate_math",
+        "call_phone_by_number",
+        "control_media",
+        "convert_route_distance_and_time",
+        "delete_current_navigation",
+        "get_ambient_light_status_and_color",
+        "get_car_color",
+        "get_charging_specs_and_status",
+        "get_contact_id_by_contact_name",
+        "get_contact_information",
+        "get_current_navigation_state",
+        "get_distance_by_soc",
+        "get_entries_from_calendar",
+        "get_exterior_lights_status"
+      ],
+      "input_n": 3901,
+      "common_n": 3875,
+      "status": "fit",
+      "cell": 10,
+      "cold": {
+        "prompt_n": 3901,
+        "cache_n": 0,
+        "prompt_ms": 380.805,
+        "ttft_ms": 396.9658000005438,
+        "wall_ms": 412.91869999986375,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 3875,
+        "prompt_ms": 14.444,
+        "ttft_ms": 33.45640000043204,
+        "wall_ms": 49.64650000056281,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 48,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level",
+        "set_air_circulation",
+        "get_vehicle_window_positions",
+        "set_air_conditioning",
+        "set_fan_speed",
+        "open_close_window",
+        "set_fan_airflow_direction",
+        "get_seats_occupancy",
+        "set_seat_heating",
+        "set_steering_wheel_heating",
+        "set_window_defrost",
+        "calculate_charging_soc_by_time",
+        "calculate_charging_time_by_soc",
+        "calculate_datetime",
+        "calculate_math",
+        "call_phone_by_number",
+        "control_media",
+        "convert_route_distance_and_time",
+        "delete_current_navigation",
+        "get_ambient_light_status_and_color",
+        "get_car_color",
+        "get_charging_specs_and_status",
+        "get_contact_id_by_contact_name",
+        "get_contact_information",
+        "get_current_navigation_state",
+        "get_distance_by_soc",
+        "get_entries_from_calendar",
+        "get_exterior_lights_status",
+        "get_fuel_information",
+        "get_location_id_by_location_name",
+        "get_media_playlists",
+        "get_media_queue",
+        "get_media_status",
+        "get_reading_lights_status",
+        "get_routes_from_start_to_destination",
+        "get_steering_wheel_heating_level",
+        "get_sunroof_and_sunshade_position",
+        "get_trunk_door_position",
+        "get_weather",
+        "navigation_add_one_waypoint",
+        "navigation_delete_destination",
+        "navigation_delete_waypoint",
+        "navigation_replace_final_destination",
+        "navigation_replace_one_waypoint"
+      ],
+      "input_n": 5911,
+      "common_n": 5885,
+      "status": "fit",
+      "cell": 11,
+      "cold": {
+        "prompt_n": 5911,
+        "cache_n": 0,
+        "prompt_ms": 594.935,
+        "ttft_ms": 608.9615999999296,
+        "wall_ms": 625.2064999998765,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 5885,
+        "prompt_ms": 14.925,
+        "ttft_ms": 30.40930000042863,
+        "wall_ms": 46.524200000021665,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 64,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level",
+        "set_air_circulation",
+        "get_vehicle_window_positions",
+        "set_air_conditioning",
+        "set_fan_speed",
+        "open_close_window",
+        "set_fan_airflow_direction",
+        "get_seats_occupancy",
+        "set_seat_heating",
+        "set_steering_wheel_heating",
+        "set_window_defrost",
+        "calculate_charging_soc_by_time",
+        "calculate_charging_time_by_soc",
+        "calculate_datetime",
+        "calculate_math",
+        "call_phone_by_number",
+        "control_media",
+        "convert_route_distance_and_time",
+        "delete_current_navigation",
+        "get_ambient_light_status_and_color",
+        "get_car_color",
+        "get_charging_specs_and_status",
+        "get_contact_id_by_contact_name",
+        "get_contact_information",
+        "get_current_navigation_state",
+        "get_distance_by_soc",
+        "get_entries_from_calendar",
+        "get_exterior_lights_status",
+        "get_fuel_information",
+        "get_location_id_by_location_name",
+        "get_media_playlists",
+        "get_media_queue",
+        "get_media_status",
+        "get_reading_lights_status",
+        "get_routes_from_start_to_destination",
+        "get_steering_wheel_heating_level",
+        "get_sunroof_and_sunshade_position",
+        "get_trunk_door_position",
+        "get_weather",
+        "navigation_add_one_waypoint",
+        "navigation_delete_destination",
+        "navigation_delete_waypoint",
+        "navigation_replace_final_destination",
+        "navigation_replace_one_waypoint",
+        "open_close_sunroof",
+        "open_close_sunshade",
+        "open_close_trunk_door",
+        "planning_tool",
+        "play_media_playlist",
+        "search_media",
+        "search_poi_along_the_route",
+        "search_poi_at_location",
+        "seek_media",
+        "send_email",
+        "set_ambient_lights",
+        "set_fog_lights",
+        "set_head_lights_high_beams",
+        "set_head_lights_low_beams",
+        "set_media_favorite",
+        "set_media_volume"
+      ],
+      "input_n": 8412,
+      "common_n": 8386,
+      "status": "overflow",
+      "cell": 12
+    },
+    {
+      "scope": "header",
+      "skills": 1,
+      "tools": 70,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level",
+        "set_air_circulation",
+        "get_vehicle_window_positions",
+        "set_air_conditioning",
+        "set_fan_speed",
+        "open_close_window",
+        "set_fan_airflow_direction",
+        "get_seats_occupancy",
+        "set_seat_heating",
+        "set_steering_wheel_heating",
+        "set_window_defrost",
+        "calculate_charging_soc_by_time",
+        "calculate_charging_time_by_soc",
+        "calculate_datetime",
+        "calculate_math",
+        "call_phone_by_number",
+        "control_media",
+        "convert_route_distance_and_time",
+        "delete_current_navigation",
+        "get_ambient_light_status_and_color",
+        "get_car_color",
+        "get_charging_specs_and_status",
+        "get_contact_id_by_contact_name",
+        "get_contact_information",
+        "get_current_navigation_state",
+        "get_distance_by_soc",
+        "get_entries_from_calendar",
+        "get_exterior_lights_status",
+        "get_fuel_information",
+        "get_location_id_by_location_name",
+        "get_media_playlists",
+        "get_media_queue",
+        "get_media_status",
+        "get_reading_lights_status",
+        "get_routes_from_start_to_destination",
+        "get_steering_wheel_heating_level",
+        "get_sunroof_and_sunshade_position",
+        "get_trunk_door_position",
+        "get_weather",
+        "navigation_add_one_waypoint",
+        "navigation_delete_destination",
+        "navigation_delete_waypoint",
+        "navigation_replace_final_destination",
+        "navigation_replace_one_waypoint",
+        "open_close_sunroof",
+        "open_close_sunshade",
+        "open_close_trunk_door",
+        "planning_tool",
+        "play_media_playlist",
+        "search_media",
+        "search_poi_along_the_route",
+        "search_poi_at_location",
+        "seek_media",
+        "send_email",
+        "set_ambient_lights",
+        "set_fog_lights",
+        "set_head_lights_high_beams",
+        "set_head_lights_low_beams",
+        "set_media_favorite",
+        "set_media_volume",
+        "set_new_navigation",
+        "set_playback_mode",
+        "set_reading_light",
+        "sim_advance_navigation",
+        "think",
+        "update_media_queue"
+      ],
+      "input_n": 9040,
+      "common_n": 9014,
+      "status": "overflow",
+      "cell": 13
+    },
+    {
+      "scope": "full",
+      "skills": 1,
+      "tools": 5,
+      "skill_ids": [
+        "climate-temperature"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 4171,
+      "common_n": 4145,
+      "status": "fit",
+      "cell": 14,
+      "cold": {
+        "prompt_n": 4171,
+        "cache_n": 0,
+        "prompt_ms": 411.143,
+        "ttft_ms": 426.0277000003043,
+        "wall_ms": 441.6727000007086,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 4145,
+        "prompt_ms": 14.82,
+        "ttft_ms": 35.34899999976915,
+        "wall_ms": 50.277899999855435,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "full",
+      "skills": 2,
+      "tools": 5,
+      "skill_ids": [
+        "climate-temperature",
+        "climate-air-circulation"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 6122,
+      "common_n": 6096,
+      "status": "fit",
+      "cell": 15,
+      "cold": {
+        "prompt_n": 6122,
+        "cache_n": 0,
+        "prompt_ms": 617.088,
+        "ttft_ms": 619.8205000000598,
+        "wall_ms": 635.4239000002053,
+        "correct": 5,
+        "calls": 5
+      },
+      "warm": {
+        "prompt_n": 26,
+        "cache_n": 6096,
+        "prompt_ms": 15.069,
+        "ttft_ms": 31.875399999989895,
+        "wall_ms": 48.655800000233285,
+        "correct": 5,
+        "calls": 5
+      }
+    },
+    {
+      "scope": "full",
+      "skills": 4,
+      "tools": 5,
+      "skill_ids": [
+        "climate-temperature",
+        "climate-air-circulation",
+        "climate-air-conditioning",
+        "climate-airflow-direction"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 11957,
+      "common_n": 11931,
+      "status": "overflow",
+      "cell": 16
+    },
+    {
+      "scope": "full",
+      "skills": 8,
+      "tools": 5,
+      "skill_ids": [
+        "climate-temperature",
+        "climate-air-circulation",
+        "climate-air-conditioning",
+        "climate-airflow-direction",
+        "climate-fan-speed",
+        "climate-seat-heating",
+        "climate-steering-wheel-heating",
+        "climate-window-defrost"
+      ],
+      "tool_ids": [
+        "set_climate_temperature",
+        "get_temperature_inside_car",
+        "get_user_preferences",
+        "get_climate_settings",
+        "get_seat_heating_level"
+      ],
+      "input_n": 23743,
+      "common_n": 23717,
+      "status": "overflow",
+      "cell": 17
+    }
+  ]
+}

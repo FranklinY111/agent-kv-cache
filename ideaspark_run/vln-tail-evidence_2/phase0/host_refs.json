@@ -1,0 +1,44 @@
+[
+  {
+    "paper_id": "arxiv:2512.18571",
+    "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+    "retrieved_via": "host_web",
+    "why": "December 2025. Check whether a cost-aware policy over Ask, GetMemory and Navigate already learns when history can replace a user query. This is the closest potential overlap across all three actions."
+  },
+  {
+    "paper_id": "arxiv:2609.27526",
+    "title": "NavProbe: Evidence-Grounded Reasoning with Active Memory Retrieval for Zero-Shot Navigation",
+    "retrieved_via": "host_web",
+    "why": "September 2026. Check how a navigator identifies an unresolved subgoal and retrieves the particular past view or geometric observation needed to resolve it."
+  },
+  {
+    "paper_id": "arxiv:2605.06223",
+    "title": "ProCompNav: Proactive Instance Navigation with Comparative Judgment for Ambiguous User Queries",
+    "retrieved_via": "host_web",
+    "why": "May 2026. Check how a navigator decides that multiple instances still match the request and chooses a question that distinguishes them."
+  },
+  {
+    "paper_id": "arxiv:2603.17670",
+    "title": "AgentVLN: Towards Agentic Vision-and-Language Navigation",
+    "retrieved_via": "host_web",
+    "why": "March 2026. Establish how an existing agent decomposes route instructions and selects navigation skills so the effect of choosing an evidence source can be isolated."
+  },
+  {
+    "paper_id": "arxiv:2609.39915",
+    "title": "NavHarness: Adaptive Goals for Agentic Vision-Language Navigation",
+    "retrieved_via": "host_web",
+    "why": "September 2026. Check whether goal verification and compressed history already let an agent recover from a missing landmark before seeking external help."
+  },
+  {
+    "paper_id": "arxiv:2611.36423",
+    "title": "Do Navigation VLA Models Ground What They Are Told? An Empirical Audit of Landmark-Vision Alignment in VLN",
+    "retrieved_via": "host_web",
+    "why": "November 2026. Inspect landmark interventions that could test whether the selected historical view actually supplies the evidence behind a navigation decision."
+  },
+  {
+    "paper_id": "arxiv:2411.05831",
+    "title": "To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation",
+    "retrieved_via": "host_web",
+    "why": "Essential older VLN baseline from November 2024. Compare a binary ask-for-help trigger with a policy that can also retrieve history under the same user-query budget."
+  }
+]

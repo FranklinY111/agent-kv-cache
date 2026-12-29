@@ -1,0 +1,48 @@
+{
+  "contract_version": 2,
+  "request_id": "72d9f0de-036e-4dc9-b3e4-ca7c9db7a97b",
+  "stage": "generation",
+  "inputs": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase1\\phase1_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase0\\user_query.txt",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase0\\lit_table.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_generate\\closest_abstracts.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\ideation-patterns",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\ideation-sub-patterns",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase0\\fulltext\\index.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\context\\cross_run.json"
+  ],
+  "outputs": [
+    "phase2_select/phase2_select_output.json",
+    "phase2_generate/phase2_generate_output.json"
+  ],
+  "prompts": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\ideate_select.txt",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\ideate_generate.txt"
+  ],
+  "notes": "Perform selection then generation in the SAME context. Include contract_version=2 in both. Pattern/reference files listed as inputs are evidence, not a composition quota. DEPTH=idea: state everything over named VARIABLES (symbol + selection rule or admissible range). Give a number only when the mechanism's definition fixes it or a cited paper measured it; no sample sizes, windows, thresholds, grid cells or budget arithmetic — those belong to an experiment not yet designed. phase0/fulltext/index.json indexes the deep-read papers (one .md per paper): before you write prior_method_claims, read the method text of every paper a claim names.",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase1\\phase1_output.json": "3d9295fffa58541a43f5e8022d4592065df1b1deb35141e57cd1817db204b2a2",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase0\\user_query.txt": "e592a4c6ccf7bb51d270019794406bb897c19c7d69132ae1fb5a845468a54ce8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase0\\lit_table.md": "f23546e5e1b71549343b68ad4c34420b157105d92b9fa476a2158a09a104c8e3",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase2_generate\\closest_abstracts.json": "29106bf47c8b7360b325407eb734bee0b4da19a933ca27f6a07222fafe138ff1",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "6b845ba4dadf7854dc17d1034b21da124c81b8c50f32a5ec75d046dfda62de30",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\ideation-patterns": "08a93f7b367d5a256c3d62655b205dc238f443538f1e686c875e51d5a3685f86",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\ideation-sub-patterns": "e1c2c12319948cfcd1963eb08112c75ac6b2e0b9cc9166b6a1ea5dc5c97ee1dd",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase0\\fulltext\\index.json": "b66cee6b37066ab747c5642c569ed11ffa34e12f2eed51f01103ec51ee660280",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\context\\cross_run.json": "8b14122e9047c27a947917732d41575b69e3e0879f9567366ad3a6f7c6a7afd8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\ideate_select.txt": "49f3bd14393fd2340f825d19019172a746788c7eee231b70e28e5bae7e3f0471",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\ideate_generate.txt": "a088783290b222ea2c974ce8ad17a68388f5b61eed51fe0f5a695dbf3ecccb44"
+  },
+  "output_before": {
+    "phase2_select/phase2_select_output.json": null,
+    "phase2_generate/phase2_generate_output.json": null
+  },
+  "candidate_digests": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase1\\phase1_output.json": "b21b1551d596d4702e4fb5447752910f3fea55e654743838346b3916a7ee49f0",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "c55ffc3ab14e47af05a686bff481fac128c644a8335b8a54f8276987f1dc1c9f",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase0\\fulltext\\index.json": "dc38ae981cddf16112bce60c2546dc5c626c8543cce9a90a4439f34fdee0a8dc",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\context\\cross_run.json": "03f5b2a932cdf0987a8431947e1e0533447a5fece3b2f64ab84558fa2b3e7c6b"
+  }
+}

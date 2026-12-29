@@ -1,0 +1,386 @@
+{
+  "dev_tasks": 300,
+  "dev_turns": 677,
+  "pool_tasks": 700,
+  "cases": 1731,
+  "car_audit": {
+    "main": {
+      "tasks": 700,
+      "turns": 1613,
+      "complete_tasks": 611,
+      "all_docs": 1520,
+      "all_tools": 1521,
+      "first_tool": 1559,
+      "seen_user": 431,
+      "paired_task_bootstrap_seed": 42,
+      "draws": 5000,
+      "all_docs_ci95": [
+        0.9309040141554598,
+        0.9537892791127541
+      ],
+      "all_tools_ci95": [
+        0.9314385453359845,
+        0.9544319984871128
+      ]
+    },
+    "corpus_only": {
+      "tasks": 700,
+      "turns": 1613,
+      "complete_tasks": 0,
+      "all_docs": 46,
+      "all_tools": 273,
+      "first_tool": 561,
+      "seen_user": 431,
+      "paired_task_bootstrap_seed": 42,
+      "draws": 5000,
+      "all_docs_ci95": [
+        0.020820575627679118,
+        0.03637570698872919
+      ],
+      "all_tools_ci95": [
+        0.15003137759003765,
+        0.18812667204797046
+      ]
+    },
+    "wide": {
+      "tasks": 700,
+      "turns": 1613,
+      "complete_tasks": 660,
+      "all_docs": 1572,
+      "all_tools": 1573,
+      "first_tool": 1589,
+      "seen_user": 431,
+      "paired_task_bootstrap_seed": 42,
+      "draws": 5000,
+      "all_docs_ci95": [
+        0.966475960058636,
+        0.981898473870279
+      ],
+      "all_tools_ci95": [
+        0.967243004067567,
+        0.9823498208566684
+      ]
+    }
+  },
+  "labels": "All annotated documents and the first historical tool, conditional on a call.",
+  "models": {
+    "main": {
+      "retail": {
+        "n": 64,
+        "hits": 64,
+        "exact": 1.0,
+        "covered": 1.0,
+        "tool": 1.0,
+        "fallback": 0,
+        "covered_with_global_fallback": 1.0,
+        "mean_documents": 1.0,
+        "mean_documents_if_global_fallback": 1.0,
+        "p50_ms": 0.2519,
+        "p95_ms": 0.40288999999999986
+      },
+      "airline": {
+        "n": 50,
+        "hits": 48,
+        "exact": 0.96,
+        "covered": 0.96,
+        "tool": 0.96,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.96,
+        "mean_documents": 1.0,
+        "mean_documents_if_global_fallback": 1.0,
+        "p50_ms": 0.25785,
+        "p95_ms": 0.4913999999999997
+      },
+      "telecom": {
+        "n": 4,
+        "hits": 3,
+        "exact": 0.75,
+        "covered": 0.75,
+        "tool": 0.75,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.75,
+        "mean_documents": 1.0,
+        "mean_documents_if_global_fallback": 1.0,
+        "p50_ms": 0.17575000000000002,
+        "p95_ms": 0.19521
+      },
+      "car": {
+        "n": 1613,
+        "hits": 1520,
+        "exact": 0.9156850588964662,
+        "covered": 0.9423434593924365,
+        "tool": 0.9665220086794792,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9423434593924365,
+        "mean_documents": 1.9547427154370738,
+        "mean_documents_if_global_fallback": 1.9547427154370738,
+        "p50_ms": 0.2777,
+        "p95_ms": 0.5069199999999999
+      },
+      "car_single": {
+        "n": 469,
+        "hits": 461,
+        "exact": 0.9722814498933902,
+        "covered": 0.9829424307036247,
+        "tool": 0.9914712153518124,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9829424307036247,
+        "mean_documents": 1.0213219616204692,
+        "mean_documents_if_global_fallback": 1.0213219616204692,
+        "p50_ms": 0.2611,
+        "p95_ms": 0.4799599999999999
+      },
+      "car_multi": {
+        "n": 1144,
+        "hits": 1059,
+        "exact": 0.8924825174825175,
+        "covered": 0.9256993006993007,
+        "tool": 0.9562937062937062,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9256993006993007,
+        "mean_documents": 2.3374125874125875,
+        "mean_documents_if_global_fallback": 2.3374125874125875,
+        "p50_ms": 0.2824,
+        "p95_ms": 0.5191049999999997
+      },
+      "car_new_history": {
+        "n": 1493,
+        "hits": 1401,
+        "exact": 0.9095780308104487,
+        "covered": 0.9383791024782318,
+        "tool": 0.9638312123241795,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9383791024782318,
+        "mean_documents": 1.9772270596115205,
+        "mean_documents_if_global_fallback": 1.9772270596115205,
+        "p50_ms": 0.28,
+        "p95_ms": 0.5092199999999999
+      },
+      "car_new_utterance": {
+        "n": 1182,
+        "hits": 1090,
+        "exact": 0.8857868020304569,
+        "covered": 0.922165820642978,
+        "tool": 0.9543147208121827,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.922165820642978,
+        "mean_documents": 1.880710659898477,
+        "mean_documents_if_global_fallback": 1.880710659898477,
+        "p50_ms": 0.27135,
+        "p95_ms": 0.50736
+      }
+    },
+    "corpus_only": {
+      "retail": {
+        "n": 64,
+        "hits": 64,
+        "exact": 1.0,
+        "covered": 1.0,
+        "tool": 1.0,
+        "fallback": 0,
+        "covered_with_global_fallback": 1.0,
+        "mean_documents": 1.0,
+        "mean_documents_if_global_fallback": 1.0,
+        "p50_ms": 0.2278,
+        "p95_ms": 0.42323499999999953
+      },
+      "airline": {
+        "n": 50,
+        "hits": 49,
+        "exact": 0.98,
+        "covered": 0.98,
+        "tool": 0.98,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.98,
+        "mean_documents": 1.0,
+        "mean_documents_if_global_fallback": 1.0,
+        "p50_ms": 0.21955000000000002,
+        "p95_ms": 0.32646499999999995
+      },
+      "telecom": {
+        "n": 4,
+        "hits": 3,
+        "exact": 0.75,
+        "covered": 0.75,
+        "tool": 0.75,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.75,
+        "mean_documents": 1.0,
+        "mean_documents_if_global_fallback": 1.0,
+        "p50_ms": 0.15794999999999998,
+        "p95_ms": 0.20218499999999998
+      },
+      "car": {
+        "n": 1613,
+        "hits": 46,
+        "exact": 0.02851828890266584,
+        "covered": 0.02851828890266584,
+        "tool": 0.34779913205207685,
+        "fallback": 641,
+        "covered_with_global_fallback": 0.425914445133292,
+        "mean_documents": 0.6026038437693738,
+        "mean_documents_if_global_fallback": 13.716676999380038,
+        "p50_ms": 0.1883,
+        "p95_ms": 0.32974
+      },
+      "car_single": {
+        "n": 469,
+        "hits": 46,
+        "exact": 0.09808102345415778,
+        "covered": 0.09808102345415778,
+        "tool": 0.34754797441364604,
+        "fallback": 306,
+        "covered_with_global_fallback": 0.7505330490405118,
+        "mean_documents": 0.34754797441364604,
+        "mean_documents_if_global_fallback": 21.878464818763327,
+        "p50_ms": 0.177,
+        "p95_ms": 0.3106799999999999
+      },
+      "car_multi": {
+        "n": 1144,
+        "hits": 0,
+        "exact": 0.0,
+        "covered": 0.0,
+        "tool": 0.3479020979020979,
+        "fallback": 335,
+        "covered_with_global_fallback": 0.2928321678321678,
+        "mean_documents": 0.7071678321678322,
+        "mean_documents_if_global_fallback": 10.37062937062937,
+        "p50_ms": 0.19265,
+        "p95_ms": 0.3388099999999996
+      },
+      "car_new_history": {
+        "n": 1493,
+        "hits": 46,
+        "exact": 0.030810448760884127,
+        "covered": 0.030810448760884127,
+        "tool": 0.3683858004018754,
+        "fallback": 532,
+        "covered_with_global_fallback": 0.3871399866041527,
+        "mean_documents": 0.6436704621567314,
+        "mean_documents_if_global_fallback": 12.402545210984595,
+        "p50_ms": 0.1901,
+        "p95_ms": 0.3339999999999998
+      },
+      "car_new_utterance": {
+        "n": 1182,
+        "hits": 45,
+        "exact": 0.03807106598984772,
+        "covered": 0.03807106598984772,
+        "tool": 0.3790186125211506,
+        "fallback": 532,
+        "covered_with_global_fallback": 0.48815566835871405,
+        "mean_documents": 0.5499153976311336,
+        "mean_documents_if_global_fallback": 15.402707275803722,
+        "p50_ms": 0.18469999999999998,
+        "p95_ms": 0.32785500000000006
+      }
+    },
+    "wide": {
+      "retail": {
+        "n": 64,
+        "hits": 64,
+        "exact": 0.0,
+        "covered": 1.0,
+        "tool": 1.0,
+        "fallback": 0,
+        "covered_with_global_fallback": 1.0,
+        "mean_documents": 2.0,
+        "mean_documents_if_global_fallback": 2.0,
+        "p50_ms": 0.2459,
+        "p95_ms": 0.46247499999999997
+      },
+      "airline": {
+        "n": 50,
+        "hits": 50,
+        "exact": 0.0,
+        "covered": 1.0,
+        "tool": 1.0,
+        "fallback": 0,
+        "covered_with_global_fallback": 1.0,
+        "mean_documents": 2.0,
+        "mean_documents_if_global_fallback": 2.0,
+        "p50_ms": 0.26125,
+        "p95_ms": 0.4482849999999999
+      },
+      "telecom": {
+        "n": 4,
+        "hits": 3,
+        "exact": 0.0,
+        "covered": 0.75,
+        "tool": 0.75,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.75,
+        "mean_documents": 2.0,
+        "mean_documents_if_global_fallback": 2.0,
+        "p50_ms": 0.19765,
+        "p95_ms": 0.266565
+      },
+      "car": {
+        "n": 1613,
+        "hits": 1572,
+        "exact": 0.8133911965282083,
+        "covered": 0.9745815251084935,
+        "tool": 0.9851208927464352,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9745815251084935,
+        "mean_documents": 2.1828890266584007,
+        "mean_documents_if_global_fallback": 2.1828890266584007,
+        "p50_ms": 0.282,
+        "p95_ms": 0.49198
+      },
+      "car_single": {
+        "n": 469,
+        "hits": 466,
+        "exact": 0.9317697228144989,
+        "covered": 0.9936034115138592,
+        "tool": 0.9957356076759062,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9936034115138592,
+        "mean_documents": 1.0938166311300639,
+        "mean_documents_if_global_fallback": 1.0938166311300639,
+        "p50_ms": 0.2684,
+        "p95_ms": 0.47924
+      },
+      "car_multi": {
+        "n": 1144,
+        "hits": 1106,
+        "exact": 0.7648601398601399,
+        "covered": 0.9667832167832168,
+        "tool": 0.9807692307692307,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9667832167832168,
+        "mean_documents": 2.629370629370629,
+        "mean_documents_if_global_fallback": 2.629370629370629,
+        "p50_ms": 0.28705,
+        "p95_ms": 0.5014349999999997
+      },
+      "car_new_history": {
+        "n": 1493,
+        "hits": 1452,
+        "exact": 0.8024112525117214,
+        "covered": 0.9725385130609511,
+        "tool": 0.9839249832551908,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9725385130609511,
+        "mean_documents": 2.217012726054923,
+        "mean_documents_if_global_fallback": 2.217012726054923,
+        "p50_ms": 0.2854,
+        "p95_ms": 0.4971999999999999
+      },
+      "car_new_utterance": {
+        "n": 1182,
+        "hits": 1141,
+        "exact": 0.766497461928934,
+        "covered": 0.9653130287648054,
+        "tool": 0.9796954314720813,
+        "fallback": 0,
+        "covered_with_global_fallback": 0.9653130287648054,
+        "mean_documents": 2.16497461928934,
+        "mean_documents_if_global_fallback": 2.16497461928934,
+        "p50_ms": 0.2784,
+        "p95_ms": 0.48819500000000005
+      }
+    }
+  }
+}

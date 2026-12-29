@@ -1,0 +1,152 @@
+{
+  "grammar": [
+    {
+      "domain": "retail",
+      "kind": "chat",
+      "action": "respond",
+      "tokens": 9,
+      "verified": 10,
+      "native_ms": 261.23479999932897,
+      "fast_ms": 33.688500000607746
+    },
+    {
+      "domain": "retail",
+      "kind": "both",
+      "action": "respond",
+      "tokens": 24,
+      "verified": 25,
+      "native_ms": 639.2034999998941,
+      "fast_ms": 79.54519999930199
+    },
+    {
+      "domain": "retail",
+      "kind": "call",
+      "action": "get_order_details",
+      "tokens": 25,
+      "verified": 26,
+      "native_ms": 611.9592000004559,
+      "fast_ms": 85.44650000021647
+    },
+    {
+      "domain": "retail",
+      "kind": "call",
+      "action": "calculate",
+      "tokens": 21,
+      "verified": 22,
+      "native_ms": 548.6079000002064,
+      "fast_ms": 77.94539999940753
+    },
+    {
+      "domain": "retail",
+      "kind": "call",
+      "action": "calculate",
+      "tokens": 18,
+      "verified": 18,
+      "native_ms": 418.40680000041175,
+      "fast_ms": 75.36200000049575
+    },
+    {
+      "domain": "airline",
+      "kind": "chat",
+      "action": "respond",
+      "tokens": 9,
+      "verified": 10,
+      "native_ms": 262.2317000004841,
+      "fast_ms": 32.628899999508576
+    },
+    {
+      "domain": "airline",
+      "kind": "both",
+      "action": "respond",
+      "tokens": 28,
+      "verified": 29,
+      "native_ms": 761.5480999993451,
+      "fast_ms": 91.70050000011543
+    },
+    {
+      "domain": "airline",
+      "kind": "call",
+      "action": "get_user_details",
+      "tokens": 25,
+      "verified": 26,
+      "native_ms": 622.3786999998993,
+      "fast_ms": 88.13939999981812
+    },
+    {
+      "domain": "airline",
+      "kind": "call",
+      "action": "calculate",
+      "tokens": 21,
+      "verified": 22,
+      "native_ms": 507.78059999993275,
+      "fast_ms": 70.65330000023096
+    },
+    {
+      "domain": "airline",
+      "kind": "call",
+      "action": "calculate",
+      "tokens": 21,
+      "verified": 21,
+      "native_ms": 501.0712000002968,
+      "fast_ms": 83.09340000050724
+    }
+  ],
+  "branch": [
+    [
+      0,
+      1660,
+      0,
+      0,
+      false
+    ],
+    [
+      1,
+      542,
+      1465,
+      0,
+      false
+    ],
+    [
+      0,
+      51,
+      1653,
+      7,
+      true
+    ],
+    [
+      3,
+      358,
+      1465,
+      0,
+      false
+    ],
+    [
+      4,
+      205,
+      1465,
+      0,
+      false
+    ],
+    [
+      2,
+      477,
+      1465,
+      0,
+      false
+    ],
+    [
+      1,
+      652,
+      1465,
+      0,
+      false
+    ],
+    [
+      0,
+      349,
+      1465,
+      0,
+      false
+    ]
+  ]
+}

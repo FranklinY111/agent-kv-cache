@@ -1,0 +1,182 @@
+{
+  "method_name": "Joint Revisit Planning (JRP)",
+  "abstract_draft": "An indoor navigator can pass the right doorway long before the user clarifies which doorway to return to. By then a side view may be costly to recover. RecurNav supports queries over recorded views and poses, and LookStep learns which events to write, but a front camera can miss a clue and a bounded queue can lose one. Even when every missing clue is individually affordable to inspect, the trip that checks them all may exceed the remaining allowance. We propose Joint Revisit Planning (JRP), which links each possible intent to visits on a semantic map and uses the cost of replacing discarded evidence after a proposed step to choose what to retain and whether to inspect before leaving. On matched unseen R2R-CE route prefixes in Habitat-Sim, we will replace the joint cost with the largest individual trip cost while keeping the execution planner fixed. We predict a larger gain in independently scored correct stops for separate detours that jointly exceed the allowance than for shared viewpoints. A missing split or parity with direct tool choice given explicit pending checks would undermine this explanation. The expected benefit is fewer wrong stops when a late reply selects evidence that would otherwise be too expensive to recover.",
+  "motivation.problem_framing": "When a user can clarify a reference partway through a route, the last cheap opportunity to inspect a landmark may precede the first moment the agent knows why it matters. Suppose the agent must reach a lounge and then return to a doorway beside a painting or a plant. The user will say which later. Swapping the decorations can change the correct stop while leaving the view in the lounge, the geometry and every retained record identical. A preference reply alone cannot locate the decoration.\n\nRecurNav makes earlier views and poses searchable, but a front camera records only the headings the agent actually takes. LookStep can select a relevant event and still lose it through queue eviction. STEGNav distinguishes recent decisions, and CoReMem maintains spatial coverage, yet a later reference may depend on an incidental passage through a familiar place. A repeated visit can recover a static detail only if the original passage still points to the right place.\n\nThe controller must decide whether it can afford to move before the reply. ESearch-R1 gives asking, retrieving and moving distinct costs. Here the key question is whether the same remaining allowance pays for all the checks a particular answer would require. Doorways at opposite ends of a corridor could each be affordable to revisit alone while their combined trip is too long. A shared viewpoint could instead settle several checks with a single scan.",
+  "motivation.why_now": "STEGNav and LookStep provide concrete ways to distinguish recent events and select writes. More recently, RecurNav exposes route history to a frozen vision-language model (VLM), and CoReMem separates a budgeted map representation from visual history. These interfaces make it possible to isolate the decision to discard evidence from the choice of map or language summary. With a local frozen VLM and a simulator that charges for changes of view, the proposed comparison can vary how the controller prices a future revisit while holding the execution planner fixed.",
+  "motivation.why_prior_stopped[0].what_they_did": "RecurNav records a view and camera pose at each physical step and lets the agent query earlier events, evidence or frames.",
+  "motivation.why_prior_stopped[0].what_they_did_not_do": "The described queries leave open which clues to capture or preserve before a later clarification under paid front-camera turns.",
+  "motivation.why_prior_stopped[0].structural_reason_they_stopped": "A history query can return only what the camera captured and the agent kept.",
+  "motivation.why_prior_stopped[1].what_they_did": "LookStep learns when to write an event and which role it serves, then removes the oldest entries when memory fills.",
+  "motivation.why_prior_stopped[1].what_they_did_not_do": "Its eviction rule does not test whether the agent could recheck all the lost details for a given reply.",
+  "motivation.why_prior_stopped[1].structural_reason_they_stopped": "Entry age gives no measure of the travel shared by several inspections or the detours needed to reach them.",
+  "motivation.why_prior_stopped[2].what_they_did": "STEGNav keeps repeated decisions distinct in recent history and stores positively verified outcomes as long-term anchors.",
+  "motivation.why_prior_stopped[2].what_they_did_not_do": "These rules leave open how to preserve an incidental passage for a later reference before the user chooses a target.",
+  "motivation.why_prior_stopped[2].structural_reason_they_stopped": "A passage can matter after its short-term record expires even though it never qualified as a verified outcome.",
+  "motivation.why_prior_stopped[3].what_they_did": "CoReMem budgets map tokens for geometry, objects and regions and supplies visual history alongside the map.",
+  "motivation.why_prior_stopped[3].what_they_did_not_do": "Its map budget leaves the cost of retaining or recovering a visit-specific observation outside that allocation.",
+  "motivation.why_prior_stopped[3].structural_reason_they_stopped": "A retained spatial region can support the same map geometry whether or not a past view reveals the requested attribute.",
+  "motivation.why_prior_stopped[4].what_they_did": "ESearch-R1 assigns distinct costs to navigation, questions and memory access in a common decision space.",
+  "motivation.why_prior_stopped[4].what_they_did_not_do": "The retrieval interface leaves open how to decide whether a future answer will still be actionable after a record is removed.",
+  "motivation.why_prior_stopped[4].structural_reason_they_stopped": "The price of a lookup says little about the physical trip required when the lookup lacks decisive evidence.",
+  "motivation.why_prior_stopped[5].what_they_did": "TANDEM can request a direction hint derived from a shortest-path clip and occupancy metadata.",
+  "motivation.why_prior_stopped[5].what_they_did_not_do": "That form of assistance leaves open how to obtain the necessary visual evidence when users can only clarify what they mean.",
+  "motivation.why_prior_stopped[5].structural_reason_they_stopped": "The direction service has route information unavailable to a user who knows only the intended reference.",
+  "motivation.why_prior_stopped[6].what_they_did": "LERR-Nav keeps summaries of completed strategies and reduces the retention budget for older image and map pairs.",
+  "motivation.why_prior_stopped[6].what_they_did_not_do": "Its age rule does not compare older views by how their removal changes the combined trip required after clarification.",
+  "motivation.why_prior_stopped[6].structural_reason_they_stopped": "A strategy summary can survive after the visual detail that distinguishes a particular visit has disappeared.",
+  "motivation.what_changes_when_gap_closes": "A RecurNav-style controller could decide to turn for a side view while the clue is still cheap to inspect, or keep moving because the remaining checks share an affordable trip. An interactive agent in the setting studied by ESearch-R1 could identify when a preference question would narrow the checks enough to make that trip feasible.",
+  "core_claim": "Under matched resource caps and delayed clarification, using the joint cost of revisiting missing clues to choose what to retain and when to leave should improve correct stops over pricing each clue separately, especially when each trip fits alone but the combined trip does not.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "While the visit ledger fits and its links remain valid, an unreadable or discarded attribute can remain an explicit pending check for the original passage without changing route order during an inspection.",
+      "supports_which_aspect": "Keeping repeated passages distinct when their immediate route actions agree."
+    },
+    {
+      "id": "c2",
+      "statement": "On the current map, a shared inspection and retention choice can leave different affordable return walks for different replies, provided the user selects an intent before its final checks.",
+      "supports_which_aspect": "Choosing whether to collect evidence before departure when several future references remain possible."
+    },
+    {
+      "id": "c3",
+      "statement": "The predicted correct-stop advantage over the largest individual trip cost should shrink when the missing checks share a viewpoint.",
+      "supports_which_aspect": "Distinguishing the effect of planning a combined trip from the effect of listing pending checks."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "e1",
+      "linked_step_id": "S2",
+      "latex": "Q_h=\\{(i,a_h)\\mid i\\in V_h\\},\\qquad h\\in H",
+      "description": "For each possible intent h, Vₕ contains every registered visit eligible under its clause and landmark class. Pair each visit ID i with the requested attribute aₕ, even when the attribute is unreadable.",
+      "description_zh": "对每个可能的意图 h，Vₕ 收录相应指令片段中所有符合地标类别的经过记录。将每次经过的编号 i 与待核实属性 aₕ 配对，即使当时没看清也保留这一项。"
+    },
+    {
+      "id": "e2",
+      "linked_step_id": "S3",
+      "latex": "M=\\left\\lfloor\\frac{B-b}{p}\\right\\rfloor,\\qquad b\\le B,\\quad p>0",
+      "description": "B is the persistent byte cap, b is the measured space for the semantic layer, plan, ledger and indexes, and p is the fixed packet size in bytes. A ledger that cannot fit leaves the reference unresolved.",
+      "description_zh": "持久存储上限为 B 字节。扣除语义地图、计划、经过记录和索引实际占用的 b 字节，再按每份证据固定占用的 p 字节计算容量 M。若连必要的经过记录都存不下，就标记溢出，保留未决状态。"
+    },
+    {
+      "id": "e3",
+      "linked_step_id": "S5",
+      "latex": "D_h(y,S)=\\min_{W:y\\leadsto y}\\left\\{|W|\\;\\middle|\\;Q_h\\setminus K(S)\\subseteq\\bigcup_{v\\in\\operatorname{scans}(W)} C(v),\\quad |Q_h|\\le M\\right\\}",
+      "description": "K(S) lists the keys represented in the proposed retained packets, including provisional reservations during planning. W must return to the proposed next pose y. Count each turn, forward step and scan once. An empty walk costs zero and an infeasible minimum is infinite. A forecast reserves space only.",
+      "description_zh": "K(S) 表示拟保留的证据对应的核验项，规划时也计入预留位置。行程 W 从下一候选位姿 y 出发并返回原位，转向、前进和扫描逐次计费。无需补看时费用为零，无可行行程时记为无穷大。预留位置仍需实地读到证据才能填入。"
+    },
+    {
+      "id": "e4",
+      "linked_step_id": "S5",
+      "latex": "P:x\\leadsto x,\\qquad |S|\\le M,\\qquad |P|+\\max_{h\\in H}D_h(y,S)\\le R",
+      "description": "The same walk P from the current pose x and the same retained set S must work before the reply. Each possible reply can then use its own joint walk within the remaining inspection allowance R. This assumes the reply can arrive before those checks.",
+      "description_zh": "用户答复前，所有意图共用从当前位姿 x 出发并返回的行程 P 和同一份保留方案 S。若用户能在最后核验前明确意图，各种答复就可以分别安排补看行程。即使是其中最费时的一种，加上 P 也要在剩余核验额度 R 内。"
+    }
+  ],
+  "method_flow.high_level_pipeline": "A frozen VLM proposes a route step and lists the references still consistent with the instruction and any actual replies. The controller links each reference to ordered visits, recorded observations and places where the camera might recover a missing detail. Before moving, it chooses which packets to keep and whether to inspect now by planning what each reply would still require after the step. If the remaining allowance cannot cover every alternative, a question can narrow the list. At a dependent turn or stop, the agent retrieves the evidence, completes necessary checks and acts only on a grounded destination.",
+  "method_flow.steps": [
+    {
+      "step_id": "S1",
+      "title": "Map the views the agent actually takes",
+      "what_changes": "Run Habitat-Sim on a single floor at its motion increments. Use ORB-SLAM3 in RGB-D mode for camera poses and build a common collision map. Project the frozen local Qwen2.5-VL-7B-Instruct model’s landmark boxes with valid depth into a semantic bird’s-eye view (BEV). Give the model the instruction, current view, public reply status, map, visit index, retrieved evidence and remaining budgets. Only the controller commits typed state changes.",
+      "why_this_step": "Localization supplies geometry and corrected poses. The semantic map gives a landmark a place to revisit, while the front camera limits the evidence to executed headings.",
+      "input": "Front RGB-D frames, camera intrinsics, motion feedback, instruction and public task state.",
+      "output": "Observed free space, mapped landmark patches, current pose x and the VLM’s proposal context.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification"
+    },
+    {
+      "step_id": "S2",
+      "title": "Index each passage and its pending checks",
+      "what_changes": "Have the VLM parse ordered route clauses, a finite set H of explicit possible intents and the next waypoint or STOP. Each intent specifies a clause, landmark class and visible attribute. During route progress, open a visit on entry into a landmark’s approach region and close it on exit. Calibrate the radius r on training trajectories to separate consecutive landmarks. Store the clause, traversal order, entry pose, patch in keyframe coordinates and approach waypoint. Tag inspection excursions separately so they cannot advance route ordinals. Reproject after pose corrections and suspend disputed links until rechecked. For each intent, link every eligible registered visit to its attribute test, including those with unknown readings.",
+      "why_this_step": "Returning can reveal a static detail, but the later view alone cannot reconstruct when the agent originally passed it.",
+      "input": "Mapped landmarks, poses, route progress, instruction and replies already received.",
+      "output": "An ordered visit ledger, required key sets Qₕ, links to map patches and a proposed next pose y for a common route step or a pending decision.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher"
+    },
+    {
+      "step_id": "S3",
+      "title": "Reserve space for the visit ledger",
+      "what_changes": "Charge the semantic layer, plan, active ledger and indexes against persistent bytes B before deriving the remaining capacity M for fixed-format evidence packets. Store a witnessed match or explicit mismatch with its source crop and pose. Missing, ambiguous or disputed reads remain unknown. Discard redundant packets for the same key first, and retire a finished key only after the last clause that references it. Flag ledger overflow as unresolved. The localizer exposes only geometry and corrected poses, with no searchable image archive.",
+      "why_this_step": "A proposed deletion must expose the actual cost of losing a reading while preserving the visit link needed to replace it.",
+      "input": "Live ledger, semantic layer, plan, indexes, existing packets, current reads and storage cap B.",
+      "output": "Packet capacity M and usable signed readings for retention, or an unresolved overflow.",
+      "linked_component": "engineering",
+      "linked_falsification": "both"
+    },
+    {
+      "step_id": "S4",
+      "title": "Predict which checks a scan could cover",
+      "what_changes": "Build a graph of reachable positions and headings using legal turns and steps through observed free space. For each pose v, put a key in the predicted scan set C(v) only when its mapped patch projects inside the camera frustum, depth rays are clear and projected area exceeds the readability bound A calibrated on training data. Exclude unknown geometry and failed pose–key pairs until the map changes. A doorway can supply a patch while its decoration remains unreadable.",
+      "why_this_step": "A turn in place may expose several details at once, whereas other checks require walking to a different approach. The forecast can be wrong.",
+      "input": "Observed geometry, camera model, linked patches, bound A and failed reads.",
+      "output": "A legal motion graph with predicted coverage C(v) for each candidate scan pose.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher"
+    },
+    {
+      "step_id": "S5",
+      "title": "Plan the inspections and the records to keep together",
+      "what_changes": "Run breadth-first search over pose and a bit mask of covered keys. Turns and forward steps change pose. A scan adds all of C(v) at unit cost. From x enumerate walks P that return to x within remaining inspection allowance R, keeping the cheapest per coverage set. At the same pose, prune a state if a superset of its coverage was reached at equal or lower cost, since unwanted packets can be declined. For each P enumerate sets S of at most M packets from existing reads, current reads and provisional reservations for scans on P. From y repeat the closed-walk search for each intent’s remaining keys. After a reply, packets irrelevant to that intent can be dropped. Assign infinite cost if its complete list cannot fit M or no walk fits the allowance left by P. Among feasible choices prefer shorter P, lower worst revisit cost, more retained valid packets and finally stable ID order.",
+      "why_this_step": "The agent must commit to the same records and early inspections before it knows the reply. Once the reply selects a list, all missing checks on that list must fit a single trip. Search grows exponentially with competing keys, limiting this design to short lists.",
+      "input": "Current pose x, proposed pose y, possible intents H and their key sets Qₕ, motion graph, C(v), packet options, M and R.",
+      "output": "Ranked plans with a shared walk P, retained set S and per-intent revisit costs Dₕ, including which alternatives remain affordable if none covers them all.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher"
+    },
+    {
+      "step_id": "S6",
+      "title": "Inspect before leaving only when needed",
+      "what_changes": "For a common route step, commit S and advance when the selected P is empty. Otherwise free slots by dropping packets outside S, execute P including its return to x, debit the actions and store only requested actual reads. Mark failed pose–key pairs and finish the planned return after a failed scan. If motion is blocked, interrupt the walk and replan from the actual pose. Recompute with observed outcomes before departure. For an unmapped waypoint, have the VLM select a reachable frontier of known free space toward the clause and apply the same check to each step of the shortest known path.",
+      "why_this_step": "A feasible empty walk permits immediate progress. An inspection can change the map or fail to reveal the expected detail, so a reservation alone cannot justify departure.",
+      "input": "Common VLM step, ranked feasible plan, motion outcomes and camera reads.",
+      "output": "A released step or a fresh planning state with revised evidence, failed reads, pose and counters.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher"
+    },
+    {
+      "step_id": "S7",
+      "title": "Ask when clarification could make a plan fit",
+      "what_changes": "If no shared plan covers every alternative, ask which named attribute or reference the user intends when a reply is available, the question budget permits it and the answer could narrow differing lists. Filter H only after an actual answer, then recompute immediately, including any needed scan. Do not repeat an unanswered question until availability changes. Without an answer, maximize the number of affordable alternatives, apply the same tie rules, perform the selected inspection and release a common step with the uncovered risk recorded.",
+      "why_this_step": "A user can identify the relevant checks. The agent must still acquire the corresponding physical evidence, and an unanswered request supplies none.",
+      "input": "Unaffordable alternatives, ranked choices, public reply status, remaining questions U and any actual reply.",
+      "output": "A narrowed set H for replanning or a common action with explicit residual risk.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher"
+    },
+    {
+      "step_id": "S8",
+      "title": "Resolve the reference before turning or stopping",
+      "what_changes": "Retrieve evidence by clause, visit order and test key. If all alternatives already imply the same grounded waypoint, pass it to the VLM. Otherwise ask about the unresolved preference when possible, then search from x for the required inspections without deferring any missing check. End inspection when none is missing. A unique witnessed match after checking competing visits releases the waypoint for VLM replanning or permits STOP on verified arrival. Conflicting, absent or unresolved evidence cannot confirm STOP. Report failure when no admissible action remains.",
+      "why_this_step": "A user’s choice identifies the intended attribute, while the observations must distinguish which visit actually matches. The independent target annotation is reserved for scoring.",
+      "input": "Current pose, live alternatives, actual replies, ledger, signed packets, inspection graph, remaining allowances and arrival verification.",
+      "output": "A grounded waypoint, a confirmed STOP or failure.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification"
+    },
+    {
+      "step_id": "S9",
+      "title": "Enforce the same limits throughout each rollout",
+      "what_changes": "Vary persistent storage B, initial inspection allowance R, primitive action limit L, model-call limit F and question limit U within the deployment envelope on development routes, then freeze them for each comparison. Apply the limits from the start. Every turn and translation consumes L. Inspection turns, steps and scans consume R. Every VLM invocation, including scans and reads, consumes F, and each attempted question consumes U. Reject actions over budget and count exhaustion as failure.",
+      "why_this_step": "A policy that inspects early must bear its extra motion and calls, and unsuccessful runs must remain in the comparison.",
+      "input": "Matched deployment caps and the actions, calls, questions and storage commitments issued throughout the route.",
+      "output": "Remaining allowances for each decision and a rollout record including path length, turns, calls, questions, overflows and failures.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification"
+    }
+  ],
+  "method_flow.design_reasoning_echo": "A separate affordability check for each clue can spend the same remaining allowance repeatedly. JRP instead tests a common choice of retained packets and early inspections against a complete return trip for each potential reply. This assumes static landmarks, surviving visit links, a finite set of explicit alternatives and a reply that can select the relevant list before final checks. The cost describes a predicted opportunity on the current map. Neither future readability nor arrival is guaranteed. To isolate the effect, classify separate detours and shared viewpoints independently on the common prefix before policies diverge. Replay the same observations to the intervention, then let each policy generate its own views. With the controller fixed, compare language summaries, spatial BEV and BEV with visit links. With visits fixed, compare first-in, first-out eviction with planned retention and direct VLM tool choice given explicit pending tests with planned inspection. In the decisive control replace only the predicted joint cost with the largest separate trip cost, keeping the real execution planner unchanged. Pair correct-stop indicators by held-out prefix under matched caps and reply schedules, average equally over legal intents within each prefix, then average the paired differences across eligible prefixes including failures. Score against independently marked target approach regions. Reject the proposed explanation if the predicted difference between route groups disappears or the explicit-test baseline matches JRP. The comparisons test adapted controllers and leave the relative merits of BEV and language summaries open.",
+  "feasibility_validation.data.verdict": "tight",
+  "feasibility_validation.data.rationale": "R2R-CE scene access is unverified, and the study must report the prevalence of suitable original instructions separately from results on manually checked variants with common prefixes, independently annotated approaches and stop regions, and scripted intent-only replies available early or at a public checkpoint.",
+  "feasibility_validation.theoretical.verdict": "n/a",
+  "feasibility_validation.theoretical.rationale": "The proposal makes an empirical prediction about correct stops under imperfect perception and offers no theorem about future recovery or task success.",
+  "feasibility_validation.engineering.verdict": "tight",
+  "feasibility_validation.engineering.rationale": "The main costs are maintaining visit links through ORB-SLAM3 pose corrections and repeatedly enumerating coverage states and packet subsets, whose exponential growth confines the search to short competing lists.",
+  "feasibility_validation.falsification.verdict": "tight",
+  "feasibility_validation.falsification.rationale": "The cost substitution preserves the execution planner in Habitat-Sim, but the comparison depends on finding and independently classifying suitable common prefixes in both route groups and profiling full paired rollouts.",
+  "feasibility_validation.overall": "tight",
+  "reviewer_concerns_and_responses[0].response": "The distinction in `core_mechanism` is that the controller recomputes the joint inspection cost for each possible reply after a proposed deletion and uses it to choose both the retained set and the next action. The review’s `verdict_rationale` identifies a corridor where the individual and joint decisions differ, and `falsification_prediction` tests whether that difference affects stops. EvoLife already combines interaction with place-linked memory, and the retrieved excerpts and incomplete search coverage leave priority open.",
+  "reviewer_concerns_and_responses[1].response": "A targeted review of recoverable robust covering tours and two-stage robust set cover with routing must check whether prior work already couples bounded retention of visit evidence and pre-departure action to the joint replacement trip for each possible reply. The distinction remains unverified until that comparison is made.",
+  "domain_landscape.position_note": "Both structural encoding and delegation to a solver occur with moderate frequency in the surveyed work, and JRP uses the visit graph to supply the missing checks that the route search must cover."
+}

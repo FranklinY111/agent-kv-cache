@@ -1,0 +1,1476 @@
+{
+  "title": "Choosing Views Before Asking for Clarification at Navigation Forks",
+  "title_zh": "<TODO[title_zh]: Chinese translation; keep proper nouns and method acronyms in English>",
+  "method_name": "Shared First View (SFV)",
+  "hook": "A fork controller defers asking which landmark the user means whenever the same view starts a best affordable search for every possible answer. Even a view that cannot identify the intended landmark may reduce questions without reducing route success on forks where several landmarks point to the same exit.",
+  "abstract_draft": "At a fork, a navigator may need both the location of a landmark and the user’s preference among named landmarks. An old image can reveal the location, yet the user may be the only source of the preference. Asking immediately wastes a question whenever the alternatives already imply the same exit. ESearch-R1 trades off recall, dialogue and motion, and NavProbe can finish reviewing memory with questions still open. Neither result tells us which camera to try while several answers remain possible. We propose Shared First View (SFV), a controller that ranks affordable camera sequences by which rival locations a positive bearing could separate and takes a first view shared by the best plans for every possible answer. We predict fewer questions than immediate clarification at forks with a common exit, with no drop in ordered route completion, and higher completion than visibility ranking after a forced retrieval miss. Shuffling predicted sightlines among cameras of the same skill should erase some benefit where viewing geometry varies. Comparing against a controller that accepts a best view for any answer tests the value of agreement. The expected outcome is a conditional account of when a navigator can resolve a turn while leaving a preference private.",
+  "motivation": {
+    "problem_framing": "In partially observed instruction following, the same history can fit several layouts and several user intentions. Until a distinguishing fact arrives, these possibilities give an agent the same basis for action. A fact can settle the next decision, help only in combination with another fact, or leave the decision unchanged. A successful trajectory with low cost can look the same in all these cases, even for a policy that would ignore a changed answer.\n\nConsider a navigator told to pass a landmark, take the opening nearest the user’s preferred picture or vase, then continue to a stated stopping place. An archived view might locate both objects beside the same opening. If they lie beside different openings, the user can identify the preferred object, while the agent must still recover its position. A failed lookup leaves all these possibilities open.\n\nESearch-R1 prices recall, movement and questions together. NavProbe can hand an updated task state to its navigation policy with some questions unresolved, and TANDEM allows route hints. An open question can coexist with useful partial evidence. Forcing the first retrieval to return unknown is a stronger stress test introduced here. The user can disclose only a named preference. The controller must decide whether a stored view, a new sightline or a question can help it commit before it exhausts the resources needed to move.",
+    "why_now": "AgenticNav makes a past view addressable by decision point and heading, and ST-VLN lets an agent preview its surroundings in place. NavProbe illustrates how a memory check can change a subgoal. These interfaces make it practical to compare archived and prospective views on a common approach using calibrated depth and poses. With a frozen visual model and a scripted preference, one can vary what the user would say while holding the observable approach fixed, including cases outside LandMarkVLN’s requirement of a unique current landmark.",
+    "why_prior_stopped": [
+      {
+        "paper_id": "arxiv:2512.18571",
+        "venue_year": "arXiv 2025",
+        "what_they_did": "ESearch-R1 combines Navigate, Ask and GetMemory in a trajectory reward that subtracts accumulated costs from sparse task success.",
+        "what_they_did_not_do": "Its reported tendency to consult memory first leaves open whether a view should start a best affordable search for every possible reply.",
+        "structural_reason_they_stopped": "Matching return and cost on the observed trajectory can conceal different decisions under a changed reply."
+      },
+      {
+        "paper_id": "arxiv:2609.27526",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "NavProbe interprets retrieved evidence, finalizes task updates even if questions remain open at the retrieval limit and passes the assessment to a navigation policy.",
+        "what_they_did_not_do": "The handoff leaves open how to choose between another sightline and clarification of a private preference.",
+        "structural_reason_they_stopped": "Its waypoint, vertical movement, backtracking and stopping actions provide no channel for the user to identify the intended description."
+      },
+      {
+        "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+        "venue_year": "arXiv 2026-06",
+        "what_they_did": "TANDEM allows a route or layout answer derived from a shortest-path clip and occupancy information.",
+        "what_they_did_not_do": "Success with that assistance leaves open whether the agent can recover the right exit when the reply only names a landmark.",
+        "structural_reason_they_stopped": "The respondent can supply spatial information that would otherwise have to come from the agent’s observations."
+      },
+      {
+        "paper_id": "arxiv:2605.06223",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "ProCompNav uses an attribute and value to split observed candidate instances into nonempty groups and prunes the pool until the target remains.",
+        "what_they_did_not_do": "The split criterion leaves open when several surviving instances already justify the same turn.",
+        "structural_reason_they_stopped": "A split can distinguish instances even when every member of both groups has the same nearest opening."
+      },
+      {
+        "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+        "venue_year": "arXiv 2026-10",
+        "what_they_did": "ST-VLN uses memory to choose a waypoint or an in-place panoramic preview.",
+        "what_they_did_not_do": "This choice leaves open when to seek a preference after exhausting useful views.",
+        "structural_reason_they_stopped": "Identical images can accompany different private preferences, so a preview alone cannot distinguish those intentions."
+      },
+      {
+        "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+        "venue_year": "arXiv 2026-06",
+        "what_they_did": "AgenticNav retrieves a past RGB image by decision point and view and adds it to the prompt.",
+        "what_they_did_not_do": "Addressable recall leaves open which stored or prospective view best separates locations that would change the next turn.",
+        "structural_reason_they_stopped": "The archive indices alone encode neither how far apart rival bearings will appear nor which exits they imply."
+      },
+      {
+        "paper_id": "arxiv:2611.36423",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "LandMarkVLN selects a singular, resolvable phrase and requires unique visible grounding in the current view for its intervention.",
+        "what_they_did_not_do": "The selection leaves out forks where ambiguous intent or an off-screen landmark prompts the agent to seek evidence.",
+        "structural_reason_they_stopped": "The eligibility checks remove precisely the cases where the agent may need to acquire a view before choosing a branch."
+      }
+    ],
+    "what_changes_when_gap_closes": "A navigator with AgenticNav’s recall or ST-VLN’s preview could check whether one more look might settle a turn for all remaining intentions. A system that revises subgoals as in NavProbe could retain rival locations after a miss and ask for the user’s preference when the best searches diverge."
+  },
+  "core_claim": "Taking a view that starts a best affordable search for every possible reply may save questions without lowering ordered route completion when the alternatives lead to the same exit.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "If every live description has candidates and all their nearest openings agree, the controller can choose that opening while the landmark identity remains unresolved.",
+      "supports_which_aspect": "Separates the evidence required for the next turn from the information required to identify a unique object."
+    },
+    {
+      "id": "c2",
+      "statement": "When the actual bearing error is at most ε and the projected bearings are correct, a positive reading rules out a rival separated by more than 2ε, while a missing reading removes no candidate.",
+      "supports_which_aspect": "Explains why the direction of a possible detection matters after an uninformative lookup."
+    },
+    {
+      "id": "c3",
+      "statement": "Ranking sequences by the least covered rival pairs first may improve completion over counting visible points when the first retrieval returns unknown.",
+      "supports_which_aspect": "Tests whether a complementary sightline helps the agent recover from a missed observation."
+    },
+    {
+      "id": "c4",
+      "statement": "Compared with free skill choice, SFV is predicted to complete more matched pairs in which both runs use the correct exit, changing it for decisive replies and preserving it for incidental changes.",
+      "supports_which_aspect": "Tests whether the policy acts on the part of an answer that matters for the route."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "E1",
+      "linked_step_id": "S2",
+      "latex": "b(x)=\\underset{e\\in E}{\\operatorname{arg\\,min}}\\ \\lVert x-e\\rVert_2,\\qquad E_d=\\bigcup_{x\\in S_d} b(x),\\qquad U=\\bigcup_{d\\in I} E_d",
+      "description": "For each candidate x, keep every nearest opening in E. A single opening in U settles the turn only if every remaining description has candidates.",
+      "description_zh": "对每个候选位置 x，保留 E 中所有并列最近的出口。只有每种描述都有候选位置，且并集 U 里只剩一个出口，才能确定走哪边。"
+    },
+    {
+      "id": "E2",
+      "linked_step_id": "S3",
+      "latex": "R_d=\\{(x,y)\\in S_d\\times S_d\\mid |b(x)\\cup b(y)|>1\\}",
+      "description": "Each ordered pair can leave several exits possible. A location tied between openings also pairs with itself, so a single surviving point can still leave the exit unresolved.",
+      "description_zh": "若两个位置合起来对应多个最近出口，就把它们按顺序配对。某个位置与多个出口等距时，还要和自身配对。即使只剩这一个位置，也可能无法决定走哪边。"
+    },
+    {
+      "id": "E3",
+      "linked_step_id": "S3",
+      "latex": "W_a(x,y)=\\mathbf{1}\\!\\left\\{V_a(x)\\ \\land\\ \\delta\\bigl(\\theta_a(x),\\theta_a(y)\\bigr)>2\\varepsilon\\right\\}",
+      "description": "For defined bearings, δ is the shorter circular distance. Camera a must have a predicted clear view of x. A positive reading there could exclude y even if y is hidden. Set W to zero if the camera coincides with either point.",
+      "description_zh": "δ 取两个方位角之间的较短圆弧。相机 a 预计能看到 x，且角距严格大于 2ε 时，观测到 x 就有机会排除 y，哪怕 y 被遮挡。相机与任一点重合时，W 取零。"
+    },
+    {
+      "id": "E4",
+      "linked_step_id": "S4",
+      "latex": "C_d(p)=\\operatorname{sort}_{\\uparrow}\\!\\left(\\left(\\min\\left\\{m+1,\\sum_{a\\in p} W_a(x,y)\\right\\}\\right)_{(x,y)\\in R_d}\\right)",
+      "description": "Count opportunities for each ordered pair in sequence p, cap each count at m + 1 and sort from smallest to largest. Maximizing this list lexicographically favors backups for the weakest distinctions first.",
+      "description_zh": "统计序列 p 中每一对位置有几次机会可以区分。每对最多计 m + 1 次，按从小到大排序。依次比较各项，优先给机会最少的配对补充视角。"
+    },
+    {
+      "id": "E5",
+      "linked_step_id": "S5",
+      "latex": "F_d=\\{p_1\\mid p\\in\\mathcal{P}_d^\\star,\\ |p|>0\\},\\qquad F=\\bigcap_{d\\in I}F_d",
+      "description": "For each description, take the first calls of all tied best plans after comparing coverage, calls and travel. An empty plan supplies no call. An unresolved exit and an empty intersection F trigger the clarification rule.",
+      "description_zh": "对每种描述，先比较区分能力，再比较调用次数和行程。取出所有并列最优方案的首个调用，空方案不提供调用。若交集 F 非空，就能先执行其中一项。交集为空且出口未定时，再检查能否询问用户。"
+    },
+    {
+      "id": "E6",
+      "linked_step_id": "S6",
+      "latex": "S'_d=\\{x\\in S_d\\mid x=c\\ \\lor\\ \\delta\\bigl(\\theta_{\\mathrm{obs}}(x),z_d\\bigr)\\leq\\varepsilon\\}",
+      "description": "Apply the bearing test only for a unique valid box with measured bearing z in the actual image. Keep points at camera center c without evaluating their bearing. Unknown readings preserve the full prior set for that description.",
+      "description_zh": "只有图中恰好有一个有效检测框时，才按实测方位角 z 筛选。与相机中心 c 重合的点直接保留，角距等于 ε 的点也保留。读数未知时，这种描述下的候选位置全部保留。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "At a fork, SFV maps visible openings and gives each named landmark description a set of possible positions from earlier images. If all candidates imply the same exit, the agent can continue immediately. Otherwise it ranks sequences of archived images, in-place looks and revisits separately for each possible user reply, keeping room to return to the fork. It takes a shared first view or, when none exists, asks which description the user meant if it can. After each return it checks the exit again, then follows the remaining route or records failure if it cannot proceed.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Map the approach and the fork",
+        "what_changes": "Replay the shared approach in Habitat-Sim. Connect visited poses by the segments actually traversed. At the pause pose P, use frozen Qwen2.5-VL-7B-Instruct with greedy decoding to mark visible navigable openings by floor pixels and parse the explicit alternative descriptions and their coarse nouns. Back-project valid floor pixels to local exit waypoints and connect each to P by a straight segment observed to be free. Keep the world frame fixed during inspection.",
+        "why_this_step": "A common observable history gives each preference variant the same basis for its first decision. The graph limits return planning to observed connections. The policy sees no hidden map, route advice or scoring labels.",
+        "input": "An R2R-CE approach, a route clause specifying the opening nearest the preferred landmark, front RGB-D images, camera calibration and measured poses.",
+        "output": "The observed graph, pause P, opening centers E, indexed frames and live descriptions I with their nouns.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification"
+      },
+      {
+        "step_id": "S2",
+        "title": "Keep plausible locations and test the exit",
+        "what_changes": "Query the frozen model on prefix frames using only each coarse noun. Back-project every valid box center with depth through the intrinsics and measured pose onto the floor plane. Give each matching description d the finite set `S_d` of these points. Apply S6’s detail rule to the current view for free. Keep all ties among the nearest opening centers by Euclidean distance. Check whether the union U of those openings across all live descriptions is a singleton. Count an invalid overall schema, fewer than two usable openings, any empty support or a contradictory update as an unresolved failure.",
+        "why_this_step": "A unique exit can be justified by several instances. Correctness still needs a candidate for the true landmark whose nearest opening is correct and whose projections agree with valid readings.",
+        "input": "Mapped approach, archived frames with depth, calibration, live descriptions, their nouns and the current view.",
+        "output": "Populated candidate sets, possible openings `E_d` for each d and their union U, or a recorded failure. A settled exit goes directly to S5.",
+        "linked_component": "engineering",
+        "linked_falsification": "both"
+      },
+      {
+        "step_id": "S3",
+        "title": "Predict which views can separate rival locations",
+        "what_changes": "For each d form ordered pairs whose combined nearest openings include multiple exits, including self-pairs at ties. List `Retrieve(i)` for archived frame i, `Observe(h)` for a fresh heading h here and `Explore(v,h)` for a trip to a visited approach pose v ending at h. Aim new views at surviving points, rounding to the nearest simulator turn increment and resolving halfway ties toward increasing heading modulo a full turn. Exclude tried viewpoints and use each pose and heading at most once per sequence. Use measured archive poses and planned new poses to compute bearings. A point x is predicted visible if it projects into the horizontal field and no observed obstacle segment at camera height blocks the ray. Treat unknown space as provisionally clear. Credit the ordered pair (x, y) only when x is predicted visible and the circular bearing gap exceeds 2ε. Give zero credit when either point coincides with the camera.",
+        "why_this_step": "Several visible rivals can fall on nearly the same ray. A reading from x could rule out y even if the reverse detection is impossible. A self-pair at an exit tie earns no separation credit.",
+        "input": "Unresolved candidate sets and openings, graph, depth observations, pose archive, current pose, tried viewpoints, camera calibration and bearing allowance ε chosen on disjoint calibration walks.",
+        "output": "Available visual calls and a table W for each d with one row per call and one column per ordered rival pair.",
+        "linked_component": "both",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S4",
+        "title": "Rank affordable sequences for each description",
+        "what_changes": "Enumerate sequences p of distinct viewpoints, including the empty sequence. Before fitting each sequence, reserve a turn and a question for Ask whenever several descriptions remain, Ask is enabled and question capacity remains. Every skill call uses a turn. Retrieve spends recall capacity and leaves the agent in place. Observe and Explore consume new views. Simulate pose changes only for physical calls and charge shortest observed graph walks for Explore and Navigate. For each d, check that p, any reserved Ask and a final Navigate from the resulting pose through P to each possible exit for d fit the remaining caps, testing exits separately. For each rival pair sum W over p and cap the count at m + 1. Sort these counts in ascending order and maximize the list lexicographically. Break ties by fewer calls, then less travel including the return to P. Retain the first calls of all tied winners. An empty winner or no feasible plan yields no first call.",
+        "why_this_step": "The ranking favors backup opportunities for the least covered pairs and accounts for travel back from a revisit. Reservations protect the planned exit on the current graph. Blocked motion and later route costs can still prevent completion.",
+        "input": "W, the graph and current pose, Ask availability, a nonnegative integer missed-view allowance m chosen on development walks and remaining B, whose caps on total calls, recalls, new views, translated metres and questions are set on development routes before evaluation.",
+        "output": "For each d, the set `P_d*` of best feasible plans and the set `F_d` of all their possible first visual calls.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S5",
+        "title": "Take a shared view or clarify intent",
+        "what_changes": "For a settled exit, issue Navigate if the actual remaining budget permits and record failure otherwise. For an unresolved exit, intersect the sets `F_d` over I. Choose from the intersection by fixed tool name, then pose, heading and frame order. If it is empty, even when no view survives, use Ask if several descriptions remain and an enabled question is affordable. Charge the call. The scripted respondent discloses only the preselected description, reducing I to that description. A refusal preserves I and disables further questions. Recheck the exit and replan. With one description use the same rule with Ask disabled. If no common view or usable question remains and the exit is unresolved, stop unresolved.",
+        "why_this_step": "A shared first call starts a best affordable plan for every possible answer even if later views differ. No hidden preference enters the choice before a reply.",
+        "input": "Populated supports, U, I, the per-description first calls when needed, the remaining B and the scripted response if asked.",
+        "output": "An exit for S7, a single visual call for S6, an updated state to reconsider after Ask or an unresolved stop.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S6",
+        "title": "Update from the image actually returned",
+        "what_changes": "Execute the selected visual call, debit actual costs and retire the tried viewpoint even on silence. From that single image ask the same frozen model for a box or unknown for each detailed description. For a unique valid box, convert its horizontal center to bearing z in that image’s actual camera frame. Keep candidates within circular distance ε of z, including equality, and preserve points at the camera center as unknown. Missing, multiple or invalid boxes leave the corresponding set intact. Refresh pose and map after motion. On blocked motion spend the attempted call, disable the failed segment and replan. Recheck S2’s failure and exit conditions after each return, rebuilding the search if still needed.",
+        "why_this_step": "If x produced a reading within ε and the actual bearing gap to y exceeds 2ε, the circular triangle inequality puts y more than ε from the reading. A planned view can miss, and pose error or a false positive can invalidate the inference.",
+        "input": "The chosen call and resulting image with its actual pose, the active descriptions, candidate sets, ε, graph and B.",
+        "output": "Updated supports, graph, pose, tried viewpoints and remaining resources for the next decision, or an unresolved failure.",
+        "linked_component": "both",
+        "linked_falsification": "mechanism_distinguisher"
+      },
+      {
+        "step_id": "S7",
+        "title": "Execute the turn and score the full route",
+        "what_changes": "Follow the observed graph back to P and move to the chosen waypoint with the shared turn-and-forward controller. Continue the remaining clause with the same greedy image-to-floor-waypoint or stop policy and remaining B in every arm. Log actual poses, stops and charges. Independent annotators use simulator geometry to check landmark identities, portal crossings, ordered checkpoints and terminal regions. Keep scoring fields private. Credit only actual crossings in the required order followed by a stop in the required region within budget. Retain unresolved starts and premature budget exhaustion as failures.",
+        "why_this_step": "Choosing the intended waypoint can still lead to a missed crossing or an incorrect stop. Within each predeclared held-out fork stratum, compare paired differences in completion indicators and questions per start, averaging variants within a fork and then weighting forks equally.",
+        "input": "An affordable unique exit, the observed graph, remaining route clause, pose and B. The evaluator alone receives the independent route annotations.",
+        "output": "Actual trajectory, ordered completion indicator and question count per start, with paired outcomes for changed and preserved exits.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification"
+      }
+    ],
+    "design_reasoning_echo": "A simple policy asks immediately when intent is ambiguous, then repeatedly chooses the affordable unused view showing the most candidates for the answer and moves once their nearest exit agrees. This can pay for an irrelevant preference or keep returning to views with nearly identical bearings. SFV uses the same rival locations to decide which views are useful and to check what a positive reading excludes. The archive depends on the approach, and the controller chooses later observations. A miss therefore spends a call while leaving the corresponding possibilities open. The search can only reason about proposed landmarks and observed openings. Occlusion, missing proposals, calibration error and incorrect detections limit what agreement can establish. The paired experiment tests this coupling on selected forks. It cannot estimate how often such forks occur."
+  },
+  "plain_motivation_en": "<TODO[plain_motivation_en]: plain-language English rendering of motivation for a reader outside this subfield. Simplify LANGUAGE only — never drop the load-bearing mechanism. Spell out every abbreviation on first use.>",
+  "plain_motivation_zh": "<TODO[plain_motivation_zh]: Chinese 普通版 counterpart. Same content; keep identifiers/symbols/acronyms in English.>",
+  "plain_method_steps_en": "<TODO[plain_method_steps_en]: list of {step_id, what_to_do, why_this_makes_sense}; SAME step_ids and SAME order as method_flow.steps.>",
+  "plain_method_steps_zh": "<TODO[plain_method_steps_zh]: Chinese 普通版 counterpart; English for identifiers/symbols/acronyms.>",
+  "plain_method_modules_en": "<TODO[plain_method_modules_en]: group the CONTRIBUTION steps into named modules; list of {module_id, purpose_oneline, step_ids}.>",
+  "plain_method_modules_zh": "<TODO[plain_method_modules_zh]: Chinese 普通版 counterpart.>",
+  "falsification_prediction": "In Habitat-Sim use scene-disjoint R2R-CE prefixes with a small hand-checked set of alternate reachable continuations, clear, same-exit and different-exit instructions, and a scripted intent-only respondent, comparing frozen Qwen2.5-VL-7B-Instruct under free skill choice, fact records, records with unresolved conditions, the naive policy and this controller with matched sensors, skill interfaces and B. Have independent annotators check landmark identities, portal crossings, ordered route checkpoints and terminal regions from simulator geometry, keeping all scoring fields private and scoring actual ordered crossings followed by a stop in the required region. Clone identical prefixes, vary only the hidden preference until asked, pair decisive answers with equally formatted incidental preference changes that leave the required exit unchanged, and separately force the first Retrieve to return unknown for every arm that calls it. Predict fewer questions without lower completion than immediate clarification on same-exit forks, higher completion than visibility ranking on the forced-miss condition, and more pairs completing both variants with the correct changed or preserved exit than under free choice. For the negative control permute the predicted W rows across available cameras within skill type at each planning state using a fixed shared random ordering, keeping actual bearings, feasibility and updates intact, and reject the sightline explanation if completion on missed-lookup forks with differing view geometries does not fall. In a matched control, replace only the intersection of best first-view sets with their union, retain W, tie-breaking, reservations, the exit test, fallback, observations, paired starts and B, and compare ordered completion and questions per start on the same forks, especially those with disjoint nonempty sets before any call, where a tie on both outcomes would leave the benefit of requiring agreement across replies unestablished.",
+  "compute_budget": "Local inference only with frozen Qwen2.5-VL-7B-Instruct weights and no paid API calls. Full GPU-days G on 80GB-class hardware are unknown pending timing of frame indexing, calibration and all paired runs including repeats. Bound the campaign by the phase-one planning envelope, with CPU search and simulator time tracked separately. Include manual continuation authoring, visibility checks and independent route annotation in the pilot workload. Access to Matterport3D scenes and compute remains unconfirmed.",
+  "almost_prior_paper_id": "arxiv:2609.27526",
+  "almost_prior_venue_year": "arXiv 2026",
+  "what_step_was_missed": "The executive would need to turn the remaining spatial alternatives into a camera-by-rival separation relation and check whether a best affordable first view survives every possible intent reply before asking or moving.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "unknown",
+      "rationale": "Awaiting current-version resource assessment"
+    },
+    "data": {
+      "verdict": "tight",
+      "rationale": "R2R-CE provides the proposed approaches, but Matterport3D access is unconfirmed and the reachable continuations, private preferences and independent annotations still need preparation."
+    },
+    "theoretical": {
+      "verdict": "feasible",
+      "rationale": "The local exclusion argument follows from circular distance given correct projections and bounded error, while the value of planned views and any gain in completion remain empirical questions."
+    },
+    "engineering": {
+      "verdict": "tight",
+      "rationale": "Indexing prefix images with the frozen model and enumerating ordered view sequences with pose-dependent return paths require timing alongside the simulator, with hardware access still unconfirmed."
+    },
+    "falsification": {
+      "verdict": "tight",
+      "rationale": "The controller exposes W and the first-call sets for separate interventions, but the paired test requires verified branches with differing view geometry and informative disagreements between the first-call sets."
+    },
+    "overall": "tight"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "arxiv:2512.18571",
+      "venue_year": "arXiv 2025",
+      "delta": "Alongside the problem of trading off recall, asking and movement, we construct an explicit rule for finding a common first camera call across private preferences without reconstructing the learned policy."
+    },
+    {
+      "paper_id": "arxiv:2609.27526",
+      "venue_year": "arXiv 2026",
+      "delta": "Where its executive passes revised subgoals to a navigation policy, the proposed controller searches for alternate sightlines after a miss and can ask which description the user intended when feasible view plans diverge."
+    },
+    {
+      "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+      "venue_year": "arXiv 2026-06",
+      "delta": "The proposed preference answer contains only a description, leaving the physical exit to be recovered from measured sightlines."
+    },
+    {
+      "paper_id": "arxiv:2605.06223",
+      "venue_year": "arXiv 2026",
+      "delta": "The proposed controller can leave several instances unresolved when they imply the same executable exit, and ranks views by the remaining cross-exit distinctions."
+    },
+    {
+      "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+      "venue_year": "arXiv 2026-10",
+      "delta": "Here an in-place look competes against geometrically complementary historical frames and an intent question through the same feasible-view search."
+    },
+    {
+      "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+      "venue_year": "arXiv 2026-06",
+      "delta": "The proposed controller scores archived and prospective cameras by the directed cross-exit distinctions each could settle before selecting an image."
+    },
+    {
+      "paper_id": "arxiv:2611.36423",
+      "venue_year": "arXiv 2026",
+      "delta": "The test here follows actual route continuations after clarification or failed recall even when the relevant landmark is outside the current frame."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Paper-pointed threat: arxiv:2512.18571 (lit_table). ESearch-R1 reports a learned tendency to consult memory before interrupting the user. This already explains why a controller could save questions against immediate clarification. The proposed extra decision is to require a first camera that maximizes affordable directed coverage under every possible reply. The retrieved paper does not establish that rule. An illustrative case uses two descriptions with the same two coarse candidates on different exits, ε = 3°, m = 0 and B = (5 calls, 2 recalls, 0 new views, 6 m, 1 question), with both exits reachable within 6 m. If the only two archived views show both points at separations of 12° and 3°, their directed scores are (1,1) and (0,0) respectively. Both descriptions select the 12° view, but a policy choosing a best view for any one description would do so too. The informative comparison is where the best first calls disagree. A missing arXiv, OpenAlex and OpenReview search weakens coverage of recent VLN controllers over ten months. A Semantic Scholar rate limit on adaptive decision region determination weakens the four-year search for earlier decision-based test selection. Priority remains open.",
+      "severity": "non_blocking",
+      "response": "The review’s `verdict_rationale` recognizes that ESearch-R1 already reports recall before asking and that shuffling W tests only the sightline prediction. The revised `falsification_prediction` changes just the intersection in S5 to a union, holding observations, W, reservations, tie-breaking, exit test, fallback, paired starts and B fixed. A tie on ordered completion and questions per start where nonempty first-call sets are initially disjoint would leave the value of requiring agreement unestablished, and the local comparisons make no claim to reproduce ESearch-R1.",
+      "fields_changed_to_address": [
+        "gap_closure[0].how_closed",
+        "falsification_prediction",
+        "core_mechanism_steps",
+        "core_mechanism_steps"
+      ]
+    },
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): Check equivalence class determination in active learning under the terms “edge cutting active learning” and “cost-sensitive equivalence class determination”. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "A targeted review of edge cutting in active learning and cost-sensitive equivalence class determination must check whether those rules already yield the joint decision in `core_mechanism_steps`, including directed bearing tests, unchanged support on silence, return costs and a common best first call across possible preferences. Priority remains open until that comparison establishes a specific difference.",
+      "fields_changed_to_address": [
+        "gap_closure[0].how_closed",
+        "falsification_prediction",
+        "core_mechanism_steps",
+        "core_mechanism_steps"
+      ]
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 34,
+    "pattern_distribution": [
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 17,
+        "share": 0.5,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 11,
+        "share": 0.32,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 9,
+        "share": 0.26,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 7,
+        "share": 0.21,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 6,
+        "share": 0.18,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 6,
+        "share": 0.18,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 5,
+        "share": 0.15,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 3,
+        "share": 0.09,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 3,
+        "share": 0.09,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 2,
+        "share": 0.06,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 1,
+        "share": 0.03,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "structural_prior_encoding",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C13 (Encode Structure by Construction)",
+        "saturation_in_domain": "unknown"
+      }
+    ],
+    "position_note": "SFV encodes the relation between bearings and exits directly in view selection, an instance of structural prior encoding that appears less often than decomposition and delegation in the tagged navigation papers."
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 35,
+      "n_phase0_on_topic": 34,
+      "n_phase0_outside_taxonomy": 1,
+      "n_phase3_collision": 134
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "adapt_via_conditioning, heterogeneous_decomposition",
+        "pattern_name": "adapt_via_conditioning, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+            "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Frozen policies repeat mistakes across attempts."
+          }
+        ]
+      },
+      {
+        "pattern_id": "adapt_via_conditioning, structural_prior_encoding, heterogeneous_decomposition",
+        "pattern_name": "adapt_via_conditioning, structural_prior_encoding, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8",
+            "title": "HAM-VLN: Harnessing Hierarchical Agentic Memory for Zero-Shot Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "Dense maps and image streams inflate long-horizon context."
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "pattern_name": "Substitute the Operator or Representation",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:4ad0d86eaad8876a9ab0bbe12ec41e2831734706",
+            "title": "ScaffoldNav: Geometric Scaffolding for Efficient Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Explicit 3D modules impose repeated inference costs."
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution, heterogeneous_decomposition",
+        "pattern_name": "architectural_operator_substitution, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:4219ddaa846fbf9cf0362c3fca26933ab4a2fbaf",
+            "title": "LightVLN: Efficient Aerial Vision-and-Language Navigation with Compact Memory and History-Guided Local Aggregation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Dense frame histories exceed onboard compute budgets."
+          },
+          {
+            "paper_id": "semanticscholar:80566d83e11628bea08b3e367b1f3f63c51f6486",
+            "title": "NavTTT: Adaptive Parametric Memory via Hierarchical Test-Time Training for Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Repetitive frames interfere with fast-weight retention."
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution, heterogeneous_decomposition, generative_process_redesign",
+        "pattern_name": "architectural_operator_substitution, heterogeneous_decomposition, generative_process_redesign",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:e46d97a638b7831a7220bd848f737edfecd1d99d",
+            "title": "GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Repeated encoding is costly and episode rewards obscure decision credit."
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution, structural_prior_encoding",
+        "pattern_name": "architectural_operator_substitution, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:393947d258528bdd2c55c932b06b16a1fb0bf39a",
+            "title": "MaRSNav: Context-Aware Spatial Memory Retrieval and Revisable Task State for Continuous Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Long histories increase attention cost and progress errors propagate."
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, decompose_and_delegate",
+        "pattern_name": "assumption_audit_and_pivot, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:3ec1f95ae0532f9950d4bee8fc4972ce12fb0d61",
+            "title": "VLN-NF: Feasibility-Aware Vision-and-Language Navigation with False-Premise Instructions",
+            "venue_year": "Annual Meeting of the Association for Computational Linguistics 2026",
+            "bottleneck_targeted": "Standard tasks assume every referenced target exists."
+          },
+          {
+            "paper_id": "semanticscholar:792192491757f26013e00cae0042a4bcf5c77692",
+            "title": "Towards Open Environments and Instructions: General Vision-Language Navigation via Fast-Slow Interactive Reasoning",
+            "venue_year": "Computer Vision and Pattern Recognition 2026",
+            "bottleneck_targeted": "Closed-set training leaves policies brittle to changing scenes and language."
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, assumption_audit_and_pivot",
+        "pattern_name": "controlled_diagnostic_design, assumption_audit_and_pivot",
+        "papers": [
+          {
+            "paper_id": "arxiv:2611.36423",
+            "title": "Do Navigation VLA Models Ground What They Are Told? An Empirical Audit of Landmark-Vision Alignment in VLN",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Correct actions and broad visual sensitivity can mask weak landmark grounding."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "pattern_name": "Decompose and Delegate to Solvers",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:5a89c1080c95533e9c2dcad6377616f74be07ea2",
+            "title": "SkyVLN: Vision-and-Language Navigation and NMPC Control for UAVs in Urban Environments",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2025",
+            "bottleneck_targeted": "Urban navigation requires both language grounding and dynamic control."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, adapt_via_conditioning",
+        "pattern_name": "decompose_and_delegate, adapt_via_conditioning",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+            "title": "AgenticNav: Zero-Shot Vision-and-Language Navigation as a Tool-Calling Harness",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Waypoint proposals constrain actions and raw history crowds the prompt."
+          },
+          {
+            "paper_id": "arxiv:2609.27526",
+            "title": "NavProbe: Evidence-Grounded Reasoning with Active Memory Retrieval for Zero-Shot Navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Compact histories can omit details needed to revise a subgoal."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, heterogeneous_decomposition",
+        "pattern_name": "decompose_and_delegate, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "arxiv:2609.39915",
+            "title": "NavHarness: Adaptive Goals for Agentic Vision-Language Navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Long histories raise inference costs while local actions can drift off route."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, reframe_as_solvable_object",
+        "pattern_name": "decompose_and_delegate, reframe_as_solvable_object",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:b6002cba965799ca2e1973ae9f6479a9668336fb",
+            "title": "SURE: Dual-Source Uncertainty-Aware Historical Memory for Aerial Vision-Language Navigation",
+            "venue_year": "arXiv 2026-12",
+            "bottleneck_targeted": "Relevant frames can be geometrically or semantically unreliable."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, reframe_as_solvable_object, unify_into_shared_representation",
+        "pattern_name": "decompose_and_delegate, reframe_as_solvable_object, unify_into_shared_representation",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.17670",
+            "title": "AgentVLN: Towards Agentic Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Monocular images obscure the spatial relations needed to choose 3D waypoints."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, structural_prior_encoding",
+        "pattern_name": "decompose_and_delegate, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:58519b2b43648b534d4c8dfcae69d9280f3bcecf",
+            "title": "ReasonWalker: Reasoning Iterative Vision-and-Language Navigation With Implicit Instructions",
+            "venue_year": "IEEE Transactions on Cybernetics 2026",
+            "bottleneck_targeted": "Implicit requests depend on past scene associations."
+          },
+          {
+            "paper_id": "semanticscholar:29c568ffc8f2ebf92efb4a8bc3f218b92bdfc679",
+            "title": "DyGRAV: Dynamic Grounding and Relational Reasoning for Vision-Language Navigation",
+            "venue_year": "Inf. 2026",
+            "bottleneck_targeted": "Global attention misses fine attribute and relation distinctions."
+          },
+          {
+            "paper_id": "semanticscholar:5f24005594030a1ceaafacf7f72af0585377502a",
+            "title": "Hierarchical Task Reasoning for Aerial Vision-and-Language Navigation",
+            "venue_year": "IEEE Transactions on Vehicular Technology 2026",
+            "bottleneck_targeted": "Global alignment conflates action phrases and landmark references."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, unify_into_shared_representation",
+        "pattern_name": "decompose_and_delegate, unify_into_shared_representation",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:8e2ca05f0ca3fcd599ef0ee85ed4c1037b6747ac",
+            "title": "HoloNav-0: Specialist Foundation Models as Tools for Generalist Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Extending a monolithic policy requires further training."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, unify_into_shared_representation, heterogeneous_decomposition",
+        "pattern_name": "decompose_and_delegate, unify_into_shared_representation, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:5cc08a91b2496ef44ac3b3aa6d4554d28783d967",
+            "title": "AeroPilot: Unifying Aerial Vision-Language Navigation through Skill Composition",
+            "venue_year": "arXiv 2026-12",
+            "bottleneck_targeted": "Benchmark-specific workflows impede skill reuse."
+          }
+        ]
+      },
+      {
+        "pattern_id": "generative_process_redesign, structural_prior_encoding",
+        "pattern_name": "generative_process_redesign, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:0e2b941ef021ed2f0681aee24fe308fef0ffd428",
+            "title": "Generative 3D Gaussian World Models for Look-Ahead Planning in Vision-Language Navigation",
+            "venue_year": "Proceedings of the 34th ACM International Conference on Multimedia 2026",
+            "bottleneck_targeted": "Observed-only maps cannot preview occluded waypoints."
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, architectural_operator_substitution",
+        "pattern_name": "heterogeneous_decomposition, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:4bfaf6f36b51c64ed7138dcf6299268011bd3f10",
+            "title": "Long-Horizon Vision-Language Navigation by Memory Editing",
+            "venue_year": "Proceedings of the 34th ACM International Conference on Multimedia 2026",
+            "bottleneck_targeted": "Redundant semantics compete with spatial evidence over long routes."
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, decompose_and_delegate, adapt_via_conditioning",
+        "pattern_name": "heterogeneous_decomposition, decompose_and_delegate, adapt_via_conditioning",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+            "title": "What Should a Navigator Remember? Spatiotemporal Memory for Zero-Shot Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Premature subgoal completion corrupts subsequent decisions."
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, generative_process_redesign",
+        "pattern_name": "heterogeneous_decomposition, generative_process_redesign",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:36aee748319b807ea1096300b2a383ee71ebca85",
+            "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+            "venue_year": "Conference on Empirical Methods in Natural Language Processing 2026",
+            "bottleneck_targeted": "Expert-only action labels are sparse and accumulated history is expensive."
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, unify_into_shared_representation, structural_prior_encoding",
+        "pattern_name": "heterogeneous_decomposition, unify_into_shared_representation, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+            "title": "MemoryVLN: From Ego-Aware Memory Representation to Cross-Context Memory Reuse in Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Long histories lose spatial alignment across contexts."
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "arxiv:2411.05831",
+            "title": "To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation",
+            "venue_year": "arXiv 2024",
+            "bottleneck_targeted": "Agents must detect vague instructions without repeatedly interrupting the user."
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, adapt_via_conditioning",
+        "pattern_name": "reframe_as_solvable_object, adapt_via_conditioning",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+            "title": "Ask When It Pays: Cost-Aware Open-Ended Interaction for Instance Goal Navigation",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Route hints and lightweight clarification carry unequal information."
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, decompose_and_delegate",
+        "pattern_name": "reframe_as_solvable_object, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "arxiv:2605.06223",
+            "title": "ProCompNav: Proactive Instance Navigation with Comparative Judgment for Ambiguous User Queries",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Similar objects make open-ended clarification lengthy and matching unreliable."
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, unify_into_shared_representation",
+        "pattern_name": "reframe_as_solvable_object, unify_into_shared_representation",
+        "papers": [
+          {
+            "paper_id": "arxiv:2512.18571",
+            "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+            "venue_year": "arXiv 2025",
+            "bottleneck_targeted": "Ambiguous requests force a trade-off between asking, recalling and moving."
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "pattern_name": "Manufacture the Supervisory Signal",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:03cb92631614f312f2d0c64023241b252169f8c1",
+            "title": "AirNav: A Large-Scale UAV Vision-and-Language Navigation Dataset with Natural and Diverse Instructions",
+            "venue_year": "arXiv 2026-01",
+            "bottleneck_targeted": "Realistic aerial data rarely include diverse process descriptions at scale."
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, reframe_as_solvable_object",
+        "pattern_name": "self_supervised_signal_engineering, reframe_as_solvable_object",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:6b593041fbd908f15442ad7dc663ab2248bbd9cc",
+            "title": "Path-level Hindsight Instructions for Semantic Exploration in Vision-Language Navigation",
+            "venue_year": "European Conference on Computer Vision 2026",
+            "bottleneck_targeted": "Exploratory paths diverge from the original instruction."
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, decompose_and_delegate",
+        "pattern_name": "structural_prior_encoding, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:2b4a3d21b55864687e1ce70526d0e17ba7abbe7e",
+            "title": "Prior Knowledge Guided Vision‐Language Navigation of High‐Level Instructions for Household Service Robots",
+            "venue_year": "IEEJ TRANSACTIONS ON ELECTRICAL AND ELECTRONIC ENGINEERING 2026",
+            "bottleneck_targeted": "Small occluded targets provide weak search cues."
+          },
+          {
+            "paper_id": "semanticscholar:317cc5d3104107098bae7cd5bf69eb12953240b9",
+            "title": "RiverVLN: Phase-Grounded Temporal Vision-Language Navigation for Unmanned Surface Vehicles",
+            "venue_year": "arXiv 2026-09",
+            "bottleneck_targeted": "Inertia and sparse landmarks complicate instruction progress tracking."
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [
+      {
+        "paper_id": "semanticscholar:5cc896e66d09f4add9708037b7b320d6754f4eee",
+        "title": "Pre-contextualized Augmented Language Instructions for Autonomous Vision-and-Language Navigation",
+        "venue_year": "International Conference on Database Theory 2025",
+        "bottleneck_targeted": "Ambiguous human commands hinder navigation in unknown environments."
+      }
+    ],
+    "phase3_collision": [
+      {
+        "paper_id": "semanticscholar:b2638530dd92b9c688cf4f81ed0493a781cdc23b",
+        "title": "Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:c467ad37384c6faec8034fb13e14a8c000980799",
+        "title": "LIME: Learning Intent-aware Camera Motion from Egocentric Video",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:5575ccca90c14ac5dbf57ed00de3824163131078",
+        "title": "ScoutNav: Look-Act Decoupling for Cost-Efficient Agentic Vision-and-Language Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:5bd32fc6a39ef4648012f6e0fbc6532b162abc8d",
+        "title": "Ask to Evolve: A Unified Harness for Lifelong Embodied Navigation with Hybrid Action Space and Persistent Memory",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0972fe031abb8d10e9733d991bdb9ff310f989b9",
+        "title": "ForeFly: A Dual-Horizon World Action Model for Aerial Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:f9272aae6a45871a72f9d3698878e0ed9202acc8",
+        "title": "What do VLM-Based Vision-Language Navigation Models Rely on: Interpreting and Steering Policy Behavior",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b82135406ca16a6ea73a115ae1a2dd7aaa894442",
+        "title": "ProFocus: Proactive Perception and Focused Reasoning in Vision-and-Language Navigation",
+        "venue_year": "Computer Vision and Pattern Recognition 2026"
+      },
+      {
+        "paper_id": "semanticscholar:24746058e3627c81f01d55e3d116166af5d8881a",
+        "title": "AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:55c1d077f8c646b685f28781b1a7fcc176473ccc",
+        "title": "PoseVLN: Learning Geometric State Evolution for Vision-Language Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:440a16d254a006b25bdaede420d5e76b23dc8de6",
+        "title": "LibraryNav: Vision-Language Navigation for Quadruped Robots in Library Environments",
+        "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7bb29f5622f0dedecc307ad51b564a6e5d90b8a1",
+        "title": "Vision-and-Language Navigation: A Component-Centric Survey of Interactions, Coupling, and Deployment",
+        "venue_year": "Applied Sciences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:063d7d5ed0d451b4446928e3ef9e0b1473a89c06",
+        "title": "Benchmarking Interaction, Beyond Policy: a Reproducible Benchmark for Collaborative Instance Object Navigation",
+        "venue_year": "Proceedings of the British Machine Vision Conference 2026 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4f15a936c75633c600ac0148ebd315bf6abe5298",
+        "title": "HUMEMBR: Learning Human Routines for Predictive Embodied Navigation",
+        "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2026"
+      },
+      {
+        "paper_id": "semanticscholar:99717077b751cf1aac4208f1aaa5d3ea820ffe7b",
+        "title": "Embodied, situated, and sociocultural spatial cognition: Toward theoretical integration",
+        "venue_year": "Spatial Cogn. Comput. 2026"
+      },
+      {
+        "paper_id": "semanticscholar:296be623799ec9ff39d6fc38000d1e53579a79f9",
+        "title": "Spatial Localization and Robotic Manipulation Via Yolov11pose and Vision Transformer",
+        "venue_year": "2026 IEEE 6th International Conference on Electronic Technology, Communication and Information (ICETCI) 2026"
+      },
+      {
+        "paper_id": "semanticscholar:22d185fa6ea160510855da31f555415fd2b68e42",
+        "title": "A Vision-Driven Closed-Loop Framework for High-Precision Robotic Baggage Handling",
+        "venue_year": "IEEE Transactions on Automation Science and Engineering 2026"
+      },
+      {
+        "paper_id": "semanticscholar:2043ea9b80e9712325ebf40b7b8898ffea8006ae",
+        "title": "A Closed-Form Configuration Design Law for Dual-UAV Bearing-Only Localization of Moving Ground Targets Under Field-of-View Constraints",
+        "venue_year": "Drones 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c73f3cfc04bce88731b7d1cebba091fc9ca3155c",
+        "title": "Relationship Between Error Ellipse and Error Quadrilateral in Bearing-Only Localization",
+        "venue_year": "IEEE Access 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8db7710b1ceef4af59495e277be85ebfc8d86333",
+        "title": "Risk-Averse Optimal Scheduling Model of a Virtual Power Plant Considering Uncertainties",
+        "venue_year": "2024 IEEE 8th Conference on Energy Internet and Energy System Integration (EI2) 2024"
+      },
+      {
+        "paper_id": "semanticscholar:108e14e331dbb2a64aff22659be7b5e6f0f78998",
+        "title": "Identifying SOTIF-Related Risks Using System-Theoretic Process Analysis and Defining a Test Plan in Accordance with ISO 26262",
+        "venue_year": "2025 IEEE International Automated Vehicle Validation Conference (IAVVC) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:b36a5feb3e9eb103c660704ebfae31dced55c9d2",
+        "title": "Traversable Area Estimation For A Two-Wheeled Robot Based On Attention Mechanism",
+        "venue_year": "International Conference on Machine Learning and Computing 2026"
+      },
+      {
+        "paper_id": "semanticscholar:89d990ba6f6a69541d5c8aa834bd1adf51e129ee",
+        "title": "Bio-Inspired Observability Enhancement Method for UAV Target Localization and Sensor Bias Estimation with Bearing-Only Measurement",
+        "venue_year": "Biomimetics 2025"
+      },
+      {
+        "paper_id": "semanticscholar:d4d7c1b019bca24d9d9ce815ded1195870e1af9a",
+        "title": "A Convex-Hull and Robust Expected-Optimization Framework for Bearing-Only Localization and Source Removal",
+        "venue_year": "Journal of Computer Science and Artificial Intelligence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1b58a522d38144cef8898bebaf6657072f1d0ae5",
+        "title": "Dynamic Programming For Data Independent Decision Sets",
+        "venue_year": "Journal of Convex Analysis 2023"
+      },
+      {
+        "paper_id": "semanticscholar:a94cd4d18f570959d52ce6c019ad4ea41750562c",
+        "title": "Bio-Inspired Anisotropic On-Manifold Guidance for Bearing-Only UAV Target Localization Under No-Fly Zone Constraints",
+        "venue_year": "Biomimetics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:f5e1d81ce9840a7e616a313305aa53e9d3701a95",
+        "title": "Risk-averse Demand Response Scheme for Real-time Dispatch of a Virtual Power Plant",
+        "venue_year": "2024 8th International Conference on Electrical, Mechanical and Computer Engineering (ICEMCE) 2024"
+      },
+      {
+        "paper_id": "semanticscholar:9d4325c2f6d1699369442a0b82daf1c50789be6f",
+        "title": "FusionRS: A Large-Scale RGB-Infrared-Style Remote Sensing Dataset for Cross-Modal Vision-Language Learning",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:a1792043d2c5a690e7c7b880a24c64c6e62995aa",
+        "title": "DECIDE-Lab: A Value-of-Information and POMDP Framework for Diagnostic Laboratory Test Selection",
+        "venue_year": "Diagnostics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:25ffe148525262c728ee6a4e0eea8162b791a59b",
+        "title": "ENACT: Evaluating Embodied Cognition with World Modeling of Egocentric Interaction",
+        "venue_year": "International Conference on Learning Representations 2025"
+      },
+      {
+        "paper_id": "semanticscholar:89d7d013ff1c2ba0acd20a07e8ca14d28f910725",
+        "title": "The Error Lower Bound of Target State Estimation in Passive Localization by Bearing-Only Sensors",
+        "venue_year": "IEEE Transactions on Instrumentation and Measurement 2025"
+      },
+      {
+        "paper_id": "semanticscholar:1018d236ffe8ece16ed5a815ce43a47079146c93",
+        "title": "A game-theoretic framework for multimodal information utilization under heterogeneous processing environments in neuroscience and perception science",
+        "venue_year": "Frontiers in Neuroscience 2026"
+      },
+      {
+        "paper_id": "semanticscholar:10162edcfa56f780da3bb0a7ef5fc59753352082",
+        "title": "Where to Decide: Control-Plane Geometry in Coherence-Limited Quantum Networks",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:d09887ad049301bef4ff034e1ac1f6fae7229e02",
+        "title": "Block method of decision making on the trajectory of graphic information processing as a basis for artificial intelligence in an automated monitoring system",
+        "venue_year": "Herald of Dagestan State Technical University. Technical Sciences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:50a577e8df50756174c0101717d512b8cda7c2c4",
+        "title": "Bearing-Only Passive Localization and Optimized Adjustment for UAV Formations Under Electromagnetic Silence",
+        "venue_year": "Drones 2025"
+      },
+      {
+        "paper_id": "semanticscholar:2a2643fa2c321b4605344c0989941b783b465523",
+        "title": "NTENTION TO BE A GREEN TOURIST IN MACHU PICCHU BASED ON SOCIAL IDENTITY THEORY AND VALUE-BELIEF-NORM MODEL",
+        "venue_year": "Geo Journal of Tourism and Geosites 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ad6ba17f6583e3519084b9c562d0751d82a3c1d2",
+        "title": "Column generation for multistage stochastic mixed-integer nonlinear programs with discrete state variables",
+        "venue_year": "Journal of Global Optimization 2024"
+      },
+      {
+        "paper_id": "semanticscholar:21e0722bc31831db94d2cf9f989b7000fa65f97e",
+        "title": "StarRTT: An End-to-End Real-Time Framework for Blind Zone-Free RTT Prediction in Starlink LEO Satellite Networks",
+        "venue_year": "IEEE Transactions on Aerospace and Electronic Systems 2026"
+      },
+      {
+        "paper_id": "semanticscholar:2caac0c9375cdc19bfbdb31473126a4912493cba",
+        "title": "AVAILABILITY MODEL OF A FAULT-TOLERANT BANK INFORMATION ENVIRONMENT CONSIDERING THE FAULT COVERAGE FACTOR",
+        "venue_year": "Bulletin of the National Technical University «KhPI» Series New solutions in modern technologies 2026"
+      },
+      {
+        "paper_id": "semanticscholar:73e50216a5c010247cba5ba3d7fc8891fe58a513",
+        "title": "Integrated RGB–D Perception for Clamp-Type Autonomous Forklifts: Patch-Median Depth Sampling, AND-Gate Grouping, and PTZ-Based Semantic Verification",
+        "venue_year": "IEEE Access 2026"
+      },
+      {
+        "paper_id": "semanticscholar:5e2fcf93e47844d8e7c090f89cf8f5428f1eb4f9",
+        "title": "Bearing-Only Three-UAV Cooperative Target Localization with Adaptive Weighting and Configuration Optimization",
+        "venue_year": "Aerospace 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6fca3d55245a67168b530ffbc213cb7b1d923fcb",
+        "title": "Artificial Feature Generation and Optimal IMU Placement for VIO in Pipeline Inspection Robots",
+        "venue_year": "IEEE Access 2026"
+      },
+      {
+        "paper_id": "semanticscholar:16ad51b4d17e185300a4216d54095e538bf0e10a",
+        "title": "Trajectory Optimization in Single and Dual-UAV Bearing-Only Target Localization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:490723e05a263c5c05e5d6797eaf95b2ff9cb653",
+        "title": "Historical Aerospace Software Errors Categorized to Influence Fault Tolerance",
+        "venue_year": "IEEE Aerospace Conference 2024"
+      },
+      {
+        "paper_id": "semanticscholar:722f0fef1959eb52e39e9b862f5608fa730c98e1",
+        "title": "Protecting Quantum Computers against Untrusted Users",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:5c3792eda71b9d976c0a1d314505249ca3351dd4",
+        "title": "A multi-array bearing-only fusion framework for passive underwater multi-target localization.",
+        "venue_year": "Journal of the Acoustical Society of America 2026"
+      },
+      {
+        "paper_id": "semanticscholar:dcb35101789b854943be83bd551e1ded90d6a478",
+        "title": "Machine Learning–Based Dual Prediction of Pavement Roughness and Condition Rating with Taylor and Information-Theoretic Validation",
+        "venue_year": "Transportation Research Record 2026"
+      },
+      {
+        "paper_id": "semanticscholar:001eac14fd7a0679e301a3426cd3654194549289",
+        "title": "RE-VLM: Event-Augmented Vision-Language Model for Scene Understanding",
+        "venue_year": "Computer Vision and Pattern Recognition 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7636ad00fdec359744798813b44806cc006b6455",
+        "title": "MI-CXR: A Benchmark for Longitudinal Reasoning over Multi-Interval Chest X-rays",
+        "venue_year": "Annual Meeting of the Association for Computational Linguistics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4cc385688ec3ec8acc552728d5b780ddd07b6e9b",
+        "title": "Estimation of Software Reliability Testing Using Machine Learning Techniques",
+        "venue_year": "International Conference on Contemporary Computing 2025"
+      },
+      {
+        "paper_id": "semanticscholar:07a00a11c309f29c266de64c9dde0dee499f0ef7",
+        "title": "Online training of Echo State Networks to predict chaotic dynamical systems",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:ba545c1c70e0051b2b7d1ac80ac03b7b4f62352c",
+        "title": "A Maneuvering Target Tracking Algorithm Based on Cooperative Localization of Multi-UAVs With Bearing-Only Measurements",
+        "venue_year": "IEEE Transactions on Instrumentation and Measurement 2024"
+      },
+      {
+        "paper_id": "semanticscholar:4f6c8e972fbb12e1f5d99afa2bfbfdd76a4f5123",
+        "title": "Browser-Native Federated Inference on Existing Italian SSN Clinical Workstations: A Peer-to-Peer Sovereignty-Preserving AI Architecture for Italian Regional Health Networks",
+        "venue_year": "Inf. 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7a2b0d22761bfa2377fd141dd6c7e984bc46625d",
+        "title": "Multi-UAV Trajectory Optimization for Bearing-Only Localization in GPS Denied Environments",
+        "venue_year": "Journal of Guidance Control and Dynamics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:25153f3188b6162793331e296fc032750fbccbef",
+        "title": "Value of Information: A Framework for Human-Agent Communication",
+        "venue_year": "Annual Meeting of the Association for Computational Linguistics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:52373e87e57d7bd4b18f456f80223ebd10edb090",
+        "title": "Predefined-Time Bearing-Only Mobile Localization: An Integral Reciprocal Zeroing Neural Network Solution",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:efc2c9af20974b8d3c02c82a9f295dcd401a1776",
+        "title": "Zonotope-Driven Social Media Decision Intelligence: A Residual-Based Fuzzy Multi Criteria Decision Making (MCDM) Framework with Adaptive Thresholding",
+        "venue_year": "Knowledge and Decision Systems with Applications 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6c99328019e91d84d504cb4ee086d7bb415b99d2",
+        "title": "FROM GENERATED INFORMATION TO INTERNATIONALIZATION KNOWLEDGE: GENERATIVE AI, ABSORPTIVE CAPACITY AND SMES’ MARKET ENTRY DECISIONS",
+        "venue_year": "Journal of Trends in Finance and Economics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:f58ffa2ec352beff0480e91c21cc80170fe05a4f",
+        "title": "Relative Localization of a Floating Recovery Target in an Unmanned Surface Platform-Assisted UAV–ROV Search-and-Recovery System Under High Sea States",
+        "venue_year": "Journal of Marine Science and Engineering 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8764c0f254d904b4152251e4e5a035ba622e0330",
+        "title": "Strategic Management Accounting in the Information Support System for ESG-oriented Management and Corporate Sustainability Reporting.",
+        "venue_year": "Journal of management economics and technology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0f2a92e7f6c00d4385820de006779c46ff11a4cd",
+        "title": "Integration of Distributed Localization and Formation of MASs Based on Local Bearing Measurement",
+        "venue_year": "IEEE transactions on industrial electronics (1982. Print) 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4408435941017eadd6c74af4134b71426a4b81a7",
+        "title": "The Data Differentiator Framework (DDF): Quantifying Marginal Data Value with Information-Theoretic and Game-Theoretic Measures in an Agentic Evaluation Pipeline (SDSAE)",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:98bcf59a2a08972e2bf9734282933d0f59564a72",
+        "title": "Remember Where You Walk: Learning Spatial Memory for End-to-End Legged Robot Exploration",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4d3a0f32b1a7bb92eb6a30da94fd5e304bffbacc",
+        "title": "M3-RGB: An Imaging Sensor System Using Multicore, Multimode Optical Fiber and Neural Networks",
+        "venue_year": "Italian National Conference on Sensors 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d3dcf945e95bf46b8ddb2f3a5714f3f11e585439",
+        "title": "SeVeR: Selective Visual Exposure and Retrieval for 3D Medical Image Question Answering",
+        "venue_year": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6dc8c4604b55332f29a16d228ef75375983f5b30",
+        "title": "Scalable Bi-causal Optimal Transport via KL Relaxation and Policy Gradients",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:e5373617a4de1106f740243880aec907bea79035",
+        "title": "Enabling Physical AI in Trailer Logistics: A Digital Twin Architecture with Continuous Sim-to-Real Feedback",
+        "venue_year": "Proceedings of the ACM/IEEE 29th International Conference on Model Driven Engineering Languages and Systems 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6379a310379174c30fb0a6afa425ef7d9f65aeba",
+        "title": "Decision Making of Construction Risk Control Scheme for Foundation Pit Based on Prospect-Evidence Theory Under Incomplete Information Conditions",
+        "venue_year": "Buildings 2026"
+      },
+      {
+        "paper_id": "semanticscholar:2df4a2f730d7d814073ff1e0cf6d28a4db1756e0",
+        "title": "Fixed-Time Target Localization and Circumnavigation with Bearing-Only Measurements",
+        "venue_year": "Chinese Control and Decision Conference 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8d9a4d327b67eb20ce7952034bc0c9fc7feeed33",
+        "title": "A Decentralized Partially Observable Team Decision Methodology with Delayed Information Sharing",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a5e98bdf65fae85e5dd80bf721aafc950e183ff1",
+        "title": "Variational Bayesian Bearing-Only Passive Target Localization",
+        "venue_year": "OCEANS 2026 Sanya 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1e3c8a07b452aff0bdf0e5fc3a49a95ec69501e1",
+        "title": "A Decision-Theoretic Framework for Comparing Likelihood Ratio Methods for the Rare Type Match Problem",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:a783ff07c925668390404d38c9c2e6d685d1a4e3",
+        "title": "StairMaster: Learning to Conquer Risky Hollow Stairs for Agile Quadrupedal Robots",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6eaa4ad54eeceede86d71000715fc43c651d8845",
+        "title": "A Multi-Modal Generative Model for Tomato Disease Leaves Understanding",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:e3f1b03438b0e408bd11d11efca3304b4eb34e6b",
+        "title": "Generalised Bit-Vector Abstractions for Formal Verification of Quantum Error-Detection and Entanglement Circuits over \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\set",
+        "venue_year": "SN Computer Science 2026"
+      },
+      {
+        "paper_id": "semanticscholar:cae2f93d57c569fc0a4973a0dc7e77b3896a2904",
+        "title": "Value-of-Information Question Selection for Symptom Triage with Missing Patient Evidence",
+        "venue_year": "International Journal of Computational and Biological Sciences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c3eca28f0b5d88f4da407615f1506c66a7bc9591",
+        "title": "Robots at the Chairside: A Narrative Review of Robotic-Assisted Surgery Revolutionizing Dental Implantology in the Digital Dentistry Era",
+        "venue_year": "Cureus 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8a3431f9458e1ad21b9cc35cecd3426015480917",
+        "title": "Predictive Recovery: A Dual-Phase Architecture for Gnss-Denied Navigation and Risk Assessment",
+        "venue_year": "2026 IEEE Space, Aerospace and Defence Conference (SPACE) 2026"
+      },
+      {
+        "paper_id": "semanticscholar:14e2cfc81d73c4eacc40c30a14892207e61323e0",
+        "title": "Systematic Literature Review on AI-Enhanced Dual-Axis Solar Tracking Systems: Techniques and Performance Analysis",
+        "venue_year": "International Journal of Engineering Science and Information Technology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:bdac7ec1028191609b3610610b058c0ae79fd6f2",
+        "title": "Preface",
+        "venue_year": "Journal of Physics, Conference Series 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6c295f26d3af615a19df9bcca26aceee7fc00162",
+        "title": "Minimum Copper Loss Strategy for Asymmetric Dual Three-Phase PMSMs Under Multiple Open-Phase and Switch Faults",
+        "venue_year": "IEEE transactions on power electronics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:e9415fdd4979a0f467e262aa37404374304552ae",
+        "title": "RMS-guided annular pupil sampling and aberration-aware losses for end-to-end lens design.",
+        "venue_year": "Optics Express 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3725c638ff84802aa58aff36ce1358f2b1aedf37",
+        "title": "Ensembled deep learning algorithms for anomaly detection in batteries",
+        "venue_year": "2025 IEEE International Conference on Power Electronics, Smart Grid, and Renewable Energy (PESGRE) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:479ee362e7297f71d5e818c40eb10688bb106384",
+        "title": "Cryptocurrency Adoption in Accounting: Challenges in Fair Value Measurement, Financial Reporting, and Accounting Information Systems",
+        "venue_year": "Journal of Business Insight and Innovation 2026"
+      },
+      {
+        "paper_id": "semanticscholar:af5068c8844cb093651ce8006fcc9d7d02cb1f2c",
+        "title": "Leveraging the Value of Information in POMDP Planning",
+        "venue_year": "Proceedings of the  ... International Conference on Automated Planning and Scheduling 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d34ef5e4879364d8461fe35ed604aeda7a48bb13",
+        "title": "Cognitive Friction: A Decision-Theoretic Framework for Bounded Deliberation in Tool-Using Agents",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:79f398ae9299ed87bb8f837889f3e4d9e98f71e5",
+        "title": "A Multi-Platform Bearing-Only Localization Method Based on Confidence\n Interval and Error Compression Iteration",
+        "venue_year": "SAE technical paper series 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0e128a57277f925b83a3d136d9b4543ebcc4baf3",
+        "title": "Optimization of decision-making and risk management strategies in second-hand ship transactions considering information asymmetry",
+        "venue_year": "Frontiers in Marine Science 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3ac7f08a892308bab1f765c2dc12391e26442b5d",
+        "title": "Beyond Heuristics: A Decision-Theoretic Framework for Agent Memory Management",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:da2fa8a080d2f71152bb01f0ddb553df74cb9360",
+        "title": "Cooperative Bearing-Only Target Pursuit via Multiagent Reinforcement Learning: Design and Experiment",
+        "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:5f21526a9fc7f0573c8f300a99e102e5203318e5",
+        "title": "Bearing-only Localization Based on an Array Network with Distributed ADMM",
+        "venue_year": "2024 IEEE International Conference on Signal, Information and Data Processing (ICSIDP) 2024"
+      },
+      {
+        "paper_id": "semanticscholar:b69dec9a62c5f819b855581020482ec8bacb5085",
+        "title": "Governing AI-Assisted Board Decisions: A Dual-Lock Model for Information Independence and Accountability",
+        "venue_year": "Emirati Journal of Business, Economics, & Social Studies 2026"
+      },
+      {
+        "paper_id": "semanticscholar:66e12f07a80a2f285af6f09687114c4fed59f3c8",
+        "title": "Sampled Value Optimization Based Bearing-only Localization",
+        "venue_year": "Journal of Physics, Conference Series 2023"
+      },
+      {
+        "paper_id": "semanticscholar:d7f2a4ffbff6945120b475c77c665de17165c75b",
+        "title": "Decision making in self-managed organisations: exploring the limits of artificial intelligence",
+        "venue_year": "The International Journal of Organizational Analysis 2026"
+      },
+      {
+        "paper_id": "semanticscholar:baee8f774ef6fe51b1fde9ab498577c5240f4a30",
+        "title": "Integrated Energy System Evaluation Based on Missing Value Prediction and Index Correlation Analysis",
+        "venue_year": "Journal of Energy Engineering 2026"
+      },
+      {
+        "paper_id": "semanticscholar:187faa356cabc7417c26e791444a57f444833b5e",
+        "title": "End-To-End Gearbox Fault Diagnosis from Raw Vibration Signals via Deep Temporal Modeling",
+        "venue_year": "2026 IEEE 8th International Conference on Power, Intelligent Computing and Systems (ICPICS) 2026"
+      },
+      {
+        "paper_id": "semanticscholar:531f4f9ac4193e1ab5aec96711cbaeb40b52c090",
+        "title": "An Incomplete Information Game-Based Mutual Authentication Protocol for VANETs",
+        "venue_year": "Electronics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:9b97400e7105ddaac8ca5a02645d933647d901d8",
+        "title": "About Fisher Information Matrix and Self-Optimizing Control in Bearing Only Localization",
+        "venue_year": "HAL (Le Centre pour la Communication Scientifique Directe) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:1682cae8bd107d140fb4ecdca7ab2dd992dc4241",
+        "title": "Measurement Error Estimation and Its Applications in Bearing-Only Localization",
+        "venue_year": "IEEE Access 2025"
+      },
+      {
+        "paper_id": "semanticscholar:c5df31d7d0668a73c4816964ac03a9cdb757aafe",
+        "title": "INFORMATION RESILIENCE OF PRE-SERVICE TEACHERS AS AN EDUCATIONAL PHENOMENON: CONCEPT, STRUCTURE AND CRITERIA FOR ASSESSMENT",
+        "venue_year": "Academic Notes Series Pedagogical Science 2026"
+      },
+      {
+        "paper_id": "semanticscholar:f6a8212cddd5f519397d3267bcfb2da148ee4ea6",
+        "title": "ClipForge AI: An LLM-Guided, Fault-Tolerant Pipeline for Turning Long-Form Video into Captioned Vertical Clips",
+        "venue_year": "International Journal of Advanced Research in Science, Communication and Technology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:43b1ddc948e9c2c70fa43cedb5aa7056236d6132",
+        "title": "A Bearing-rate-free Implementation of a Scalar Estimator for Bearing-only Target Localization and Circumnavigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:db2c9f8ede3a56a6189bed37cc9c287954f62e56",
+        "title": "A Generalized Information Bottleneck Method: A Decision-Theoretic Perspective",
+        "venue_year": "IEICE Transactions on Fundamentals of Electronics Communications and Computer Sciences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:fa936b39eebd76aee7e3736f8ae4ab51f20fa9a9",
+        "title": "Integral Compensation for Discrete-time Bearing-only Target Localization and Circumnavigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:556f082e91beddb69ada9a18f7a2d4189c78df1b",
+        "title": "Regime Detection in Latent Factor Models -- A Bayesian Decision-Theoretic Approach",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:ddd9d6af56b54169ab87d1fabc5fc8b7286604ac",
+        "title": "Nonlinear Fault Tolerant Control of Wind Turbine Pitch Systems: A Comparative Study",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:5b747ab89bfce0494ff787feddce43daedfbadc0",
+        "title": "Optimising inspection intensity under the graded approach: a Bayesian decision-theoretic model for radiation protection regulation",
+        "venue_year": "Journal of Radiological Protection 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8b9cfcc09179b052f7652a78fb883574028ac6fd",
+        "title": "An End-to-End Learning Model With Quantization Technology for Dynamic Prediction-Decision Joint-Making in Active Distribution Networks",
+        "venue_year": "IEEE Transactions on Smart Grid 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1f288f10f94cb9a5da7f3f354caed9b0dea93e43",
+        "title": "When voltage sensors fail: Electrochemically constrained fault-tolerant state estimation for flat-plateau LFP batteries",
+        "venue_year": "Energy Storage Materials 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4776e40fade0a6b37722645c1731776885c67cf0",
+        "title": "Exploring the Impact of Data Sharing and Direct Sales Channels on Corporate Decision-Making: A Perspective on Data Value",
+        "venue_year": "SAGE Open 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3ce23017057ec4e55d49fa2b69b5dfe1c6448502",
+        "title": "Bearing-Only Target Localization Using Fixed-Wing UAV",
+        "venue_year": "International Conference on Unmanned Aircraft Systems 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ecfc60114ce1769bfdd76910a07d90365768ce5f",
+        "title": "Strategic Nudging for Sustainable Tourism: A Game-Theoretic Model with Shapley Value Analysis",
+        "venue_year": "Tourism Economics, Management and Policy Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4be544bb1f4dae414e4ed44cdf8e1c35f4b2534e",
+        "title": "Optimal Defect Testing of Radiation-Tolerant SRAM for Spacecraft Avionics",
+        "venue_year": "2025 2nd International Conference on Trends in Engineering Systems and Technologies (ICTEST) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:ae020fa5ae51c4d5721a6a02ba17b9627d48aff6",
+        "title": "SensorPerch: Sense Wherever and Whenever It Matters",
+        "venue_year": "IEEE Robotics and Automation Letters 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7986db1fd84c70e33dd76f6bad05d0c2bf5f67a7",
+        "title": "Seeing the Right Context: Grounded On-Policy Distillation for Remote Sensing",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:7bdd3ea924bda208d187c9512a5f5ded96f13182",
+        "title": "Locality and redundancy: attempts at learning without end-to-end back-propagation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:a18ebdfe3394a4ca4143b06007b2e315cfc4aa73",
+        "title": "Unbiased Bearing-Only Localization and Circumnavigation of a Constant Velocity Target",
+        "venue_year": "IEEE Transactions on Intelligent Vehicles 2026"
+      },
+      {
+        "paper_id": "semanticscholar:683ddcd3573614134bba6959fa6e11c72b9f6a93",
+        "title": "The cost of waiting: a decision-theoretic synthesis of early versus late post-quantum migration under uncertainty",
+        "venue_year": "Frontiers in Quantum Science and Technology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:cbd03d637b7bee742ad56ae993264e254f0a84d5",
+        "title": "SonarLLM: A Native Sonar-Optical Multimodal Large Language Model for Underwater Perception",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:9f1c9ea929044c3fbabed9cfdfe99482942e58c8",
+        "title": "APPLICATION OF NEURAL NETWORKS TO BITCOIN PRICE TREND PREDICTION BASED ON TECHNICAL INDICATORS",
+        "venue_year": "BOOK OF ABSTRACTS 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3ac5da3faa02762268773c3dddf57f9aaa202fa5",
+        "title": "Networked pointing system: Bearing-only target localization and pointing control",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:840ba7740fbf13669f70bd5732accc5924641fae",
+        "title": "Towards Rhino-AR: A System for Real-Time 3D Human Pose Estimation and Volumetric Scene Integration on Embedded AR Headsets",
+        "venue_year": "International Conference on Virtual Reality 2025"
+      },
+      {
+        "paper_id": "semanticscholar:63a1333b4d4914abdf76fa49e30203a69e30a4ce",
+        "title": "The decision-making relevance of financial results: between reporting rigor and accounting information quality",
+        "venue_year": "International Scientific Conference on Accounting, ISCA 2026 2026"
+      },
+      {
+        "paper_id": "semanticscholar:bc49e51be36898a72aef5a87ae04018d02fa9d2a",
+        "title": "CAMERAS AND MACHINE VISION TO SUPPORT ROUGH TERRAIN CONTAINER HANDLER \n OPERATIONS",
+        "venue_year": "SAE technical paper series 2024"
+      },
+      {
+        "paper_id": "semanticscholar:b81eff6965a8e9eaa88220c531f8e8431dae6a92",
+        "title": "Predefined-Time Target Localization and Circumnavigation using Bearing-Only Measurements: Theory and Experiments",
+        "venue_year": "European Control Conference 2025"
+      },
+      {
+        "paper_id": "semanticscholar:9b5e2ddd6289106bf4d84cd3b47c3d0b5e25ed0b",
+        "title": "Bearing-Only Multi-Target Localization Incorporating Waveguide Characteristics for Low Detection Rate Scenarios in Shallow Water",
+        "venue_year": "Journal of Marine Science and Engineering 2024"
+      },
+      {
+        "paper_id": "semanticscholar:d0eb7869a4c80715da837199b9feb906e0f01a96",
+        "title": "UAV traffic scene understanding: A regulation embedded multi-modal network and a unified benchmark",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c68c9737c3f38b1d2608a9c46b8e330dab362b88",
+        "title": "Adaptive Bearing-Only Target Localization and Circumnavigation Under Unknown Wind Disturbance: Theory and Experiments",
+        "venue_year": "IEEE Robotics and Automation Letters 2024"
+      },
+      {
+        "paper_id": "semanticscholar:cc88b952fb0d8b3ac8d0eb17bc555198e07b1d7d",
+        "title": "INFORMATION DESIGN AS A TOOL TO REDUCE EMOTIONAL BIASES IN FINANCIAL DECISION-MAKING: A COMPARATIVE STUDY",
+        "venue_year": "Journal of Law and Sustainable Development 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b6f36ee6a57c180a94edf92b1f061f76c25cc16d",
+        "title": "VL4Gaze: Unleashing Vision-Language Models for Gaze Following",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e8bd939e7045686fd4ffc0037065bc7b43f65ccc",
+        "title": "Decision-Theoretic Stopping Rules for Document Screening",
+        "venue_year": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4e1e7dbe338519e7148c97a12aa2f44093f65155",
+        "title": "ASSIST: Automated Feedback Generation for Syntax and Logical Errors in Programming Exercises",
+        "venue_year": "SPLASH-E 2024"
+      },
+      {
+        "paper_id": "semanticscholar:9824fbc9c839cb7f34eab6e7ba7b1b1221145d12",
+        "title": "Trajectory Optimization to Enhance Observability for Bearing-Only Target Localization and Sensor Bias Calibration",
+        "venue_year": "Biomimetics 2024"
+      },
+      {
+        "paper_id": "semanticscholar:e05bbf05fb1b8154fb3ce248fea38de90c35124f",
+        "title": "Integration of uncertainty management systems and stakeholder interaction in information technology projects in the process of shared value creation",
+        "venue_year": "Ukrainian Journal of Applied Economics and Technology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:95325ff2d391ebc8af40384a223d96480695da9a",
+        "title": "RAMA: Retrieval-Augmented Multi-Agent Routing with Episodic Memory for LEO Satellite Networks",
+        "venue_year": "arXiv 2026"
+      }
+    ]
+  },
+  "contract_version": 2,
+  "plain_falsification_en": "<TODO[plain_falsification_en]: same experiment, metric, controls and failure conditions>",
+  "plain_core_claim_en": "<TODO[plain_core_claim_en]: main contribution explained without changing its strength>",
+  "plain_resource_summary_en": "<TODO[plain_resource_summary_en]: current cost, user ceiling, uncertainty and feasibility>",
+  "plain_open_questions_en": "<TODO[plain_open_questions_en]: implementation choices and unresolved proof obligations; explicit none if none>",
+  "plain_falsification_zh": "<TODO[plain_falsification_zh]: same experiment, metric, controls and failure conditions>",
+  "plain_core_claim_zh": "<TODO[plain_core_claim_zh]: main contribution explained without changing its strength>",
+  "plain_resource_summary_zh": "<TODO[plain_resource_summary_zh]: current cost, user ceiling, uncertainty and feasibility>",
+  "plain_open_questions_zh": "<TODO[plain_open_questions_zh]: implementation choices and unresolved proof obligations; explicit none if none>"
+}

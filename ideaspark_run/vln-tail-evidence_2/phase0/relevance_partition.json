@@ -1,0 +1,142 @@
+[
+  {
+    "paper_id": "semanticscholar:58519b2b43648b534d4c8dfcae69d9280f3bcecf",
+    "relevance": "core",
+    "reason": "ReasonWalker uses persistent scene maps and earlier experience to infer implicit user intent during repeated VLN."
+  },
+  {
+    "paper_id": "semanticscholar:4219ddaa846fbf9cf0362c3fca26933ab4a2fbaf",
+    "relevance": "core",
+    "reason": "LightVLN uses compressed visual history to condition current-view feature selection in aerial VLN."
+  },
+  {
+    "paper_id": "semanticscholar:b6002cba965799ca2e1973ae9f6479a9668336fb",
+    "relevance": "core",
+    "reason": "SURE estimates semantic and geometric uncertainty to downweight ambiguous historical observations during aerial navigation."
+  },
+  {
+    "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+    "relevance": "core",
+    "reason": "Interactive instance-goal navigation directly tackles underspecified references by deciding when and what to ask an oracle under query costs."
+  },
+  {
+    "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+    "relevance": "core",
+    "reason": "AgenticNav makes visual recall, depth lookup and movement callable tools in continuous VLN, directly covering selective access to earlier views."
+  },
+  {
+    "paper_id": "semanticscholar:6b593041fbd908f15442ad7dc663ab2248bbd9cc",
+    "relevance": "adjacent",
+    "reason": "Phi-Nav synthesizes hindsight instructions for training on exploratory paths. It provides a robustness baseline without an online evidence or clarification mechanism."
+  },
+  {
+    "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+    "relevance": "core",
+    "reason": "RecurNav retrieves route evidence and lessons from failed attempts to correct progress estimates, subgoal decisions and stopping."
+  },
+  {
+    "paper_id": "semanticscholar:0e2b941ef021ed2f0681aee24fe308fef0ffd428",
+    "relevance": "core",
+    "reason": "High perceptual uncertainty triggers look-ahead rendering for occluded or unseen regions, a direct strategy for missing visual evidence in VLN."
+  },
+  {
+    "paper_id": "semanticscholar:5cc08a91b2496ef44ac3b3aa6d4554d28783d967",
+    "relevance": "core",
+    "reason": "AeroPilot composes reusable navigation skills and tools using selected visual evidence and compressed interaction history."
+  },
+  {
+    "paper_id": "semanticscholar:2b4a3d21b55864687e1ce70526d0e17ba7abbe7e",
+    "relevance": "core",
+    "reason": "Exploration memory and a switch from container search to object localization address small or occluded household targets."
+  },
+  {
+    "paper_id": "semanticscholar:393947d258528bdd2c55c932b06b16a1fb0bf39a",
+    "relevance": "core",
+    "reason": "MaRSNav retrieves task-relevant multi-view spatial history and revises mistaken progress estimates in continuous VLN."
+  },
+  {
+    "paper_id": "semanticscholar:29c568ffc8f2ebf92efb4a8bc3f218b92bdfc679",
+    "relevance": "core",
+    "reason": "DyGRAV uses ambiguity and budget to trigger targeted VLM queries or relational memory reasoning for difficult grounding decisions."
+  },
+  {
+    "paper_id": "semanticscholar:4ad0d86eaad8876a9ab0bbe12ec41e2831734706",
+    "relevance": "core",
+    "reason": "ScaffoldNav retains geometric states from earlier frames so a VLN decoder can access spatial cues outside the current visual window."
+  },
+  {
+    "paper_id": "semanticscholar:3ec1f95ae0532f9950d4bee8fc4972ce12fb0d61",
+    "relevance": "core",
+    "reason": "VLN-NF studies a specific navigation failure case where an absent target calls for gathering evidence and explicitly reporting nonexistence in the specified room."
+  },
+  {
+    "paper_id": "semanticscholar:e46d97a638b7831a7220bd848f737edfecd1d99d",
+    "relevance": "core",
+    "reason": "GlanceNav uses recurrent state and selected keyframes to preserve visual history for later VLN decisions and rewinds drifting rollouts in training."
+  },
+  {
+    "paper_id": "semanticscholar:5f24005594030a1ceaafacf7f72af0585377502a",
+    "relevance": "core",
+    "reason": "Hierarchical task decomposition and separate landmark grounding tackle semantic ambiguity in aerial navigation instructions."
+  },
+  {
+    "paper_id": "semanticscholar:36aee748319b807ea1096300b2a383ee71ebca85",
+    "relevance": "core",
+    "reason": "LookStep selectively stores observations by semantic role in bounded memory for navigation progress and future-state prediction."
+  },
+  {
+    "paper_id": "semanticscholar:792192491757f26013e00cae0042a4bcf5c77692",
+    "relevance": "core",
+    "reason": "Slow4fast-VLN reflects on stored execution histories to adapt navigation decisions to unseen scenes and inconsistent instructions."
+  },
+  {
+    "paper_id": "semanticscholar:80566d83e11628bea08b3e367b1f3f63c51f6486",
+    "relevance": "core",
+    "reason": "NavTTT retains informative spatial evidence beyond the current context using episode-local adaptive parametric memory."
+  },
+  {
+    "paper_id": "semanticscholar:317cc5d3104107098bae7cd5bf69eb12953240b9",
+    "relevance": "core",
+    "reason": "RiverVLN uses visual-motion history and explicit phase tracking to handle sparse, ambiguous landmarks in a neighboring navigation setting."
+  },
+  {
+    "paper_id": "semanticscholar:8e2ca05f0ca3fcd599ef0ee85ed4c1037b6747ac",
+    "relevance": "core",
+    "reason": "HoloNav-0 uses specialist tools to reconstruct missing perceptual context, predict candidate views and verify targets before stopping."
+  },
+  {
+    "paper_id": "semanticscholar:03cb92631614f312f2d0c64023241b252169f8c1",
+    "relevance": "adjacent",
+    "reason": "AirNav provides a diverse aerial VLN benchmark and trained baseline. The abstract describes no targeted evidence retrieval or ambiguity response."
+  },
+  {
+    "paper_id": "semanticscholar:4bfaf6f36b51c64ed7138dcf6299268011bd3f10",
+    "relevance": "core",
+    "reason": "MemEdit-VLN combines semantic compression with recallable spatial memory for long routes under partial observability."
+  },
+  {
+    "paper_id": "semanticscholar:5cc896e66d09f4add9708037b7b320d6754f4eee",
+    "relevance": "adjacent",
+    "reason": "This work provides background on language-guided robotic navigation. The abstract mentions ambiguity but specifies no online disambiguation, recall or skill-selection mechanism."
+  },
+  {
+    "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+    "relevance": "core",
+    "reason": "ST-VLN tests how missing evidence, historical summaries and autonomous module selection affect premature subgoal completion."
+  },
+  {
+    "paper_id": "semanticscholar:5a89c1080c95533e9c2dcad6377616f74be07ea2",
+    "relevance": "core",
+    "reason": "SkyVLN uses spatial descriptions and path memory to interpret ambiguous instructions and support backtracking."
+  },
+  {
+    "paper_id": "semanticscholar:c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+    "relevance": "core",
+    "reason": "MemoryVLN retrieves pose-grounded observations for fusion with the current view and manages reuse across contexts."
+  },
+  {
+    "paper_id": "semanticscholar:f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8",
+    "relevance": "core",
+    "reason": "HAM-VLN selectively retrieves older graph memories, including progress and failure notes, in a zero-shot navigation agent."
+  }
+]

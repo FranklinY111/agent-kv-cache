@@ -1,0 +1,243 @@
+{
+  "strict_pairs": {
+    "both": 467,
+    "shared_only": 5,
+    "neither": 22,
+    "scoped_only": 6
+  },
+  "conservative_session_difference_lower95": -0.018765215783858147,
+  "both_pass": {
+    "shared": {
+      "sessions": 467,
+      "turns": 1078,
+      "requests": 685,
+      "model_turns": 673,
+      "session_strict": 467,
+      "session_goal": 467,
+      "final_match": 467,
+      "exact_tool_sequence": 1078,
+      "goal_state_match": 1078,
+      "reference_state_match": 1078,
+      "all_tools_succeeded": 1078,
+      "extra_writes": 0,
+      "skills_match": 1078,
+      "first_name": 1078,
+      "names": 1078,
+      "strict": 1078,
+      "calls": 4294,
+      "elapsed_ms": 41012.10059999721,
+      "interrupted": 0,
+      "model_strict": 673,
+      "input_n": 162266,
+      "cache_n": 6706,
+      "prompt_n": 155560,
+      "predicted_n": 1625,
+      "prompt_ms": 12940.097000000018,
+      "wall_ms": 30812.47329996404
+    },
+    "scoped": {
+      "sessions": 467,
+      "turns": 1078,
+      "requests": 685,
+      "model_turns": 673,
+      "session_strict": 467,
+      "session_goal": 467,
+      "final_match": 467,
+      "exact_tool_sequence": 1078,
+      "goal_state_match": 1078,
+      "reference_state_match": 1078,
+      "all_tools_succeeded": 1078,
+      "extra_writes": 0,
+      "skills_match": 1078,
+      "first_name": 1078,
+      "names": 1078,
+      "strict": 1078,
+      "calls": 4294,
+      "elapsed_ms": 38993.28199991578,
+      "interrupted": 0,
+      "model_strict": 673,
+      "input_n": 115780,
+      "cache_n": 6992,
+      "prompt_n": 108788,
+      "predicted_n": 1625,
+      "prompt_ms": 11217.622000000012,
+      "wall_ms": 28923.76610005158
+    }
+  },
+  "matched_requests": 737,
+  "matched": {
+    "scoped": {
+      "input_n": 125535,
+      "prompt_n": 118341,
+      "cache_n": 7194,
+      "wall_ms": 31266.712000055122
+    },
+    "shared": {
+      "input_n": 173555,
+      "prompt_n": 166672,
+      "cache_n": 6883,
+      "wall_ms": 33228.40499996528
+    }
+  },
+  "scoped_imports": {
+    "ac_off": 21,
+    "trunk_pending": 21,
+    "planned_routes": 33,
+    "draft": 20,
+    "event_location": 19,
+    "attendees": 19,
+    "window_target": 19,
+    "charge_routes": 17,
+    "fog_pending": 19,
+    "soc": 25,
+    "navigation_started": 16,
+    "contact": 16
+  },
+  "scoped_roles": {
+    "导航": {
+      "requests": 297,
+      "history": 297,
+      "split_text": 52
+    },
+    "温控": {
+      "requests": 288,
+      "history": 175,
+      "split_text": 131
+    },
+    "照明": {
+      "requests": 71,
+      "history": 0,
+      "split_text": 21
+    },
+    "车身": {
+      "requests": 19,
+      "history": 19,
+      "split_text": 0
+    },
+    "能源": {
+      "requests": 42,
+      "history": 42,
+      "split_text": 0
+    },
+    "通信日程": {
+      "requests": 21,
+      "history": 21,
+      "split_text": 12
+    }
+  },
+  "changed_decisions": 11,
+  "routing_diagnostic": {
+    "counts": {
+      "turns": 1152,
+      "literal_overlap": 251,
+      "masked_overlap": 624,
+      "excluding_family": 299
+    },
+    "excluded_skill_hits_and_total": {
+      "导航删除终点": [
+        29,
+        52
+      ],
+      "导航替换中途": [
+        19,
+        34
+      ],
+      "导航插入": [
+        25,
+        43
+      ],
+      "导航更改终点": [
+        25,
+        46
+      ],
+      "前挡除雾": [
+        3,
+        53
+      ],
+      "风量与侧窗通风": [
+        6,
+        48
+      ],
+      "后备厢与车内照明": [
+        8,
+        50
+      ],
+      "周边兴趣点": [
+        5,
+        39
+      ],
+      "日历天气邮件确认": [
+        8,
+        48
+      ],
+      "天气分支导航": [
+        7,
+        34
+      ],
+      "日程导航和联系人": [
+        7,
+        45
+      ],
+      "导航删除中途": [
+        13,
+        24
+      ],
+      "天窗遮阳帘": [
+        2,
+        38
+      ],
+      "常用温控": [
+        2,
+        30
+      ],
+      "相对温度同步": [
+        9,
+        49
+      ],
+      "开窗确认": [
+        7,
+        45
+      ],
+      "补能后导航": [
+        5,
+        39
+      ],
+      "座椅与方向盘": [
+        8,
+        50
+      ],
+      "导航连续删除": [
+        30,
+        50
+      ],
+      "沿途兴趣点": [
+        19,
+        45
+      ],
+      "氛围与阅读灯": [
+        13,
+        63
+      ],
+      "空调联动": [
+        8,
+        52
+      ],
+      "雾灯与车内环境": [
+        6,
+        44
+      ],
+      "电量和充电估算": [
+        8,
+        58
+      ],
+      "导航直达": [
+        27,
+        41
+      ],
+      "导航和拨号": [
+        0,
+        32
+      ]
+    }
+  }
+}

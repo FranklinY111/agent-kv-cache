@@ -1,0 +1,1009 @@
+{
+  "domains": [
+    "retail",
+    "airline",
+    "car"
+  ],
+  "retail_backends": {
+    "stream": {
+      "arms": {
+        "partition_6": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.806949806949807,
+          "probe_hits": 49,
+          "probe_n": 64,
+          "fresh_per_ep": 2565.505438723713,
+          "fresh_per_call": 341.48957528957527,
+          "modeled_prompt_ms": 41.40787347556318,
+          "switches": 3056,
+          "zero_switch_rate": 0.6597260884088632,
+          "switch_lcp_ratio": 0.746124191765969,
+          "mean_width": 3.4567567567567568
+        },
+        "scoped_auto": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.7927606177606178,
+          "probe_hits": 48,
+          "probe_n": 64,
+          "fresh_per_ep": 2334.3872371283537,
+          "fresh_per_call": 310.72586872586874,
+          "modeled_prompt_ms": 39.64557496109672,
+          "switches": 3837,
+          "zero_switch_rate": 0.572764725531678,
+          "switch_lcp_ratio": 0.7972704419986679,
+          "mean_width": 2.496138996138996
+        },
+        "subagent_zero_trace": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8644787644787645,
+          "probe_hits": 54,
+          "probe_n": 64,
+          "fresh_per_ep": 2683.0116026105875,
+          "fresh_per_call": 357.13059845559843,
+          "modeled_prompt_ms": 42.44815122630834,
+          "switches": 3677,
+          "zero_switch_rate": 0.5905801135730988,
+          "switch_lcp_ratio": 0.7574253044927324,
+          "mean_width": 3.4034749034749034
+        },
+        "subagent_core_only": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8176640926640927,
+          "probe_hits": 52,
+          "probe_n": 64,
+          "fresh_per_ep": 2621.869470630892,
+          "fresh_per_call": 348.99208494208494,
+          "modeled_prompt_ms": 42.03456946357232,
+          "switches": 4255,
+          "zero_switch_rate": 0.5262220242734662,
+          "switch_lcp_ratio": 0.7724423852139952,
+          "mean_width": 2.3117760617760617
+        },
+        "subagent_flat_order": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8901544401544401,
+          "probe_hits": 56,
+          "probe_n": 64,
+          "fresh_per_ep": 2854.9318346627992,
+          "fresh_per_call": 380.0145752895753,
+          "modeled_prompt_ms": 43.757069337783534,
+          "switches": 3082,
+          "zero_switch_rate": 0.6568310878521323,
+          "switch_lcp_ratio": 0.6952880018599514,
+          "mean_width": 3.8815637065637065
+        },
+        "subagent_compact": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8420849420849421,
+          "probe_hits": 54,
+          "probe_n": 64,
+          "fresh_per_ep": 2394.2922407541696,
+          "fresh_per_call": 318.6997104247104,
+          "modeled_prompt_ms": 40.17341923155893,
+          "switches": 4136,
+          "zero_switch_rate": 0.5394722191292729,
+          "switch_lcp_ratio": 0.8079187155943754,
+          "mean_width": 2.3214285714285716
+        },
+        "subagent_balanced": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8901544401544401,
+          "probe_hits": 56,
+          "probe_n": 64,
+          "fresh_per_ep": 2514.3480783176215,
+          "fresh_per_call": 334.6801158301158,
+          "modeled_prompt_ms": 40.99697900374459,
+          "switches": 3082,
+          "zero_switch_rate": 0.6568310878521323,
+          "switch_lcp_ratio": 0.7805960199944783,
+          "mean_width": 3.8815637065637065
+        },
+        "subagent_conformal_guard": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.9412162162162162,
+          "probe_hits": 60,
+          "probe_n": 64,
+          "fresh_per_ep": 3142.1058738216097,
+          "fresh_per_call": 418.2397683397683,
+          "modeled_prompt_ms": 46.259209525123936,
+          "switches": 4316,
+          "zero_switch_rate": 0.5194299075826745,
+          "switch_lcp_ratio": 0.7590767957331064,
+          "mean_width": 4.396911196911197
+        }
+      },
+      "paired_95ci": {
+        "balanced_minus_partition": {
+          "coverage_pp": [
+            8.32046332046332,
+            6.532253910658405,
+            10.209173608546438
+          ],
+          "fresh_per_ep_delta": [
+            -51.15736040609137,
+            -106.99202166041057,
+            1.458133437520774
+          ]
+        },
+        "balanced_minus_scoped": {
+          "coverage_pp": [
+            9.73938223938224,
+            8.095294357245244,
+            11.508661587834558
+          ],
+          "fresh_per_ep_delta": [
+            179.9608411892676,
+            114.55763510550244,
+            244.96675184394772
+          ]
+        },
+        "balanced_minus_flat_order": {
+          "coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fresh_per_ep_delta": [
+            -340.5837563451777,
+            -373.67869384552944,
+            -306.8302925857843
+          ]
+        },
+        "compact_minus_partition": {
+          "coverage_pp": [
+            3.5135135135135136,
+            1.8067401109441217,
+            5.218315312809293
+          ],
+          "fresh_per_ep_delta": [
+            -171.21319796954316,
+            -215.2541477468422,
+            -131.68792610897876
+          ]
+        },
+        "compact_minus_scoped": {
+          "coverage_pp": [
+            4.9324324324324325,
+            3.579518450645503,
+            6.242354287295893
+          ],
+          "fresh_per_ep_delta": [
+            59.90500362581581,
+            6.954715101766514,
+            114.20930694366076
+          ]
+        }
+      }
+    },
+    "stream_fusion": {
+      "arms": {
+        "partition_6": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8466216216216216,
+          "probe_hits": 53,
+          "probe_n": 64,
+          "fresh_per_ep": 2525.18636693256,
+          "fresh_per_call": 336.1227799227799,
+          "modeled_prompt_ms": 41.06128700757595,
+          "switches": 2916,
+          "zero_switch_rate": 0.6753145529451063,
+          "switch_lcp_ratio": 0.7462004923645179,
+          "mean_width": 3.466023166023166
+        },
+        "scoped_auto": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8488416988416988,
+          "probe_hits": 53,
+          "probe_n": 64,
+          "fresh_per_ep": 2247.6308919506887,
+          "fresh_per_call": 299.1778957528958,
+          "modeled_prompt_ms": 38.89785993687436,
+          "switches": 3522,
+          "zero_switch_rate": 0.6078387707382251,
+          "switch_lcp_ratio": 0.7981657268787616,
+          "mean_width": 2.4978764478764477
+        },
+        "subagent_zero_trace": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8986486486486487,
+          "probe_hits": 58,
+          "probe_n": 64,
+          "fresh_per_ep": 2589.3531544597536,
+          "fresh_per_call": 344.6638996138996,
+          "modeled_prompt_ms": 41.65527226696506,
+          "switches": 3438,
+          "zero_switch_rate": 0.6171918494599711,
+          "switch_lcp_ratio": 0.7626463277025565,
+          "mean_width": 3.393822393822394
+        },
+        "subagent_core_only": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8609073359073359,
+          "probe_hits": 56,
+          "probe_n": 64,
+          "fresh_per_ep": 2542.5960841189267,
+          "fresh_per_call": 338.44015444015446,
+          "modeled_prompt_ms": 41.36648676945358,
+          "switches": 4074,
+          "zero_switch_rate": 0.5463756819953235,
+          "switch_lcp_ratio": 0.7780355292105164,
+          "mean_width": 2.3118725868725867
+        },
+        "subagent_flat_order": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.918918918918919,
+          "probe_hits": 59,
+          "probe_n": 64,
+          "fresh_per_ep": 2752.2944162436547,
+          "fresh_per_call": 366.3527027027027,
+          "modeled_prompt_ms": 42.90134519504626,
+          "switches": 2913,
+          "zero_switch_rate": 0.675648591470883,
+          "switch_lcp_ratio": 0.7022401970755431,
+          "mean_width": 3.861776061776062
+        },
+        "subagent_compact": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8761583011583012,
+          "probe_hits": 56,
+          "probe_n": 64,
+          "fresh_per_ep": 2350.027556200145,
+          "fresh_per_call": 312.807722007722,
+          "modeled_prompt_ms": 39.79117280997512,
+          "switches": 3970,
+          "zero_switch_rate": 0.557955684222247,
+          "switch_lcp_ratio": 0.8098077794208517,
+          "mean_width": 2.3251930501930502
+        },
+        "subagent_balanced": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.918918918918919,
+          "probe_hits": 59,
+          "probe_n": 64,
+          "fresh_per_ep": 2432.8934010152284,
+          "fresh_per_call": 323.8378378378378,
+          "modeled_prompt_ms": 40.312919768436245,
+          "switches": 2913,
+          "zero_switch_rate": 0.675648591470883,
+          "switch_lcp_ratio": 0.7877297881888211,
+          "mean_width": 3.861776061776062
+        },
+        "subagent_conformal_guard": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.9571428571428572,
+          "probe_hits": 61,
+          "probe_n": 64,
+          "fresh_per_ep": 3027.985496736766,
+          "fresh_per_call": 403.04942084942087,
+          "modeled_prompt_ms": 45.24381923141554,
+          "switches": 3677,
+          "zero_switch_rate": 0.5905801135730988,
+          "switch_lcp_ratio": 0.7462834389432941,
+          "mean_width": 4.562644787644787
+        }
+      },
+      "paired_95ci": {
+        "balanced_minus_partition": {
+          "coverage_pp": [
+            7.22972972972973,
+            5.732512491161291,
+            8.814480997114142
+          ],
+          "fresh_per_ep_delta": [
+            -92.2929659173314,
+            -156.83791581758135,
+            -32.431338853221305
+          ]
+        },
+        "balanced_minus_scoped": {
+          "coverage_pp": [
+            7.007722007722008,
+            5.648933539413569,
+            8.453398064386151
+          ],
+          "fresh_per_ep_delta": [
+            185.26250906453953,
+            125.09069186418162,
+            245.12225713953043
+          ]
+        },
+        "balanced_minus_flat_order": {
+          "coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fresh_per_ep_delta": [
+            -319.4010152284264,
+            -348.8735505612808,
+            -288.7187421662301
+          ]
+        },
+        "compact_minus_partition": {
+          "coverage_pp": [
+            2.9536679536679538,
+            1.6876947069812844,
+            4.2755474849882935
+          ],
+          "fresh_per_ep_delta": [
+            -175.1588107324148,
+            -225.87094018883488,
+            -133.11884151575973
+          ]
+        },
+        "compact_minus_scoped": {
+          "coverage_pp": [
+            2.7316602316602316,
+            1.8422072020297877,
+            3.669555975649214
+          ],
+          "fresh_per_ep_delta": [
+            102.39666424945612,
+            49.02903213996848,
+            155.8512481443945
+          ]
+        }
+      }
+    }
+  },
+  "airline_backends": {
+    "stream": {
+      "arms": {
+        "partition_6": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.695031847133758,
+          "probe_hits": 34,
+          "probe_n": 50,
+          "fresh_per_ep": 2332.209982788296,
+          "fresh_per_call": 345.2264968152866,
+          "modeled_prompt_ms": 41.68035108956563,
+          "switches": 1278,
+          "zero_switch_rate": 0.617822966507177,
+          "switch_lcp_ratio": 0.7919420636679504,
+          "mean_width": 3.0738853503184713
+        },
+        "scoped_auto": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7205095541401274,
+          "probe_hits": 35,
+          "probe_n": 50,
+          "fresh_per_ep": 2292.6867469879517,
+          "fresh_per_call": 339.37605095541403,
+          "modeled_prompt_ms": 41.27478241430113,
+          "switches": 1146,
+          "zero_switch_rate": 0.6572966507177034,
+          "switch_lcp_ratio": 0.7724622761253878,
+          "mean_width": 2.909808917197452
+        },
+        "subagent_zero_trace": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.6985987261146497,
+          "probe_hits": 34,
+          "probe_n": 50,
+          "fresh_per_ep": 2277.7659208261616,
+          "fresh_per_call": 337.1673885350318,
+          "modeled_prompt_ms": 41.23981483575299,
+          "switches": 1412,
+          "zero_switch_rate": 0.5777511961722488,
+          "switch_lcp_ratio": 0.7907355254326445,
+          "mean_width": 2.2346496815286625
+        },
+        "subagent_core_only": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.70828025477707,
+          "probe_hits": 35,
+          "probe_n": 50,
+          "fresh_per_ep": 2320.9931153184166,
+          "fresh_per_call": 343.56611464968154,
+          "modeled_prompt_ms": 41.60282859344867,
+          "switches": 1341,
+          "zero_switch_rate": 0.5989832535885168,
+          "switch_lcp_ratio": 0.7723520779370033,
+          "mean_width": 2.1393630573248408
+        },
+        "subagent_flat_order": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7864968152866242,
+          "probe_hits": 37,
+          "probe_n": 50,
+          "fresh_per_ep": 2679.8072289156626,
+          "fresh_per_call": 396.6797452229299,
+          "modeled_prompt_ms": 44.785289609944385,
+          "switches": 1204,
+          "zero_switch_rate": 0.6399521531100478,
+          "switch_lcp_ratio": 0.6994541463786538,
+          "mean_width": 3.394394904458599
+        },
+        "subagent_compact": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.6947770700636943,
+          "probe_hits": 34,
+          "probe_n": 50,
+          "fresh_per_ep": 2244.76247848537,
+          "fresh_per_call": 332.2820382165605,
+          "modeled_prompt_ms": 40.94088459574328,
+          "switches": 1408,
+          "zero_switch_rate": 0.5789473684210527,
+          "switch_lcp_ratio": 0.798084626451039,
+          "mean_width": 2.129171974522293
+        },
+        "subagent_balanced": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7864968152866242,
+          "probe_hits": 37,
+          "probe_n": 50,
+          "fresh_per_ep": 2351.1652323580033,
+          "fresh_per_call": 348.0323566878981,
+          "modeled_prompt_ms": 41.82349876755327,
+          "switches": 1204,
+          "zero_switch_rate": 0.6399521531100478,
+          "switch_lcp_ratio": 0.7845851080003692,
+          "mean_width": 3.394394904458599
+        },
+        "subagent_conformal_guard": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.9979617834394905,
+          "probe_hits": 49,
+          "probe_n": 50,
+          "fresh_per_ep": 3346.7659208261616,
+          "fresh_per_call": 495.40662420382165,
+          "modeled_prompt_ms": 50.39917573118971,
+          "switches": 143,
+          "zero_switch_rate": 0.9572368421052632,
+          "switch_lcp_ratio": 0.4461758086514945,
+          "mean_width": 13.165095541401273
+        }
+      },
+      "paired_95ci": {
+        "balanced_minus_partition": {
+          "coverage_pp": [
+            9.146496815286625,
+            6.283421609665119,
+            12.144002151466639
+          ],
+          "fresh_per_ep_delta": [
+            18.9552495697074,
+            -56.00761231281198,
+            107.64511500865201
+          ]
+        },
+        "balanced_minus_scoped": {
+          "coverage_pp": [
+            6.598726114649682,
+            3.929457969942293,
+            9.71846062765901
+          ],
+          "fresh_per_ep_delta": [
+            58.47848537005164,
+            -39.73475926990515,
+            175.08858671764455
+          ]
+        },
+        "balanced_minus_flat_order": {
+          "coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fresh_per_ep_delta": [
+            -328.6419965576592,
+            -414.34250933260495,
+            -248.17691203491052
+          ]
+        },
+        "compact_minus_partition": {
+          "coverage_pp": [
+            -0.025477707006369428,
+            -0.6508034523148132,
+            0.5822133910293431
+          ],
+          "fresh_per_ep_delta": [
+            -87.44750430292599,
+            -133.36493155991735,
+            -32.431233557309454
+          ]
+        },
+        "compact_minus_scoped": {
+          "coverage_pp": [
+            -2.573248407643312,
+            -5.509245121157065,
+            0.3569603408184974
+          ],
+          "fresh_per_ep_delta": [
+            -47.924268502581754,
+            -118.04582670131558,
+            28.766459320129705
+          ]
+        }
+      }
+    },
+    "stream_fusion": {
+      "arms": {
+        "partition_6": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7571974522292994,
+          "probe_hits": 38,
+          "probe_n": 50,
+          "fresh_per_ep": 2203.512908777969,
+          "fresh_per_call": 326.176050955414,
+          "modeled_prompt_ms": 40.45728850557229,
+          "switches": 1109,
+          "zero_switch_rate": 0.6683612440191388,
+          "switch_lcp_ratio": 0.7992817108402147,
+          "mean_width": 3.128152866242038
+        },
+        "scoped_auto": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7814012738853503,
+          "probe_hits": 38,
+          "probe_n": 50,
+          "fresh_per_ep": 2163.1721170395867,
+          "fresh_per_call": 320.20458598726117,
+          "modeled_prompt_ms": 40.06043676152967,
+          "switches": 1020,
+          "zero_switch_rate": 0.6949760765550239,
+          "switch_lcp_ratio": 0.7841306850404784,
+          "mean_width": 2.964331210191083
+        },
+        "subagent_zero_trace": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7602547770700637,
+          "probe_hits": 37,
+          "probe_n": 50,
+          "fresh_per_ep": 2137.826161790017,
+          "fresh_per_call": 316.4527388535032,
+          "modeled_prompt_ms": 39.92178996144792,
+          "switches": 1260,
+          "zero_switch_rate": 0.6232057416267942,
+          "switch_lcp_ratio": 0.8012565053638234,
+          "mean_width": 2.2850955414012737
+        },
+        "subagent_core_only": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.756687898089172,
+          "probe_hits": 38,
+          "probe_n": 50,
+          "fresh_per_ep": 2228.9259896729777,
+          "fresh_per_call": 329.9378343949045,
+          "modeled_prompt_ms": 40.74429705553334,
+          "switches": 1264,
+          "zero_switch_rate": 0.6220095693779905,
+          "switch_lcp_ratio": 0.7802247361340079,
+          "mean_width": 2.135031847133758
+        },
+        "subagent_flat_order": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.8160509554140127,
+          "probe_hits": 41,
+          "probe_n": 50,
+          "fresh_per_ep": 2565.605851979346,
+          "fresh_per_call": 379.77503184713373,
+          "modeled_prompt_ms": 43.729523947870895,
+          "switches": 1133,
+          "zero_switch_rate": 0.6611842105263158,
+          "switch_lcp_ratio": 0.7068210697265118,
+          "mean_width": 3.3643312101910827
+        },
+        "subagent_compact": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.7577070063694268,
+          "probe_hits": 37,
+          "probe_n": 50,
+          "fresh_per_ep": 2096.581755593804,
+          "fresh_per_call": 310.3475159235669,
+          "modeled_prompt_ms": 39.551582963467524,
+          "switches": 1264,
+          "zero_switch_rate": 0.6220095693779905,
+          "switch_lcp_ratio": 0.8117351958463621,
+          "mean_width": 2.1549044585987263
+        },
+        "subagent_balanced": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.8160509554140127,
+          "probe_hits": 41,
+          "probe_n": 50,
+          "fresh_per_ep": 2265.456110154905,
+          "fresh_per_call": 335.3452229299363,
+          "modeled_prompt_ms": 41.024511301911886,
+          "switches": 1133,
+          "zero_switch_rate": 0.6611842105263158,
+          "switch_lcp_ratio": 0.7903139162883513,
+          "mean_width": 3.3643312101910827
+        },
+        "subagent_conformal_guard": {
+          "calls": 3925,
+          "episodes": 581,
+          "coverage": 0.9915923566878981,
+          "probe_hits": 49,
+          "probe_n": 50,
+          "fresh_per_ep": 3234.7917383821,
+          "fresh_per_call": 478.8315923566879,
+          "modeled_prompt_ms": 49.49702423590011,
+          "switches": 429,
+          "zero_switch_rate": 0.8717105263157895,
+          "switch_lcp_ratio": 0.46918067237554756,
+          "mean_width": 10.557707006369426
+        }
+      },
+      "paired_95ci": {
+        "balanced_minus_partition": {
+          "coverage_pp": [
+            5.885350318471337,
+            3.2849583146373513,
+            8.777524388999497
+          ],
+          "fresh_per_ep_delta": [
+            61.943201376936315,
+            -48.276254514894674,
+            190.77631442086232
+          ]
+        },
+        "balanced_minus_scoped": {
+          "coverage_pp": [
+            3.464968152866242,
+            0.7385083417396213,
+            6.348798826644558
+          ],
+          "fresh_per_ep_delta": [
+            102.28399311531841,
+            -39.26318689965225,
+            262.62922255266596
+          ]
+        },
+        "balanced_minus_flat_order": {
+          "coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fresh_per_ep_delta": [
+            -300.14974182444064,
+            -375.40874709237926,
+            -229.77291582052547
+          ]
+        },
+        "compact_minus_partition": {
+          "coverage_pp": [
+            0.050955414012738856,
+            -0.8577176277079225,
+            0.9934668291937796
+          ],
+          "fresh_per_ep_delta": [
+            -106.93115318416523,
+            -148.35285022635816,
+            -61.04480591038337
+          ]
+        },
+        "compact_minus_scoped": {
+          "coverage_pp": [
+            -2.3694267515923566,
+            -4.945768712865973,
+            0.15254976340385545
+          ],
+          "fresh_per_ep_delta": [
+            -66.59036144578313,
+            -144.82500833715454,
+            11.366447829995987
+          ]
+        }
+      }
+    }
+  },
+  "retail_cohesion": {
+    "partition_6": {
+      "leaves": 6.0,
+      "multi_core_count": 6.0,
+      "core_intra_key_cos": -0.00989600087375236,
+      "core_intra_pol_cos": 0.10545521649808723,
+      "core_intra_func_cos": 0.03047692569747849,
+      "min_intra_key_cos": -0.2938770443345578,
+      "neg_key_pairs": 8.4,
+      "total_intra_pairs": 15.0,
+      "latent_silhouette": -0.13185014632164152,
+      "rw_mixed_cores": 1.0,
+      "shared_read_copies": 0.0
+    },
+    "scoped_auto": {
+      "leaves": 8.8,
+      "multi_core_count": 4.8,
+      "core_intra_key_cos": 0.034905790265277924,
+      "core_intra_pol_cos": 0.1843352143099936,
+      "core_intra_func_cos": 0.08720608738036124,
+      "min_intra_key_cos": -0.3079236377805187,
+      "neg_key_pairs": 6.2,
+      "total_intra_pairs": 10.0,
+      "latent_silhouette": -0.1021667707157757,
+      "rw_mixed_cores": 2.0,
+      "shared_read_copies": 1.4
+    },
+    "subagent_zero_trace": {
+      "leaves": 8.0,
+      "multi_core_count": 4.8,
+      "core_intra_key_cos": 0.35217371533161523,
+      "core_intra_pol_cos": 0.6539608078013386,
+      "core_intra_func_cos": 0.4577991961668565,
+      "min_intra_key_cos": 0.03108036078768318,
+      "neg_key_pairs": 0.6,
+      "total_intra_pairs": 12.2,
+      "latent_silhouette": 0.19970092406341178,
+      "rw_mixed_cores": 1.0,
+      "shared_read_copies": 6.6
+    },
+    "subagent_core_only": {
+      "leaves": 7.6,
+      "multi_core_count": 5.8,
+      "core_intra_key_cos": 0.32426251848425125,
+      "core_intra_pol_cos": 0.5307096714811096,
+      "core_intra_func_cos": 0.3965190218174999,
+      "min_intra_key_cos": 0.0054017959864962745,
+      "neg_key_pairs": 0.8,
+      "total_intra_pairs": 12.0,
+      "latent_silhouette": 0.20689400989983184,
+      "rw_mixed_cores": 0.0,
+      "shared_read_copies": 0.0
+    },
+    "subagent_compact": {
+      "leaves": 9.2,
+      "multi_core_count": 6.2,
+      "core_intra_key_cos": 0.39220572618251087,
+      "core_intra_pol_cos": 0.5957047515278028,
+      "core_intra_func_cos": 0.4634303846251349,
+      "min_intra_key_cos": 0.142234738267635,
+      "neg_key_pairs": 0.2,
+      "total_intra_pairs": 7.4,
+      "latent_silhouette": 0.16611014289642229,
+      "rw_mixed_cores": 0.0,
+      "shared_read_copies": 6.4
+    },
+    "subagent_balanced": {
+      "leaves": 7.6,
+      "multi_core_count": 5.8,
+      "core_intra_key_cos": 0.32426251848425125,
+      "core_intra_pol_cos": 0.5307096714811096,
+      "core_intra_func_cos": 0.3965190218174999,
+      "min_intra_key_cos": 0.0054017959864962745,
+      "neg_key_pairs": 0.8,
+      "total_intra_pairs": 12.0,
+      "latent_silhouette": 0.20689400989983184,
+      "rw_mixed_cores": 0.0,
+      "shared_read_copies": 13.4
+    }
+  },
+  "airline_cohesion": {
+    "partition_6": {
+      "leaves": 6.0,
+      "multi_core_count": 5.0,
+      "core_intra_key_cos": 0.26985517285502697,
+      "core_intra_pol_cos": 0.08448063160795946,
+      "core_intra_func_cos": 0.2049740878271989,
+      "min_intra_key_cos": -0.2877358356049024,
+      "neg_key_pairs": 5.0,
+      "total_intra_pairs": 12.0,
+      "latent_silhouette": 0.16135155877867774,
+      "rw_mixed_cores": 2.0,
+      "shared_read_copies": 0.0
+    },
+    "scoped_auto": {
+      "leaves": 6.4,
+      "multi_core_count": 3.8,
+      "core_intra_key_cos": 0.08919930680237534,
+      "core_intra_pol_cos": 0.03286381541729119,
+      "core_intra_func_cos": 0.0694818866411204,
+      "min_intra_key_cos": -0.6491494321800937,
+      "neg_key_pairs": 8.8,
+      "total_intra_pairs": 12.8,
+      "latent_silhouette": -0.04526140989414308,
+      "rw_mixed_cores": 2.0,
+      "shared_read_copies": 1.6
+    },
+    "subagent_zero_trace": {
+      "leaves": 7.4,
+      "multi_core_count": 5.0,
+      "core_intra_key_cos": 0.5747044918510409,
+      "core_intra_pol_cos": 0.37587406336853235,
+      "core_intra_func_cos": 0.5051138459892156,
+      "min_intra_key_cos": 0.14842413317084438,
+      "neg_key_pairs": 0.0,
+      "total_intra_pairs": 8.2,
+      "latent_silhouette": 0.40785637111662815,
+      "rw_mixed_cores": 0.8,
+      "shared_read_copies": 2.0
+    },
+    "subagent_core_only": {
+      "leaves": 7.6,
+      "multi_core_count": 5.0,
+      "core_intra_key_cos": 0.59023061257111,
+      "core_intra_pol_cos": 0.40449439564972617,
+      "core_intra_func_cos": 0.5252229394465806,
+      "min_intra_key_cos": 0.17664924786232697,
+      "neg_key_pairs": 0.0,
+      "total_intra_pairs": 8.0,
+      "latent_silhouette": 0.40401638639657483,
+      "rw_mixed_cores": 0.2,
+      "shared_read_copies": 0.0
+    },
+    "subagent_compact": {
+      "leaves": 8.0,
+      "multi_core_count": 4.8,
+      "core_intra_key_cos": 0.6191039470297659,
+      "core_intra_pol_cos": 0.41083188579672303,
+      "core_intra_func_cos": 0.5462087282498809,
+      "min_intra_key_cos": 0.1971216659417625,
+      "neg_key_pairs": 0.0,
+      "total_intra_pairs": 7.2,
+      "latent_silhouette": 0.3969204387805163,
+      "rw_mixed_cores": 0.2,
+      "shared_read_copies": 2.6
+    },
+    "subagent_balanced": {
+      "leaves": 7.6,
+      "multi_core_count": 5.0,
+      "core_intra_key_cos": 0.59023061257111,
+      "core_intra_pol_cos": 0.40449439564972617,
+      "core_intra_func_cos": 0.5252229394465806,
+      "min_intra_key_cos": 0.17664924786232697,
+      "neg_key_pairs": 0.0,
+      "total_intra_pairs": 8.0,
+      "latent_silhouette": 0.40401638639657483,
+      "rw_mixed_cores": 0.2,
+      "shared_read_copies": 15.2
+    }
+  },
+  "retail_proto": {
+    "partition_6": {
+      "coverage": 0.6914092664092664,
+      "probe_hits": 44,
+      "probe_n": 64
+    },
+    "scoped_auto": {
+      "coverage": 0.726061776061776,
+      "probe_hits": 44,
+      "probe_n": 64
+    },
+    "subagent_core_only": {
+      "coverage": 0.7827220077220077,
+      "probe_hits": 50,
+      "probe_n": 64
+    },
+    "subagent_balanced": {
+      "coverage": 0.8751930501930502,
+      "probe_hits": 57,
+      "probe_n": 64
+    }
+  },
+  "airline_proto": {
+    "partition_6": {
+      "coverage": 0.6318471337579618,
+      "probe_hits": 31,
+      "probe_n": 50
+    },
+    "scoped_auto": {
+      "coverage": 0.6670063694267516,
+      "probe_hits": 33,
+      "probe_n": 50
+    },
+    "subagent_core_only": {
+      "coverage": 0.6840764331210191,
+      "probe_hits": 33,
+      "probe_n": 50
+    },
+    "subagent_balanced": {
+      "coverage": 0.784968152866242,
+      "probe_hits": 36,
+      "probe_n": 50
+    }
+  },
+  "car_arms": {
+    "scoped_car_dev": {
+      "leaves": 29,
+      "copies": 0,
+      "fresh_per_ep": 1414.25,
+      "fresh_per_call": 156.5672940060098,
+      "switches": 2660,
+      "zero_switch_rate": 0.526942913035746,
+      "switch_lcp_ratio": 0.15316168577909242,
+      "mean_width": 2.7630871421793453,
+      "core_intra_key_cos": 0.2539596681043235,
+      "core_intra_pol_cos": 0.2195602011563433,
+      "latent_silhouette": -0.2872232845676424,
+      "rw_mixed_cores": 11,
+      "subsystem_purity": 0.8421052631578947,
+      "peak_tokens": 718
+    },
+    "subagent_zero_trace": {
+      "leaves": 39,
+      "copies": 30,
+      "fresh_per_ep": 2384.0142857142855,
+      "fresh_per_call": 263.9269334176815,
+      "switches": 4158,
+      "zero_switch_rate": 0.26053707985061353,
+      "switch_lcp_ratio": 0.13216899704740412,
+      "mean_width": 3.2600031630555115,
+      "core_intra_key_cos": 0.686219898572429,
+      "core_intra_pol_cos": 0.5917864897990037,
+      "latent_silhouette": 0.04556091544492297,
+      "rw_mixed_cores": 0,
+      "subsystem_purity": 1.0,
+      "peak_tokens": 854
+    },
+    "subagent_core_only": {
+      "leaves": 32,
+      "copies": 0,
+      "fresh_per_ep": 1685.82,
+      "fresh_per_call": 186.63197849122253,
+      "switches": 3390,
+      "zero_switch_rate": 0.39711897563578163,
+      "switch_lcp_ratio": 0.14567874509062,
+      "mean_width": 2.3879487585007118,
+      "core_intra_key_cos": 0.6499209271987946,
+      "core_intra_pol_cos": 0.5077639298809945,
+      "latent_silhouette": 0.05049998795668709,
+      "rw_mixed_cores": 0,
+      "subsystem_purity": 0.9444444444444444,
+      "peak_tokens": 854
+    },
+    "subagent_flat_order": {
+      "leaves": 32,
+      "copies": 14,
+      "fresh_per_ep": 1828.0757142857142,
+      "fresh_per_call": 202.380673730824,
+      "switches": 2843,
+      "zero_switch_rate": 0.49439800818068647,
+      "switch_lcp_ratio": 0.11584858676503257,
+      "mean_width": 2.8062628499130158,
+      "core_intra_key_cos": 0.6499209271987946,
+      "core_intra_pol_cos": 0.5077639298809945,
+      "latent_silhouette": 0.05049998795668709,
+      "rw_mixed_cores": 0,
+      "subsystem_purity": 0.9444444444444444,
+      "peak_tokens": 1219
+    },
+    "subagent_full": {
+      "leaves": 32,
+      "copies": 14,
+      "fresh_per_ep": 1420.9185714285713,
+      "fresh_per_call": 157.3055511624229,
+      "switches": 2843,
+      "zero_switch_rate": 0.49439800818068647,
+      "switch_lcp_ratio": 0.36125533633321794,
+      "mean_width": 2.8062628499130158,
+      "core_intra_key_cos": 0.6499209271987946,
+      "core_intra_pol_cos": 0.5077639298809945,
+      "latent_silhouette": 0.05049998795668709,
+      "rw_mixed_cores": 0,
+      "subsystem_purity": 0.9444444444444444,
+      "peak_tokens": 1219
+    }
+  }
+}

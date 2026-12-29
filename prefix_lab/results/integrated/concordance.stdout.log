@@ -1,0 +1,4 @@
+gpt-4o-airline.json Counter({'instruction': 148}) 0.9576743434602635 [{'tool': 'get_user_details', 'fields': 'address', 'n': 30}]
+sonnet-35-new-airline.json Counter({'instruction': 296}) 0.9576743434602635 [{'tool': 'get_user_details', 'fields': 'address', 'n': 46}]
+gpt-4o-retail.json Counter({'instruction': 24, 'outputs': 4, 'actions': 4}) 0.9631020635626889 [{'tool': 'get_user_details', 'fields': 'address', 'n': 95}]
+sonnet-35-new-retail.json Counter({'instruction': 48, 'outputs': 8, 'actions': 8}) 0.9631020635626889 [{'tool': 'get_user_details', 'fields': 'address', 'n': 107}]

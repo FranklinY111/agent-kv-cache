@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/sierra-research/tau-bench",
+  "revision": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "raw_url_prefix": "https://raw.githubusercontent.com/sierra-research/tau-bench/59a200c6d575d595120f1cb70fea53cef0632f6b/historical_trajectories/",
+  "license": "MIT Copyright (c) 2024 Sierra, see ../tau/LICENSE",
+  "scope": "Original tau-bench historical logs. Inert data only.",
+  "files": [
+    {
+      "path": "historical_trajectories/gpt-4o-airline.json",
+      "size": 4114038
+    },
+    {
+      "path": "historical_trajectories/gpt-4o-retail.json",
+      "size": 10813408
+    },
+    {
+      "path": "historical_trajectories/sonnet-35-new-airline.json",
+      "size": 10888682
+    },
+    {
+      "path": "historical_trajectories/sonnet-35-new-retail.json",
+      "size": 26544890
+    }
+  ]
+}

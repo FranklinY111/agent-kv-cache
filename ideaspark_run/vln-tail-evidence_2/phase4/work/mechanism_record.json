@@ -1,0 +1,179 @@
+{
+  "contract_version": 2,
+  "candidate_sha256": "40d87b4cf264d48a6cc235cb0ed6871f5ed2438474b96a2fb19de673b8212450",
+  "sources": {
+    "core_mechanism": "Consider an intermediate instruction to pass a landmark, take the opening nearest the speaker's preferred picture or vase, then continue to a stated stopping place. Let I be the explicit alternative descriptions still allowed by the instruction and any answer, S_d the finite set of possible ground-plane landmark centers for d in I from coarse detections, and b(x) the set of nearest mapped opening centers to x by Euclidean distance, keeping ties. Navigate if the union of b(x) across all remaining candidates is a singleton and every support is populated. Otherwise form directed rivals (x,y) within each S_d whose combined exit set has more than one member, including self-pairs at ties. For camera call a, define V_a(x) by projection into the calibrated horizontal field with an unobstructed ray on the observed map, and θ_a(x) as the predicted azimuth from that pose. Set W_a(x,y) to one if V_a(x) holds and circular separation between θ_a(x) and θ_a(y) exceeds twice ε, the bearing error allowance chosen on disjoint calibration walks, and zero otherwise. Under bounded error a positive bearing from x then excludes y by the triangle inequality, while silence excludes nothing. For each d, among affordable sequences p of distinct views, lexicographically maximize the ascending sorted list of min(m+1, sum over a in p of W_a(x,y)) across its directed rivals, then minimize calls and then travel, where m is a nonnegative missed-view allowance selected on development walks. This favors backup opportunities for the least covered rivals without treating visibility as a promised detection. Execute a common best first view if available, otherwise clarify intent when possible, and recompute after each actual return.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES\nObservation-model — A prefix from a fixed walk supplies front RGB-D, calibration, poses and an online map. The view archive is path-dependent, and subsequent reads are policy-selected. Neither a failed read nor a missing detection proves absence.\nScope — Use route clauses with explicitly named possible descriptions and a nearest-opening relation. A user can identify the intended description without knowing the geometry because it is a private preference recorded before execution.\nGeometric support — A true landmark needs a coarse point whose projection agrees with positive bearings and whose nearest exit is correct. Measured depth and pose make this plausible for distinctive indoor landmarks, while occlusion, calibration error and missing proposals remain failure modes.\nSightline prediction — untested — falsification target. Projected bearing separation may predict useful view combinations better than raw visibility because two similarly visible points can still lie almost on the same ray.\nEstimand — Within each predeclared held-out fork stratum, estimate the paired mean difference in indicators of ordered route completion within budget and the paired mean difference in questions per start, averaging variants within fork and then forks equally. These are conditional comparisons, with failures retained, and say nothing about tail frequency.\nBLOCK 2 — NAIVE-BASELINE AUDIT\nAsk immediately on ambiguous clauses, then retrieve or visit the affordable unused view showing the most candidate points for that description and navigate once their nearest exit agrees. Branch (i) fails because visible candidates can project inside the same bearing tolerance across many redundant views, and different interpretations can require the same physical exit. Generic test selection needs an outcome table. Here it must be built from uncertain camera projections, asymmetric silence and pose-dependent return costs, with a user who can disclose only the description. The proposed contribution is this coupling and its use to defer questions. The finite search itself is conventional.\nBLOCK 3 — DESIGN RATIONALE\nThe same rival-location pairs specify both what a positive observation settles and which view is worth requesting, so separate history and dialogue planners would duplicate the decision state. An unresolved-predicate list can keep every task condition open after the exit is already fixed, and an instance-count split can reward distinctions entirely within an exit. A generic belief policy or cost-weighted trajectory reward leaves the construction of the sightline relation unspecified.",
+    "core_mechanism_steps": "1. In Habitat-Sim replay a common R2R-CE approach with front RGB-D and measured poses. Build a graph of visited poses and traversed segments. At the decision pause, have frozen Qwen2.5-VL-7B-Instruct greedily mark visible navigable openings by floor pixels and parse explicitly named alternatives and coarse nouns. Back-project valid pixels to local exit waypoints and connect each by a straight observed free segment from the pause pose. Keep world coordinates fixed during inspection.\n2. Index prefix frames using the same frozen model with only each coarse noun, retaining every valid box-center pixel with depth, back-projected to the floor plane via intrinsics and pose. Use those points as initial S_d for each matching noun. Apply the detail-reading rule in step 6 to the current view for free. Invalid schema, empty support, fewer than two usable openings at a fork, or contradictory updates terminate unresolved. Count these failures.\n3. List Retrieve(i) for each archived frame i, Observe(h) for new headings here, and Explore(v,h) for a trip to a visited approach pose v with a final view facing h. Snap headings toward remaining points to the nearest simulator turn increment, rounding halfway ties toward increasing heading modulo a full turn. Deduplicate identical pose and heading within a sequence and retire a tried viewpoint even on silence. Use measured bearings for archived cameras and planned bearings for new ones. Test occlusion against observed obstacle segments from depth at camera height, treating unknown space as provisionally clear and coincident camera-point pairs as uninformative with W zero for either endpoint.\n4. Enumerate finite sequences including empty up to remaining budget B, a vector of caps on total skill calls, recall calls, new views, translated metres and questions set before evaluation from development routes. Every call consumes a turn. Charge new views for Observe and Explore, and count the length of graph walks for Explore and Navigate. Use shortest walks on the observed graph, updating the simulated pose only for physical calls. Before fitting each sequence, reserve a turn and a question for Ask whenever several descriptions remain, Ask is enabled and question capacity remains. For each d require the sequence, any reserved Ask and a final Navigate from the resulting pose through the pause point to fit B for each possible exit for d, checking exits separately. Include the return to the pause point in the travel tie-break. Keep all first calls tied under the sequence ranking. An empty winning sequence or infeasible problem supplies no first view.\n5. If the exit is settled, issue Navigate subject to actual remaining budget. Otherwise intersect best first-view sets across I and break ties by fixed tool name then pose, heading and frame order. On empty intersection with multiple descriptions, Ask which named description was meant if affordable, map the scripted response to its sole d and replan. A refusal leaves I intact and disables further questions. With no common view and no usable question, stop unresolved. Use the same rule for a singleton I with Ask disabled.\n6. Execute the chosen visual call, debit actual costs and request a box or unknown for each detailed description from that single image with the frozen model. Use the horizontal box-center bearing in the actual camera frame. For that description retain points whose circular distance from the measured bearing is at most ε, including equality, and preserve coincident points as unknown. Missing, multiple or invalid boxes for a description leave its support intact. Refresh pose and map after motion, then return to the exit test. Replan on blocked motion with the attempted call spent and failed segment disabled.\n7. Execute the chosen exit by following the graph back to the pause and moving to its waypoint with the shared turn-and-forward controller. Continue the remaining route clause with the same greedy image-to-floor-waypoint or stop policy and remaining B in every arm. Log actual poses, stops and charges for independent scoring. Budget exhaustion before completion fails.",
+    "gap_closure": [
+      {
+        "gap": "When a spatial relation and a user preference jointly determine the next branch, can the navigator obtain enough information to commit within budget without asking the user to supply a route, even when recall returns no useful evidence, as can happen at NavProbe's retrieval limit? — stakes: Treating a failed lookup as evidence of absence can eliminate the correct route, while repeated requests for a fact the user cannot supply consume the interaction budget.",
+        "main_pattern": "structural_prior_encoding",
+        "sub_pattern_not_applicable_reason": "",
+        "sub_pattern": "C13 (Encode Structure by Construction)",
+        "companion_pattern": null,
+        "how_closed": "NavProbe can finalize task-state updates at the retrieval limit with questions still open (C2). A partial answer may still be useful. Forcing the first retrieval to return unknown is a stronger stress condition introduced in our experiment. After a miss the controller retains all rival locations and checks whether any remaining sightline starts a best affordable search for every plausible intent. If the searches diverge, it can ask which landmark the user meant. Corpus support for interactive VLN is thin, with graph connectivity the relevant analogue."
+      }
+    ],
+    "falsification_prediction": "In Habitat-Sim use scene-disjoint R2R-CE prefixes with a small hand-checked set of alternate reachable continuations, clear, same-exit and different-exit instructions, and a scripted intent-only respondent, comparing frozen Qwen2.5-VL-7B-Instruct under free skill choice, fact records, records with unresolved conditions, the naive policy and this controller with matched sensors, skill interfaces and B. Have independent annotators check landmark identities, portal crossings, ordered route checkpoints and terminal regions from simulator geometry, keeping all scoring fields private and scoring actual ordered crossings followed by a stop in the required region. Clone identical prefixes, vary only the hidden preference until asked, pair decisive answers with equally formatted incidental preference changes that leave the required exit unchanged, and separately force the first Retrieve to return unknown for every arm that calls it. Predict fewer questions without lower completion than immediate clarification on same-exit forks, higher completion than visibility ranking on the forced-miss condition, and more pairs completing both variants with the correct changed or preserved exit than under free choice. For the negative control permute the predicted W rows across available cameras within skill type at each planning state using a fixed shared random ordering, keeping actual bearings, feasibility and updates intact, and reject the sightline explanation if completion on missed-lookup forks with differing view geometries does not fall. In a matched control, replace only the intersection of best first-view sets with their union, retain W, tie-breaking, reservations, the exit test, fallback, observations, paired starts and B, and compare ordered completion and questions per start on the same forks, especially those with disjoint nonempty sets before any call, where a tie on both outcomes would leave the benefit of requiring agreement across replies unestablished."
+  },
+  "claim_step_map": [
+    {
+      "claim": "Nearest exits preserve ties and need unanimity across populated supports",
+      "established_by": "S2, S3, S5",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Positive bounded-error readings exclude separated rivals, while silence alone deletes nothing. If both points survived, circular triangle inequality would give gap ≤2ε, contradicting W=1.",
+      "established_by": "S3, S6",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Directed sightlines cover cross-exit rivals and reward backups up to m+1 for the weakest counts first.",
+      "established_by": "S3, S4",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Separate return reserves protect the planned fork exit for each possible preference on the current graph.",
+      "established_by": "S4",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Intersection defers questions when an optimal first call is shared. Empty intersection triggers the preference fallback when available, even if no view remains for any answer.",
+      "established_by": "S4, S5",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "The reply supplies a description only and an observed return drives replanning.",
+      "established_by": "S5, S6",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Fewer questions without lost completion, better recovery than visibility ranking and selective response to changed answers.",
+      "established_by": "S5, S6, S7",
+      "strength_grade": "empirical",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    }
+  ],
+  "dataflow": [
+    {
+      "step": "S1",
+      "verbatim_step_quote": "1. In Habitat-Sim replay a common R2R-CE approach with front RGB-D and measured poses. Build a graph of visited poses and traversed segments. At the decision pause, have frozen Qwen2.5-VL-7B-Instruct greedily mark visible navigable openings by floor pixels and parse explicitly named alternatives and coarse nouns. Back-project valid pixels to local exit waypoints and connect each by a straight observed free segment from the pause pose. Keep world coordinates fixed during inspection.",
+      "consumes": [
+        "Synthetic RGB-D pixel and depth tuples, pinhole intrinsics, measured prefix poses and parsed instruction"
+      ],
+      "produces": [
+        "Metric graph G, exits E ⊂ ℝ², descriptions I and nouns"
+      ],
+      "note": "Back-project the two synthetic portal detections. The chain A–B–C–P has shortest distances |Δy|.",
+      "status": "instantiated"
+    },
+    {
+      "step": "S2",
+      "verbatim_step_quote": "2. Index prefix frames using the same frozen model with only each coarse noun, retaining every valid box-center pixel with depth, back-projected to the floor plane via intrinsics and pose. Use those points as initial S_d for each matching noun. Apply the detail-reading rule in step 6 to the current view for free. Invalid schema, empty support, fewer than two usable openings at a fork, or contradictory updates terminate unresolved. Count these failures.",
+      "consumes": [
+        "G,E,I, coarse pixels with depth, current details"
+      ],
+      "produces": [
+        "One finite S_d ⊂ ℝ² per description or unresolved"
+      ],
+      "note": "Apply S6 to the free image. Reject malformed top-level schema or inconsistent supports. An invalid individual detail box counts as unknown.",
+      "status": "instantiated"
+    },
+    {
+      "step": "S3",
+      "verbatim_step_quote": "3. List Retrieve(i) for each archived frame i, Observe(h) for new headings here, and Explore(v,h) for a trip to a visited approach pose v with a final view facing h. Use headings toward remaining points snapped to the simulator turn increment. Deduplicate identical pose and heading within a sequence and retire a tried viewpoint even on silence. Use measured bearings for archived cameras and planned bearings for new ones. Test occlusion against observed obstacle segments from depth at camera height, treating unknown space as provisionally clear and coincident camera-point pairs as uninformative with W zero for either endpoint.",
+      "consumes": [
+        "G, S_d, pose archive, current pose, seen set, ε, calibration"
+      ],
+      "produces": [
+        "Finite tool tuples a, directed rivals R_d ⊆ S_d², W_d in {0,1}^(|a|×|R_d|)"
+      ],
+      "note": "Use b(x)=all nearest exits. Build rays on a clear map, suppress coincident endpoints, snap new headings. Halfway ties can round to even or toward the increasing heading.",
+      "status": "instantiated"
+    },
+    {
+      "step": "S4",
+      "verbatim_step_quote": "4. Enumerate finite sequences including empty up to remaining budget B, a vector of caps on total skill calls, recall calls, new views, translated metres and questions set before evaluation from development routes. Every call consumes a turn. Charge new views for Observe and Explore, and count the length of graph walks for Explore and Navigate. Use shortest walks on the observed graph, updating the simulated pose only for physical calls. For each d reserve an affordable Ask if ambiguity remains and the question budget permits, plus a final Navigate from the resulting pose through the pause point to each possible exit for d, checking alternatives separately. Keep all first calls tied under the sequence ranking. An empty winning sequence or infeasible problem supplies no first view.",
+      "consumes": [
+        "W_d, G, B in ℝ⁵, m, Ask availability"
+      ],
+      "produces": [
+        "Per-d optimal first-call sets F_d"
+      ],
+      "note": "Enumerate distinct viewpoints. Check every possible exit separately with a return and Navigate. For |I|>1 test reserving an enabled Ask before fitting p versus charging only if it still fits. Compare sorted capped coverage, negative length, negative travel with and without the return leg.",
+      "status": "instantiated"
+    },
+    {
+      "step": "S5",
+      "verbatim_step_quote": "5. If the exit is settled, issue Navigate subject to actual remaining budget. Otherwise intersect best first-view sets across I and break ties by fixed tool name then pose, heading and frame order. On empty intersection with multiple descriptions, Ask which named description was meant if affordable, map the scripted response to its sole d and replan. A refusal leaves I intact and disables further questions. With no common view and no usable question, stop unresolved. Use the same rule for a singleton I with Ask disabled.",
+      "consumes": [
+        "S_d, E, F_d, B, intent answer or refusal"
+      ],
+      "produces": [
+        "Navigate, visual call, Ask with updated I or unresolved"
+      ],
+      "note": "Test the singleton union first. Otherwise choose the first sorted member of the intersection, or use the prescribed fallback.",
+      "status": "instantiated"
+    },
+    {
+      "step": "S6",
+      "verbatim_step_quote": "6. Execute the chosen visual call, debit actual costs and request a box or unknown for each detailed description from that single image with the frozen model. Use the horizontal box-center bearing in the actual camera frame. Retain points within ε of that bearing for the corresponding description, preserving coincident points as unknown. Missing, multiple or invalid boxes for a description leave its support intact. Refresh pose and map after motion, then return to the exit test. Replan on blocked motion with the attempted call spent and failed segment disabled.",
+      "consumes": [
+        "Actual pose, charged visual result, bearing β, S_d, ε, G, B"
+      ],
+      "produces": [
+        "Updated S_d, pose, G, retired viewpoints, B → S5 exit test then S3 if needed"
+      ],
+      "note": "Test circular distance ≤ ε and < ε separately. Retire silence without deleting. Failed motion spends its call and removes the failed segment.",
+      "status": "instantiated"
+    },
+    {
+      "step": "S7",
+      "verbatim_step_quote": "7. Execute the chosen exit by following the graph back to the pause and moving to its waypoint with the shared turn-and-forward controller. Continue the remaining route clause with the same greedy image-to-floor-waypoint or stop policy and remaining B in every arm. Log actual poses, stops and charges for independent scoring. Budget exhaustion before completion fails.",
+      "consumes": [
+        "Unique exit, shortest path via pause, B, fixed continuation outputs"
+      ],
+      "produces": [
+        "Actual ordered crossing, Stop, costs and completion indicator"
+      ],
+      "note": "The synthetic exit waypoint lies in the terminal region. A separate scripted Stop consumes the last call.",
+      "status": "instantiated"
+    }
+  ],
+  "dataflow_status": "stale_since_revision",
+  "regime_notes": [],
+  "limits": "Source record, not proof. Final independent review checks semantic correspondence.",
+  "revision_changed_fields": [
+    "core_mechanism_steps",
+    "falsification_prediction",
+    "gap_closure"
+  ],
+  "authority": "sources (the post-revision candidate) are the authority; dataflow and claim_step_map trace the PRE-revision design and must not be used where they disagree with sources.",
+  "post_revision_evidence": {
+    "dataflow": "Steps 1–2 supply openings, supports, poses and the graph. Step 3 supplies camera rays for directed W. Step 4 changes ‘reserve an affordable Ask’ to ‘Before fitting each sequence, reserve a turn and a question’. For r=1 when ambiguity, enablement and capacity coincide, otherwise 0, feasibility needs |p|+r+1 turns plus the separate tool limits and enough travel for p, return and each alternative exit individually. Rank by sorted capped coverage, then calls and return-inclusive travel. Steps 5–6 consume tied first calls and actual returns. Step 7 logs movement and stops. The unchanged compute budget leaves GPU time unknown. The extra control adds paired runs, and enumerating k distinct calls among N options can require N!/(N−k)! ordered trials before pruning.",
+    "dry_run": "I executed Python geometry, sequence enumeration and updates on illustrative inputs only. Pause (0,0), exits (±1,1), S1=(±0.15,−2), S2=(±0.15,−2.5), clear 100° fields, ε=3°, m=1, B=(4 turns,2 recalls,0 new views,2 m,1 question). Available archived A=(0,−1), C=(0,−0.5) face south, with A first in the fixed order. Both have W=(1,1) per description. AC and CA tie at (2,2), leaving {A,C} for both. An unknown A preserves both supports. C still fits with reserved Ask and Navigate. Supplying each left point’s bearing leaves only L for both, allowing navigation over √2 m with zero questions. This tests the decision rule, without executing Habitat, a model or a route completion trial.",
+    "degenerate_probes": "With the same illustrative caps, S2 instead at y=−4 and north-facing B at (0,−5) replacing C, Python returned {A} for S1 and {B} for S2. Intersection asks, union selects a camera. Swapping the two W rows for S1 alone changed its choice to B. A lone equidistant point yields a zero self-pair and no winning first call. Coincidence at A zeroed all its affected entries. At 359° and 5° separation equals 2ε, so W=0 and a 2° reading retains both. Silence never removes a point. These conditional cases do not guarantee that a planned view will produce a detection.",
+    "claim_step_map": "For an actual positive z within ε of x, circular distance d(z,y) ≥ d(x,y)−d(z,x) > ε whenever W=1. This justifies step 6 given correct bearings and support. Steps 3–4 rank prospective distinctions and preserve alternatives after a miss. Step 5 defers Ask only for a shared best first view while the exit is unresolved, or navigates once every populated support agrees. Step 7 and private annotations measure ordered completion. Question savings, response to preference changes and gains over visibility remain predictions. Nothing here estimates tail frequency."
+  }
+}

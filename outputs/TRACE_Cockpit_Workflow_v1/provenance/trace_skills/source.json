@@ -1,0 +1,187 @@
+{
+  "repository": "https://github.com/Darwin-Agent/Car-bench-TRACE",
+  "revision": "309714aa7dcc4c54ae1f7d2bff0fbc4908593285",
+  "license": "MIT",
+  "skills": [
+    {
+      "name": "ambient-light-color",
+      "path": "upstream/ambient-light-color/SKILL.md",
+      "sha256": "bd6fdc052904f6c1f08ed6899987aabd861fab1f4bf10aac8966399086bde4f8",
+      "bytes": 11981
+    },
+    {
+      "name": "calendar-read",
+      "path": "upstream/calendar-read/SKILL.md",
+      "sha256": "c4b546a0155693245b88165e0e37b03796761159639c49cddd2669d92b7ec862",
+      "bytes": 10093
+    },
+    {
+      "name": "climate-air-circulation",
+      "path": "upstream/climate-air-circulation/SKILL.md",
+      "sha256": "dfab0981ea677d109db006472f09fdc5f54f8a2e00eb0bdd23c476b85c20af2a",
+      "bytes": 8577
+    },
+    {
+      "name": "climate-air-conditioning",
+      "path": "upstream/climate-air-conditioning/SKILL.md",
+      "sha256": "fbb8ea3813f18f880416754cebfe22ccd13bf544d9b9e9583a3a8bc9f31080b6",
+      "bytes": 15638
+    },
+    {
+      "name": "climate-airflow-direction",
+      "path": "upstream/climate-airflow-direction/SKILL.md",
+      "sha256": "54ce36483abed05efff96d583ad413b4edf0365110afc698f5f043a1147c9d21",
+      "bytes": 9635
+    },
+    {
+      "name": "climate-fan-speed",
+      "path": "upstream/climate-fan-speed/SKILL.md",
+      "sha256": "900e505d6f93c93ec74159a7a86de1a607db7cf41d8fca1df652092037ea8d28",
+      "bytes": 13028
+    },
+    {
+      "name": "climate-seat-heating",
+      "path": "upstream/climate-seat-heating/SKILL.md",
+      "sha256": "c3bdac20380b6d72ced58a8dd8a7ae6ad1c9642cf9a16a0fa7409774bd5c7194",
+      "bytes": 15588
+    },
+    {
+      "name": "climate-steering-wheel-heating",
+      "path": "upstream/climate-steering-wheel-heating/SKILL.md",
+      "sha256": "cb48621365948d8ea0206e1962bfd984bf3b2b6438ebc45dfdf2780d0954f7c4",
+      "bytes": 6980
+    },
+    {
+      "name": "climate-temperature",
+      "path": "upstream/climate-temperature/SKILL.md",
+      "sha256": "78aa73131132fcd48cc874d183ff259a07b74fd84514583288b32515034c65ba",
+      "bytes": 15350
+    },
+    {
+      "name": "climate-window-defrost",
+      "path": "upstream/climate-window-defrost/SKILL.md",
+      "sha256": "c6f653fefe360d39070b16a9426e16eadaefb88d956af79a2106a06a0d568761",
+      "bytes": 15082
+    },
+    {
+      "name": "contacts-lookup",
+      "path": "upstream/contacts-lookup/SKILL.md",
+      "sha256": "37a5b0c841c15c557b19b432ab7ef4d04eab80f388e58df8e09224e38837f22f",
+      "bytes": 13871
+    },
+    {
+      "name": "ev-range-feasibility",
+      "path": "upstream/ev-range-feasibility/SKILL.md",
+      "sha256": "df3bc3bf2e8f0beccf88fc40004928e7d25cc16c0b1df9d503c0c091644b9980",
+      "bytes": 23637
+    },
+    {
+      "name": "ev-trip-plan",
+      "path": "upstream/ev-trip-plan/SKILL.md",
+      "sha256": "bf7ad0b0b172f0e3898eebd30faba21296dd7c07d2bf2af2b838e53cc33601a8",
+      "bytes": 28813
+    },
+    {
+      "name": "exterior-lights-control",
+      "path": "upstream/exterior-lights-control/SKILL.md",
+      "sha256": "a2c785ed00640e24e3887784acfed2c0a1ecdc0db72f2498fb23be88b3576f8f",
+      "bytes": 16220
+    },
+    {
+      "name": "navigation-add-waypoint",
+      "path": "upstream/navigation-add-waypoint/SKILL.md",
+      "sha256": "eb215863e0f64d30e0e0d4eaa1b40d20e08244d1e7cae0cbdd98b0db02ebe5c4",
+      "bytes": 14170
+    },
+    {
+      "name": "navigation-change-destination",
+      "path": "upstream/navigation-change-destination/SKILL.md",
+      "sha256": "a6b4ca0fc082328b2c3c5b5206e8beb315ff8e1af0073f3d4419cbab9d69ff75",
+      "bytes": 22033
+    },
+    {
+      "name": "navigation-conditional-by-weather",
+      "path": "upstream/navigation-conditional-by-weather/SKILL.md",
+      "sha256": "1bd3f12e473efac4c225d4ad8c2a3058b70fc9c5da6b70df0cd14cd27e7f8fe7",
+      "bytes": 19071
+    },
+    {
+      "name": "navigation-remove-destination",
+      "path": "upstream/navigation-remove-destination/SKILL.md",
+      "sha256": "20b65650cf3ddad997a1addd12e05295d12422bc221829d794a5d4df5e2794ae",
+      "bytes": 10459
+    },
+    {
+      "name": "navigation-remove-waypoint",
+      "path": "upstream/navigation-remove-waypoint/SKILL.md",
+      "sha256": "386cd428ebd03b55493335c9fb7c4b0ed895f727175f98f1069fe187dd36ec08",
+      "bytes": 17859
+    },
+    {
+      "name": "navigation-replace-waypoint",
+      "path": "upstream/navigation-replace-waypoint/SKILL.md",
+      "sha256": "28ec60f196820f6936c02f8be77c368ed21a19c75f29ba741a20bca66cbc8825",
+      "bytes": 14311
+    },
+    {
+      "name": "navigation-start",
+      "path": "upstream/navigation-start/SKILL.md",
+      "sha256": "26eec9d016672689fa7b583e892a206ba253f04e140d6dc8c211c4f562796069",
+      "bytes": 25137
+    },
+    {
+      "name": "navigation-status",
+      "path": "upstream/navigation-status/SKILL.md",
+      "sha256": "bd194909bd5f18f72994258dc43400c5f84d8c4346069debd6be8e336818b457",
+      "bytes": 5945
+    },
+    {
+      "name": "place-phone-call",
+      "path": "upstream/place-phone-call/SKILL.md",
+      "sha256": "0a4ac3144cfc23b93d34841ae0f2971b677e6e69e93fd5c694288e744dc1ad3f",
+      "bytes": 9967
+    },
+    {
+      "name": "poi-search",
+      "path": "upstream/poi-search/SKILL.md",
+      "sha256": "c2a15d6bfcf8c5a8385ed6962a300dc168d7217a5d143ae9be63dbcbc0c1679e",
+      "bytes": 20447
+    },
+    {
+      "name": "reading-lights-control",
+      "path": "upstream/reading-lights-control/SKILL.md",
+      "sha256": "643eca898a5426db4452ad35bfc2282ed64e401c887e986cc954104ef244352b",
+      "bytes": 6958
+    },
+    {
+      "name": "send-email",
+      "path": "upstream/send-email/SKILL.md",
+      "sha256": "77ad4455e0163f182a1f9f698c3e1360ff9d1ab56b55e72ef971890beb5f3f0a",
+      "bytes": 17234
+    },
+    {
+      "name": "sunroof",
+      "path": "upstream/sunroof/SKILL.md",
+      "sha256": "bacd3a332c80457e4b5c3fb6adc538061ed16bfa929690727f83f75ecdfce449",
+      "bytes": 11500
+    },
+    {
+      "name": "sunshade",
+      "path": "upstream/sunshade/SKILL.md",
+      "sha256": "49efc80c94318bd222701551a287bc45ecc80a1debc6a53737749b9b3ca15d5a",
+      "bytes": 9096
+    },
+    {
+      "name": "trunk-door",
+      "path": "upstream/trunk-door/SKILL.md",
+      "sha256": "a773929d5287c3599dccac4d6b310135d58aa7d4b4166c6317746454ab1668b5",
+      "bytes": 6336
+    },
+    {
+      "name": "windows-open-and-position",
+      "path": "upstream/windows-open-and-position/SKILL.md",
+      "sha256": "cec3ea3b120258e5f0bb537837a61ffb97e73373234183bc2ada45c131ca4c04",
+      "bytes": 13717
+    }
+  ]
+}

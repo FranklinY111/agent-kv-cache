@@ -1,0 +1,73 @@
+{
+  "placement": {
+    "early": {
+      "calls": 32,
+      "input": 102901,
+      "hit": 9568,
+      "new": 93333
+    },
+    "late": {
+      "calls": 32,
+      "input": 102901,
+      "hit": 84570,
+      "new": 18331
+    },
+    "late_filtered": {
+      "calls": 32,
+      "input": 101092,
+      "hit": 84339,
+      "new": 16753
+    },
+    "pp": {
+      "calls": 32,
+      "input": 100918,
+      "hit": 84422,
+      "new": 16496
+    }
+  },
+  "slots": {
+    "widths": {
+      "1": 152,
+      "2": 65,
+      "3": 9
+    },
+    "input_tokens": 1498695,
+    "cached_tokens": {
+      "3": {
+        "naive_lru": 545062,
+        "lru": 545062,
+        "pin_lru": 584146,
+        "pin_length": 584146,
+        "pinned_control_plus_freq_aware": 584146
+      },
+      "4": {
+        "naive_lru": 907176,
+        "lru": 907176,
+        "pin_lru": 911991,
+        "pin_length": 1007006,
+        "pinned_control_plus_freq_aware": 1007006
+      },
+      "5": {
+        "naive_lru": 1081961,
+        "lru": 1081961,
+        "pin_lru": 1081961,
+        "pin_length": 1158356,
+        "pinned_control_plus_freq_aware": 1209605
+      },
+      "6": {
+        "naive_lru": 1241914,
+        "lru": 1241914,
+        "pin_lru": 1241914,
+        "pin_length": 1346135,
+        "pinned_control_plus_freq_aware": 1346135
+      },
+      "9": {
+        "naive_lru": 1426980,
+        "lru": 1426980,
+        "pin_lru": 1426980,
+        "pin_length": 1426980,
+        "pinned_control_plus_freq_aware": 1426980
+      }
+    }
+  }
+}

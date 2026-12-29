@@ -1,0 +1,14 @@
+{
+  "retail": {
+    "calls": 10360,
+    "decisions": 19188,
+    "tokens": 3144715,
+    "late_branch_savings": 69822
+  },
+  "airline": {
+    "calls": 3925,
+    "decisions": 7128,
+    "tokens": 1283053,
+    "late_branch_savings": 15080
+  }
+}

@@ -1,0 +1,104 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage[CJKmath=true]{xeCJK}
+% CJK main font is resolved at COMPILE time on the actual machine, not baked in at
+% generation time, so a .tex generated on one OS still renders on another (the older
+% Python-side probe hardcoded one OS's font name into the file and broke when moved).
+% Walk a cross-platform priority list and use the first font that exists; AutoFakeBold
+% + AutoFakeSlant give bold/italic CJK even on faces that ship no bold/italic cut.
+\newcommand{\setCJKto}[1]{\setCJKmainfont{#1}[AutoFakeBold=true,AutoFakeSlant=0.2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKto{Noto Sans CJK SC}}{%        % Linux (fonts-noto-cjk); cross-platform if installed
+ \IfFontExistsTF{Source Han Sans SC}{\setCJKto{Source Han Sans SC}}{%   % Adobe 思源黑体; cross-platform
+  \IfFontExistsTF{PingFang SC}{\setCJKto{PingFang SC}}{%               % macOS 10.11+
+   \IfFontExistsTF{Hiragino Sans GB}{\setCJKto{Hiragino Sans GB}}{%    % older macOS
+    \IfFontExistsTF{Microsoft YaHei}{\setCJKto{Microsoft YaHei}}{%     % Windows
+     \IfFontExistsTF{WenQuanYi Micro Hei}{\setCJKto{WenQuanYi Micro Hei}}{% % older Linux
+      \setCJKto{Songti SC}}}}}}}                                       % macOS bottom fallback
+\definecolor{cblue}{HTML}{4C72B0}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+% Let prose-embedded inline math break across lines and absorb small overflows, so simple
+% formulas inserted mid-sentence stop running past the right margin.
+\tolerance=1200
+\emergencystretch=2.5em
+\relpenalty=20
+\binoppenalty=40
+\hfuzz=1pt
+\begin{document}
+
+\section*{导航岔路口的视角选择与澄清提问时机}
+\textbf{方法名称：} Shared First View (SFV)
+\section*{研究动机}
+导航系统即使走完全程、花费很少，也可能忽略了本该让它改道的回答。举个例子，指令要求先经过一个地标，再根据用户更喜欢画还是花瓶，走离所选物品最近的出口，最后到指定地点停下。旧照片可能显示画和花瓶就在同一个出口旁。如果它们分属两个出口，用户可以说出自己喜欢哪件物品，系统还得自己找出它在哪里。查不到图像信息时，两种情况都有可能。
+
+AgenticNav 能按决策地点和朝向调取旧照片，ST-VLN 允许原地环视。借助相机位置、朝向和校准过的深度信息，可以把旧照片和接下来能拍到的画面放在一起比较。固定视觉模型和来路，只改变脚本预设的用户偏好，就能研究更多岔路口。例如，当前画面可能无法唯一确定地标，LandMarkVLN 在干预实验中排除了这类情况。
+
+ESearch-R1 把查图、移动和提问的花费都计入任务得分。即使系统常常先查图，仍有个问题没解决。无论用户会怎么回答，先查哪张图都值得？NavProbe 查完记忆后，即使还有疑问，也能调整下一步目标，但它的导航动作没有给用户表达偏好的渠道。TANDEM 允许用户提示路线或布局，这里用户只能说出地标。ProCompNav 会逐步排除物品，然而几件不同的物品也可能指向同一出口。
+
+系统可以先判断，无论用户偏好哪件物品，再看一眼能否帮助选路，同时留足移动所需的资源。为检验这一点，实验会让第一次查图强制返回未知。系统仍保留所有可能的位置。等各种回答下的最优方案找不到共同的首个视角时，再考虑提问。
+\section*{方法}
+\subsection*{背景}
+\emph{沿相同来路建图，保存图像。}
+\begin{enumerate}[leftmargin=*,start=1]
+  \item 在 Habitat-Sim 中重放相同的 R2R-CE 前段路线。给前置相机的彩色图和深度图建立索引，记录相机标定参数、实测位置和朝向，沿实际走过的路连起各点。在暂停点 P，用冻结权重的 Qwen2.5-VL-7B-Instruct 每次选概率最高的词元，标出可见且可通行的开口处地面像素，从指令读出备选地标描述 I 和类别名。用有效像素和深度定位出口中心 E，沿已观测到的畅通直线连接各出口与 P。检查期间固定坐标系。
+\par\emph{为什么：} 各偏好版本从相同观测出发。返程只沿已知连接规划，系统看不到隐藏地图、路线提示或评分标签。
+\end{enumerate}
+\subsection*{可能的出口}
+\emph{检查剩余候选位置能否确定走哪边。}
+\begin{enumerate}[leftmargin=*,start=2]
+  \item 用同一模型只按类别名查旧图。结合深度、相机标定参数和实测位姿，把每个有效检测框的中心映射到地面。按描述 d 汇集匹配点，记作 \(S_{d}\)。按 第6步（执行选中的调用） 免费检查当前图像中的细节。对每个点按直线距离找最近的出口中心，并列时全部保留。每种描述对应的出口组成 \(E_{d}\)，再合并为 U。若整体回复格式错误、可用出口少于两个、任一候选集合为空或更新产生矛盾，记为未解决并判失败。若 U 里只有一个出口，直接到 第5步（若出口已定）。
+\noindent\emph{对每个候选位置 x，保留 E 中所有并列最近的出口。只有每种描述都有候选位置，且并集 U 里只剩一个出口，才能确定走哪边。}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle b(x)=\underset{e\in E}{\operatorname{arg\,min}}\ \lVert x-e\rVert_2,\qquad E_d=\bigcup_{x\in S_d} b(x),\qquad U=\bigcup_{d\in I} E_d$} \tag{1}
+\end{equation}
+\par\emph{为什么：} 不同物品可能指向同一出口。要选对路，仍需保留真实地标的候选点，其最近出口要正确，投影也要与有效读数相符。
+\end{enumerate}
+\subsection*{预算内的视角规划}
+\emph{按区分候选位置的机会给可行的视角序列排序。}
+\begin{enumerate}[leftmargin=*,start=3]
+  \item 按描述 d 列出有序点对。两点合起来只要有多个可能的最近出口，就列入表中。若一点与几个最近出口等距，也与自身配对。可用 `Retrieve(i)` 查第 i 帧，`Observe(h)` 在原地朝 h 看，或 `Explore(v,h)` 回到走过的位置 v 并朝向 h。新视角瞄准剩余候选点，按模拟器转角步长就近取整，恰好居中则向角度增大的方向取，转满一圈后回绕。排除试过的视角，方案内同一位置和朝向的组合只用一次。旧图用实测位姿，新图用计划位姿。若 x 落在水平视野内，且相机高度上没有已知障碍挡住视线，就预计能看到 x。未知空间暂按畅通处理。用独立的校准路线确定角度容差 \(\epsilon \)。为每种描述建立表 W，每行代表一次可选调用，每列代表一个有序点对。只有预计能看到 x、两点均不与相机重合，且沿较短圆弧计算的方位角差严格大于 \(2\epsilon \)，才给 (x, y) 记分。
+\noindent\emph{若两个位置合起来对应多个最近出口，就把它们按顺序配对。某个位置与多个出口等距时，还要和自身配对。即使只剩这一个位置，也可能无法决定走哪边。}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle R_d=\{(x,y)\in S_d\times S_d\mid |b(x)\cup b(y)|>1\}$} \tag{2}
+\end{equation}
+\noindent\emph{\(\delta \) 取两个方位角之间的较短圆弧。相机 a 预计能看到 x，且角距严格大于 \(2\epsilon \) 时，观测到 x 就有机会排除 y，哪怕 y 被遮挡。相机与任一点重合时，W 取零。}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle W_a(x,y)=\mathbf{1}\!\left\{V_a(x)\ \land\ \delta\bigl(\theta_a(x),\theta_a(y)\bigr)>2\varepsilon\right\}$} \tag{3}
+\end{equation}
+\par\emph{为什么：} 两点都可见，也可能看起来几乎重合。看到 x 有机会排除被遮挡的 y，反过来未必成立。自身配对始终得零分。
+  \item 在开发路线上设定允许漏看的次数 m，取非负整数。同时定好预算 B，限制总调用数、查图数、新视角数、移动米数和提问数。对每种描述 d，枚举不同视角的所有排列方案，包括空方案。若还剩多种描述、允许提问且有提问额度，就为 `Ask` 预留一次调用和一次提问。每用一次工具都占一次调用。查旧图扣一次查图额度，位置不变。原地观察和回访各扣一个新视角。只有实际动作才模拟位姿变化，回访和 `Navigate` 都按已知最短路径计路程。从计划结束位置经 P 前往每个可能出口，分别检查整套方案连同预留提问和最后移动是否都在预算内。按 W 统计各点对有几次区分机会，每对最多计 m + 1 次。将次数从小到大排列，逐项比较，第一处不同以数值较大者胜。并列时先选调用少的，再选含返回 P 在内路程短的。保留所有并列最优方案 \(P_{d}*\) 和它们的首个调用 \(F_{d}\)。空方案和无可行方案都不提供首个调用。
+\noindent\emph{统计序列 p 中每一对位置有几次机会可以区分。每对最多计 m + 1 次，按从小到大排序。依次比较各项，优先给机会最少的配对补充视角。}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle C_d(p)=\operatorname{sort}_{\uparrow}\!\left(\left(\min\left\{m+1,\sum_{a\in p} W_a(x,y)\right\}\right)_{(x,y)\in R_d}\right)$} \tag{4}
+\end{equation}
+\par\emph{为什么：} 优先给最难区分的点对留备用机会，并按已知地图留足返回和出岔路口的预算。途中受阻或后续路程仍可能耗尽资源。
+\end{enumerate}
+\subsection*{共同视角与提问}
+\emph{先看共同的首选视角，找不到时考虑提问，随后更新判断。}
+\begin{enumerate}[leftmargin=*,start=5]
+  \item 若出口已定，按实际剩余预算 B 检查能否调用 `Navigate`。够用就进入 第7步（沿已知路径回到 P），否则判失败。出口未定时，对 I 中所有描述的 \(F_{d}\) 取交集，依次按固定的工具名、位姿、朝向和帧序选一项交给 第6步（执行选中的调用）。若交集为空，包括已无视角可选的情况，只要还有多种描述、允许提问且预算足够，就调用 `Ask` 并扣费。脚本只说出预选描述，I 中只保留这一项。若拒答，保留 I 并关闭提问。重新检查出口并规划。只剩一种描述时也关闭提问。出口仍未定，且既无共同视角又不能提问时，停止并记为未解决。
+\noindent\emph{对每种描述，先比较区分能力，再比较调用次数和行程。取出所有并列最优方案的首个调用，空方案不提供调用。若交集 F 非空，就能先执行其中一项。交集为空且出口未定时，再检查能否询问用户。}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle F_d=\{p_1\mid p\in\mathcal{P}_d^\star,\ |p|>0\},\qquad F=\bigcap_{d\in I}F_d$} \tag{5}
+\end{equation}
+\par\emph{为什么：} 各种回答下的最优可行方案可以从同一视角开始，后续各看各的。收到回答前，隐藏偏好不会影响这次选择。
+  \item 执行选中的调用，按实际消耗扣费，即使没有结果也不再用该视角。只给冻结模型看这张图，请它针对每种详细描述返回检测框或未知。若恰有一个有效框，按实际相机位姿把框中心的横坐标换算成方位角 z。按较短圆弧计算角距，保留与 z 相差不超过 \(\epsilon \) 的点，包括恰好等于 \(\epsilon \) 的点。与相机重合的点记作未知并保留。缺框、多框或框无效时，该描述的候选点全部保留。移动后更新位姿和地图。若受阻，扣除本次调用，禁用受阻路段并重新规划。每次返回结果后重复 第2步（用同一模型只按类别名查旧图） 的检查，必要时重新搜索。
+\noindent\emph{只有图中恰好有一个有效检测框时，才按实测方位角 z 筛选。与相机中心 c 重合的点直接保留，角距等于 \(\epsilon \) 的点也保留。读数未知时，这种描述下的候选位置全部保留。}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle S'_d=\{x\in S_d\mid x=c\ \lor\ \delta\bigl(\theta_{\mathrm{obs}}(x),z_d\bigr)\leq\varepsilon\}$} \tag{6}
+\end{equation}
+\par\emph{为什么：} 投影正确时，若读数与 x 的方向相差不超过 \(\epsilon \)，而 x 和 y 的实际方向相差超过 \(2\epsilon \)，读数与 y 就必然相差超过 \(\epsilon \)。实际观察可能一无所获，位姿误差或误检也可能使推断失效。
+\end{enumerate}
+\subsection*{路线执行与评估}
+\emph{核查实际通过的位置和终点，比较提问次数。}
+\begin{enumerate}[leftmargin=*,start=7]
+  \item 沿已知路径回到 P，用各组共用的转向和前进控制器走到所选路点。各组用剩余预算 B 继续执行后半段指令，每次根据图像选概率最高的地面路点或停止动作。记录实际位姿、停止位置和消耗。独立标注员依据模拟器几何信息核实地标、出口穿越、检查点顺序和终点区域，只有评估方能看到标签。预算内按顺序实际通过规定位置并在指定区域停下才记为成功。未解决或提前耗尽预算都判失败。
+\par\emph{为什么：} 选好路点仍可能错过出口或停错地方。逐次记录是否完成和提问数，配对核查出口是否按要求改变或保持。各类预先划定的留出组内，先在同一岔路口的不同版本间平均配对差值，再按岔路口等权平均。
+\end{enumerate}
+\end{document}

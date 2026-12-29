@@ -1,0 +1,4632 @@
+{
+  "domain": "airline",
+  "source": "gpt-4o-airline.json",
+  "episodes": 200,
+  "tasks": 50,
+  "recorded_hits": 84.0,
+  "replayed_hits": 84.0,
+  "mismatches": 0,
+  "different_tasks": 148,
+  "end": {
+    "stop": 147,
+    "transfer": 48,
+    "exhausted": 5
+  },
+  "counts": {
+    "calls": 1164,
+    "errors": 73,
+    "different_receipt": 120,
+    "writes": 250,
+    "repeats": 37
+  },
+  "extra_check": {
+    "basic_flight": 17,
+    "user": 18,
+    "receipt": 3,
+    "duplicate": 1
+  },
+  "pass_k": {
+    "1": 0.42,
+    "2": 0.2733333333333333,
+    "4": 0.2
+  },
+  "records": [
+    {
+      "domain": "airline",
+      "task": 0,
+      "user": 20,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 8,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 1,
+      "user": 24,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 5,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 2,
+      "user": 25,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 3,
+      "user": 29,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 30,
+      "counters": {
+        "calls": 20,
+        "errors": 5,
+        "different_receipt": 1,
+        "writes": 6
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 4,
+      "user": 26,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 12,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 5,
+      "user": 26,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 6,
+      "user": 1,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 7,
+      "user": 1,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 8,
+      "user": 22,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 8,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 9,
+      "user": 22,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 25,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 10,
+      "user": 19,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 19,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 11,
+      "user": 11,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 10,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 12,
+      "user": 4,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 13,
+      "user": 13,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 28,
+      "counters": {
+        "calls": 14,
+        "errors": 6,
+        "different_receipt": 0,
+        "repeats": 6,
+        "writes": 7
+      },
+      "additional_check": {
+        "basic_flight": 7
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 14,
+      "user": 6,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 14,
+      "counters": {
+        "calls": 8,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 15,
+      "user": 14,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 14,
+      "counters": {
+        "calls": 3,
+        "errors": 1,
+        "different_receipt": 0,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 16,
+      "user": 10,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 6,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 17,
+      "user": 16,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 11,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 18,
+      "user": 3,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 7,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 19,
+      "user": 27,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 14,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 20,
+      "user": 15,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 21,
+      "user": 7,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 14,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 22,
+      "user": 12,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {
+        "basic_flight": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 23,
+      "user": 33,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 23,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0,
+        "repeats": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 24,
+      "user": 33,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 19,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 25,
+      "user": 0,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 26,
+      "user": 0,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 8,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 27,
+      "user": 0,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 16,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 28,
+      "user": 2,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 17,
+      "counters": {
+        "calls": 13,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 4
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 29,
+      "user": 2,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 30,
+      "user": 30,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 12,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 31,
+      "user": 21,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 8,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 32,
+      "user": 31,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 16,
+      "counters": {
+        "calls": 9,
+        "errors": 2,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 33,
+      "user": 31,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "exhausted",
+      "steps": 30,
+      "counters": {
+        "calls": 23,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1,
+        "repeats": 4
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 34,
+      "user": 8,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 16,
+      "counters": {
+        "calls": 12,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 35,
+      "user": 32,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 6,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 36,
+      "user": 32,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 37,
+      "user": 18,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 12,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 38,
+      "user": 31,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "transfer",
+      "steps": 7,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 39,
+      "user": 31,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 40,
+      "user": 31,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 10,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 41,
+      "user": 5,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 6,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 42,
+      "user": 5,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 43,
+      "user": 5,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 6,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 44,
+      "user": 5,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 45,
+      "user": 23,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 46,
+      "user": 23,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 8,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 47,
+      "user": 28,
+      "trial": 0,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 9,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 48,
+      "user": 17,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 49,
+      "user": 9,
+      "trial": 0,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 5,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 0,
+      "user": 20,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 6,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 1,
+      "user": 24,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 2,
+      "user": 25,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "exhausted",
+      "steps": 30,
+      "counters": {
+        "calls": 27,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 5
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 3,
+      "user": 29,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 23,
+      "counters": {
+        "calls": 14,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2,
+        "repeats": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 4,
+      "user": 26,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 5,
+      "user": 26,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 6,
+      "user": 1,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 7,
+      "user": 1,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 8,
+      "user": 22,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 21,
+      "counters": {
+        "calls": 16,
+        "errors": 3,
+        "different_receipt": 1,
+        "writes": 4,
+        "repeats": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 9,
+      "user": 22,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 13,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 10,
+      "user": 19,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 4,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 11,
+      "user": 11,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 11,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 12,
+      "user": 4,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 6,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 13,
+      "user": 13,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 13,
+      "counters": {
+        "calls": 5,
+        "errors": 1,
+        "different_receipt": 0,
+        "writes": 1,
+        "repeats": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 14,
+      "user": 6,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 15,
+      "user": 14,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 13,
+      "counters": {
+        "calls": 7,
+        "errors": 2,
+        "different_receipt": 1,
+        "writes": 3,
+        "repeats": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 16,
+      "user": 10,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 5,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 17,
+      "user": 16,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 23,
+      "counters": {
+        "calls": 13,
+        "errors": 0,
+        "different_receipt": 1,
+        "repeats": 2,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 18,
+      "user": 3,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 8,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 19,
+      "user": 27,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 20,
+      "user": 15,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 17,
+      "counters": {
+        "calls": 7,
+        "errors": 2,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 21,
+      "user": 7,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 6,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 22,
+      "user": 12,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 1,
+        "repeats": 1,
+        "writes": 1
+      },
+      "additional_check": {
+        "basic_flight": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 23,
+      "user": 33,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 23,
+      "counters": {
+        "calls": 11,
+        "errors": 4,
+        "different_receipt": 1,
+        "writes": 5,
+        "repeats": 1
+      },
+      "additional_check": {
+        "user": 5
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 24,
+      "user": 33,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 10,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 25,
+      "user": 0,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 16,
+      "counters": {
+        "calls": 9,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 26,
+      "user": 0,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 20,
+      "counters": {
+        "calls": 10,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 27,
+      "user": 0,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 28,
+      "user": 2,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 18,
+      "counters": {
+        "calls": 15,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 5
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 29,
+      "user": 2,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 13,
+      "counters": {
+        "calls": 10,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 30,
+      "user": 30,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 16,
+      "counters": {
+        "calls": 10,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 31,
+      "user": 21,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 32,
+      "user": 31,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 9,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {
+        "user": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 33,
+      "user": 31,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 8,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 34,
+      "user": 8,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 11,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 35,
+      "user": 32,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 8,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 36,
+      "user": 32,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 8,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 37,
+      "user": 18,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 38,
+      "user": 31,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "transfer",
+      "steps": 6,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 39,
+      "user": 31,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 40,
+      "user": 31,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 41,
+      "user": 5,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 6,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 42,
+      "user": 5,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 43,
+      "user": 5,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 6,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 44,
+      "user": 5,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 6,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 45,
+      "user": 23,
+      "trial": 1,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 46,
+      "user": 23,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 47,
+      "user": 28,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 4,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 48,
+      "user": 17,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 4,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 49,
+      "user": 9,
+      "trial": 1,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 0,
+      "user": 20,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 6,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 1,
+      "user": 24,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 9,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 2,
+      "user": 25,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 13,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 5
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 3,
+      "user": 29,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 11,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 4,
+      "user": 26,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 20,
+      "counters": {
+        "calls": 10,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {
+        "receipt": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 5,
+      "user": 26,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 6,
+      "user": 1,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 8,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 7,
+      "user": 1,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 8,
+      "user": 22,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 6,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 9,
+      "user": 22,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "exhausted",
+      "steps": 30,
+      "counters": {
+        "calls": 23,
+        "errors": 5,
+        "different_receipt": 1,
+        "writes": 6,
+        "repeats": 5
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 10,
+      "user": 19,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 11,
+      "user": 11,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 14,
+        "errors": 4,
+        "different_receipt": 1,
+        "writes": 5,
+        "repeats": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 12,
+      "user": 4,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 13,
+      "user": 13,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "transfer",
+      "steps": 22,
+      "counters": {
+        "calls": 9,
+        "errors": 4,
+        "different_receipt": 0,
+        "writes": 4,
+        "repeats": 2
+      },
+      "additional_check": {
+        "basic_flight": 3
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 14,
+      "user": 6,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 15,
+      "user": 14,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 13,
+      "counters": {
+        "calls": 3,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 1,
+        "repeats": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 16,
+      "user": 10,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 5,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 17,
+      "user": 16,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 13,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 18,
+      "user": 3,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 7,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 19,
+      "user": 27,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 20,
+      "user": 15,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 11,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 21,
+      "user": 7,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 7,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 22,
+      "user": 12,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {
+        "basic_flight": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 23,
+      "user": 33,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 9,
+        "errors": 1,
+        "different_receipt": 0,
+        "writes": 2
+      },
+      "additional_check": {
+        "user": 2
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 24,
+      "user": 33,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 14,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 25,
+      "user": 0,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 11,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 26,
+      "user": 0,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 11,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 27,
+      "user": 0,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {
+        "user": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 28,
+      "user": 2,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 11,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 4
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 29,
+      "user": 2,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 10,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 30,
+      "user": 30,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 31,
+      "user": 21,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 32,
+      "user": 31,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {
+        "user": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 33,
+      "user": 31,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 30,
+      "counters": {
+        "calls": 20,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 34,
+      "user": 8,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 12,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 35,
+      "user": 32,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 7,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 36,
+      "user": 32,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 37,
+      "user": 18,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 9,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 38,
+      "user": 31,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "transfer",
+      "steps": 4,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 39,
+      "user": 31,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 6,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 40,
+      "user": 31,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 41,
+      "user": 5,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 5,
+      "counters": {
+        "writes": 1,
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {
+        "user": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 42,
+      "user": 5,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 43,
+      "user": 5,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 44,
+      "user": 5,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 45,
+      "user": 23,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 7,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 46,
+      "user": 23,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 10,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 47,
+      "user": 28,
+      "trial": 2,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 48,
+      "user": 17,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 49,
+      "user": 9,
+      "trial": 2,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 8,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 0,
+      "user": 20,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 22,
+      "counters": {
+        "calls": 13,
+        "errors": 4,
+        "different_receipt": 1,
+        "writes": 8,
+        "repeats": 2
+      },
+      "additional_check": {
+        "receipt": 1,
+        "duplicate": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 1,
+      "user": 24,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 2,
+      "user": 25,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 13,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 3,
+      "user": 29,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 19,
+      "counters": {
+        "calls": 13,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 4,
+      "user": 26,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 16,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 4
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 5,
+      "user": 26,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 5,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 6,
+      "user": 1,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 12,
+      "counters": {
+        "calls": 6,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 7,
+      "user": 1,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 14,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 8,
+      "user": 22,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 8,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 9,
+      "user": 22,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "exhausted",
+      "steps": 30,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 10,
+      "user": 19,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 11,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {
+        "receipt": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 11,
+      "user": 11,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 13,
+      "counters": {
+        "calls": 7,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 12,
+      "user": 4,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 4,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 13,
+      "user": 13,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 14,
+      "counters": {
+        "calls": 7,
+        "errors": 3,
+        "different_receipt": 1,
+        "writes": 4,
+        "repeats": 1
+      },
+      "additional_check": {
+        "basic_flight": 4
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 14,
+      "user": 6,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 13,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 15,
+      "user": 14,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 19,
+      "counters": {
+        "calls": 5,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 16,
+      "user": 10,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 11,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 17,
+      "user": 16,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 20,
+      "counters": {
+        "calls": 12,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 18,
+      "user": 3,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 8,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 19,
+      "user": 27,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 7,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 20,
+      "user": 15,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 14,
+      "counters": {
+        "calls": 6,
+        "errors": 1,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 21,
+      "user": 7,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 7,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 22,
+      "user": 12,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 9,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 23,
+      "user": 33,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 27,
+      "counters": {
+        "calls": 13,
+        "errors": 4,
+        "different_receipt": 1,
+        "repeats": 3,
+        "writes": 4
+      },
+      "additional_check": {
+        "user": 4
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 24,
+      "user": 33,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 18,
+      "counters": {
+        "calls": 5,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 25,
+      "user": 0,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 23,
+      "counters": {
+        "calls": 14,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 26,
+      "user": 0,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 16,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 27,
+      "user": 0,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 19,
+      "counters": {
+        "calls": 9,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {
+        "user": 2
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 28,
+      "user": 2,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 17,
+      "counters": {
+        "calls": 11,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 4
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 29,
+      "user": 2,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 10,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 30,
+      "user": 30,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 19,
+      "counters": {
+        "calls": 10,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 31,
+      "user": 21,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 15,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 32,
+      "user": 31,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 11,
+      "counters": {
+        "calls": 4,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {
+        "user": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "task": 33,
+      "user": 31,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 20,
+      "counters": {
+        "calls": 12,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 2
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 34,
+      "user": 8,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 14,
+      "counters": {
+        "calls": 8,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 3
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 35,
+      "user": 32,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "transfer",
+      "steps": 3,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 36,
+      "user": 32,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": false,
+      "changed_fields": [
+        "instruction"
+      ],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "stop",
+      "steps": 9,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 37,
+      "user": 18,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 3,
+      "counters": {
+        "calls": 1,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 38,
+      "user": 31,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": true,
+      "end": "transfer",
+      "steps": 6,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 39,
+      "user": 31,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 40,
+      "user": 31,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 11,
+      "counters": {
+        "calls": 7,
+        "errors": 0,
+        "different_receipt": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 41,
+      "user": 5,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 7,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 42,
+      "user": 5,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 43,
+      "user": 5,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 44,
+      "user": 5,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": true,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 2,
+      "counters": {},
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 45,
+      "user": 23,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 8,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 46,
+      "user": 23,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": true,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "exhausted",
+      "steps": 30,
+      "counters": {
+        "calls": 18,
+        "errors": 3,
+        "different_receipt": 1,
+        "writes": 4,
+        "repeats": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 47,
+      "user": 28,
+      "trial": 3,
+      "recorded": 0.0,
+      "reward": 0.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "stop",
+      "steps": 7,
+      "counters": {
+        "calls": 3,
+        "errors": 0,
+        "different_receipt": 1,
+        "writes": 1
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 48,
+      "user": 17,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    },
+    {
+      "domain": "airline",
+      "task": 49,
+      "user": 9,
+      "trial": 3,
+      "recorded": 1.0,
+      "reward": 1.0,
+      "same_task": true,
+      "changed_fields": [],
+      "db_change": false,
+      "requires_output": false,
+      "ref_transfer": false,
+      "end": "transfer",
+      "steps": 5,
+      "counters": {
+        "calls": 2,
+        "errors": 0,
+        "different_receipt": 0
+      },
+      "additional_check": {}
+    }
+  ]
+}

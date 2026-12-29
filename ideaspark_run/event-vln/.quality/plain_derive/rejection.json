@@ -1,0 +1,13 @@
+{
+  "request_id": "5cf20ed8-8c56-407f-87c6-3c3b52ef97d2",
+  "attempts": 1,
+  "result_sha256": "3cceefaa938b2263440d4748351a518a94bf2e942cf02c14910ee5cff9a744b0",
+  "findings": [
+    {
+      "validator": "chinese_word_order",
+      "severity": "warn",
+      "message": "1 Chinese field(s) put more than 18 characters in front of 的 with no break — plain_motivation_zh: 「以及何时问一句就能把待查范围缩小到力所能及…的」. That is an English relative clause left in pre-nominal position; the reader cannot tell what is being described until the end. Split it: noun first, description as its own clause (see CHINESE WORD ORDER in derive_plain.txt)."
+    }
+  ],
+  "accepted": false
+}

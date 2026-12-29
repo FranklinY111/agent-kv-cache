@@ -1,0 +1,387 @@
+[
+ {
+  "title": "Multi-View Active Vision System for Robust Surgical Instrument Tracking",
+  "title_norm": "multi view active vision system for robust surgical instrument tracking",
+  "abstract": "Instrument tracking serves as the backbone of surgical navigation systems, enabling precise real-time localization of surgical tools. However, most visual tracking systems adopt fixed camera configurations that passively observe the surgical instrument. Such static architectures have limited measurement volumes and cannot fully accommodate complex instrument trajectories during surgery, leading to tracking failures. To avoid this situation, we propose a multi-view active visual tracking system to maintain consistent tracking of moving surgical instruments. Multiple cameras observing from different positions localize the instrument by constructing multi-view multi-point perspective equations. Within this positioning framework, an online viewpoint planning algorithm is developed to actively adjust non-ideal viewpoints by modeling suboptimal-view conditions and formulating corresponding inequality constraints. The system employs a visual servoing based camera control mechanism to execute viewpoint adjustments in real time. Following each adjustment, the extrinsic parameters for the camera are recalibrated using an online multi-frame extrinsic calibration method, ensuring consistent spatial accuracy. Both simulation and real-world experiments are conducted, and the proposed system achieves excellent localization performance and exhibits superior robustness against viewpoint limitations compared with fixed-camera systems.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Transactions on Medical Robotics and Bionics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yu Cai",
+   "Xian-Zhong Xie",
+   "Ming-Zhu Zhu",
+   "Bing-Wei He",
+   "Yan Liu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d6294147d3ada76fe3eb30535b09c56e8375ce8a",
+  "paper_id": "doi:10.1109/TMRB.2026.3681025",
+  "doi": "10.1109/TMRB.2026.3681025",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/d6294147d3ada76fe3eb30535b09c56e8375ce8a",
+  "published_iso": "2026-05-01",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "A two-stage approach to the Multiple-Agent Orienteering Problem with Stochastic Weight and Capacity Constraints",
+  "title_norm": "a two stage approach to the multiple agent orienteering problem with stochastic ",
+  "abstract": "The Multiple-Agent Orienteering Problem with Capacity Constraints (MAOPCC) is one kind of routing problem that finds applications in both tourism and transportation industries. The MAOPCC aims to find feasible routes with maximum profit considering time constraints. In this paper, we extend the MAOPCC to the Multiple-Agent Orienteering Problem with Stochastic Weight and Capacity Constraints (MAOPCCSW) to address the uncertainty in practical situations. The problem is solved using a two-stage stochastic model with recourse and hard time constraints. The model considers the effect of stochastic weights on the expected total profit value during the modeling stage. The two-stage model is solved with Sample Average Approximation (SAA), which converges to the optimal solution with high computational cost. Therefore, to solve large instances, a heuristic method is developed, which utilizes the problem structure of the MAOPCCSW and explicitly considers relevant uncertainties. In our experimental analysis, we demonstrate the effectiveness of the MAOPCCSW method, which outperforms both the standard deterministic method and the deterministic method amended with real-time information.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "RAIRO Oper. Res.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xin-Rui Liu",
+   "Xing-Gang Luo",
+   "Peng-Li Ji",
+   "Zhong-Liang Zhang",
+   "Yu-Ning Hu"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "87cf4ef78a3068fafb978d6d2795c294f1e6422f",
+  "paper_id": "dblp:journals/rairo/LiuLJZH26",
+  "doi": "10.1051/ro/2025160",
+  "arxiv_id": "",
+  "dblp_key": "journals/rairo/LiuLJZH26",
+  "paper_url": "https://doi.org/10.1051/ro/2025160",
+  "published_iso": "2025-12-11",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "DAVIS-Ag: A Synthetic Plant Dataset for Prototyping Domain-Inspired Active Vision in Agricultural Robots",
+  "title_norm": "davis ag a synthetic plant dataset for prototyping domain inspired active vision",
+  "abstract": "In agricultural environments, viewpoint planning can be a critical functionality for a robot with visual sensors to obtain informative observations of objects of interest (e.g., fruits) from complex structures of plant with random occlusions. Although recent studies on active vision have shown some potential for agricultural tasks, each model has been designed and validated on a unique environment that would not easily be replicated for benchmarking novel methods being developed later. In this paper, we introduce a dataset, so-called DAVIS-Ag, for promoting more extensive research on Domain-inspired Active VISion in Agriculture. To be specific, we leveraged our open-source \"AgML\" framework and 3D plant simulator of \"Helios\" to produce 502K RGB images from 30K densely sampled spatial locations in 632 synthetic orchards. Moreover, plant environments of strawberries, tomatoes, and grapes are considered at two different scales (i.e., Single-Plant and Multi-Plant). Useful labels are also provided for each image, including (1) bounding boxes and (2) instance segmentation masks for all identifiable fruits, and also (3) pointers to other images of the viewpoints that are reachable by an execution of action so as to simulate active viewpoint selections at each time step. Using DAVIS-Ag, we visualize motivating examples where fruit visibility can dramatically change depending on the pose of the camera view primarily due to occlusions by other components, such as leaves. Furthermore, we present several baseline models with experiment results for benchmarking in the task of target visibility maximization. Transferability to real strawberry environments is also investigated to demonstrate the feasibility of using the dataset for prototyping real-world solutions. For future research, our dataset is made publicly available online: https://github.com/ctyeong/DAVIS-Ag.",
+  "tldr": "",
+  "year": 2023,
+  "venue": "2024 IEEE 20th International Conference on Automation Science and Engineering (CASE)",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Taeyeong Choi",
+   "Dario Guevara",
+   "Zifei Cheng",
+   "Grisha Bandodkar",
+   "Chonghan Wang",
+   "Brian N. Bailey"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "a29f12a04d10c5d82bfb52aa7afcd287978fda95",
+  "paper_id": "dblp:conf/case/ChoiGCBWBEL24",
+  "doi": "10.1109/CASE59546.2024.10711368",
+  "arxiv_id": "2303.05764",
+  "dblp_key": "conf/case/ChoiGCBWBEL24",
+  "paper_url": "https://arxiv.org/pdf/2303.05764",
+  "published_iso": "2023-03-10",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "Active Vision Might Be All You Need: Exploring Active Vision in Bimanual Robotic Manipulation",
+  "title_norm": "active vision might be all you need exploring active vision in bimanual robotic ",
+  "abstract": "Imitation learning has demonstrated significant potential in performing high-precision manipulation tasks using visual feedback. However, it is common practice in imitation learning for cameras to be fixed in place, resulting in issues like occlusion and limited field of view. Furthermore, cameras are often placed in broad, general locations, without an effective viewpoint specific to the robot's task. In this work, we investigate the utility of active vision (AV) for imitation learning and manipulation, in which, in addition to the manipulation policy, the robot learns an AV policy from human demonstrations to dynamically change the robot's camera viewpoint to obtain better information about its environment and the given task. We introduce AV-ALOHA, a new bimanual teleoperation robot system with AV, an extension of the ALOHA 2 robot system, incorporating an additional 7-DoF robot arm that only carries a stereo camera and is solely tasked with finding the best viewpoint. This camera streams stereo video to an operator wearing a virtual reality (VR) headset, allowing the operator to control the camera pose using head and body movements. The system provides an immersive teleoperation experience, with bimanual first-person control, enabling the operator to dynamically explore and search the scene and simultaneously interact with the environment. We conduct imitation learning experiments of our system both in real-world and in simulation, across a variety of tasks that emphasize viewpoint planning. Our results demonstrate the effectiveness of human-guided AV for imitation learning, showing significant improvements over fixed cameras in tasks with limited visibility. Project website: https://soltanilara.github.io/av-alohal",
+  "tldr": "",
+  "year": 2024,
+  "venue": "IEEE International Conference on Robotics and Automation",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Ian T. Chuang",
+   "Andrew Lee",
+   "De-Chen Gao",
+   "M.-Mahdi Naddaf-Sh",
+   "Iman Soltani"
+  ],
+  "citations": 61,
+  "source": "semanticscholar",
+  "source_id": "9c01a9ba93e3dc40c53d88f78e1ab6045f550b20",
+  "paper_id": "dblp:journals/corr/abs-2409-17435",
+  "doi": "10.1109/ICRA55743.2025.11128253",
+  "arxiv_id": "2409.17435",
+  "dblp_key": "journals/corr/abs-2409-17435",
+  "paper_url": "https://arxiv.org/pdf/2409.17435",
+  "published_iso": "2024-09-26",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "On Solving Close Enough Orienteering Problem with Overlapped Neighborhoods",
+  "title_norm": "on solving close enough orienteering problem with overlapped neighborhoods",
+  "abstract": "Close Enough Traveling Salesman Problem (CETSP) is a well-known variant of TSP whereby the agent may complete its mission at any point within a target neighborhood. Heuristics based on overlapped neighborhoods, known as Steiner Zones (SZ), have gained attention in addressing CETSP. While SZs offer effective approximations to the original graph, their inherent overlap imposes constraints on search space, potentially conflicting with global optimization objectives. Here we show how such limitations can be converted into advantages in a Close Enough Orienteering Problem (CEOP) by aggregating prizes across overlapped neighborhoods. We further extend classic CEOP with Non-uniform Neighborhoods (CEOP-N) by introducing non-uniform costs for prize collection. To tackle CEOP and CEOP-N, we develop a new approach featuring a Randomized Steiner Zone Discretization (RSZD) scheme coupled with a hybrid algorithm based on Particle Swarm Optimization (PSO) and Ant Colony System (ACS), CRaSZe-AntS. The RSZD scheme identifies sub-regions for PSO exploration, and ACS determines the discrete visiting sequence. We evaluate the RSZD's discretization performance on CEOP instances derived from established CETSP instances and compare CRaSZe-AntS against the most relevant state-of-the-art heuristic focused on single-neighborhood optimization for CEOP instances. We also compare the performance of the interior search within SZs and the boundary search on individual neighborhoods in the context of CEOP-N. Our experimental results show that CRaSZe-AntS can yield comparable solution quality with significantly reduced computation time compared to the single neighborhood strategy, where we observe an average 140.44% increase in prize collection and a 55.18% reduction in algorithm execution time. CRaSZe-AntS is thus highly effective in solving emerging CEOP-N, examples of which include truck-and-drone delivery scenarios.",
+  "tldr": "",
+  "year": 2023,
+  "venue": "European Journal of Operational Research",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Qiuchen Qian",
+   "Yanran Wang",
+   "D. Boyle"
+  ],
+  "citations": 14,
+  "source": "semanticscholar",
+  "source_id": "214a82e149029e2856fb1e2042bd20b138ee6196",
+  "paper_id": "dblp:journals/corr/abs-2310-04257",
+  "doi": "10.48550/arXiv.2310.04257",
+  "arxiv_id": "2310.04257",
+  "dblp_key": "journals/corr/abs-2310-04257",
+  "paper_url": "https://www.semanticscholar.org/paper/214a82e149029e2856fb1e2042bd20b138ee6196",
+  "published_iso": "2023-10-06",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "Selective Frame Processing for Accelerating Visual SLAM",
+  "title_norm": "selective frame processing for accelerating visual slam",
+  "abstract": "Embedded deployment of visual and visual-inertial Simultaneous Localization and Mapping (SLAM) is often bot-tlenecked by the intensive computational overhead of processing every frame through descriptor extraction and standard front-end tracking, even when consecutive frames provide limited new information. This inefficiency results in long runtime and elevated energy consumption on resource-constrained platforms. To address these issues, we propose a cascaded frame-screening framework for ORB-SLAM2 and ORB-SLAM3 that targets redundant front-end computations. The ORB-SLAM2 policy leverages an ultra-low-cost keypoint-distribution heatmap to detect low-information frames, allowing frames with high similarity to bypass both Lucas-Kanade (LK) optical flow and descriptor-based tracking in favor of lightweight pose prediction. Ambiguous cases are subsequently evaluated by an LK-based second-stage gate to determine whether remaining front-end computation can also be skipped. For ORB-SLAM3, we further extend the cascade with inertial motion cues: frames with minimal Inertial Measurement Unit (IMU) motion and substantial heatmap overlap are classified as non-keyframes, while uncertain cases proceed through the LK gate and, if necessary, full tracking. Both policies are governed by keyframe-distance and tracking-state constraints. We evaluate the proposed framework on standard European Robotics Challenge Micro Aerial Vehicle (EuRoC MAV) sequences and embedded platforms in terms of trajectory accuracy, frame-culling rate, runtime, and energy consumption. The ORB-SLAM2 variant culls 26.64% of frames on average, while the ORB-SLAM3 Mono-Inertial variant reduces average desktop runtime by 19.17% with slightly improved average ATE RMSE. Embedded measurements show consistent efficiency gains, with mean per-sequence energy reductions of 13.07% on the ARM-based SoC and 15.30% on the NVIDIA Jetson AGX Xavier.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE/IFIP International Conference on Very Large Scale Integration of System-on-Chip",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yi-Han Wang",
+   "Mehuli Ghosh",
+   "Jimil Irick",
+   "Kamil Amanowicz",
+   "V. Parekh",
+   "Kevin M. Irick"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a9144a30fbeb8b645efa83b903642eb6b6a2c885",
+  "paper_id": "dblp:conf/vlsi/WangGIAPIIN26",
+  "doi": "10.1109/VLSI-SoC70418.2026.11740598",
+  "arxiv_id": "",
+  "dblp_key": "conf/vlsi/WangGIAPIIN26",
+  "paper_url": "https://www.semanticscholar.org/paper/a9144a30fbeb8b645efa83b903642eb6b6a2c885",
+  "published_iso": "2026-10-01",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "The Stochastic Team Orienteering Problem",
+  "title_norm": "the stochastic team orienteering problem",
+  "abstract": "This paper analyses the Stochastic Team Orienteering Problem (STOP), a stochastic variant of the Team Orienteering Problem (TOP). In the STOP, travel times are represented by random variables. The objective is to determine a set of routes that maximises the expected collected profit. We model the problem as a two-stage stochastic integer program and propose an exact solution method based on the Integer L-shaped method. We also consider a set of non-linear chance constraints to restrict the search to highly reliable routes. In the first-stage, a set of routes is selected, while in the second-stage the recourse evaluates the expected profit of the selected routes. We present a new set of optimality cuts and strengthen the formulation by considering valid inequalities and constraints liftings. Computational results provide a comprehensive analysis of the algorithm using the standard TOP benchmark dataset from the literature.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Alberto Guastalla",
+   "Jean-François Côté",
+   "R. Aringhieri"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "8029cb68394eb635f29fcd4f83f57afbbdfa4ac4",
+  "paper_id": "arxiv:2608.29119",
+  "doi": "",
+  "arxiv_id": "2608.29119",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/8029cb68394eb635f29fcd4f83f57afbbdfa4ac4",
+  "published_iso": "2026-08-29",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "TurboMap: GPU-Accelerated Local Mapping for Visual SLAM",
+  "title_norm": "turbomap gpu accelerated local mapping for visual slam",
+  "abstract": "In real-time Visual SLAM systems, local mapping must operate under strict latency constraints, as delays degrade map quality and increase the risk of tracking failure. GPU parallelization offers a promising way to reduce latency. However, parallelizing local mapping is challenging due to synchronized shared-state updates and the overhead of transferring large map data structures to the GPU. This paper presents TurboMap, a GPU-parallelized and CPU-optimized local mapping backend that holistically addresses these challenges. We restructure Map Point Creation to enable parallel Keypoint Correspondence Search on the GPU, redesign and parallelize Map Point Fusion, optimize Redundant Keyframe Culling on the CPU, and integrate a fast GPU-based Local Bundle Adjustment solver. To minimize data transfer and synchronization costs, we introduce persistent GPU-resident keyframe storage. Experiments on the EuRoC and TUM-VI datasets show average local mapping speedups of 1.3× and 1.6×, respectively, while preserving accuracy.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Parsa Hosseininejad",
+   "Kimia Khabiri",
+   "Shishir Gopinath",
+   "Soudabeh Mohammadhashemi",
+   "Karthik Dantu",
+   "Steven Y. Ko"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "c47caf5dc111e26ac40f9d0e4da3054a95e731ca",
+  "paper_id": "dblp:journals/corr/abs-2511-02036",
+  "doi": "10.1109/IROS61738.2026.11777283",
+  "arxiv_id": "2511.02036",
+  "dblp_key": "journals/corr/abs-2511-02036",
+  "paper_url": "https://arxiv.org/pdf/2511.02036",
+  "published_iso": "2025-11-03",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "Feature-Driven Next View Planning for Cutting Path Generation in Robotic Metal Scrap Recycling",
+  "title_norm": "feature driven next view planning for cutting path generation in robotic metal s",
+  "abstract": "Metal recycling in scrapyards, where workers cut decommissioned structures using gas torches, is labor-intensive, difficult, and dangerous. As global metal scrap recycling demands are rising, robotics and automation technologies could play a significant role to address this demand. However, the unstructured nature of the scrap cutting problem—due to highly variable object shapes and environments—poses significant challenges to integrate robotic solutions. We propose a novel collaborative workflow for robotic metal cutting that combines worker expertise with robot autonomy. In this workflow, the skilled worker studies the scene, determines an appropriate cutting reference, and marks it on the object with spray paint. The robot, then, autonomously explores the surface of the object for identifying and reconstructing the drawn reference, converts it to a cutting trajectory, and finally executes the cut. This paper focuses on the surface exploration and cutting reference reconstruction tasks, which require appropriate next view planning (NVP) algorithms. We devise three NVP algorithms enabling the robot to explore and extract desired features from the scene, i.e., the drawn reference, without requiring any a priori object model. Contrasting with global or feature-agnostic NVP algorithms, our approaches guide the robot via desired local features to increase the efficiency of the exploration. We evaluate our NVP algorithms against six categories of objects both in simulation and in physical experiments. Note to Practitioners—This work is motivated by the need of extracting a desired cutting reference determined and drawn on the object by scrap yard workers. From the robot’s perspective, it must explore and reconstruct the drawing, starting from an unknown scene containing an unknown object featuring an unknown drawing. We assume that an RGB-D camera is attached to the tool-tip of the robot, and the color of the drawn path is significantly different from the object’s color. The goal of the robotic system is to explore the object surface to uncover the drawn path entirely without colliding with the object. The exploration algorithm must overcome complex object shapes and must be fast enough for practical use in scrap yards. This means conventional exploration (active vision) techniques are insufficient since they focus on exploring the entirety of the object, which is unnecessary for our task and is time-consuming. Our methods exploit the drawing information to guide the exploration for quickly determining a suitable viewpoint, which results in an efficient extraction of the entire cutting reference, without needing to explore the entire object’s surface. Our algorithms are robust against adversarial features such as discontinuous, non-smooth, or self-occluded object surfaces. Our feature-driven strategies are not limited to robotic scrap cutting as they are applicable to any viewpoint planning problem requiring high performance while extracting the local features in the scene.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "James Akl",
+   "F. Alladkani",
+   "B. Çallı"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "b91528cee157b39d598ee08bd595f524bc89cc74",
+  "paper_id": "dblp:journals/tase/AklAC24",
+  "doi": "10.1109/TASE.2023.3278994",
+  "arxiv_id": "",
+  "dblp_key": "journals/tase/AklAC24",
+  "paper_url": "https://www.semanticscholar.org/paper/b91528cee157b39d598ee08bd595f524bc89cc74",
+  "published_iso": "2024-07-01",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "Active Semantic Localization with Graph Neural Embedding",
+  "title_norm": "active semantic localization with graph neural embedding",
+  "abstract": "Semantic localization, i.e., robot self-localization with semantic image modality, is critical in recently emerging embodied AI applications (e.g., point-goal navigation, object-goal navigation, vision language navigation) and topological mapping applications (e.g., graph neural SLAM, ego-centric topological map). However, most existing works on semantic localization focus on passive vision tasks without viewpoint planning, or rely on additional rich modalities (e.g., depth measurements). Thus, the problem is largely unsolved. In this work, we explore a lightweight, entirely CPU-based, domain-adaptive semantic localization framework, called graph neural localizer. Our approach is inspired by two recently emerging technologies: (1) Scene graph, which combines the viewpoint- and appearance- invariance of local and global features; (2) Graph neural network, which enables direct learning/recognition of graph data (i.e., non-vector data). Specifically, a graph convolutional neural network is first trained as a scene graph classifier for passive vision, and then its knowledge is transferred to a reinforcement-learning planner for active vision. Experiments on two scenarios, self-supervised learning and unsupervised domain adaptation, using a photo-realistic Habitat simulator validate the effectiveness of the proposed method.",
+  "tldr": "",
+  "year": 2023,
+  "venue": "Asian Conference on Pattern Recognition",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mitsuki Yoshida",
+   "Kanji Tanaka",
+   "Ryogo Yamamoto",
+   "Daiki Iwata"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "150eba34f600b9257a007188d72b10345319da16",
+  "paper_id": "dblp:conf/acpr/YoshidaTYI23",
+  "doi": "10.48550/arXiv.2305.06141",
+  "arxiv_id": "2305.06141",
+  "dblp_key": "conf/acpr/YoshidaTYI23",
+  "paper_url": "https://arxiv.org/pdf/2305.06141",
+  "published_iso": "2023-05-10",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "PIPO-SLAM: Lightweight Visual-Inertial SLAM With Preintegration Merging Theory and Pose-Only Descriptions of Multiple View Geometry",
+  "title_norm": "pipo slam lightweight visual inertial slam with preintegration merging theory an",
+  "abstract": "Optimization-based visual-inertial simultaneous localization and mapping system (VI-SLAM) focuses on the establishment of the loss function using both inertial and visual constraints. Preintegration theory is commonly used to express inertial constraints, but it lacks the merging equation between keyframes, challenging VI-SLAM from culling and merging redundant keyframes. To address this, we establish an on-manifold preintegration merging theory, including the merging of preintegrated terms, noise covariance, and Jacobians for bias updating, which significantly improves the preintegration theory and provides theoretical support for the keyframe management function of VI-SLAM. Visual constraints are typically expressed using multiple view geometry with 3-D points optimized as scene structure parameters. However, the excessive dimensionality of the optimization parameters generated by 3-D points can lead to computational bottlenecks. Through the recent pose-only imaging geometry representation, we construct a lightweight optimization algorithm for SLAM that avoids the dimensional explosion in bundle adjustment. Based on the above, we propose a 3-D points-free SLAM optimizer. The proposed algorithms are validated on simulation, public datasets, and real-world experiments, and compared against advanced open-source systems, such as ORB-SLAM3 and VINS.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "IEEE Transactions on robotics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yang-Bing Ge",
+   "Li-Lian Zhang",
+   "Yuan-Xin Wu",
+   "De-Wen Hu"
+  ],
+  "citations": 45,
+  "source": "semanticscholar",
+  "source_id": "3f35a5ad6c003b7d152924b04a6c0e3d8bd53998",
+  "paper_id": "dblp:journals/trob/GeZWH24",
+  "doi": "10.1109/TRO.2024.3366815",
+  "arxiv_id": "",
+  "dblp_key": "journals/trob/GeZWH24",
+  "paper_url": "https://www.semanticscholar.org/paper/3f35a5ad6c003b7d152924b04a6c0e3d8bd53998",
+  "published_iso": null,
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "An active object detection model with multi-step prediction based on deep q-learning network and innovative training algorithm",
+  "title_norm": "an active object detection model with multi step prediction based on deep q lear",
+  "abstract": "",
+  "tldr": "",
+  "year": 2024,
+  "venue": "Applied intelligence (Boston)",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jian-Yu Wang",
+   "Feng Zhu",
+   "Qun Wang",
+   "Yunge Cui",
+   "Hai-Bo Sun",
+   "Pengfei Zhao"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "bc4ce255cce9aee6b5614ae47d0f80d956534944",
+  "paper_id": "dblp:journals/apin/WangZWCSZ25",
+  "doi": "10.1007/s10489-024-05993-y",
+  "arxiv_id": "",
+  "dblp_key": "journals/apin/WangZWCSZ25",
+  "paper_url": "https://www.semanticscholar.org/paper/bc4ce255cce9aee6b5614ae47d0f80d956534944",
+  "published_iso": "2024-12-19",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ },
+ {
+  "title": "Optimising Fruit Harvesting Paths: A Mapless, Occlusion-Aware Picking Framework",
+  "title_norm": "optimising fruit harvesting paths a mapless occlusion aware picking framework",
+  "abstract": "Fruit harvesting is labor-intensive and increasingly challenged by the shortage of agricultural labor. To address viewpoint planning under occlusion, this paper proposes a mapless picking guidance framework that directly predicts the next viewing direction and estimates fruit occlusion without relying on pre-built maps or candidate-viewpoint sampling. Unlike conventional active vision methods that enumerate and evaluate multiple candidate viewpoints, the proposed method generates feasible viewpoints by jointly leveraging occlusion estimation and global picking direction supervision, thereby reducing computational cost and alleviating local optimum bias. An adaptive approach strategy is further introduced to balance viewpoint exploration and target approach during planning. Simulation results show that the proposed method achieves average success rates of 80.46% on the in-distribution test set and 77.58% on the unseen-fruit test set, with corresponding occlusion reductions of 80.56% and 79.16%, respectively. These results demonstrate the effectiveness of the proposed framework for occlusion-aware fruit viewpoint planning in unstructured orchard environments.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Italian National Conference on Sensors",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xue-Song Ren",
+   "Yu-Bin Miao"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "48da3a8f5900c946a98f4622a062a5fa79ce2b6c",
+  "paper_id": "doi:10.3390/s26123944",
+  "doi": "10.3390/s26123944",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/s26123944",
+  "published_iso": "2026-06-01",
+  "from_query": [
+   "(Bajcsy active vision viewpoint planning) | (Event Calculus temporal fluent persistence) | (Howard value of information sequential decisions) | (Yamauchi frontier exploration mobile robots) | (CVDN cooperative dialogue grounding) | (ORB-SLAM redundant keyframe culling) | (two stage robust covering tour) | (generalized traveling salesman overlapping neighborhoods) | (recourse constrained sensor placement) | (\"two-stage\" (\"covering tour\" | \"orienteering\" | \"covering salesman\" | \"robust routing\") recourse) | (\"traveling salesman\" \"overlapping neighborhoods\") | (\"sensor placement\" recourse) | (\"keyframe culling\" SLAM) | (\"viewpoint planning\" \"active vision\") | (\"embodied navigation\" \"value of information\") | (CVDN clarification)"
+  ]
+ }
+]

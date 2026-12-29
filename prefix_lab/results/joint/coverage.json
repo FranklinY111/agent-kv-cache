@@ -1,0 +1,58 @@
+{
+  "retail": {
+    "count": 64,
+    "projected_mean": 2740.25,
+    "joint_mean": 3909.0,
+    "joint_p95": 3909.0,
+    "mean_tail": 771.625,
+    "all_sources": 64,
+    "fits_32768": 64,
+    "all_and_fits": 64,
+    "projected_tool_hits": 62,
+    "joint_tool_hits": 64,
+    "omitted_spans_mean": 18.0,
+    "joint_8k_fits": 64
+  },
+  "airline": {
+    "count": 50,
+    "projected_mean": 2615.38,
+    "joint_mean": 3479.88,
+    "joint_p95": 3462.0,
+    "mean_tail": 763.26,
+    "all_sources": 48,
+    "fits_32768": 50,
+    "all_and_fits": 48,
+    "projected_tool_hits": 48,
+    "joint_tool_hits": 48,
+    "omitted_spans_mean": 15.62,
+    "joint_8k_fits": 50
+  },
+  "telecom": {
+    "count": 4,
+    "projected_mean": 4158.5,
+    "joint_mean": 5643.0,
+    "joint_p95": 6745.0,
+    "mean_tail": 50.75,
+    "all_sources": 3,
+    "fits_32768": 4,
+    "all_and_fits": 3,
+    "projected_tool_hits": 3,
+    "joint_tool_hits": 3,
+    "omitted_spans_mean": 16.25,
+    "joint_8k_fits": 4
+  },
+  "car": {
+    "count": 1613,
+    "projected_mean": 8171.625542467452,
+    "joint_mean": 8171.625542467452,
+    "joint_p95": 13135.0,
+    "mean_tail": 94.64538127712338,
+    "all_sources": 1520,
+    "fits_32768": 1613,
+    "all_and_fits": 1520,
+    "projected_tool_hits": 1559,
+    "joint_tool_hits": 1559,
+    "omitted_spans_mean": 0.0,
+    "joint_8k_fits": 938
+  }
+}

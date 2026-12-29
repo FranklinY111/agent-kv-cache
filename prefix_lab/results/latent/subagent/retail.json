@@ -1,0 +1,1615 @@
+{
+  "domain": "retail",
+  "calls": 10360,
+  "users": 53,
+  "names": [
+    "calculate",
+    "cancel_pending_order",
+    "exchange_delivered_order_items",
+    "find_user_id_by_email",
+    "find_user_id_by_name_zip",
+    "get_order_details",
+    "get_product_details",
+    "get_user_details",
+    "list_all_product_types",
+    "modify_pending_order_address",
+    "modify_pending_order_items",
+    "modify_pending_order_payment",
+    "modify_user_address",
+    "return_delivered_order_items",
+    "think",
+    "transfer_to_human_agents"
+  ],
+  "read_tools": [
+    "find_user_id_by_email",
+    "find_user_id_by_name_zip",
+    "get_order_details",
+    "get_product_details",
+    "get_user_details",
+    "list_all_product_types"
+  ],
+  "cohesion": {
+    "partition_6": {
+      "leaves": 6.0,
+      "multi_core_count": 6.0,
+      "core_intra_key_cos": -0.00989600087375236,
+      "core_intra_pol_cos": 0.10545521649808723,
+      "core_intra_func_cos": 0.03047692569747849,
+      "min_intra_key_cos": -0.2938770443345578,
+      "neg_key_pairs": 8.4,
+      "total_intra_pairs": 15.0,
+      "latent_silhouette": -0.13185014632164152,
+      "rw_mixed_cores": 1.0,
+      "shared_read_copies": 0.0
+    },
+    "scoped_auto": {
+      "leaves": 8.8,
+      "multi_core_count": 4.8,
+      "core_intra_key_cos": 0.034905790265277924,
+      "core_intra_pol_cos": 0.1843352143099936,
+      "core_intra_func_cos": 0.08720608738036124,
+      "min_intra_key_cos": -0.3079236377805187,
+      "neg_key_pairs": 6.2,
+      "total_intra_pairs": 10.0,
+      "latent_silhouette": -0.1021667707157757,
+      "rw_mixed_cores": 2.0,
+      "shared_read_copies": 1.4
+    },
+    "subagent_zero_trace": {
+      "leaves": 8.0,
+      "multi_core_count": 4.8,
+      "core_intra_key_cos": 0.35217371533161523,
+      "core_intra_pol_cos": 0.6539608078013386,
+      "core_intra_func_cos": 0.4577991961668565,
+      "min_intra_key_cos": 0.03108036078768318,
+      "neg_key_pairs": 0.6,
+      "total_intra_pairs": 12.2,
+      "latent_silhouette": 0.19970092406341178,
+      "rw_mixed_cores": 1.0,
+      "shared_read_copies": 6.6
+    },
+    "subagent_core_only": {
+      "leaves": 7.6,
+      "multi_core_count": 5.8,
+      "core_intra_key_cos": 0.32426251848425125,
+      "core_intra_pol_cos": 0.5307096714811096,
+      "core_intra_func_cos": 0.3965190218174999,
+      "min_intra_key_cos": 0.0054017959864962745,
+      "neg_key_pairs": 0.8,
+      "total_intra_pairs": 12.0,
+      "latent_silhouette": 0.20689400989983184,
+      "rw_mixed_cores": 0.0,
+      "shared_read_copies": 0.0
+    },
+    "subagent_compact": {
+      "leaves": 9.2,
+      "multi_core_count": 6.2,
+      "core_intra_key_cos": 0.39220572618251087,
+      "core_intra_pol_cos": 0.5957047515278028,
+      "core_intra_func_cos": 0.4634303846251349,
+      "min_intra_key_cos": 0.142234738267635,
+      "neg_key_pairs": 0.2,
+      "total_intra_pairs": 7.4,
+      "latent_silhouette": 0.16611014289642229,
+      "rw_mixed_cores": 0.0,
+      "shared_read_copies": 6.4
+    },
+    "subagent_balanced": {
+      "leaves": 7.6,
+      "multi_core_count": 5.8,
+      "core_intra_key_cos": 0.32426251848425125,
+      "core_intra_pol_cos": 0.5307096714811096,
+      "core_intra_func_cos": 0.3965190218174999,
+      "min_intra_key_cos": 0.0054017959864962745,
+      "neg_key_pairs": 0.8,
+      "total_intra_pairs": 12.0,
+      "latent_silhouette": 0.20689400989983184,
+      "rw_mixed_cores": 0.0,
+      "shared_read_copies": 13.4
+    }
+  },
+  "prototype_routing": {
+    "partition_6": {
+      "coverage": 0.6914092664092664,
+      "probe_hits": 44,
+      "probe_n": 64
+    },
+    "scoped_auto": {
+      "coverage": 0.726061776061776,
+      "probe_hits": 44,
+      "probe_n": 64
+    },
+    "subagent_core_only": {
+      "coverage": 0.7827220077220077,
+      "probe_hits": 50,
+      "probe_n": 64
+    },
+    "subagent_balanced": {
+      "coverage": 0.8751930501930502,
+      "probe_hits": 57,
+      "probe_n": 64
+    }
+  },
+  "prototype_delta_vs_partition": [
+    18.37837837837838,
+    15.570478633640855,
+    21.25886033821605
+  ],
+  "dynamic_conformal_90_ref": {
+    "stream": {
+      "coverage": 0.8996138996138996,
+      "fresh_per_call": 397.3418918918919,
+      "fresh_per_ep": 2985.106598984772,
+      "mean_width": 2.3278957528957527,
+      "sorted_fresh_per_call": 421.8561776061776,
+      "modeled_prompt_ms": 45.2854910486896
+    },
+    "stream_fusion": {
+      "coverage": 0.9342664092664092,
+      "fresh_per_call": 396.178861003861,
+      "fresh_per_ep": 2976.3691080493113,
+      "mean_width": 2.8756756756756756,
+      "sorted_fresh_per_call": 457.355694980695,
+      "modeled_prompt_ms": 45.169190403024515
+    }
+  },
+  "backends": {
+    "stream": {
+      "arms": {
+        "partition_6": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.806949806949807,
+          "probe_hits": 49,
+          "probe_n": 64,
+          "fresh_per_ep": 2565.505438723713,
+          "fresh_per_call": 341.48957528957527,
+          "modeled_prompt_ms": 41.40787347556318,
+          "switches": 3056,
+          "zero_switch_rate": 0.6597260884088632,
+          "switch_lcp_ratio": 0.746124191765969,
+          "mean_width": 3.4567567567567568
+        },
+        "scoped_auto": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.7927606177606178,
+          "probe_hits": 48,
+          "probe_n": 64,
+          "fresh_per_ep": 2334.3872371283537,
+          "fresh_per_call": 310.72586872586874,
+          "modeled_prompt_ms": 39.64557496109672,
+          "switches": 3837,
+          "zero_switch_rate": 0.572764725531678,
+          "switch_lcp_ratio": 0.7972704419986679,
+          "mean_width": 2.496138996138996
+        },
+        "subagent_zero_trace": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8644787644787645,
+          "probe_hits": 54,
+          "probe_n": 64,
+          "fresh_per_ep": 2683.0116026105875,
+          "fresh_per_call": 357.13059845559843,
+          "modeled_prompt_ms": 42.44815122630834,
+          "switches": 3677,
+          "zero_switch_rate": 0.5905801135730988,
+          "switch_lcp_ratio": 0.7574253044927324,
+          "mean_width": 3.4034749034749034
+        },
+        "subagent_core_only": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8176640926640927,
+          "probe_hits": 52,
+          "probe_n": 64,
+          "fresh_per_ep": 2621.869470630892,
+          "fresh_per_call": 348.99208494208494,
+          "modeled_prompt_ms": 42.03456946357232,
+          "switches": 4255,
+          "zero_switch_rate": 0.5262220242734662,
+          "switch_lcp_ratio": 0.7724423852139952,
+          "mean_width": 2.3117760617760617
+        },
+        "subagent_flat_order": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8901544401544401,
+          "probe_hits": 56,
+          "probe_n": 64,
+          "fresh_per_ep": 2854.9318346627992,
+          "fresh_per_call": 380.0145752895753,
+          "modeled_prompt_ms": 43.757069337783534,
+          "switches": 3082,
+          "zero_switch_rate": 0.6568310878521323,
+          "switch_lcp_ratio": 0.6952880018599514,
+          "mean_width": 3.8815637065637065
+        },
+        "subagent_compact": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8420849420849421,
+          "probe_hits": 54,
+          "probe_n": 64,
+          "fresh_per_ep": 2394.2922407541696,
+          "fresh_per_call": 318.6997104247104,
+          "modeled_prompt_ms": 40.17341923155893,
+          "switches": 4136,
+          "zero_switch_rate": 0.5394722191292729,
+          "switch_lcp_ratio": 0.8079187155943754,
+          "mean_width": 2.3214285714285716
+        },
+        "subagent_balanced": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8901544401544401,
+          "probe_hits": 56,
+          "probe_n": 64,
+          "fresh_per_ep": 2514.3480783176215,
+          "fresh_per_call": 334.6801158301158,
+          "modeled_prompt_ms": 40.99697900374459,
+          "switches": 3082,
+          "zero_switch_rate": 0.6568310878521323,
+          "switch_lcp_ratio": 0.7805960199944783,
+          "mean_width": 3.8815637065637065
+        },
+        "subagent_conformal_guard": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.9412162162162162,
+          "probe_hits": 60,
+          "probe_n": 64,
+          "fresh_per_ep": 3142.1058738216097,
+          "fresh_per_call": 418.2397683397683,
+          "modeled_prompt_ms": 46.259209525123936,
+          "switches": 4316,
+          "zero_switch_rate": 0.5194299075826745,
+          "switch_lcp_ratio": 0.7590767957331064,
+          "mean_width": 4.396911196911197
+        }
+      },
+      "paired_95ci": {
+        "balanced_minus_partition": {
+          "coverage_pp": [
+            8.32046332046332,
+            6.532253910658405,
+            10.209173608546438
+          ],
+          "fresh_per_ep_delta": [
+            -51.15736040609137,
+            -106.99202166041057,
+            1.458133437520774
+          ]
+        },
+        "balanced_minus_scoped": {
+          "coverage_pp": [
+            9.73938223938224,
+            8.095294357245244,
+            11.508661587834558
+          ],
+          "fresh_per_ep_delta": [
+            179.9608411892676,
+            114.55763510550244,
+            244.96675184394772
+          ]
+        },
+        "balanced_minus_flat_order": {
+          "coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fresh_per_ep_delta": [
+            -340.5837563451777,
+            -373.67869384552944,
+            -306.8302925857843
+          ]
+        },
+        "compact_minus_partition": {
+          "coverage_pp": [
+            3.5135135135135136,
+            1.8067401109441217,
+            5.218315312809293
+          ],
+          "fresh_per_ep_delta": [
+            -171.21319796954316,
+            -215.2541477468422,
+            -131.68792610897876
+          ]
+        },
+        "compact_minus_scoped": {
+          "coverage_pp": [
+            4.9324324324324325,
+            3.579518450645503,
+            6.242354287295893
+          ],
+          "fresh_per_ep_delta": [
+            59.90500362581581,
+            6.954715101766514,
+            114.20930694366076
+          ]
+        }
+      }
+    },
+    "stream_fusion": {
+      "arms": {
+        "partition_6": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8466216216216216,
+          "probe_hits": 53,
+          "probe_n": 64,
+          "fresh_per_ep": 2525.18636693256,
+          "fresh_per_call": 336.1227799227799,
+          "modeled_prompt_ms": 41.06128700757595,
+          "switches": 2916,
+          "zero_switch_rate": 0.6753145529451063,
+          "switch_lcp_ratio": 0.7462004923645179,
+          "mean_width": 3.466023166023166
+        },
+        "scoped_auto": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8488416988416988,
+          "probe_hits": 53,
+          "probe_n": 64,
+          "fresh_per_ep": 2247.6308919506887,
+          "fresh_per_call": 299.1778957528958,
+          "modeled_prompt_ms": 38.89785993687436,
+          "switches": 3522,
+          "zero_switch_rate": 0.6078387707382251,
+          "switch_lcp_ratio": 0.7981657268787616,
+          "mean_width": 2.4978764478764477
+        },
+        "subagent_zero_trace": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8986486486486487,
+          "probe_hits": 58,
+          "probe_n": 64,
+          "fresh_per_ep": 2589.3531544597536,
+          "fresh_per_call": 344.6638996138996,
+          "modeled_prompt_ms": 41.65527226696506,
+          "switches": 3438,
+          "zero_switch_rate": 0.6171918494599711,
+          "switch_lcp_ratio": 0.7626463277025565,
+          "mean_width": 3.393822393822394
+        },
+        "subagent_core_only": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8609073359073359,
+          "probe_hits": 56,
+          "probe_n": 64,
+          "fresh_per_ep": 2542.5960841189267,
+          "fresh_per_call": 338.44015444015446,
+          "modeled_prompt_ms": 41.36648676945358,
+          "switches": 4074,
+          "zero_switch_rate": 0.5463756819953235,
+          "switch_lcp_ratio": 0.7780355292105164,
+          "mean_width": 2.3118725868725867
+        },
+        "subagent_flat_order": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.918918918918919,
+          "probe_hits": 59,
+          "probe_n": 64,
+          "fresh_per_ep": 2752.2944162436547,
+          "fresh_per_call": 366.3527027027027,
+          "modeled_prompt_ms": 42.90134519504626,
+          "switches": 2913,
+          "zero_switch_rate": 0.675648591470883,
+          "switch_lcp_ratio": 0.7022401970755431,
+          "mean_width": 3.861776061776062
+        },
+        "subagent_compact": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.8761583011583012,
+          "probe_hits": 56,
+          "probe_n": 64,
+          "fresh_per_ep": 2350.027556200145,
+          "fresh_per_call": 312.807722007722,
+          "modeled_prompt_ms": 39.79117280997512,
+          "switches": 3970,
+          "zero_switch_rate": 0.557955684222247,
+          "switch_lcp_ratio": 0.8098077794208517,
+          "mean_width": 2.3251930501930502
+        },
+        "subagent_balanced": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.918918918918919,
+          "probe_hits": 59,
+          "probe_n": 64,
+          "fresh_per_ep": 2432.8934010152284,
+          "fresh_per_call": 323.8378378378378,
+          "modeled_prompt_ms": 40.312919768436245,
+          "switches": 2913,
+          "zero_switch_rate": 0.675648591470883,
+          "switch_lcp_ratio": 0.7877297881888211,
+          "mean_width": 3.861776061776062
+        },
+        "subagent_conformal_guard": {
+          "calls": 10360,
+          "episodes": 1379,
+          "coverage": 0.9571428571428572,
+          "probe_hits": 61,
+          "probe_n": 64,
+          "fresh_per_ep": 3027.985496736766,
+          "fresh_per_call": 403.04942084942087,
+          "modeled_prompt_ms": 45.24381923141554,
+          "switches": 3677,
+          "zero_switch_rate": 0.5905801135730988,
+          "switch_lcp_ratio": 0.7462834389432941,
+          "mean_width": 4.562644787644787
+        }
+      },
+      "paired_95ci": {
+        "balanced_minus_partition": {
+          "coverage_pp": [
+            7.22972972972973,
+            5.732512491161291,
+            8.814480997114142
+          ],
+          "fresh_per_ep_delta": [
+            -92.2929659173314,
+            -156.83791581758135,
+            -32.431338853221305
+          ]
+        },
+        "balanced_minus_scoped": {
+          "coverage_pp": [
+            7.007722007722008,
+            5.648933539413569,
+            8.453398064386151
+          ],
+          "fresh_per_ep_delta": [
+            185.26250906453953,
+            125.09069186418162,
+            245.12225713953043
+          ]
+        },
+        "balanced_minus_flat_order": {
+          "coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fresh_per_ep_delta": [
+            -319.4010152284264,
+            -348.8735505612808,
+            -288.7187421662301
+          ]
+        },
+        "compact_minus_partition": {
+          "coverage_pp": [
+            2.9536679536679538,
+            1.6876947069812844,
+            4.2755474849882935
+          ],
+          "fresh_per_ep_delta": [
+            -175.1588107324148,
+            -225.87094018883488,
+            -133.11884151575973
+          ]
+        },
+        "compact_minus_scoped": {
+          "coverage_pp": [
+            2.7316602316602316,
+            1.8422072020297877,
+            3.669555975649214
+          ],
+          "fresh_per_ep_delta": [
+            102.39666424945612,
+            49.02903213996848,
+            155.8512481443945
+          ]
+        }
+      }
+    }
+  },
+  "fold0": {
+    "fold": 0,
+    "balanced": {
+      "agents": [
+        {
+          "id": 0,
+          "owned": [
+            "calculate"
+          ],
+          "shared_prefix": [
+            "get_order_details",
+            "get_product_details",
+            "list_all_product_types"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "list_all_product_types",
+            "calculate"
+          ],
+          "order_ids": [
+            5,
+            6,
+            8,
+            0
+          ],
+          "owned_ids": [
+            0
+          ],
+          "tokens": 1545,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 1,
+          "owned": [
+            "return_delivered_order_items",
+            "cancel_pending_order"
+          ],
+          "shared_prefix": [
+            "get_order_details",
+            "get_product_details"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "return_delivered_order_items",
+            "cancel_pending_order"
+          ],
+          "order_ids": [
+            5,
+            6,
+            13,
+            1
+          ],
+          "owned_ids": [
+            1,
+            13
+          ],
+          "tokens": 1870,
+          "core_key_cos": 0.1764,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 2,
+          "owned": [
+            "exchange_delivered_order_items"
+          ],
+          "shared_prefix": [
+            "get_order_details",
+            "get_product_details"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "exchange_delivered_order_items"
+          ],
+          "order_ids": [
+            5,
+            6,
+            2
+          ],
+          "owned_ids": [
+            2
+          ],
+          "tokens": 1717,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 3,
+          "owned": [
+            "find_user_id_by_name_zip",
+            "find_user_id_by_email"
+          ],
+          "shared_prefix": [
+            "get_order_details",
+            "get_product_details"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "find_user_id_by_name_zip",
+            "find_user_id_by_email"
+          ],
+          "order_ids": [
+            5,
+            6,
+            4,
+            3
+          ],
+          "owned_ids": [
+            3,
+            4
+          ],
+          "tokens": 1642,
+          "core_key_cos": 0.3122,
+          "top_policy_section": "Retail agent policy / Return delivered order",
+          "has_write": false
+        },
+        {
+          "id": 4,
+          "owned": [
+            "get_order_details",
+            "get_user_details"
+          ],
+          "shared_prefix": [
+            "get_product_details"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "get_user_details"
+          ],
+          "order_ids": [
+            5,
+            6,
+            7
+          ],
+          "owned_ids": [
+            5,
+            7
+          ],
+          "tokens": 1467,
+          "core_key_cos": 0.2682,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": false
+        },
+        {
+          "id": 5,
+          "owned": [
+            "get_product_details",
+            "list_all_product_types"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "list_all_product_types"
+          ],
+          "order_ids": [
+            5,
+            6,
+            8
+          ],
+          "owned_ids": [
+            6,
+            8
+          ],
+          "tokens": 1468,
+          "core_key_cos": 0.2561,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": false
+        },
+        {
+          "id": 6,
+          "owned": [
+            "modify_pending_order_items",
+            "modify_pending_order_address",
+            "modify_user_address",
+            "modify_pending_order_payment"
+          ],
+          "shared_prefix": [
+            "get_order_details",
+            "get_product_details"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "modify_pending_order_items",
+            "modify_pending_order_address",
+            "modify_user_address",
+            "modify_pending_order_payment"
+          ],
+          "order_ids": [
+            5,
+            6,
+            10,
+            9,
+            12,
+            11
+          ],
+          "owned_ids": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "tokens": 2368,
+          "core_key_cos": 0.6006,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 7,
+          "owned": [
+            "transfer_to_human_agents",
+            "think"
+          ],
+          "shared_prefix": [
+            "get_order_details",
+            "get_product_details"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "transfer_to_human_agents",
+            "think"
+          ],
+          "order_ids": [
+            5,
+            6,
+            15,
+            14
+          ],
+          "owned_ids": [
+            14,
+            15
+          ],
+          "tokens": 1575,
+          "core_key_cos": 0.2352,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        }
+      ],
+      "forest": [
+        {
+          "shared": [
+            5,
+            6
+          ],
+          "children": [
+            {
+              "shared": [
+                13,
+                1
+              ],
+              "leaf": 1
+            },
+            {
+              "shared": [],
+              "children": [
+                {
+                  "shared": [
+                    10,
+                    9,
+                    12,
+                    11
+                  ],
+                  "leaf": 6
+                },
+                {
+                  "shared": [],
+                  "children": [
+                    {
+                      "shared": [
+                        2
+                      ],
+                      "leaf": 2
+                    },
+                    {
+                      "shared": [],
+                      "children": [
+                        {
+                          "shared": [],
+                          "children": [
+                            {
+                              "shared": [],
+                              "children": [
+                                {
+                                  "shared": [
+                                    4,
+                                    3
+                                  ],
+                                  "leaf": 3
+                                },
+                                {
+                                  "shared": [
+                                    7
+                                  ],
+                                  "leaf": 4
+                                }
+                              ]
+                            },
+                            {
+                              "shared": [
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "shared": [
+                                    0
+                                  ],
+                                  "leaf": 0
+                                },
+                                {
+                                  "shared": [],
+                                  "leaf": 5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "shared": [
+                            15,
+                            14
+                          ],
+                          "leaf": 7
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cohesion": {
+        "leaves": 8,
+        "multi_core_count": 6,
+        "core_intra_key_cos": 0.3499044078892796,
+        "core_intra_pol_cos": 0.4542505473167169,
+        "core_intra_func_cos": 0.38642555627298997,
+        "min_intra_key_cos": 0.17638184408997992,
+        "neg_key_pairs": 0,
+        "total_intra_pairs": 11,
+        "latent_silhouette": 0.2151387816801595,
+        "rw_mixed_cores": 0,
+        "shared_read_copies": 15
+      },
+      "proof": {
+        "solver": "exact_milp",
+        "candidates": 372,
+        "objective": 439.8402419702868,
+        "dual_bound": 439.8402419702868,
+        "gap": 0.0
+      },
+      "seconds": 2.216
+    },
+    "compact": {
+      "agents": [
+        {
+          "id": 0,
+          "owned": [
+            "calculate"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "calculate"
+          ],
+          "order_ids": [
+            0
+          ],
+          "owned_ids": [
+            0
+          ],
+          "tokens": 1315,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 1,
+          "owned": [
+            "return_delivered_order_items",
+            "cancel_pending_order"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "return_delivered_order_items",
+            "cancel_pending_order"
+          ],
+          "order_ids": [
+            5,
+            13,
+            1
+          ],
+          "owned_ids": [
+            1,
+            13
+          ],
+          "tokens": 1791,
+          "core_key_cos": 0.1764,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 2,
+          "owned": [
+            "exchange_delivered_order_items",
+            "modify_pending_order_items"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "exchange_delivered_order_items",
+            "modify_pending_order_items"
+          ],
+          "order_ids": [
+            5,
+            2,
+            10
+          ],
+          "owned_ids": [
+            2,
+            10
+          ],
+          "tokens": 1952,
+          "core_key_cos": 0.415,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 3,
+          "owned": [
+            "find_user_id_by_name_zip",
+            "find_user_id_by_email"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "find_user_id_by_name_zip",
+            "find_user_id_by_email"
+          ],
+          "order_ids": [
+            4,
+            3
+          ],
+          "owned_ids": [
+            3,
+            4
+          ],
+          "tokens": 1482,
+          "core_key_cos": 0.3122,
+          "top_policy_section": "Retail agent policy / Return delivered order",
+          "has_write": false
+        },
+        {
+          "id": 4,
+          "owned": [
+            "get_order_details",
+            "get_user_details"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "get_order_details",
+            "get_user_details"
+          ],
+          "order_ids": [
+            5,
+            7
+          ],
+          "owned_ids": [
+            5,
+            7
+          ],
+          "tokens": 1388,
+          "core_key_cos": 0.2682,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": false
+        },
+        {
+          "id": 5,
+          "owned": [
+            "get_product_details",
+            "list_all_product_types"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "get_product_details",
+            "list_all_product_types"
+          ],
+          "order_ids": [
+            5,
+            6,
+            8
+          ],
+          "owned_ids": [
+            6,
+            8
+          ],
+          "tokens": 1468,
+          "core_key_cos": 0.2561,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": false
+        },
+        {
+          "id": 6,
+          "owned": [
+            "modify_pending_order_address",
+            "modify_user_address",
+            "modify_pending_order_payment"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "modify_pending_order_address",
+            "modify_user_address",
+            "modify_pending_order_payment"
+          ],
+          "order_ids": [
+            5,
+            9,
+            12,
+            11
+          ],
+          "owned_ids": [
+            9,
+            11,
+            12
+          ],
+          "tokens": 1975,
+          "core_key_cos": 0.7113,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 7,
+          "owned": [
+            "think"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "think"
+          ],
+          "order_ids": [
+            5,
+            14
+          ],
+          "owned_ids": [
+            14
+          ],
+          "tokens": 1402,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 8,
+          "owned": [
+            "transfer_to_human_agents"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "transfer_to_human_agents"
+          ],
+          "order_ids": [
+            15
+          ],
+          "owned_ids": [
+            15
+          ],
+          "tokens": 1332,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        }
+      ],
+      "forest": [
+        {
+          "shared": [
+            0
+          ],
+          "leaf": 0
+        },
+        {
+          "shared": [
+            5
+          ],
+          "children": [
+            {
+              "shared": [],
+              "children": [
+                {
+                  "shared": [],
+                  "children": [
+                    {
+                      "shared": [],
+                      "children": [
+                        {
+                          "shared": [
+                            2,
+                            10
+                          ],
+                          "leaf": 2
+                        },
+                        {
+                          "shared": [],
+                          "children": [
+                            {
+                              "shared": [
+                                13,
+                                1
+                              ],
+                              "leaf": 1
+                            },
+                            {
+                              "shared": [
+                                7
+                              ],
+                              "leaf": 4
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "shared": [
+                        6,
+                        8
+                      ],
+                      "leaf": 5
+                    }
+                  ]
+                },
+                {
+                  "shared": [
+                    9,
+                    12,
+                    11
+                  ],
+                  "leaf": 6
+                }
+              ]
+            },
+            {
+              "shared": [
+                14
+              ],
+              "leaf": 7
+            }
+          ]
+        },
+        {
+          "shared": [
+            4,
+            3
+          ],
+          "leaf": 3
+        },
+        {
+          "shared": [
+            15
+          ],
+          "leaf": 8
+        }
+      ],
+      "cohesion": {
+        "leaves": 9,
+        "multi_core_count": 6,
+        "core_intra_key_cos": 0.3838333077634078,
+        "core_intra_pol_cos": 0.521285739244956,
+        "core_intra_func_cos": 0.43194165773311644,
+        "min_intra_key_cos": 0.17638184408997992,
+        "neg_key_pairs": 0,
+        "total_intra_pairs": 8,
+        "latent_silhouette": 0.20287946146563907,
+        "rw_mixed_cores": 0,
+        "shared_read_copies": 5
+      }
+    },
+    "zero_trace": {
+      "agents": [
+        {
+          "id": 0,
+          "owned": [
+            "calculate"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "calculate"
+          ],
+          "order_ids": [
+            0
+          ],
+          "owned_ids": [
+            0
+          ],
+          "tokens": 1315,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 1,
+          "owned": [
+            "cancel_pending_order"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "cancel_pending_order"
+          ],
+          "order_ids": [
+            5,
+            1
+          ],
+          "owned_ids": [
+            1
+          ],
+          "tokens": 1542,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Retail agent policy / Cancel pending order",
+          "has_write": true
+        },
+        {
+          "id": 2,
+          "owned": [
+            "exchange_delivered_order_items",
+            "return_delivered_order_items"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "exchange_delivered_order_items",
+            "return_delivered_order_items"
+          ],
+          "order_ids": [
+            5,
+            2,
+            13
+          ],
+          "owned_ids": [
+            2,
+            13
+          ],
+          "tokens": 1887,
+          "core_key_cos": 0.2395,
+          "top_policy_section": "Retail agent policy / Return delivered order",
+          "has_write": true
+        },
+        {
+          "id": 3,
+          "owned": [
+            "find_user_id_by_name_zip",
+            "find_user_id_by_email"
+          ],
+          "shared_prefix": [
+            "get_user_details"
+          ],
+          "order": [
+            "get_user_details",
+            "find_user_id_by_name_zip",
+            "find_user_id_by_email"
+          ],
+          "order_ids": [
+            7,
+            4,
+            3
+          ],
+          "owned_ids": [
+            3,
+            4
+          ],
+          "tokens": 1551,
+          "core_key_cos": 0.3122,
+          "top_policy_section": "Retail agent policy / Return delivered order",
+          "has_write": false
+        },
+        {
+          "id": 4,
+          "owned": [
+            "get_user_details",
+            "get_order_details"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "get_user_details",
+            "get_order_details"
+          ],
+          "order_ids": [
+            7,
+            5
+          ],
+          "owned_ids": [
+            5,
+            7
+          ],
+          "tokens": 1388,
+          "core_key_cos": 0.2682,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": false
+        },
+        {
+          "id": 5,
+          "owned": [
+            "think",
+            "get_product_details",
+            "list_all_product_types"
+          ],
+          "shared_prefix": [
+            "get_user_details",
+            "get_order_details"
+          ],
+          "order": [
+            "get_user_details",
+            "get_order_details",
+            "think",
+            "get_product_details",
+            "list_all_product_types"
+          ],
+          "order_ids": [
+            7,
+            5,
+            14,
+            6,
+            8
+          ],
+          "owned_ids": [
+            6,
+            8,
+            14
+          ],
+          "tokens": 1620,
+          "core_key_cos": 0.087,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 6,
+          "owned": [
+            "modify_pending_order_items",
+            "modify_pending_order_address",
+            "modify_user_address",
+            "modify_pending_order_payment"
+          ],
+          "shared_prefix": [
+            "get_order_details"
+          ],
+          "order": [
+            "get_order_details",
+            "modify_pending_order_items",
+            "modify_pending_order_address",
+            "modify_user_address",
+            "modify_pending_order_payment"
+          ],
+          "order_ids": [
+            5,
+            10,
+            9,
+            12,
+            11
+          ],
+          "owned_ids": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "tokens": 2289,
+          "core_key_cos": 0.6006,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        },
+        {
+          "id": 7,
+          "owned": [
+            "transfer_to_human_agents"
+          ],
+          "shared_prefix": [],
+          "order": [
+            "transfer_to_human_agents"
+          ],
+          "order_ids": [
+            15
+          ],
+          "owned_ids": [
+            15
+          ],
+          "tokens": 1332,
+          "core_key_cos": 1.0,
+          "top_policy_section": "Retail agent policy / Modify pending order",
+          "has_write": true
+        }
+      ],
+      "forest": [
+        {
+          "shared": [
+            0
+          ],
+          "leaf": 0
+        },
+        {
+          "shared": [],
+          "children": [
+            {
+              "shared": [
+                7
+              ],
+              "children": [
+                {
+                  "shared": [
+                    4,
+                    3
+                  ],
+                  "leaf": 3
+                },
+                {
+                  "shared": [
+                    5
+                  ],
+                  "children": [
+                    {
+                      "shared": [],
+                      "leaf": 4
+                    },
+                    {
+                      "shared": [
+                        14,
+                        6,
+                        8
+                      ],
+                      "leaf": 5
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shared": [
+                5
+              ],
+              "children": [
+                {
+                  "shared": [],
+                  "children": [
+                    {
+                      "shared": [
+                        1
+                      ],
+                      "leaf": 1
+                    },
+                    {
+                      "shared": [
+                        2,
+                        13
+                      ],
+                      "leaf": 2
+                    }
+                  ]
+                },
+                {
+                  "shared": [
+                    10,
+                    9,
+                    12,
+                    11
+                  ],
+                  "leaf": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shared": [
+            15
+          ],
+          "leaf": 7
+        }
+      ],
+      "cohesion": {
+        "leaves": 8,
+        "multi_core_count": 5,
+        "core_intra_key_cos": 0.3310278187212864,
+        "core_intra_pol_cos": 0.6647845650909445,
+        "core_intra_func_cos": 0.4478426744611307,
+        "min_intra_key_cos": -0.04426228887057663,
+        "neg_key_pairs": 1,
+        "total_intra_pairs": 12,
+        "latent_silhouette": 0.19426708498214806,
+        "rw_mixed_cores": 1,
+        "shared_read_copies": 6
+      }
+    },
+    "partition_6": [
+      {
+        "id": 0,
+        "owned": [
+          "find_user_id_by_email",
+          "find_user_id_by_name_zip",
+          "get_order_details",
+          "get_user_details"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "find_user_id_by_email",
+          "find_user_id_by_name_zip",
+          "get_order_details",
+          "get_user_details"
+        ]
+      },
+      {
+        "id": 1,
+        "owned": [
+          "calculate",
+          "get_product_details",
+          "list_all_product_types"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "calculate",
+          "get_product_details",
+          "list_all_product_types"
+        ]
+      },
+      {
+        "id": 2,
+        "owned": [
+          "exchange_delivered_order_items",
+          "modify_pending_order_address"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "exchange_delivered_order_items",
+          "modify_pending_order_address"
+        ]
+      },
+      {
+        "id": 3,
+        "owned": [
+          "cancel_pending_order",
+          "modify_user_address"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "cancel_pending_order",
+          "modify_user_address"
+        ]
+      },
+      {
+        "id": 4,
+        "owned": [
+          "modify_pending_order_items",
+          "return_delivered_order_items"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "modify_pending_order_items",
+          "return_delivered_order_items"
+        ]
+      },
+      {
+        "id": 5,
+        "owned": [
+          "modify_pending_order_payment",
+          "think",
+          "transfer_to_human_agents"
+        ],
+        "shared_prefix": [],
+        "order": [
+          "modify_pending_order_payment",
+          "think",
+          "transfer_to_human_agents"
+        ]
+      }
+    ]
+  }
+}

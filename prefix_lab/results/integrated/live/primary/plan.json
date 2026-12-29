@@ -1,0 +1,120 @@
+{
+  "arguments": {
+    "name": "primary",
+    "domains": [
+      "retail",
+      "airline"
+    ],
+    "arms": [
+      "full",
+      "balanced",
+      "hard",
+      "fullhard"
+    ],
+    "split": "test",
+    "trials": [
+      0
+    ],
+    "ids": null,
+    "debug": false
+  },
+  "signature": {
+    "code": {
+      "integrated_env": "7df74f412b2a5704bc211f288137340b27713c48fff5824fd4244b7bf4ba7c68",
+      "integrated_plan": "9fa28aaba3b79c13d7fecb24108487a93e00fdfd0428a20f7ec5cc3d2ac6f6bd",
+      "integrated_history": "ebe143448a6024a8af4cf9a2e0fc9320c7e07067eb6d88d1ea03c1e817a33796",
+      "integrated_agent": "5c880765655a7d5e535b5e9a34e773ef8b0278daa71ecb7086612e1c25b4924d",
+      "integrated_kv": "20427015683711dca48fbf99fd1c5fcc2ff508a0149407d65becb929dad047f1",
+      "integrated_live": "86ee51a3230b104a97a9ed7d28cf80d9f75b77845b411694adcb13b7a995d8f0",
+      "latent_native": "be9995f4ee94b6099079503966a2621991081012a42341b6a1f3878f693d4d85",
+      "latent_shared": "025af49c6ec38785c4feb3877f784aff32e2abad7fd135d200fe3dc3dc09ef30",
+      "latent_subagent": "a4246e574c95c55134216858ffe8e6fd527b675f11c25d448df011967db65b0d",
+      "latent_infer": "78e17b65bfdac5d031a44cba0428afef71e23e08286bea4471d1291869944ade",
+      "latent_embed": "609b836914185785ec1155e97761be8c5c64443d1a2321d6601b43a7cc773701",
+      "latent_train": "4e56ec7867c0f77ea110ee52e9f42d48d5dcfcfea048ebdefd36b71e480859ed",
+      "latent_sets": "17c3de5a613ff8370aad8dacdcbfd5dc018f8f3933118cc2601d57a02983f17d",
+      "latent_exec": "8116e4936919eaa95773b7cc7a1111e9e08261fa8dd4e3e2cd93926875c83731",
+      "orchestrate_layout": "35af0cc3979e573f630688c3619859c255f2598da0c0aff2ddbf6b3abd76156b",
+      "data": "4cef1795bb26b42b30126764104c75a77796ae939a23e6adf640cee550fc904e"
+    },
+    "assets": {
+      "Qwen3-1.7B-Q4_K_M.gguf": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+      "llama.dll": "1678944b3de837d4f28b3ec9c1f9481c7f9be69ec910468864c01af2d62b9485",
+      "diagnostics.json": "a5663f30c957377f0fd2cb6fae693b0583a14963b5960176aa00b8baec2ccca3",
+      "integrated/plans/retail/fold0.json": "dd1293e4e5235d558c39ab18a79ea1be3d73524003723f27aab7ed07c9dece75",
+      "latent/retail/model0.pt": "f3a032fff78d199245569b2fb1698c7f9ae8e272021413b755440a2f77a4a5ef",
+      "scoped/retail/fold0.npz": "78b29674ba4e730d601493e60ac5a5c80e210fab13ac2e223f6e938d344b6664",
+      "integrated/plans/retail/fold1.json": "6a63ac0e7dad82684d216b71d9583b5f908b376961d5f06ea9ac52442cf3fbd1",
+      "latent/retail/model1.pt": "883701333fedff87ad594940e36058f3055c7982ff40a19f5d58636225c684e7",
+      "scoped/retail/fold1.npz": "e5ec5127ef5eafbce1a9f46f58330d2de421bbe3adff2644fba6d4624d78f6e4",
+      "integrated/plans/retail/fold2.json": "f530cfd4ff51169006cf828a5dca104a8f71bba5405d61454da514838f494cf5",
+      "latent/retail/model2.pt": "1f7353089093ff974eb60d0fcdf5f8895821b6754085734ddf052f769fef1912",
+      "scoped/retail/fold2.npz": "3f8605071cca39ca902f2173d41095156de6e8b6023fca644069fe11d3f7be27",
+      "integrated/plans/retail/fold3.json": "50bb1d9f815ac2f7f27aa729aa520205de29683428da46e7f2e05e7f9eabedab",
+      "latent/retail/model3.pt": "25555e86ead7e5923c2fee5b57c992c77e67cc311ce8b39076d1c6a2350cdc40",
+      "scoped/retail/fold3.npz": "3b47d4bbdfb9c07b49fc852c3660af858eaa162419d142e2777b13bd3cb9f8a7",
+      "integrated/plans/retail/fold4.json": "cabebf853229f4c98f70d839f0ce4e1e270d2dd71b78cc59882cd7a6dc349d1b",
+      "latent/retail/model4.pt": "aed71ddcb93d69576304481b4662a99ba60fccde2e84d472cbc896ded81f095e",
+      "scoped/retail/fold4.npz": "58e515e67debc06061860065e944c899e2a6e8c1d2b82d0f6e906fc068abf46a",
+      "retail-thresholds": "919162a3627039577788b0c4bf5bb9c6532a0e69ad22cac765cb34ddfab965a1",
+      "integrated/plans/airline/fold0.json": "6dbf5bf5d60e01e1d31e8ba7879116a10092b31c626a873352312673b5f233c5",
+      "latent/airline/model0.pt": "616d49150f62c1264bac68d3eb9458ebf49d44c29f253e2fadb1048026ad542a",
+      "scoped/airline/fold0.npz": "06c4b54b84fd17ab407b11fba872fb7b46b412a8dadda3a78135701e5bca6564",
+      "integrated/plans/airline/fold1.json": "6746aa1475746d903e6867b574e39860d775b0f6182931957648a71a062e6fc0",
+      "latent/airline/model1.pt": "7a0edc63ed13a53f8ba70706b2d8494844dcf9b06bc32c3385c1bd8feb3ceec4",
+      "scoped/airline/fold1.npz": "df8eb04a5edab126096f062d6d19daea22045b1944b706644cb1b994fccf20f3",
+      "integrated/plans/airline/fold2.json": "6d79ceb3070e57dcaf3c15c281d6f00ce535ed8564a035628d50ce1d5f99adc5",
+      "latent/airline/model2.pt": "54fcbca40157f813fec313b9381fc7d99b64aa4be72c2af6e7b9ca2e8877bd33",
+      "scoped/airline/fold2.npz": "8ce66224b678ce841a3ca3a7679246714da8ac00efd4307b5374468ead971bdd",
+      "integrated/plans/airline/fold3.json": "3c7d0adaba087c67b9422b35de8debd3cf5cae119033e6be52f469745524edbe",
+      "latent/airline/model3.pt": "d291a6a7587b7b1a61ff5899a7fbe12f42308f49810050e0430106b5c173d59e",
+      "scoped/airline/fold3.npz": "9b9783de7fa05961a19c0b4ef6f86edf639f9712eafdd43ff9a4a2d8d85a2e0c",
+      "integrated/plans/airline/fold4.json": "465f16f6a2f8fe123eba66d3d02b769e16cc648840bf61da10edec1bf5c83fd8",
+      "latent/airline/model4.pt": "691db4708f7e228064d67278fa095bf80ddac1722dd0d83afe5ac4a30dcf8816",
+      "scoped/airline/fold4.npz": "097689dd551037cfea354c5f19e1f12196f9c93f32d46d8073e279f1a06f93e5",
+      "airline-thresholds": "d7a0db534614a5d00122c1479395a7774b7952c5dc3fb50a8263b31db726ae3b"
+    },
+    "revision": "59a200c6d575d595120f1cb70fea53cef0632f6b"
+  },
+  "seed": 42,
+  "customer_limit": 192,
+  "customer_temp": 0.5,
+  "customer_top_p": 0.9,
+  "max_steps": 30,
+  "design": {
+    "full": {
+      "menu": "full",
+      "kv": "append",
+      "hist": "exact",
+      "gate": "none",
+      "focus": false,
+      "layout": "front"
+    },
+    "balanced": {
+      "menu": "balanced",
+      "kv": "branch",
+      "hist": "exact",
+      "gate": "soft",
+      "focus": true,
+      "layout": "front"
+    },
+    "hard": {
+      "menu": "balanced",
+      "kv": "branch",
+      "hist": "exact",
+      "gate": "hard",
+      "focus": true,
+      "layout": "front"
+    },
+    "fullhard": {
+      "menu": "full",
+      "kv": "append",
+      "hist": "exact",
+      "gate": "hard",
+      "focus": true,
+      "layout": "front"
+    }
+  },
+  "schedule_hash": "f2db63c2a929fa2094eaa54aa5ce894d5c4c90badcd09e8b03f863684b125fa6",
+  "jobs": 660
+}

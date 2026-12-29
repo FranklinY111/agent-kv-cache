@@ -1,0 +1,969 @@
+{
+  "title": "Route Memory That Plans What It Can Afford to Revisit",
+  "title_zh": "<TODO[title_zh]: Chinese translation; keep proper nouns and method acronyms in English>",
+  "method_name": "<TODO[method_name]: short handle for the proposed method, e.g. 'Persistent Baseline GRPO (PB-GRPO)'>",
+  "hook": "A route memory can discard an old observation by planning how to recover it after the user clarifies the destination. We predict fewer wrong stops even when every missing clue is individually affordable to revisit, specifically when checking them together would exceed the remaining allowance.",
+  "abstract_draft": "<TODO[abstract_draft]: 150-250 words. Order: problem → bottleneck (cite ≥ 1 Phase 0 paper) → contribution (one sentence) → falsification prediction → expected outcome.>",
+  "motivation": {
+    "problem_framing": "<TODO[motivation.problem_framing]: 2-3 paragraphs framing the user's problem. Reference the bottleneck_statement from Phase 1 and the closest_adjacent papers. NOT a category label.>",
+    "why_now": "<TODO[motivation.why_now]: one paragraph on what makes this gap timely. Cite the most recent Phase 0 papers (within last 4-12 months) that get close but stop short.>",
+    "why_prior_stopped": [
+      {
+        "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+        "venue_year": "arXiv 2026-11",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[0].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[0].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[0].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2609.02350",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[1].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[1].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[1].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2608.28279",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[2].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[2].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[2].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+        "venue_year": "arXiv 2026-12",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[3].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[3].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[3].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+        "venue_year": "arXiv 2025-12",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[4].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[4].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[4].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+        "venue_year": "arXiv 2026-06",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[5].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[5].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[5].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2610.15362",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[6].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[6].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[6].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      }
+    ],
+    "what_changes_when_gap_closes": "<TODO[motivation.what_changes_when_gap_closes]: 2-3 sentences naming downstream consequences. NOT \"better numbers\" — name the specific capability or theoretical statement that becomes available>"
+  },
+  "core_claim": "<TODO[core_claim]: one sentence; should mirror the candidate's hook stripped to its load-bearing assertion>",
+  "sub_claims": "<TODO[sub_claims]: only source-supported subordinate claims; [] is valid>",
+  "key_equations": "<TODO[key_equations]: optional 3-6 equations; each {id, linked_step_id, latex, description, description_zh}. Emit [] (literal empty list) for a pure-prose candidate.>",
+  "method_flow": {
+    "high_level_pipeline": "<TODO[method_flow.high_level_pipeline]: 3-5 sentences narrating the method end-to-end as a story: input → key transformation → output>",
+    "steps": "<TODO[method_flow.steps]: derive from candidate.core_mechanism_steps; emit a list where each entry is {step_id, title, what_changes, why_this_step, linked_component, linked_falsification, input, output}. Each step_id MUST be S1, S2, ... in reading order. linked_component ∈ {theory, engineering, both}; linked_falsification ∈ {metric_specification, mechanism_distinguisher, both}.>",
+    "design_reasoning_echo": "<TODO[method_flow.design_reasoning_echo]: one paragraph echoing or condensing candidate.core_mechanism_reasoning>"
+  },
+  "plain_motivation_en": "<TODO[plain_motivation_en]: plain-language English rendering of motivation for a reader outside this subfield. Simplify LANGUAGE only — never drop the load-bearing mechanism. Spell out every abbreviation on first use.>",
+  "plain_motivation_zh": "<TODO[plain_motivation_zh]: Chinese 普通版 counterpart. Same content; keep identifiers/symbols/acronyms in English.>",
+  "plain_method_steps_en": "<TODO[plain_method_steps_en]: list of {step_id, what_to_do, why_this_makes_sense}; SAME step_ids and SAME order as method_flow.steps.>",
+  "plain_method_steps_zh": "<TODO[plain_method_steps_zh]: Chinese 普通版 counterpart; English for identifiers/symbols/acronyms.>",
+  "plain_method_modules_en": "<TODO[plain_method_modules_en]: group the CONTRIBUTION steps into named modules; list of {module_id, purpose_oneline, step_ids}.>",
+  "plain_method_modules_zh": "<TODO[plain_method_modules_zh]: Chinese 普通版 counterpart.>",
+  "falsification_prediction": "Use the same frozen Qwen2.5-VL-7B-Instruct and controller in Habitat-Sim on R2R-CE unseen routes, separately reporting the prevalence of suitable original instructions and results on a small manually checked variant set with a common route prefix, independently annotated landmark approaches and scripted intent-only replies available early or at a public checkpoint. Replay identical observations until the intervention, then let each policy generate its own views, counting correct stops by the independently marked target approach region and reporting path length, turns, calls, questions and overflows under matched caps. With the controller fixed, compare language summaries, spatial BEV and BEV with visit links, then hold the visit representation fixed to compare FIFO versus planned eviction and direct VLM tool selection with explicit pending tests versus planned inspection. For the key intervention replace D_h by the maximum of the separate single-key trip costs over missing keys, keeping the real execution planner and all other inputs unchanged. Predict lower correct-stop rate under this control where independently mapped separate trips each fit but the joint trip exceeds the allowance, with a smaller gap for shared views, and reject the proposed explanation if that split disappears or the explicit-test baseline matches it.",
+  "compute_budget": "Local frozen-weight inference only, with no paid API calls. Estimate campaign GPU-days G by profiling complete paired rollouts on the available 80GB-class hardware including repeat runs, map updates and controls before setting scope. Count CPU search latency and manual route, reply and stop-region checks separately. Feasibility depends on profiling, scene access and eligible route yield.",
+  "almost_prior_paper_id": "arxiv:2608.28279",
+  "almost_prior_venue_year": "arXiv 2026",
+  "what_step_was_missed": "Attach each incidental visit to the checks required by each still-possible user reply, then recompute the joint route for replacing lost evidence after a proposed move and feed that cost back into both retention and departure.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "unknown",
+      "rationale": "Awaiting current-version resource assessment"
+    },
+    "data": {
+      "verdict": "<TODO[feasibility_validation.data.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.data.rationale]: one sentence: required data sources accessible; if any closed/private, name a public substitute>"
+    },
+    "theoretical": {
+      "verdict": "<TODO[feasibility_validation.theoretical.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no theoretical contribution)>",
+      "rationale": "<TODO[feasibility_validation.theoretical.rationale]: one sentence; if tight, name the missing prerequisite>"
+    },
+    "engineering": {
+      "verdict": "<TODO[feasibility_validation.engineering.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no engineering contribution)>",
+      "rationale": "<TODO[feasibility_validation.engineering.rationale]: one sentence; if tight, name the binding implementation cost>"
+    },
+    "falsification": {
+      "verdict": "<TODO[feasibility_validation.falsification.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.falsification.rationale]: one sentence: the falsification_prediction experiment is concrete enough to run with available tooling>"
+    },
+    "overall": "<TODO[feasibility_validation.overall]: feasible | tight | infeasible>"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+      "venue_year": "arXiv 2026-11",
+      "delta": "RecurNav logs each step's view and pose and supports historical queries, while this controller decides before leaving whether later intent-specific checks can still be collected under a paid front-camera protocol."
+    },
+    {
+      "paper_id": "arxiv:2609.02350",
+      "venue_year": "arXiv 2026",
+      "delta": "LookStep learns event writes and roles with FIFO eviction, while this method tests removal against the combined cost of recovering all missing readings for each intent."
+    },
+    {
+      "paper_id": "arxiv:2608.28279",
+      "venue_year": "arXiv 2026",
+      "delta": "STEGNav separates repeated decisions in recent trajectories and retains verified long-term outcomes, while this graph links incidental passages to possible clarifications and replacement viewpoints before a target has been chosen."
+    },
+    {
+      "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+      "venue_year": "arXiv 2026-12",
+      "delta": "CoReMem budgets map tokens for geometric and semantic nodes with separate visual history, while the proposed memory charges persistent visit evidence and tests whether a deleted attribute can be reacquired."
+    },
+    {
+      "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+      "venue_year": "arXiv 2025-12",
+      "delta": "ESearch-R1 prices navigation, asking and memory access in a common policy, while this method computes when removing evidence makes later joint checks unaffordable and changes the next tool call."
+    },
+    {
+      "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+      "venue_year": "arXiv 2026-06",
+      "delta": "TANDEM can request route hints derived from path clips and occupancy metadata, while the proposed agent uses only preference replies and must obtain the physical evidence itself."
+    },
+    {
+      "paper_id": "arxiv:2610.15362",
+      "venue_year": "arXiv 2026",
+      "delta": "LERR-Nav keeps strategy summaries and age-sparsified RGB–map pairs, while this method can favor an older view because its loss would break a joint revisit plan."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Paper-pointed threat: semanticscholar:5bd32fc6a39ef4648012f6e0fbc6532b162abc8d (collision_hits). EvoLife already lets an agent move, seek clarification and reuse place-linked observations and dialogue. Its retrieved abstract leaves open whether deleting a record triggers a joint inspection plan for each later answer before the next step. That is the candidate’s testable distinction. STEGNav already connects recent decisions to spatial costs, and the older alias hits on overlapping neighborhoods and two-stage orienteering cover shared visits and recourse separately. None of these excerpts establishes the same retention and departure rule. Semantic Scholar supplied both windows. Unavailable arXiv, OpenAlex and OpenReview searches weaken the recent ten-month check for concurrent work on delayed clarification and eviction. Coverage cannot establish priority.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[0].response]: 2-3 sentences: explain where in the candidate (which field) the defense is anchored; reference the Phase 3.2 verdict_rationale when relevant>",
+      "fields_changed_to_address": []
+    },
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): Check recoverable robust optimization and covering tours under uncertain demand using “recoverable robust covering tour” and “two-stage robust set cover with routing”. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[1].response]: 1-2 sentences: state what a scoop-check on the named family must establish for the candidate's delta to survive (do NOT claim the check already passed)>",
+      "fields_changed_to_address": []
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 47,
+    "pattern_distribution": [
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 16,
+        "share": 0.34,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 13,
+        "share": 0.28,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 12,
+        "share": 0.26,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 8,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 6,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 5,
+        "share": 0.11,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 4,
+        "share": 0.09,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 3,
+        "share": 0.06,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 2,
+        "share": 0.04,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 1,
+        "share": 0.02,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 1,
+        "share": 0.02,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "structural_prior_encoding",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C13 (Encode Structure by Construction)",
+        "saturation_in_domain": "unknown"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "role": "closes Gap 2",
+        "sub_pattern_id": "C25 (Decompose and Delegate to Solvers)",
+        "saturation_in_domain": "unknown"
+      }
+    ],
+    "position_note": "<TODO[domain_landscape.position_note]: one sentence describing how the candidate's chosen patterns sit relative to the area's pattern usage; descriptive, not prescriptive>"
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 49,
+      "n_phase0_on_topic": 49,
+      "n_phase0_outside_taxonomy": 0,
+      "n_phase3_collision": 39
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "adapt_via_conditioning, reframe_as_solvable_object",
+        "pattern_name": "adapt_via_conditioning, reframe_as_solvable_object",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.07392",
+            "title": "Event-Centric World Modeling with Memory-Augmented Retrieval for Embodied Decision-Making",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Online adaptation without retraining"
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "pattern_name": "Substitute the Operator or Representation",
+        "papers": [
+          {
+            "paper_id": "arxiv:2609.02350",
+            "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Costly frame histories and sparse action supervision"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, heterogeneous_decomposition",
+        "pattern_name": "decompose_and_delegate, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "arxiv:2610.15362",
+            "title": "LERR-Nav: Learning to Coordinate Exploration, Recovery, and Reminiscing for Object Navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Stalls and overlooked target cues"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, structural_prior_encoding",
+        "pattern_name": "decompose_and_delegate, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "arxiv:2611.19912",
+            "title": "AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Delayed verification after failed actions"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "arxiv:2411.05831",
+            "title": "To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation",
+            "venue_year": "arXiv 2024",
+            "bottleneck_targeted": "Detecting when instructions lack information"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, heterogeneous_decomposition, adapt_via_conditioning",
+        "pattern_name": "structural_prior_encoding, heterogeneous_decomposition, adapt_via_conditioning",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.28279",
+            "title": "STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Confusable targets and lost cross-task experience"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "arxiv:2609.14561",
+            "title": "GLAM: Training a latent world model over global spatiotemporal memory for active exploration and navigation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Joint spatial forecasting and waypoint planning"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{adapt_via_conditioning, decompose_and_delegate}",
+        "pattern_name": "{adapt_via_conditioning, decompose_and_delegate}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:dc112d4d3adcfde7a05d239e433c8f7ad3af5eda",
+            "title": "LLM-Guided Zero-Shot Visual Object Navigation with Building Semantic Map",
+            "venue_year": "IEEE/SICE International Symposium on System Integration 2025",
+            "bottleneck_targeted": "Target relevance of unexplored frontiers is uncertain"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{adapt_via_conditioning, heterogeneous_decomposition}",
+        "pattern_name": "{adapt_via_conditioning, heterogeneous_decomposition}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+            "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Route progress and past failures require different memories"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{architectural_operator_substitution, heterogeneous_decomposition}",
+        "pattern_name": "{architectural_operator_substitution, heterogeneous_decomposition}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:e46d97a638b7831a7220bd848f737edfecd1d99d",
+            "title": "GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Repeated frame encoding limits usable history"
+          },
+          {
+            "paper_id": "semanticscholar:4219ddaa846fbf9cf0362c3fca26933ab4a2fbaf",
+            "title": "LightVLN: Efficient Aerial Vision-and-Language Navigation with Compact Memory and History-Guided Local Aggregation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Dense aerial image histories strain onboard compute"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{architectural_operator_substitution}",
+        "pattern_name": "{architectural_operator_substitution}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:393947d258528bdd2c55c932b06b16a1fb0bf39a",
+            "title": "MaRSNav: Context-Aware Spatial Memory Retrieval and Revisable Task State for Continuous Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Dense history raises attention cost and progress errors persist"
+          },
+          {
+            "paper_id": "semanticscholar:60a93b1f7ab4d97881a1202e42073c4c3fbc99df",
+            "title": "GoalSwarm: Multi-UAV Semantic Coordination for Open-Vocabulary Object Navigation",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Full 3D maps strain onboard compute"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{controlled_diagnostic_design}",
+        "pattern_name": "{controlled_diagnostic_design}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:977f5c219efd2a16f5275c909eddb13d258105d5",
+            "title": "Mem-X: A Memory-Dependent Cross-Episode Benchmark for Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "当前探索掩盖历史记忆贡献"
+          },
+          {
+            "paper_id": "semanticscholar:6c4501706c28efb21d3543858bdf2944aa075d88",
+            "title": "DaViNCi: A Dataset Towards Outdoor Vision-and-Language Navigation with Continuous Actions and Dynamic Elements",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Fixed graphs obscure effects of motion granularity and dynamics"
+          },
+          {
+            "paper_id": "semanticscholar:81cee02035a41b7d9b31e1f3967fadf48102aae4",
+            "title": "Memory Feasibility of Quantized On-Device Vision-and-Language Navigation: A Preliminary Study",
+            "venue_year": "Information and Communication Technology Convergence 2026",
+            "bottleneck_targeted": "Runtime differences confound quantization memory estimates"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{decompose_and_delegate, heterogeneous_decomposition}",
+        "pattern_name": "{decompose_and_delegate, heterogeneous_decomposition}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:20678446caaf58bfca67f234b88cab60d460efc0",
+            "title": "Object Navigation with Structure-Semantic Reasoning-Based Multi-level Map and Multimodal Decision-Making LLM",
+            "venue_year": "arXiv 2025-06",
+            "bottleneck_targeted": "Unobserved rooms complicate frontier choice"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{decompose_and_delegate, self_supervised_signal_engineering}",
+        "pattern_name": "{decompose_and_delegate, self_supervised_signal_engineering}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:d60f68a69406c2404f4ea2c63776a195c6e22e36",
+            "title": "HaltNav: Reactive Visual Halting over Lightweight Topological Priors for Robust Vision-Language Navigation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2026",
+            "bottleneck_targeted": "环境变化使拓扑路径失效"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{decompose_and_delegate, structural_prior_encoding}",
+        "pattern_name": "{decompose_and_delegate, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:493c2df764c6f7265576a40236b144d17f8836a2",
+            "title": "S3-Nav: Structured Spatial-Semantic Decision Making for Language-Guided Robot Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Limited decision context can omit relational evidence"
+          },
+          {
+            "paper_id": "semanticscholar:1a9cd7fe06ec63b4abf4c9b065184c87e684d326",
+            "title": "Ali-UI: Enhancing Complex Vision-Language Navigation with Alignment of Unified Map and Instruction Parsing",
+            "venue_year": "ACM Multimedia 2025",
+            "bottleneck_targeted": "Coarse multistep instructions lack scene alignment"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{decompose_and_delegate}",
+        "pattern_name": "{decompose_and_delegate}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:54e9d68476b4667a3c4e083b511c8b7558c36639",
+            "title": "ProCompNav: Proactive Instance Navigation with Comparative Judgment for Ambiguous User Queries",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "相似实例难以消歧"
+          },
+          {
+            "paper_id": "semanticscholar:61db34bfc85f7c3ee6c89b85346223dc5d65baa3",
+            "title": "DM3-Nav: Decentralized Multi-Agent Multimodal Multi-Object Semantic Navigation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2026",
+            "bottleneck_targeted": "Robots duplicate exploration without shared state"
+          },
+          {
+            "paper_id": "semanticscholar:918eb67d20249d38129cdb3e768bb9cc72c47a0d",
+            "title": "OVL-MAP: An Online Visual Language Map Approach for Vision-and-Language Navigation in Continuous Environments",
+            "venue_year": "IEEE Robotics and Automation Letters 2025",
+            "bottleneck_targeted": "Static maps hinder waypoint prediction in unseen scenes"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{generative_process_redesign}",
+        "pattern_name": "{generative_process_redesign}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:12d960f48ac9ca424a48e3bb1be76e930629e25d",
+            "title": "Mem-π: Adaptive Memory through Learning When and What to Generate",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "记忆提示的生成时机与内容选择"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition, adapt_via_conditioning}",
+        "pattern_name": "{heterogeneous_decomposition, adapt_via_conditioning}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:f2c8152d4174ed4f6fb30fed28bd0c01f937f9b8",
+            "title": "HAM-VLN: Harnessing Hierarchical Agentic Memory for Zero-Shot Vision-and-Language Navigation",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "Long histories overload zero-shot decision context"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition, decompose_and_delegate}",
+        "pattern_name": "{heterogeneous_decomposition, decompose_and_delegate}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:326859d7521c131d54271859d7fa3cee5f85b5a6",
+            "title": "What Should a Navigator Remember? Spatiotemporal Memory for Zero-Shot Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Lost progress cues cause premature subgoal completion"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition, structural_prior_encoding}",
+        "pattern_name": "{heterogeneous_decomposition, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a3eb4170c9e3cfd26590d88e75851a60201c034f",
+            "title": "CoReMem: Coverage-Aware Multi-Resolution Spatial Memory for Vision-Language Navigation",
+            "venue_year": "arXiv 2026-12",
+            "bottleneck_targeted": "固定节点预算限制空间覆盖"
+          },
+          {
+            "paper_id": "semanticscholar:4bfaf6f36b51c64ed7138dcf6299268011bd3f10",
+            "title": "Long-Horizon Vision-Language Navigation by Memory Editing",
+            "venue_year": "Proceedings of the 34th ACM International Conference on Multimedia 2026",
+            "bottleneck_targeted": "Redundant semantics crowd out spatial history"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition, unify_into_shared_representation}",
+        "pattern_name": "{heterogeneous_decomposition, unify_into_shared_representation}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+            "title": "MemoryVLN: From Ego-Aware Memory Representation to Cross-Context Memory Reuse in Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Long histories exhaust tokens and lose spatial alignment"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{heterogeneous_decomposition}",
+        "pattern_name": "{heterogeneous_decomposition}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c337310940d1f8d672d9790fc5ba0894003fdf1a",
+            "title": "Beyond Episodic Recall: Experience-to-Knowledge Evolution for Lifelong Embodied Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "长期经验存储与知识提炼"
+          },
+          {
+            "paper_id": "semanticscholar:b6002cba965799ca2e1973ae9f6479a9668336fb",
+            "title": "SURE: Dual-Source Uncertainty-Aware Historical Memory for Aerial Vision-Language Navigation",
+            "venue_year": "arXiv 2026-12",
+            "bottleneck_targeted": "历史语义与几何证据可靠度不同"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{outside_taxonomy}",
+        "pattern_name": "{outside_taxonomy}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c2223e7e4a255b0f23b6740314207c280a3f3f9c",
+            "title": "Benefit-cost frontier-aware semantic reasoning for zero-shot object navigation",
+            "venue_year": "Applied intelligence (Boston) 2026",
+            "bottleneck_targeted": "零样本探索收益与成本权衡（据标题）"
+          },
+          {
+            "paper_id": "semanticscholar:e65de3d8a1fe67c1837386506a098ace3c876c33",
+            "title": "ETPNav: robust vision-language navigation via online topological mapping",
+            "venue_year": "Evolutionary Intelligence 2026",
+            "bottleneck_targeted": "Robust VLN via online topology (title only)"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{reframe_as_solvable_object}",
+        "pattern_name": "{reframe_as_solvable_object}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:5b8272ba5916f2d9131eb50e6c811fd39cc0d813",
+            "title": "Ask When It Pays: Cost-Aware Open-Ended Interaction for Instance Goal Navigation",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "不同信息量的提问计费相同"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{self_supervised_signal_engineering, structural_prior_encoding}",
+        "pattern_name": "{self_supervised_signal_engineering, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:e879a4e1615a2063bf04538eec583d50dfc370a0",
+            "title": "ETP-R1: Evolving Topological Planning with Reinforcement Fine-tuning for Vision-Language Navigation in Continuous Environments",
+            "venue_year": "arXiv 2025-12",
+            "bottleneck_targeted": "Graph policies lack large-scale instruction supervision"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{structural_prior_encoding, adapt_via_conditioning}",
+        "pattern_name": "{structural_prior_encoding, adapt_via_conditioning}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:85eccd03eb77b4f992771c17ba3e4fb25d70db45",
+            "title": "R4: Retrieval-Augmented Reasoning for Vision-Language Models in 4D Spatio-Temporal Space",
+            "venue_year": "Computer Vision and Pattern Recognition 2025",
+            "bottleneck_targeted": "Semantic retrieval misses where and when events occurred"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{structural_prior_encoding, decompose_and_delegate}",
+        "pattern_name": "{structural_prior_encoding, decompose_and_delegate}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:98898815c4355d9515aad788460d4dea8f2bbc58",
+            "title": "Collaborative Map-Based and Route-Based Policy Learning for Continuous Vision-and-Language Navigation",
+            "venue_year": "IEEE Robotics and Automation Letters 2026",
+            "bottleneck_targeted": "地图与路线策略各有盲点"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{structural_prior_encoding, reframe_as_solvable_object}",
+        "pattern_name": "{structural_prior_encoding, reframe_as_solvable_object}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:cce0e63ed24e94eb9ecfd3f15406a8d3ed63008e",
+            "title": "Enter the Mind Palace: Reasoning and Planning for Long-term Active Embodied Question Answering",
+            "venue_year": "arXiv 2025-07",
+            "bottleneck_targeted": "Agents must decide when to stop recalling or exploring"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{structural_prior_encoding}",
+        "pattern_name": "{structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:7d908794a772643985e0bb5adbb73e6e06aeb47e",
+            "title": "From Reactive to Map-Based AI: Tuned Local LLMs for Semantic Zone Inference in Object-Goal Navigation",
+            "venue_year": "Proceedings of the 23rd International Conference on Informatics in Control, Automation and Robotics 2026",
+            "bottleneck_targeted": "局部观测缺乏区域语义"
+          },
+          {
+            "paper_id": "semanticscholar:20672ad89378e7f09796f5b1d03c3e33a4083ebf",
+            "title": "VLN-PE: Memory-Enhanced Task Progress Estimation for Object-Oriented Vision and Language Navigation",
+            "venue_year": "IEEE Robotics and Automation Letters 2026",
+            "bottleneck_targeted": "冗余观测干扰地标进度估计"
+          },
+          {
+            "paper_id": "semanticscholar:58b1ecb41c503c88782a44c229c0ddfebd8bca18",
+            "title": "Spatial-Aware and Viewpoint-Robust Vision-Language Navigation",
+            "venue_year": "IEEE transactions on circuits and systems for video technology (Print) 2026",
+            "bottleneck_targeted": "Flat maps lose spatial hierarchy across viewpoints"
+          },
+          {
+            "paper_id": "semanticscholar:52c0b02d6707b0ef299458a3bc523ee8d3ad81f3",
+            "title": "RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in Vision-Language Navigation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Stored views retain outdated geometry and pose"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{targeted_self_supervised_objective, structural_prior_encoding}",
+        "pattern_name": "{targeted_self_supervised_objective, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a743002fc38e4463698607bf6acb608fb4ea7cc0",
+            "title": "MemVLN: Streaming Episodic Memory for Vision-Language Navigation",
+            "venue_year": "arXiv 2026-10",
+            "bottleneck_targeted": "Bounded streaming memory loses route information"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{unify_into_shared_representation, structural_prior_encoding}",
+        "pattern_name": "{unify_into_shared_representation, structural_prior_encoding}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a613e0dc7b77ffd5efe954f7b23f81214601375e",
+            "title": "LifelongCrossNav: Persistent 3D Semantic Memory for Cross-Floor Multi-Object Navigation",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Planar memory misses cross-floor connectivity"
+          }
+        ]
+      },
+      {
+        "pattern_id": "{unify_into_shared_representation}",
+        "pattern_name": "{unify_into_shared_representation}",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:915d326ed1d83227f004cbebd5a08ef73d18af73",
+            "title": "STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory",
+            "venue_year": "arXiv 2026-12",
+            "bottleneck_targeted": "航拍 RGB 缺少传感器语境"
+          },
+          {
+            "paper_id": "semanticscholar:c8d5f9cd4cd6e2c141420f6a5fa2e2fd1b5e1cf7",
+            "title": "MSM-Nav: Integrating Multi-modal Spatial Map for Zero-shot Open-vocabulary Object-Goal Navigation via LLM-driven Trap Avoidance",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2026",
+            "bottleneck_targeted": "探索振荡与局部困境"
+          },
+          {
+            "paper_id": "semanticscholar:b463cf05017631ee1af9fe7b8579849b76b18836",
+            "title": "Vision-Language Valued Frontier Maps: Integrating Hazard Avoidance in Robot Object Navigation",
+            "venue_year": "2026 IEEE International Conference on Unmanned Systems (ICUS) 2026",
+            "bottleneck_targeted": "Frontier scores omit semantic hazards"
+          },
+          {
+            "paper_id": "semanticscholar:bccda9bcf5313f1184e5f469952a901c37040825",
+            "title": "Multiple Visual Features in Topological Map for Vision-and-Language Navigation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024",
+            "bottleneck_targeted": "Single map representations lose object or spatial detail"
+          },
+          {
+            "paper_id": "semanticscholar:72fe115d50a99dc753a08ddf9873e33b9b37bad6",
+            "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+            "venue_year": "arXiv 2025-12",
+            "bottleneck_targeted": "Asking, recall and travel incur unequal costs"
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [],
+    "phase3_collision": [
+      {
+        "paper_id": "semanticscholar:f440871809f6b9e31ea9adcd5a400e081d37b304",
+        "title": "Hypothesis Graph Refinement: Hypothesis-Driven Exploration with Cascade Error Correction for Embodied Navigation",
+        "venue_year": "European Conference on Computer Vision 2026"
+      },
+      {
+        "paper_id": "semanticscholar:393947d258528bdd2c55c932b06b16a1fb0bf39a",
+        "title": "MaRSNav: Context-Aware Spatial Memory Retrieval and Revisable Task State for Continuous Vision-and-Language Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:5bd32fc6a39ef4648012f6e0fbc6532b162abc8d",
+        "title": "Ask to Evolve: A Unified Harness for Lifelong Embodied Navigation with Hybrid Action Space and Persistent Memory",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0cd2cdd2619d489f13a598faf0137cfa3c1804dc",
+        "title": "PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:395ff8b0878f0a8dddaec05fe7e5e609f3e28d01",
+        "title": "ReInsVLN: Revisiting Historical Evidence for Training-Free Vision-and-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7bb29f5622f0dedecc307ad51b564a6e5d90b8a1",
+        "title": "Vision-and-Language Navigation: A Component-Centric Survey of Interactions, Coupling, and Deployment",
+        "venue_year": "Applied Sciences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:51ea54f8888e680a8db7a36d74ba6bfbacf9a14f",
+        "title": "LookasideVLN: Direction-Aware Aerial Vision-and-Language Navigation",
+        "venue_year": "Computer Vision and Pattern Recognition 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3a2ad7032b5ac3f02a21c8873865c7bbfc890ae7",
+        "title": "HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1a8a539725fbaee92761ef44ce44dc9ff429eae6",
+        "title": "CMMR-VLN: Vision-and-Language Navigation via Continual Multimodal Memory Retrieval",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a743002fc38e4463698607bf6acb608fb4ea7cc0",
+        "title": "MemVLN: Streaming Episodic Memory for Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3af9fe3a0f51ab80f347f0c92ed1360fd3ff1ff6",
+        "title": "Reliability-Aware Sparse Route Memory for Round-Trip Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d0c212558112a44720fb195292748f1ac859d46e",
+        "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:c7840d36f2b4bbfdbd98f79644d60ebb4c84df69",
+        "title": "MemoryVLN: From Ego-Aware Memory Representation to Cross-Context Memory Reuse in Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:34593867c84d9e075bfdf14a04b253f143543ce0",
+        "title": "AgenticNav: Zero-Shot Vision-and-Language Navigation as a Tool-Calling Harness",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:36aee748319b807ea1096300b2a383ee71ebca85",
+        "title": "LookStep: Efficient Vision-Language Navigation with Linguistic Foresight and Event Driven Memory",
+        "venue_year": "Conference on Empirical Methods in Natural Language Processing 2026"
+      },
+      {
+        "paper_id": "semanticscholar:915d326ed1d83227f004cbebd5a08ef73d18af73",
+        "title": "STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:1af8b9812d954832d00ab7091f9dbd028dec41d8",
+        "title": "MemVLN: Episodic and Procedural Memory for Vision-and-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:596840fb9643acf0bcc94ea307aca965f1a4f002",
+        "title": "Embodied Navigation in Unknown Environments With Implicit Scene Memory and Target-Aware Memory Retrieval",
+        "venue_year": "IEEE Transactions on Artificial Intelligence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:236ed42880ea747e73733a408241540aee5fc73f",
+        "title": "Enhancing Vision-Language Navigation with Multimodal Event Knowledge from Real-World Indoor Tour Videos",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:f0c4882a8fa257a1bf332f4fbe62b6e8cc0c40f7",
+        "title": "Remember, Replay, Adapt: Learning from Past Experience in Online Vision-and-Language Navigation",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:2dffcc85fe532665c9722a03d99e317f05fb246e",
+        "title": "SHIFT: Step-wise History-aware Instruction Focus Tracking for Vision-and-Language Navigation",
+        "venue_year": "Proceedings of the 34th ACM International Conference on Multimedia 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7e121b5e864efebeb14e4f247bc14434a3dbeb0f",
+        "title": "CA-VLN: Collaborative Agents in MLLM-Powered Visual-Language Navigation",
+        "venue_year": "Italian National Conference on Sensors 2026"
+      },
+      {
+        "paper_id": "semanticscholar:5991764f7ab3e0521ce8497ea749317e6a4671f2",
+        "title": "Deploying Foundation Models for Embodied Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:74951c1054a17879ffe5a3e9ceaa15a4e8919de0",
+        "title": "Embodied-Navigator: Point, Think, Memorize, and Align for Efficient Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:69952479ac4eb87d49c933c0651cac28e9683634",
+        "title": "Calibrating Uncertainty Induced by Visual Perceptual Aliasing in Embodied Navigation",
+        "venue_year": "2026 9th International Conference on Artificial Intelligence and Big Data (ICAIBD) 2026"
+      },
+      {
+        "paper_id": "semanticscholar:16058648b5b2d6c14c12cb08422548d7c00fb968",
+        "title": "RecoverFly: A Failure-Aware Reinforcement Learning Post-Training Framework for Aerial Vision-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a9144a30fbeb8b645efa83b903642eb6b6a2c885",
+        "title": "Selective Frame Processing for Accelerating Visual SLAM",
+        "venue_year": "IEEE/IFIP International Conference on Very Large Scale Integration of System-on-Chip 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b91528cee157b39d598ee08bd595f524bc89cc74",
+        "title": "Feature-Driven Next View Planning for Cutting Path Generation in Robotic Metal Scrap Recycling",
+        "venue_year": "IEEE Transactions on Automation Science and Engineering 2024"
+      },
+      {
+        "paper_id": "semanticscholar:a29f12a04d10c5d82bfb52aa7afcd287978fda95",
+        "title": "DAVIS-Ag: A Synthetic Plant Dataset for Prototyping Domain-Inspired Active Vision in Agricultural Robots",
+        "venue_year": "2024 IEEE 20th International Conference on Automation Science and Engineering (CASE) 2023"
+      },
+      {
+        "paper_id": "semanticscholar:d6294147d3ada76fe3eb30535b09c56e8375ce8a",
+        "title": "Multi-View Active Vision System for Robust Surgical Instrument Tracking",
+        "venue_year": "IEEE Transactions on Medical Robotics and Bionics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:87cf4ef78a3068fafb978d6d2795c294f1e6422f",
+        "title": "A two-stage approach to the Multiple-Agent Orienteering Problem with Stochastic Weight and Capacity Constraints",
+        "venue_year": "RAIRO Oper. Res. 2025"
+      },
+      {
+        "paper_id": "semanticscholar:9c01a9ba93e3dc40c53d88f78e1ab6045f550b20",
+        "title": "Active Vision Might Be All You Need: Exploring Active Vision in Bimanual Robotic Manipulation",
+        "venue_year": "IEEE International Conference on Robotics and Automation 2024"
+      },
+      {
+        "paper_id": "semanticscholar:150eba34f600b9257a007188d72b10345319da16",
+        "title": "Active Semantic Localization with Graph Neural Embedding",
+        "venue_year": "Asian Conference on Pattern Recognition 2023"
+      },
+      {
+        "paper_id": "semanticscholar:48da3a8f5900c946a98f4622a062a5fa79ce2b6c",
+        "title": "Optimising Fruit Harvesting Paths: A Mapless, Occlusion-Aware Picking Framework",
+        "venue_year": "Italian National Conference on Sensors 2026"
+      },
+      {
+        "paper_id": "semanticscholar:214a82e149029e2856fb1e2042bd20b138ee6196",
+        "title": "On Solving Close Enough Orienteering Problem with Overlapped Neighborhoods",
+        "venue_year": "European Journal of Operational Research 2023"
+      },
+      {
+        "paper_id": "semanticscholar:c47caf5dc111e26ac40f9d0e4da3054a95e731ca",
+        "title": "TurboMap: GPU-Accelerated Local Mapping for Visual SLAM",
+        "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:3f35a5ad6c003b7d152924b04a6c0e3d8bd53998",
+        "title": "PIPO-SLAM: Lightweight Visual-Inertial SLAM With Preintegration Merging Theory and Pose-Only Descriptions of Multiple View Geometry",
+        "venue_year": "IEEE Transactions on robotics 2024"
+      },
+      {
+        "paper_id": "semanticscholar:8029cb68394eb635f29fcd4f83f57afbbdfa4ac4",
+        "title": "The Stochastic Team Orienteering Problem",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:bc4ce255cce9aee6b5614ae47d0f80d956534944",
+        "title": "An active object detection model with multi-step prediction based on deep q-learning network and innovative training algorithm",
+        "venue_year": "Applied intelligence (Boston) 2024"
+      }
+    ]
+  },
+  "contract_version": 2,
+  "plain_falsification_en": "<TODO[plain_falsification_en]: same experiment, metric, controls and failure conditions>",
+  "plain_core_claim_en": "<TODO[plain_core_claim_en]: main contribution explained without changing its strength>",
+  "plain_resource_summary_en": "<TODO[plain_resource_summary_en]: current cost, user ceiling, uncertainty and feasibility>",
+  "plain_open_questions_en": "<TODO[plain_open_questions_en]: implementation choices and unresolved proof obligations; explicit none if none>",
+  "plain_falsification_zh": "<TODO[plain_falsification_zh]: same experiment, metric, controls and failure conditions>",
+  "plain_core_claim_zh": "<TODO[plain_core_claim_zh]: main contribution explained without changing its strength>",
+  "plain_resource_summary_zh": "<TODO[plain_resource_summary_zh]: current cost, user ceiling, uncertainty and feasibility>",
+  "plain_open_questions_zh": "<TODO[plain_open_questions_zh]: implementation choices and unresolved proof obligations; explicit none if none>"
+}

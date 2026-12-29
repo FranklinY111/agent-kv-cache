@@ -1,0 +1,61 @@
+{
+  "contract_version": 2,
+  "request_id": "47c567d4-ee12-4954-b935-ec7cc4b730a5",
+  "stage": "critique",
+  "inputs": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_generate\\phase2_generate_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_select\\phase2_select_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase1\\phase1_output.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\lit_table.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase3_collision\\collision_hits.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_coherence\\blocking_findings.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\run_contract.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase3_critique\\grounding_sources.json",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\arxiv_2608.28279.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\arxiv_2609.02350.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\arxiv_2610.15362.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\semanticscholar_5b8272ba5916f2d9131eb50e6c811fd39cc0d813.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\semanticscholar_72fe115d50a99dc753a08ddf9873e33b9b37bad6.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\semanticscholar_a3eb4170c9e3cfd26590d88e75851a60201c034f.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\semanticscholar_d0c212558112a44720fb195292748f1ac859d46e.md",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase3_collision\\collision_coverage.json"
+  ],
+  "outputs": [
+    "phase3_critique/phase3_critique_output.json"
+  ],
+  "prompts": [
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\critique.txt"
+  ],
+  "notes": "Every revision target has target_id R1, R2, ... . Disposition every blocking finding using its exact finding_id B1, B2, ... as finding_ref. A pattern mismatch alone cannot create a scientific defect. No fabricated theory to fit a C##. DEPTH=idea: the candidate declares variables, not constants. Instantiate them with your OWN illustrative values and say which. A finding that holds only for particular values, while some admissible assignment lets the rule compute and the claim hold, is tag=parameter: a note, never blocking, never a revision target on its own. Never fault a missing number, window, sample size or threshold. The candidate declares prior_method_claims: fill prior_method_grounding for every claim, every listed method and every predicate, quoting VERBATIM from that paper's .md (listed in phase3_critique/grounding_sources.json); not_in_fulltext with a note where the text does not decide it. Quotes are checked against the paper's text by the program. phase3_collision/collision_coverage.json lists the connector channels that returned nothing: a channel that was down is not evidence that prior work is absent; say which threat search it weakens.",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_generate\\phase2_generate_output.json": "32b40baacc1519e21bbd734eac55cc08e7329ee6e0405263f4ab446a690daff3",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_select\\phase2_select_output.json": "50c658e8434e35b2fcb713d8683294293868a56b124e1a5d33b8397e6b5bc4f6",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase1\\phase1_output.json": "77c7f1b0f576eb7f68ce659e259d03382a5ed73d5a6d5f87cb7ac0ed6f388308",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\lit_table.md": "4b51841c572621811e21eb603a584ba0dcee8469732ed403809824b2828beb9f",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase3_collision\\collision_hits.json": "802f3fca54ca878cf5ae77de27e620fa94e8c3d7a9acd94b0febb081930fb0e9",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_coherence\\blocking_findings.json": "7d03f424d826cc64bf600f6a12169438f6de2225a6fb397ec6fab90ae2ccd3d6",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\run_contract.json": "1d996672941af46c4927fae1f02db4fe3fbbb4dd0f5e6c6e1b99c3148b5d91c8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase3_critique\\grounding_sources.json": "e70942d04a82d6de257f413f2183081c4fdb029e00792a54b4b7d7638f2de244",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\arxiv_2608.28279.md": "24227866e36275adfe0b6c76d86648b4b2dce6a6885bd372b54403954578c7b3",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\arxiv_2609.02350.md": "850ab363cf86f6d4e8badf80b9b5f44886eab0edb799961f4342de28f2157b90",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\arxiv_2610.15362.md": "af5c48be6fb91de8389f9f183dfe3359cf6e8f1f3fe865e8a55c09a96dc494f4",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\semanticscholar_5b8272ba5916f2d9131eb50e6c811fd39cc0d813.md": "0c23c4e482b01a3608b827bf6f8813ab74026eef9b667c510077ef592a95a03e",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\semanticscholar_72fe115d50a99dc753a08ddf9873e33b9b37bad6.md": "85bf725a967860276f16d5a1aade9410fa47d272a8e1995c672c279bc4aa2204",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\semanticscholar_a3eb4170c9e3cfd26590d88e75851a60201c034f.md": "05483d4d6d6745c5a42ae2370533f3504187e4360d8c907c8bad1e0566d0c21d",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\semanticscholar_d0c212558112a44720fb195292748f1ac859d46e.md": "6585e1a72570328c4568012542e245501071c0d62209b0b129fae798ebd44c28",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase3_collision\\collision_coverage.json": "703918f473b2a525badf936042a0f8b6c184e1c52073cc2adf8536ffc5e5b287",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\critique.txt": "f9ac97a4a0c0b73c11ccb3eab8f806c9670cd419463c7832e26e1936e3eefeb3"
+  },
+  "output_before": {
+    "phase3_critique/phase3_critique_output.json": null
+  },
+  "candidate_digests": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_generate\\phase2_generate_output.json": "969da0ab4735ed065c7a361793055dfe5fb67a7e05c9896808566014ded8548e",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_select\\phase2_select_output.json": "0e956b22cb4c3379bbf27ecb0559c35e3b03a4329338f7f41972500cea0011e8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase1\\phase1_output.json": "f235e4df4222d7d0b8418e140ac66b27871d129aa1c134f140e2d35e9c2a2d15",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_coherence\\blocking_findings.json": "33c954523933b7edf48a781918a48f1709d1c723ed4b2f1683919667401270e6",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\run_contract.json": "4edbbda97d121a4b1493ff64d786ab65398d85d2003d8d170a768edee124a983",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase3_critique\\grounding_sources.json": "1f6a2e0fca5ba17ac709838ad178ea66667e7cf05338c9f229224fc7865fab18",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase3_collision\\collision_coverage.json": "0aef1777ac990f67d904f06780446fbb088179bb5bc84bae3c0882710aa3ecde"
+  }
+}

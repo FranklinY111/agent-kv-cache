@@ -1,0 +1,694 @@
+{
+  "lexical": [
+    {
+      "source": "singleton",
+      "tools": [
+        "calculate"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "cancel_pending_order"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "find_user_id_by_email"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "find_user_id_by_name_zip"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "get_order_details"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "get_product_details"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "list_all_product_types"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "modify_pending_order_address"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "modify_pending_order_payment"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "think"
+      ]
+    },
+    {
+      "source": "singleton",
+      "tools": [
+        "transfer_to_human_agents"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "address1",
+      "tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "address2",
+      "tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "city",
+      "tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "country",
+      "tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "item_ids",
+      "tools": [
+        "exchange_delivered_order_items",
+        "modify_pending_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "new_item_ids",
+      "tools": [
+        "exchange_delivered_order_items",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "order_id",
+      "tools": [
+        "cancel_pending_order",
+        "exchange_delivered_order_items",
+        "get_order_details",
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "modify_pending_order_payment",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "payment_method_id",
+      "tools": [
+        "exchange_delivered_order_items",
+        "modify_pending_order_items",
+        "modify_pending_order_payment",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "state",
+      "tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "user_id",
+      "tools": [
+        "get_user_details",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "argument",
+      "key": "zip",
+      "tools": [
+        "find_user_id_by_name_zip",
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 1,
+      "tools": [
+        "get_user_details",
+        "modify_user_address",
+        "modify_pending_order_address"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 2,
+      "tools": [
+        "find_user_id_by_name_zip",
+        "find_user_id_by_email",
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 3,
+      "tools": [
+        "modify_pending_order_items",
+        "exchange_delivered_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 4,
+      "tools": [
+        "modify_pending_order_items",
+        "exchange_delivered_order_items",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 5,
+      "tools": [
+        "modify_pending_order_payment",
+        "modify_user_address",
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 6,
+      "tools": [
+        "think",
+        "transfer_to_human_agents",
+        "find_user_id_by_name_zip"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 7,
+      "tools": [
+        "find_user_id_by_name_zip",
+        "find_user_id_by_email",
+        "cancel_pending_order"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 8,
+      "tools": [
+        "transfer_to_human_agents",
+        "cancel_pending_order"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 10,
+      "tools": [
+        "list_all_product_types",
+        "modify_pending_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 11,
+      "tools": [
+        "cancel_pending_order",
+        "modify_user_address",
+        "modify_pending_order_payment"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 12,
+      "tools": [
+        "list_all_product_types",
+        "modify_pending_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 13,
+      "tools": [
+        "list_all_product_types",
+        "get_product_details",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 14,
+      "tools": [
+        "cancel_pending_order",
+        "exchange_delivered_order_items",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 15,
+      "tools": [
+        "modify_pending_order_items",
+        "exchange_delivered_order_items",
+        "list_all_product_types"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 17,
+      "tools": [
+        "cancel_pending_order",
+        "get_order_details",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 18,
+      "tools": [
+        "cancel_pending_order",
+        "modify_pending_order_payment",
+        "modify_pending_order_address"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 19,
+      "tools": [
+        "cancel_pending_order",
+        "modify_pending_order_payment",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 21,
+      "tools": [
+        "get_order_details",
+        "modify_pending_order_items",
+        "modify_pending_order_payment"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 22,
+      "tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_payment",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 24,
+      "tools": [
+        "modify_pending_order_payment",
+        "modify_pending_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 25,
+      "tools": [
+        "modify_pending_order_payment",
+        "cancel_pending_order",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 26,
+      "tools": [
+        "cancel_pending_order",
+        "modify_pending_order_payment",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 28,
+      "tools": [
+        "modify_pending_order_items",
+        "exchange_delivered_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 29,
+      "tools": [
+        "modify_pending_order_items",
+        "list_all_product_types",
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 30,
+      "tools": [
+        "cancel_pending_order",
+        "modify_pending_order_payment",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 32,
+      "tools": [
+        "get_order_details",
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 33,
+      "tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "modify_pending_order_payment"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 34,
+      "tools": [
+        "cancel_pending_order",
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 35,
+      "tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 37,
+      "tools": [
+        "exchange_delivered_order_items",
+        "return_delivered_order_items",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 38,
+      "tools": [
+        "exchange_delivered_order_items",
+        "modify_pending_order_items",
+        "list_all_product_types"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 39,
+      "tools": [
+        "cancel_pending_order",
+        "exchange_delivered_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "policy",
+      "paragraph": 40,
+      "tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "modify_pending_order_items"
+      ]
+    }
+  ],
+  "inferred_dependencies": [
+    {
+      "source": "flow",
+      "target": "calculate",
+      "direct": [],
+      "tools": [
+        "calculate"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "cancel_pending_order",
+      "direct": [
+        "get_order_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "cancel_pending_order",
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "exchange_delivered_order_items",
+      "direct": [
+        "get_order_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "find_user_id_by_email",
+      "direct": [],
+      "tools": [
+        "find_user_id_by_email"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "find_user_id_by_name_zip",
+      "direct": [],
+      "tools": [
+        "find_user_id_by_name_zip"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "get_order_details",
+      "direct": [
+        "get_user_details"
+      ],
+      "tools": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "get_product_details",
+      "direct": [
+        "list_all_product_types"
+      ],
+      "tools": [
+        "get_product_details",
+        "list_all_product_types"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "get_user_details",
+      "direct": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip"
+      ],
+      "tools": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_user_details"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "list_all_product_types",
+      "direct": [],
+      "tools": [
+        "list_all_product_types"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "modify_pending_order_address",
+      "direct": [
+        "get_order_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "modify_pending_order_address"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "modify_pending_order_items",
+      "direct": [
+        "get_order_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "modify_pending_order_payment",
+      "direct": [
+        "get_order_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "modify_pending_order_payment"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "modify_user_address",
+      "direct": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_user_details"
+      ],
+      "tools": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_user_details",
+        "modify_user_address"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "return_delivered_order_items",
+      "direct": [
+        "get_order_details",
+        "get_user_details"
+      ],
+      "tools": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "think",
+      "direct": [],
+      "tools": [
+        "think"
+      ]
+    },
+    {
+      "source": "flow",
+      "target": "transfer_to_human_agents",
+      "direct": [],
+      "tools": [
+        "transfer_to_human_agents"
+      ]
+    }
+  ],
+  "train_tasks": 500,
+  "observed_tools": [
+    "cancel_pending_order",
+    "exchange_delivered_order_items",
+    "modify_pending_order_address",
+    "modify_pending_order_items",
+    "modify_pending_order_payment",
+    "return_delivered_order_items"
+  ]
+}

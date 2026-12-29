@@ -1,0 +1,15 @@
+{
+  "policy": "Use read-only tools to prepare a proposal. Never submit a change.",
+  "tools": [
+    {"type":"function","function":{"name":"get_plan","description":"Read the active journey and its plan_id","parameters":{"type":"object","properties":{"trip_id":{"type":"string"}}}}},
+    {"type":"function","function":{"name":"replace_stop","description":"Propose replacing a stop on the active plan","parameters":{"type":"object","properties":{"plan_id":{"type":"string"},"stop":{"type":"string"}}}}},
+    {"type":"function","function":{"name":"add_stop","description":"Propose an additional stop","parameters":{"type":"object","properties":{"plan_id":{"type":"string"},"stop":{"type":"string"}}}}},
+    {"type":"function","function":{"name":"get_temperature","description":"Read cabin temperature","parameters":{"type":"object","properties":{"zone":{"type":"string"}}}}}
+  ],
+  "read_tools":["get_plan","get_temperature"],
+  "traces":[
+    {"tools":["get_plan","replace_stop"],"pred":["get_plan","replace_stop"],"dependency":[[0,1]]},
+    {"tools":["get_plan","add_stop"],"pred":["get_plan","add_stop"],"dependency":[[0,1]]},
+    {"tools":["get_temperature","get_plan","add_stop"],"parallel":[[0,1]],"dependency":[[1,2]]}
+  ]
+}

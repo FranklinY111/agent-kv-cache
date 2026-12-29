@@ -1,0 +1,22 @@
+{
+  "contract_version": 2,
+  "request_id": "0c3d9137-79e5-4978-9d77-116062552665",
+  "spec_hash": "dcf5f14b576a08768eafc53390aa84017c49b9a5b404f815331bbe3b733e5269",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase1\\phase1_output.json": "77c7f1b0f576eb7f68ce659e259d03382a5ed73d5a6d5f87cb7ac0ed6f388308",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\user_query.txt": "5de7fa4d07f9cdcded01d00dea453d1af255f1e2fa5f709f6f0360b49b1bff36",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\lit_table.md": "4b51841c572621811e21eb603a584ba0dcee8469732ed403809824b2828beb9f",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase2_generate\\closest_abstracts.json": "94fbdddd6b3efd001c915071082ea17c5be10a9e8ea1fe6c211d2ea7a49c61f3",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\run_contract.json": "1d996672941af46c4927fae1f02db4fe3fbbb4dd0f5e6c6e1b99c3148b5d91c8",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\ideation-patterns": "08a93f7b367d5a256c3d62655b205dc238f443538f1e686c875e51d5a3685f86",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\ideation-sub-patterns": "e1c2c12319948cfcd1963eb08112c75ac6b2e0b9cc9166b6a1ea5dc5c97ee1dd",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\phase0\\fulltext\\index.json": "308a44e58245cd98d51929e84b979605aea1ff7f112349197570e63fa1c5c2c3",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\event-vln\\context\\cross_run.json": "79256e234a5d3106304c3563970673796461fcfb9206d0947bb31a777fafe2fa",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\ideate_select.txt": "49f3bd14393fd2340f825d19019172a746788c7eee231b70e28e5bae7e3f0471",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\ideate_generate.txt": "a088783290b222ea2c974ce8ad17a68388f5b61eed51fe0f5a695dbf3ecccb44"
+  },
+  "outputs_sha256": {
+    "phase2_select/phase2_select_output.json": "50c658e8434e35b2fcb713d8683294293868a56b124e1a5d33b8397e6b5bc4f6",
+    "phase2_generate/phase2_generate_output.json": "32b40baacc1519e21bbd734eac55cc08e7329ee6e0405263f4ab446a690daff3"
+  }
+}

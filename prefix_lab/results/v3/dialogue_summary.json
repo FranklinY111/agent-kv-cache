@@ -1,0 +1,569 @@
+{
+  "modes": {
+    "demand": {
+      "decode_calls": 938.0,
+      "generated": 1246.0,
+      "busy_sum": 1269.004009999997,
+      "busy_slots": 1.353,
+      "turns": 128,
+      "elapsed_ms": 28594.913500001894,
+      "p50_ms": 134.71110000000408,
+      "p95_ms": 974.3360000002212,
+      "sessions": 8,
+      "complete": 4,
+      "route": 124,
+      "effect": 128,
+      "prefs": 128,
+      "state": 128,
+      "extra": 0,
+      "strict": 124,
+      "writes": 104,
+      "requests": 392,
+      "input_n": 415779,
+      "cache_n": 358376,
+      "prompt_n": 57403,
+      "predicted_n": 1246,
+      "dual_n": 48,
+      "dual_ms": 17396.345300002395,
+      "recall_n": 40,
+      "recall_ok": 40,
+      "missing_n": 16,
+      "missing_ok": 16,
+      "by_role": {
+        "路由": {
+          "requests": 128,
+          "input_n": 40828,
+          "cache_n": 36016,
+          "prompt_n": 4812,
+          "predicted_n": 324
+        },
+        "记忆": {
+          "requests": 128,
+          "input_n": 29820,
+          "cache_n": 25696,
+          "prompt_n": 4124,
+          "predicted_n": 434
+        },
+        "温控": {
+          "requests": 64,
+          "input_n": 210360,
+          "cache_n": 181296,
+          "prompt_n": 29064,
+          "predicted_n": 128
+        },
+        "照明": {
+          "requests": 64,
+          "input_n": 134275,
+          "cache_n": 115368,
+          "prompt_n": 18907,
+          "predicted_n": 128
+        },
+        "聊天": {
+          "requests": 8,
+          "input_n": 496,
+          "cache_n": 0,
+          "prompt_n": 496,
+          "predicted_n": 232
+        }
+      },
+      "errors": {
+        "6": 4
+      }
+    },
+    "early": {
+      "decode_calls": 971.0,
+      "generated": 1237.0,
+      "busy_sum": 1337.880260000004,
+      "busy_slots": 1.378,
+      "turns": 128,
+      "elapsed_ms": 66963.00269999573,
+      "p50_ms": 280.85009999995236,
+      "p95_ms": 1702.6548000003459,
+      "sessions": 8,
+      "complete": 0,
+      "route": 123,
+      "effect": 91,
+      "prefs": 128,
+      "state": 89,
+      "extra": 0,
+      "strict": 80,
+      "writes": 50,
+      "requests": 390,
+      "input_n": 414496,
+      "cache_n": 173423,
+      "prompt_n": 241073,
+      "predicted_n": 1237,
+      "dual_n": 48,
+      "dual_ms": 43303.757399999085,
+      "recall_n": 40,
+      "recall_ok": 4,
+      "missing_n": 16,
+      "missing_ok": 16,
+      "by_role": {
+        "路由": {
+          "requests": 128,
+          "input_n": 40828,
+          "cache_n": 36016,
+          "prompt_n": 4812,
+          "predicted_n": 323
+        },
+        "记忆": {
+          "requests": 128,
+          "input_n": 29820,
+          "cache_n": 25696,
+          "prompt_n": 4124,
+          "predicted_n": 430
+        },
+        "温控": {
+          "requests": 63,
+          "input_n": 209045,
+          "cache_n": 68476,
+          "prompt_n": 140569,
+          "predicted_n": 126
+        },
+        "照明": {
+          "requests": 63,
+          "input_n": 134307,
+          "cache_n": 43235,
+          "prompt_n": 91072,
+          "predicted_n": 126
+        },
+        "聊天": {
+          "requests": 8,
+          "input_n": 496,
+          "cache_n": 0,
+          "prompt_n": 496,
+          "predicted_n": 232
+        }
+      },
+      "errors": {
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "10": 8,
+        "15": 7,
+        "16": 1
+      }
+    },
+    "late": {
+      "decode_calls": 928.0,
+      "generated": 1245.0,
+      "busy_sum": 1267.9103400000008,
+      "busy_slots": 1.366,
+      "turns": 128,
+      "elapsed_ms": 32091.737299993838,
+      "p50_ms": 153.45139999999446,
+      "p95_ms": 996.6875000000073,
+      "sessions": 8,
+      "complete": 0,
+      "route": 121,
+      "effect": 101,
+      "prefs": 128,
+      "state": 97,
+      "extra": 0,
+      "strict": 87,
+      "writes": 61,
+      "requests": 390,
+      "input_n": 414502,
+      "cache_n": 354737,
+      "prompt_n": 59765,
+      "predicted_n": 1245,
+      "dual_n": 48,
+      "dual_ms": 18918.29830000097,
+      "recall_n": 40,
+      "recall_ok": 14,
+      "missing_n": 16,
+      "missing_ok": 16,
+      "by_role": {
+        "路由": {
+          "requests": 128,
+          "input_n": 40828,
+          "cache_n": 36016,
+          "prompt_n": 4812,
+          "predicted_n": 325
+        },
+        "记忆": {
+          "requests": 128,
+          "input_n": 29820,
+          "cache_n": 25696,
+          "prompt_n": 4124,
+          "predicted_n": 436
+        },
+        "温控": {
+          "requests": 63,
+          "input_n": 209048,
+          "cache_n": 179104,
+          "prompt_n": 29944,
+          "predicted_n": 126
+        },
+        "照明": {
+          "requests": 63,
+          "input_n": 134310,
+          "cache_n": 113921,
+          "prompt_n": 20389,
+          "predicted_n": 126
+        },
+        "聊天": {
+          "requests": 8,
+          "input_n": 496,
+          "cache_n": 0,
+          "prompt_n": 496,
+          "predicted_n": 232
+        }
+      },
+      "errors": {
+        "6": 8,
+        "7": 8,
+        "8": 6,
+        "10": 8,
+        "15": 3,
+        "5": 7,
+        "16": 1
+      }
+    },
+    "no_read": {
+      "decode_calls": 938.0,
+      "generated": 1247.0,
+      "busy_sum": 1270.9051799999993,
+      "busy_slots": 1.355,
+      "turns": 128,
+      "elapsed_ms": 32812.88549999772,
+      "p50_ms": 159.92720000031113,
+      "p95_ms": 989.4838999998683,
+      "sessions": 8,
+      "complete": 0,
+      "route": 123,
+      "effect": 87,
+      "prefs": 128,
+      "state": 87,
+      "extra": 0,
+      "strict": 79,
+      "writes": 46,
+      "requests": 390,
+      "input_n": 409766,
+      "cache_n": 353719,
+      "prompt_n": 56047,
+      "predicted_n": 1247,
+      "dual_n": 48,
+      "dual_ms": 19673.069000001306,
+      "recall_n": 40,
+      "recall_ok": 0,
+      "missing_n": 16,
+      "missing_ok": 16,
+      "by_role": {
+        "路由": {
+          "requests": 128,
+          "input_n": 40828,
+          "cache_n": 36016,
+          "prompt_n": 4812,
+          "predicted_n": 323
+        },
+        "记忆": {
+          "requests": 128,
+          "input_n": 29820,
+          "cache_n": 25696,
+          "prompt_n": 4124,
+          "predicted_n": 440
+        },
+        "温控": {
+          "requests": 63,
+          "input_n": 206680,
+          "cache_n": 178342,
+          "prompt_n": 28338,
+          "predicted_n": 126
+        },
+        "照明": {
+          "requests": 63,
+          "input_n": 131942,
+          "cache_n": 113665,
+          "prompt_n": 18277,
+          "predicted_n": 126
+        },
+        "聊天": {
+          "requests": 8,
+          "input_n": 496,
+          "cache_n": 0,
+          "prompt_n": 496,
+          "predicted_n": 232
+        }
+      },
+      "errors": {
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "10": 8,
+        "15": 8,
+        "16": 1
+      }
+    },
+    "off": {
+      "decode_calls": 1027.0,
+      "generated": 1258.0,
+      "busy_sum": 1426.0956999999967,
+      "busy_slots": 1.389,
+      "turns": 128,
+      "elapsed_ms": 98977.96260000268,
+      "p50_ms": 673.414650000268,
+      "p95_ms": 1894.4672000006904,
+      "sessions": 8,
+      "complete": 6,
+      "route": 126,
+      "effect": 128,
+      "prefs": 128,
+      "state": 128,
+      "extra": 0,
+      "strict": 126,
+      "writes": 104,
+      "requests": 392,
+      "input_n": 415779,
+      "cache_n": 0,
+      "prompt_n": 415779,
+      "predicted_n": 1258,
+      "dual_n": 48,
+      "dual_ms": 63163.374400002795,
+      "recall_n": 40,
+      "recall_ok": 40,
+      "missing_n": 16,
+      "missing_ok": 16,
+      "by_role": {
+        "路由": {
+          "requests": 128,
+          "input_n": 40828,
+          "cache_n": 0,
+          "prompt_n": 40828,
+          "predicted_n": 322
+        },
+        "记忆": {
+          "requests": 128,
+          "input_n": 29820,
+          "cache_n": 0,
+          "prompt_n": 29820,
+          "predicted_n": 448
+        },
+        "温控": {
+          "requests": 64,
+          "input_n": 210360,
+          "cache_n": 0,
+          "prompt_n": 210360,
+          "predicted_n": 128
+        },
+        "照明": {
+          "requests": 64,
+          "input_n": 134275,
+          "cache_n": 0,
+          "prompt_n": 134275,
+          "predicted_n": 128
+        },
+        "聊天": {
+          "requests": 8,
+          "input_n": 496,
+          "cache_n": 0,
+          "prompt_n": 496,
+          "predicted_n": 232
+        }
+      },
+      "errors": {
+        "6": 2
+      }
+    },
+    "scoped": {
+      "decode_calls": 923.0,
+      "generated": 1245.0,
+      "busy_sum": 1267.1437400000034,
+      "busy_slots": 1.373,
+      "turns": 128,
+      "elapsed_ms": 35822.69509999605,
+      "p50_ms": 169.84150000007503,
+      "p95_ms": 1019.5786000003864,
+      "sessions": 8,
+      "complete": 1,
+      "route": 125,
+      "effect": 110,
+      "prefs": 128,
+      "state": 99,
+      "extra": 2,
+      "strict": 95,
+      "writes": 77,
+      "requests": 392,
+      "input_n": 417074,
+      "cache_n": 359509,
+      "prompt_n": 57565,
+      "predicted_n": 1245,
+      "dual_n": 48,
+      "dual_ms": 21671.343299999535,
+      "recall_n": 40,
+      "recall_ok": 23,
+      "missing_n": 16,
+      "missing_ok": 16,
+      "by_role": {
+        "路由": {
+          "requests": 128,
+          "input_n": 40828,
+          "cache_n": 36016,
+          "prompt_n": 4812,
+          "predicted_n": 323
+        },
+        "记忆": {
+          "requests": 128,
+          "input_n": 29820,
+          "cache_n": 25696,
+          "prompt_n": 4124,
+          "predicted_n": 434
+        },
+        "温控": {
+          "requests": 64,
+          "input_n": 211175,
+          "cache_n": 182082,
+          "prompt_n": 29093,
+          "predicted_n": 128
+        },
+        "照明": {
+          "requests": 64,
+          "input_n": 134755,
+          "cache_n": 115715,
+          "prompt_n": 19040,
+          "predicted_n": 128
+        },
+        "聊天": {
+          "requests": 8,
+          "input_n": 496,
+          "cache_n": 0,
+          "prompt_n": 496,
+          "predicted_n": 232
+        }
+      },
+      "errors": {
+        "8": 5,
+        "15": 3,
+        "5": 5,
+        "6": 5,
+        "7": 5,
+        "10": 5,
+        "9": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 1
+      }
+    },
+    "serial": {
+      "decode_calls": 1279.0,
+      "generated": 1263.0,
+      "busy_sum": 1279.0894899999992,
+      "busy_slots": 1.0,
+      "turns": 128,
+      "elapsed_ms": 33440.40089999726,
+      "p50_ms": 193.3403999996699,
+      "p95_ms": 744.8977000003651,
+      "sessions": 8,
+      "complete": 1,
+      "route": 121,
+      "effect": 128,
+      "prefs": 128,
+      "state": 128,
+      "extra": 0,
+      "strict": 121,
+      "writes": 104,
+      "requests": 392,
+      "input_n": 415779,
+      "cache_n": 358376,
+      "prompt_n": 57403,
+      "predicted_n": 1263,
+      "dual_n": 48,
+      "dual_ms": 19314.938300000904,
+      "recall_n": 40,
+      "recall_ok": 40,
+      "missing_n": 16,
+      "missing_ok": 16,
+      "by_role": {
+        "路由": {
+          "requests": 128,
+          "input_n": 40828,
+          "cache_n": 36016,
+          "prompt_n": 4812,
+          "predicted_n": 327
+        },
+        "记忆": {
+          "requests": 128,
+          "input_n": 29820,
+          "cache_n": 25696,
+          "prompt_n": 4124,
+          "predicted_n": 448
+        },
+        "温控": {
+          "requests": 64,
+          "input_n": 210360,
+          "cache_n": 181296,
+          "prompt_n": 29064,
+          "predicted_n": 128
+        },
+        "照明": {
+          "requests": 64,
+          "input_n": 134275,
+          "cache_n": 115368,
+          "prompt_n": 18907,
+          "predicted_n": 128
+        },
+        "聊天": {
+          "requests": 8,
+          "input_n": 496,
+          "cache_n": 0,
+          "prompt_n": 496,
+          "predicted_n": 232
+        }
+      },
+      "errors": {
+        "6": 7
+      }
+    }
+  },
+  "pairs": {
+    "off_vs_demand": {
+      "turns": 128,
+      "same_inputs": 128,
+      "same_outputs": 112,
+      "same_actions": 128,
+      "matched": 112,
+      "left_ms": 93037.46710000443,
+      "right_ms": 27212.153900003614
+    },
+    "serial_vs_demand": {
+      "turns": 128,
+      "same_inputs": 128,
+      "same_outputs": 117,
+      "same_actions": 128,
+      "matched": 117,
+      "left_ms": 31774.931999997534,
+      "right_ms": 27621.12370000341
+    },
+    "early_vs_late": {
+      "turns": 128,
+      "same_inputs": 49,
+      "same_outputs": 95,
+      "same_actions": 118,
+      "matched": 43,
+      "left_ms": 6893.427499999234,
+      "right_ms": 7195.647499996994
+    },
+    "scoped_vs_demand": {
+      "turns": 128,
+      "same_inputs": 56,
+      "same_outputs": 99,
+      "same_actions": 110,
+      "matched": 49,
+      "left_ms": 9247.178400000848,
+      "right_ms": 7273.449600002095
+    },
+    "no_read_vs_demand": {
+      "turns": 128,
+      "same_inputs": 79,
+      "same_outputs": 75,
+      "same_actions": 87,
+      "matched": 74,
+      "left_ms": 22997.754599999098,
+      "right_ms": 20443.552000004274
+    }
+  }
+}

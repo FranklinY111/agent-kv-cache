@@ -1,0 +1,89 @@
+{
+  "owner": {
+    "get_temperature": 0,
+    "add_stop": 1,
+    "get_plan": 1,
+    "replace_stop": 2
+  },
+  "groups": [
+    {
+      "parent": "0/0",
+      "owned": [
+        "get_temperature"
+      ],
+      "tools": [
+        "get_temperature"
+      ],
+      "common": [],
+      "tokens": 88,
+      "prefix": "<|im_start|>system\nFollow the policy. Propose only the requested actions using the listed tools. Report missing information.\nUse read-only tools to prepare a proposal. Never submit a change.\nSkills\nTools (JSON Lines)\nFamily A\nLeaf A\n{\"type\":\"function\",\"function\":{\"name\":\"get_temperature\",\"description\":\"Read cabin temperature\",\"parameters\":{\"type\":\"object\",\"properties\":{\"zone\":{\"type\":\"string\"}}}}}\n<|im_end|>\n<|im_start|>user\n",
+      "flat": "<|im_start|>system\nFollow the policy. Propose only the requested actions using the listed tools. Report missing information.\nUse read-only tools to prepare a proposal. Never submit a change.\nSkills\nTools (JSON Lines)\nFamily A\nLeaf A\n{\"type\":\"function\",\"function\":{\"name\":\"get_temperature\",\"description\":\"Read cabin temperature\",\"parameters\":{\"type\":\"object\",\"properties\":{\"zone\":{\"type\":\"string\"}}}}}\n<|im_end|>\n<|im_start|>user\n",
+      "zone": 0
+    },
+    {
+      "parent": "0/1",
+      "owned": [
+        "add_stop",
+        "get_plan"
+      ],
+      "tools": [
+        "get_plan",
+        "add_stop"
+      ],
+      "common": [
+        "get_plan"
+      ],
+      "tokens": 137,
+      "prefix": "<|im_start|>system\nFollow the policy. Propose only the requested actions using the listed tools. Report missing information.\nUse read-only tools to prepare a proposal. Never submit a change.\nSkills\nTools (JSON Lines)\nFamily B\n{\"type\":\"function\",\"function\":{\"name\":\"get_plan\",\"description\":\"Read the active journey and its plan_id\",\"parameters\":{\"type\":\"object\",\"properties\":{\"trip_id\":{\"type\":\"string\"}}}}}\nLeaf A\n{\"type\":\"function\",\"function\":{\"name\":\"add_stop\",\"description\":\"Propose an additional stop\",\"parameters\":{\"type\":\"object\",\"properties\":{\"plan_id\":{\"type\":\"string\"},\"stop\":{\"type\":\"string\"}}}}}\n<|im_end|>\n<|im_start|>user\n",
+      "flat": "<|im_start|>system\nFollow the policy. Propose only the requested actions using the listed tools. Report missing information.\nUse read-only tools to prepare a proposal. Never submit a change.\nSkills\nTools (JSON Lines)\nFamily B\nLeaf A\n{\"type\":\"function\",\"function\":{\"name\":\"get_plan\",\"description\":\"Read the active journey and its plan_id\",\"parameters\":{\"type\":\"object\",\"properties\":{\"trip_id\":{\"type\":\"string\"}}}}}\n{\"type\":\"function\",\"function\":{\"name\":\"add_stop\",\"description\":\"Propose an additional stop\",\"parameters\":{\"type\":\"object\",\"properties\":{\"plan_id\":{\"type\":\"string\"},\"stop\":{\"type\":\"string\"}}}}}\n<|im_end|>\n<|im_start|>user\n",
+      "zone": 0
+    },
+    {
+      "parent": "0/1",
+      "owned": [
+        "replace_stop"
+      ],
+      "tools": [
+        "get_plan",
+        "replace_stop"
+      ],
+      "common": [
+        "get_plan"
+      ],
+      "tokens": 141,
+      "prefix": "<|im_start|>system\nFollow the policy. Propose only the requested actions using the listed tools. Report missing information.\nUse read-only tools to prepare a proposal. Never submit a change.\nSkills\nTools (JSON Lines)\nFamily B\n{\"type\":\"function\",\"function\":{\"name\":\"get_plan\",\"description\":\"Read the active journey and its plan_id\",\"parameters\":{\"type\":\"object\",\"properties\":{\"trip_id\":{\"type\":\"string\"}}}}}\nLeaf B\n{\"type\":\"function\",\"function\":{\"name\":\"replace_stop\",\"description\":\"Propose replacing a stop on the active plan\",\"parameters\":{\"type\":\"object\",\"properties\":{\"plan_id\":{\"type\":\"string\"},\"stop\":{\"type\":\"string\"}}}}}\n<|im_end|>\n<|im_start|>user\n",
+      "flat": "<|im_start|>system\nFollow the policy. Propose only the requested actions using the listed tools. Report missing information.\nUse read-only tools to prepare a proposal. Never submit a change.\nSkills\nTools (JSON Lines)\nFamily B\nLeaf B\n{\"type\":\"function\",\"function\":{\"name\":\"get_plan\",\"description\":\"Read the active journey and its plan_id\",\"parameters\":{\"type\":\"object\",\"properties\":{\"trip_id\":{\"type\":\"string\"}}}}}\n{\"type\":\"function\",\"function\":{\"name\":\"replace_stop\",\"description\":\"Propose replacing a stop on the active plan\",\"parameters\":{\"type\":\"object\",\"properties\":{\"plan_id\":{\"type\":\"string\"},\"stop\":{\"type\":\"string\"}}}}}\n<|im_end|>\n<|im_start|>user\n",
+      "zone": 0
+    }
+  ],
+  "read_tools": [
+    "get_plan",
+    "get_temperature"
+  ],
+  "traces": 3,
+  "route_labels": 2,
+  "prior_only": false,
+  "prices": {
+    "switch": 256.0,
+    "miss": 1024.0,
+    "extra": 32.0,
+    "similarity": 96.0,
+    "dependency": 256.0,
+    "parallel": 512.0,
+    "leaf": 4.0
+  },
+  "zones": [
+    {
+      "tools": [
+        "add_stop",
+        "get_plan",
+        "get_temperature",
+        "replace_stop"
+      ],
+      "candidate_count": 53,
+      "local_gap": 3.999957698397338e-09
+    }
+  ],
+  "solver_scope": "all families",
+  "execution_authorized": false
+}

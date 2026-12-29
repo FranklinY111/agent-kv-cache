@@ -1,0 +1,1028 @@
+[
+  {
+    "domain": "retail",
+    "index": 12,
+    "expected": "get_product_details",
+    "raw": "modify_pending_order_items",
+    "strict": "other_shown",
+    "extracted_name": "modify_pending_order_items",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 57,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 12883,
+    "expected": "modify_pending_order_items",
+    "raw": "modify_pending_order_items",
+    "strict": "correct",
+    "extracted_name": "modify_pending_order_items",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 8181,
+    "expected": "find_user_id_by_name_zip",
+    "raw": "find_user_id_by_name_zip",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_name_zip",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 9831,
+    "expected": "find_user_id_by_email",
+    "raw": "find_user_id_by_email",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_email",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 3419,
+    "expected": "find_user_id_by_email",
+    "raw": "find_user_id_by_email",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_email",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 17800,
+    "expected": "get_user_details",
+    "raw": "get_order_details",
+    "strict": "other_shown",
+    "extracted_name": "get_order_details",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 8293,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 3458,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 13035,
+    "expected": "find_user_id_by_name_zip",
+    "raw": "find_user_id_by_name_zip",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_name_zip",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 9911,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 8363,
+    "expected": "exchange_delivered_order_items",
+    "raw": "exchange_delivered_order_items",
+    "strict": "correct",
+    "extracted_name": "exchange_delivered_order_items",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 11518,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 5243,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 11596,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 8477,
+    "expected": "find_user_id_by_name_zip",
+    "raw": "find_user_id_by_name_zip",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_name_zip",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 6946,
+    "expected": "cancel_pending_order",
+    "raw": "{\"function\": \"cancel_pending_order\", \"order_id\": \"#W257553",
+    "strict": "malformed",
+    "extracted_name": "cancel_pending_order",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 13208,
+    "expected": "exchange_delivered_order_items",
+    "raw": "exchange_delivered_order_items",
+    "strict": "correct",
+    "extracted_name": "exchange_delivered_order_items",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 5363,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 2105,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 14913,
+    "expected": "find_user_id_by_email",
+    "raw": "find_user_id_by_email",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_email",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 5449,
+    "expected": "find_user_id_by_name_zip",
+    "raw": "find_user_id_by_name_zip",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_name_zip",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 16585,
+    "expected": "find_user_id_by_name_zip",
+    "raw": "find_user_id_by_name_zip",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_name_zip",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 16606,
+    "expected": "modify_pending_order_payment",
+    "raw": "modify_pending_order_payment",
+    "strict": "correct",
+    "extracted_name": "modify_pending_order_payment",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 8724,
+    "expected": "think",
+    "raw": "modify_user_address",
+    "strict": "not_shown",
+    "extracted_name": "modify_user_address",
+    "parsed": "not_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 3919,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 13442,
+    "expected": "get_user_details",
+    "raw": "get_order_details",
+    "strict": "other_shown",
+    "extracted_name": "get_order_details",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 13474,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 8832,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 7274,
+    "expected": "find_user_id_by_name_zip",
+    "raw": "find_user_id_by_name_zip",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_name_zip",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 12029,
+    "expected": "cancel_pending_order",
+    "raw": "cancel_pending_order",
+    "strict": "correct",
+    "extracted_name": "cancel_pending_order",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 2437,
+    "expected": "list_all_product_types",
+    "raw": "modify_pending_order_payment",
+    "strict": "other_shown",
+    "extracted_name": "modify_pending_order_payment",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 7319,
+    "expected": "get_user_details",
+    "raw": "get_order_details",
+    "strict": "other_shown",
+    "extracted_name": "get_order_details",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 805,
+    "expected": "get_product_details",
+    "raw": "modify_pending_order_items",
+    "strict": "other_shown",
+    "extracted_name": "modify_pending_order_items",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 10553,
+    "expected": "find_user_id_by_name_zip",
+    "raw": "find_user_id_by_name_zip",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_name_zip",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 8983,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 9021,
+    "expected": "cancel_pending_order",
+    "raw": "{\"function\": \"cancel_pending_order\", \"order_id\": \"#W241702",
+    "strict": "malformed",
+    "extracted_name": "cancel_pending_order",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 2598,
+    "expected": "find_user_id_by_name_zip",
+    "raw": "find_user_id_by_name_zip",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_name_zip",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 7476,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 10687,
+    "expected": "get_product_details",
+    "raw": "modify_pending_order_items",
+    "strict": "other_shown",
+    "extracted_name": "modify_pending_order_items",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 9117,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 15452,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 17116,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 12348,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 18728,
+    "expected": "return_delivered_order_items",
+    "raw": "return_delivered_order_items",
+    "strict": "correct",
+    "extracted_name": "return_delivered_order_items",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 9241,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 4470,
+    "expected": "find_user_id_by_email",
+    "raw": "find_user_id_by_email",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_email",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 9293,
+    "expected": "find_user_id_by_email",
+    "raw": "find_user_id_by_email",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_email",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 2898,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 7770,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 18870,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 14068,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 7805,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 15722,
+    "expected": "get_product_details",
+    "raw": "modify_pending_order_items",
+    "strict": "other_shown",
+    "extracted_name": "modify_pending_order_items",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 14142,
+    "expected": "exchange_delivered_order_items",
+    "raw": "exchange_delivered_order_items",
+    "strict": "correct",
+    "extracted_name": "exchange_delivered_order_items",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 12608,
+    "expected": "return_delivered_order_items",
+    "raw": "return_delivered_order_items",
+    "strict": "correct",
+    "extracted_name": "return_delivered_order_items",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 4729,
+    "expected": "get_product_details",
+    "raw": "return_delivered_order",
+    "strict": "unknown",
+    "extracted_name": "return_delivered_order",
+    "parsed": "unknown"
+  },
+  {
+    "domain": "retail",
+    "index": 6383,
+    "expected": "find_user_id_by_email",
+    "raw": "find_user_id_by_email",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_email",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 15833,
+    "expected": "get_user_details",
+    "raw": "get_order_details",
+    "strict": "other_shown",
+    "extracted_name": "get_order_details",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 17487,
+    "expected": "get_product_details",
+    "raw": "modify_pending_order_items",
+    "strict": "other_shown",
+    "extracted_name": "modify_pending_order_items",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 3187,
+    "expected": "get_order_details",
+    "raw": "get_order_details",
+    "strict": "correct",
+    "extracted_name": "get_order_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 19114,
+    "expected": "get_product_details",
+    "raw": "modify_pending_order_items",
+    "strict": "other_shown",
+    "extracted_name": "modify_pending_order_items",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "retail",
+    "index": 3218,
+    "expected": "find_user_id_by_email",
+    "raw": "find_user_id_by_email",
+    "strict": "correct",
+    "extracted_name": "find_user_id_by_email",
+    "parsed": "correct"
+  },
+  {
+    "domain": "retail",
+    "index": 4910,
+    "expected": "get_product_details",
+    "raw": "exchange_delivered_order_items",
+    "strict": "other_shown",
+    "extracted_name": "exchange_delivered_order_items",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 3027,
+    "expected": "search_direct_flight",
+    "raw": "search_direct_flight",
+    "strict": "correct",
+    "extracted_name": "search_direct_flight",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1248,
+    "expected": "transfer_to_human_agents",
+    "raw": "transfer_to_human_agents",
+    "strict": "correct",
+    "extracted_name": "transfer_to_human_agents",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 5446,
+    "expected": "update_reservation_flights",
+    "raw": "{\"function\": \"update_reservation_flights\"}",
+    "strict": "malformed",
+    "extracted_name": "update_reservation_flights",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 3077,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 6047,
+    "expected": "update_reservation_flights",
+    "raw": "update_reservation_flights",
+    "strict": "correct",
+    "extracted_name": "update_reservation_flights",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 4893,
+    "expected": "get_user_details",
+    "raw": "get_reservation_details",
+    "strict": "other_shown",
+    "extracted_name": "get_reservation_details",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 6664,
+    "expected": "book_reservation",
+    "raw": "cancel_reservation",
+    "strict": "not_shown",
+    "extracted_name": "cancel_reservation",
+    "parsed": "not_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 2564,
+    "expected": "update_reservation_flights",
+    "raw": "update_reservation_flights",
+    "strict": "correct",
+    "extracted_name": "update_reservation_flights",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 6683,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1352,
+    "expected": "calculate",
+    "raw": "update_reservation_passengers",
+    "strict": "other_shown",
+    "extracted_name": "update_reservation_passengers",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 153,
+    "expected": "search_direct_flight",
+    "raw": "search_direct_flight",
+    "strict": "correct",
+    "extracted_name": "search_direct_flight",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1392,
+    "expected": "book_reservation",
+    "raw": "calculate",
+    "strict": "not_shown",
+    "extracted_name": "calculate",
+    "parsed": "not_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 3834,
+    "expected": "search_direct_flight",
+    "raw": "think",
+    "strict": "other_shown",
+    "extracted_name": "think",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 203,
+    "expected": "update_reservation_flights",
+    "raw": "search_onestop_flight",
+    "strict": "not_shown",
+    "extracted_name": "search_onestop_flight",
+    "parsed": "not_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 2665,
+    "expected": "get_user_details",
+    "raw": "get_reservation_details",
+    "strict": "other_shown",
+    "extracted_name": "get_reservation_details",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 6178,
+    "expected": "transfer_to_human_agents",
+    "raw": "transfer_to_human_agents",
+    "strict": "correct",
+    "extracted_name": "transfer_to_human_agents",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 2688,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 2710,
+    "expected": "search_direct_flight",
+    "raw": "get_reservation_details",
+    "strict": "other_shown",
+    "extracted_name": "get_reservation_details",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 3915,
+    "expected": "transfer_to_human_agents",
+    "raw": "transfer_to_human_agents",
+    "strict": "correct",
+    "extracted_name": "transfer_to_human_agents",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 6229,
+    "expected": "update_reservation_flights",
+    "raw": "update_reservation_flights",
+    "strict": "correct",
+    "extracted_name": "update_reservation_flights",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 5092,
+    "expected": "search_direct_flight",
+    "raw": "search_direct_flight",
+    "strict": "correct",
+    "extracted_name": "search_direct_flight",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 4519,
+    "expected": "transfer_to_human_agents",
+    "raw": "transfer_to_human_agents",
+    "strict": "correct",
+    "extracted_name": "transfer_to_human_agents",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 2760,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 3364,
+    "expected": "think",
+    "raw": "think",
+    "strict": "correct",
+    "extracted_name": "think",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 4549,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1558,
+    "expected": "book_reservation",
+    "raw": "book_reservation",
+    "strict": "correct",
+    "extracted_name": "book_reservation",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 2207,
+    "expected": "search_direct_flight",
+    "raw": "update_reservation_flights",
+    "strict": "other_shown",
+    "extracted_name": "update_reservation_flights",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 1018,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 4020,
+    "expected": "cancel_reservation",
+    "raw": "cancel_reservation",
+    "strict": "correct",
+    "extracted_name": "cancel_reservation",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 5764,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1623,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 6375,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 6394,
+    "expected": "book_reservation",
+    "raw": "book_reservation",
+    "strict": "correct",
+    "extracted_name": "book_reservation",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 2327,
+    "expected": "update_reservation_flights",
+    "raw": "{\"function\": \"update_reservation_flights\"}",
+    "strict": "malformed",
+    "extracted_name": "update_reservation_flights",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 2338,
+    "expected": "get_user_details",
+    "raw": "{\"thought\":\"The user has cancelled both reservations. The next step is to check if there are any",
+    "strict": "malformed",
+    "extracted_name": "",
+    "parsed": "malformed"
+  },
+  {
+    "domain": "airline",
+    "index": 4707,
+    "expected": "transfer_to_human_agents",
+    "raw": "transfer_to_human_agents",
+    "strict": "correct",
+    "extracted_name": "transfer_to_human_agents",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 4111,
+    "expected": "transfer_to_human_agents",
+    "raw": "{\"function\": \"transfer_to_human_agents\", \"summary\": \"User is having an issue with flight",
+    "strict": "malformed",
+    "extracted_name": "transfer_to_human_agents",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 4121,
+    "expected": "send_certificate",
+    "raw": "send_certificate",
+    "strict": "correct",
+    "extracted_name": "send_certificate",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 5866,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 4128,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 7057,
+    "expected": "get_user_details",
+    "raw": "get_user_details",
+    "strict": "correct",
+    "extracted_name": "get_user_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 5315,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1186,
+    "expected": "transfer_to_human_agents",
+    "raw": "transfer_to_human_agents",
+    "strict": "correct",
+    "extracted_name": "transfer_to_human_agents",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 2965,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1195,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 4172,
+    "expected": "get_user_details",
+    "raw": "get_reservation_details",
+    "strict": "other_shown",
+    "extracted_name": "get_reservation_details",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 5346,
+    "expected": "get_reservation_details",
+    "raw": "search_onestop_flight",
+    "strict": "other_shown",
+    "extracted_name": "search_onestop_flight",
+    "parsed": "other_shown"
+  },
+  {
+    "domain": "airline",
+    "index": 3635,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1796,
+    "expected": "get_reservation_details",
+    "raw": "get_reservation_details",
+    "strict": "correct",
+    "extracted_name": "get_reservation_details",
+    "parsed": "correct"
+  },
+  {
+    "domain": "airline",
+    "index": 1807,
+    "expected": "transfer_to_human_agents",
+    "raw": "transfer_to_human_agents",
+    "strict": "correct",
+    "extracted_name": "transfer_to_human_agents",
+    "parsed": "correct"
+  }
+]

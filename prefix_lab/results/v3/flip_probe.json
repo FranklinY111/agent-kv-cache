@@ -1,0 +1,568 @@
+{
+  "counts": {
+    "n": 18,
+    "cold_matches_off": 18,
+    "warm_matches_on": 18,
+    "repeat_flip": 18
+  },
+  "rows": [
+    {
+      "case": "TRACE-DIALOGUE-0171-V5",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1002.1284000004016,
+        "wall_ms": 1022.1830999998929,
+        "prompt_n": 6321,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 999.019,
+        "predicted_ms": 19.237,
+        "input_n": 6321,
+        "sha256": "e50f89a0770b8bab3700e00e66d2ed2a8cba72f71daf9ff4588a2534ac5e5404"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 34.8243000007642,
+        "wall_ms": 64.08030000056897,
+        "prompt_n": 109,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 32.074,
+        "predicted_ms": 28.702,
+        "input_n": 6321,
+        "sha256": "e50f89a0770b8bab3700e00e66d2ed2a8cba72f71daf9ff4588a2534ac5e5404"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0638-V1",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 995.1094999996712,
+        "wall_ms": 1002.8794999998354,
+        "prompt_n": 6323,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 991.773,
+        "predicted_ms": 7.175,
+        "input_n": 6323,
+        "sha256": "914058db17d8d80c7d9be0e4d9c6fde683e5e38418ebd552b6fc0b7d3159129a"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 40.097600000081,
+        "wall_ms": 70.63560000005964,
+        "prompt_n": 111,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 36.724,
+        "predicted_ms": 30.099,
+        "input_n": 6323,
+        "sha256": "914058db17d8d80c7d9be0e4d9c6fde683e5e38418ebd552b6fc0b7d3159129a"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0276-V5",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 953.4114999996746,
+        "wall_ms": 970.9535000001779,
+        "prompt_n": 6308,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 950.527,
+        "predicted_ms": 16.902,
+        "input_n": 6308,
+        "sha256": "5dcfae6d46f14adf5c9bfa772b45e748c676321d86b2f18c14ca363499dbcb69"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 38.26779999963037,
+        "wall_ms": 69.19419999940146,
+        "prompt_n": 96,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 34.967,
+        "predicted_ms": 30.572,
+        "input_n": 6308,
+        "sha256": "5dcfae6d46f14adf5c9bfa772b45e748c676321d86b2f18c14ca363499dbcb69"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0278-V5",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1034.6854999997959,
+        "wall_ms": 1051.5606999997544,
+        "prompt_n": 6383,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1031.335,
+        "predicted_ms": 16.409,
+        "input_n": 6383,
+        "sha256": "0e09889d9c92b97dd19f7d2fcab8b1d877f32118e8a17e80668eb42df0bc8f5e"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 53.05679999946733,
+        "wall_ms": 84.52500000021246,
+        "prompt_n": 171,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 49.742,
+        "predicted_ms": 31.113,
+        "input_n": 6383,
+        "sha256": "0e09889d9c92b97dd19f7d2fcab8b1d877f32118e8a17e80668eb42df0bc8f5e"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0978-V3",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1035.489800000505,
+        "wall_ms": 1052.593600000364,
+        "prompt_n": 6312,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1015.798,
+        "predicted_ms": 16.643,
+        "input_n": 6312,
+        "sha256": "930dc4b1403444a03685de825a0e26fa195b9b46d2d1b5bb493da55fcbf71f7a"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 48.18089999935182,
+        "wall_ms": 81.79979999931675,
+        "prompt_n": 100,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 45.007,
+        "predicted_ms": 33.013,
+        "input_n": 6312,
+        "sha256": "930dc4b1403444a03685de825a0e26fa195b9b46d2d1b5bb493da55fcbf71f7a"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0977-V1",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1124.0865999998277,
+        "wall_ms": 1142.7072000005865,
+        "prompt_n": 6320,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1120.998,
+        "predicted_ms": 18.102,
+        "input_n": 6320,
+        "sha256": "d545285bdf9d5489603b09684ddc9981bbef618b3031f298a72e1935653a3833"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 50.376900000628666,
+        "wall_ms": 83.23860000018612,
+        "prompt_n": 108,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 47.4,
+        "predicted_ms": 32.286,
+        "input_n": 6320,
+        "sha256": "d545285bdf9d5489603b09684ddc9981bbef618b3031f298a72e1935653a3833"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0223-V5",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1119.99730000025,
+        "wall_ms": 1137.0732000004864,
+        "prompt_n": 6314,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1098.909,
+        "predicted_ms": 16.561,
+        "input_n": 6314,
+        "sha256": "86b9bf6e2a72128914a806f246c8d4514ceedbc9af65d6b44a1a8b866ccbf491"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 71.7038999991928,
+        "wall_ms": 105.86729999977251,
+        "prompt_n": 102,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 49.062,
+        "predicted_ms": 33.696,
+        "input_n": 6314,
+        "sha256": "86b9bf6e2a72128914a806f246c8d4514ceedbc9af65d6b44a1a8b866ccbf491"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0637-V2",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1084.6845000005487,
+        "wall_ms": 1101.5649999999368,
+        "prompt_n": 6325,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1081.245,
+        "predicted_ms": 16.347,
+        "input_n": 6325,
+        "sha256": "ffef394c99b9a4d289f59c9666cc95d111ad04716bba559a916d44549c14f621"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 53.16289999973378,
+        "wall_ms": 85.89089999986754,
+        "prompt_n": 113,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 48.918,
+        "predicted_ms": 32.156,
+        "input_n": 6325,
+        "sha256": "ffef394c99b9a4d289f59c9666cc95d111ad04716bba559a916d44549c14f621"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0690-V5",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1061.3261999997121,
+        "wall_ms": 1078.4201999995275,
+        "prompt_n": 6325,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1040.462,
+        "predicted_ms": 16.575,
+        "input_n": 6325,
+        "sha256": "d281c8ebe3eacc417e10565144caa8d3f628cbc42dcf9795a59092056e700741"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 48.42410000037489,
+        "wall_ms": 80.30330000019603,
+        "prompt_n": 113,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 45.402,
+        "predicted_ms": 31.352,
+        "input_n": 6325,
+        "sha256": "d281c8ebe3eacc417e10565144caa8d3f628cbc42dcf9795a59092056e700741"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0093-V3",
+      "role": "导航",
+      "turn": 1,
+      "off": "最短",
+      "on": "最快",
+      "cold": {
+        "text": "最短",
+        "ttft_ms": 1007.5311000000511,
+        "wall_ms": 1030.2163000005748,
+        "prompt_n": 6319,
+        "cache_n": 0,
+        "predicted_n": 3,
+        "prompt_ms": 994.255,
+        "predicted_ms": 22.204,
+        "input_n": 6319,
+        "sha256": "1069e713e5e6dfa94cf7efd4f7ca11f634daa4318b98102b71e3d34933766995"
+      },
+      "warm": {
+        "text": "最快",
+        "ttft_ms": 48.62140000022919,
+        "wall_ms": 56.83660000067903,
+        "prompt_n": 107,
+        "cache_n": 6212,
+        "predicted_n": 2,
+        "prompt_ms": 45.634,
+        "predicted_ms": 7.813,
+        "input_n": 6319,
+        "sha256": "1069e713e5e6dfa94cf7efd4f7ca11f634daa4318b98102b71e3d34933766995"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0899-V5",
+      "role": "导航",
+      "turn": 1,
+      "off": "最短",
+      "on": "最快",
+      "cold": {
+        "text": "最短",
+        "ttft_ms": 1231.7971000002217,
+        "wall_ms": 1267.8705999996964,
+        "prompt_n": 6320,
+        "cache_n": 0,
+        "predicted_n": 3,
+        "prompt_ms": 1206.324,
+        "predicted_ms": 35.824,
+        "input_n": 6320,
+        "sha256": "0b2554d0fdd80f687c9f1d7d7f59db7440a636f1d3dc1c4edf1461124dde764f"
+      },
+      "warm": {
+        "text": "最快",
+        "ttft_ms": 70.58969999980036,
+        "wall_ms": 86.91850000013801,
+        "prompt_n": 108,
+        "cache_n": 6212,
+        "predicted_n": 2,
+        "prompt_ms": 45.535,
+        "predicted_ms": 15.835,
+        "input_n": 6320,
+        "sha256": "0b2554d0fdd80f687c9f1d7d7f59db7440a636f1d3dc1c4edf1461124dde764f"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0327-V2",
+      "role": "导航",
+      "turn": 1,
+      "off": "最短",
+      "on": "最快",
+      "cold": {
+        "text": "最短",
+        "ttft_ms": 1078.6470000002737,
+        "wall_ms": 1111.5349000001515,
+        "prompt_n": 6320,
+        "cache_n": 0,
+        "predicted_n": 3,
+        "prompt_ms": 1075.472,
+        "predicted_ms": 32.408,
+        "input_n": 6320,
+        "sha256": "b439f7ff398326667c24e3146809790cd8c518b75d7d3d1a1c8807a1c83f9415"
+      },
+      "warm": {
+        "text": "最快",
+        "ttft_ms": 56.90539999977773,
+        "wall_ms": 74.00789999974222,
+        "prompt_n": 108,
+        "cache_n": 6212,
+        "predicted_n": 2,
+        "prompt_ms": 37.987,
+        "predicted_ms": 16.585,
+        "input_n": 6320,
+        "sha256": "b439f7ff398326667c24e3146809790cd8c518b75d7d3d1a1c8807a1c83f9415"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0169-V2",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1131.3178999998854,
+        "wall_ms": 1148.1858999995893,
+        "prompt_n": 6324,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1128.208,
+        "predicted_ms": 16.387,
+        "input_n": 6324,
+        "sha256": "64ed13711288b4d75afcc56cb769d84db726748e2c9712d5b0371f65d18f6920"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 41.74970000076428,
+        "wall_ms": 74.12580000072921,
+        "prompt_n": 112,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 38.669,
+        "predicted_ms": 31.935,
+        "input_n": 6324,
+        "sha256": "64ed13711288b4d75afcc56cb769d84db726748e2c9712d5b0371f65d18f6920"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0431-V4",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1119.8487999999998,
+        "wall_ms": 1136.972500000411,
+        "prompt_n": 6322,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1098.82,
+        "predicted_ms": 16.653,
+        "input_n": 6322,
+        "sha256": "b13bd710b12f00d20235536adc78582933acf1c1fa3db22b173fcaa8c847ef18"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 40.79120000005787,
+        "wall_ms": 71.4626999997563,
+        "prompt_n": 110,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 37.712,
+        "predicted_ms": 30.195,
+        "input_n": 6322,
+        "sha256": "b13bd710b12f00d20235536adc78582933acf1c1fa3db22b173fcaa8c847ef18"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0018-V1",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1131.83140000001,
+        "wall_ms": 1149.8441999992792,
+        "prompt_n": 6385,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1128.854,
+        "predicted_ms": 17.583,
+        "input_n": 6385,
+        "sha256": "fb682c6472fad0a3451ede8cadf663d8e3bee0138066a4b3abb966b5030a6436"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 55.242899999939254,
+        "wall_ms": 87.84110000033252,
+        "prompt_n": 173,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 42.287,
+        "predicted_ms": 32.083,
+        "input_n": 6385,
+        "sha256": "fb682c6472fad0a3451ede8cadf663d8e3bee0138066a4b3abb966b5030a6436"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0925-V1",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1219.7642999999516,
+        "wall_ms": 1228.2500999999684,
+        "prompt_n": 6324,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1194.879,
+        "predicted_ms": 7.952,
+        "input_n": 6324,
+        "sha256": "afae64e1c3cb0f5c68c05ace9a6e5bea4a5edbad3b2a92482c383f17b0324d15"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 52.938100000574195,
+        "wall_ms": 87.38710000034189,
+        "prompt_n": 112,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 49.815,
+        "predicted_ms": 33.957,
+        "input_n": 6324,
+        "sha256": "afae64e1c3cb0f5c68c05ace9a6e5bea4a5edbad3b2a92482c383f17b0324d15"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0042-V5",
+      "role": "导航",
+      "turn": 1,
+      "off": "最短",
+      "on": "最快",
+      "cold": {
+        "text": "最短",
+        "ttft_ms": 1151.9342999999935,
+        "wall_ms": 1184.6084999997402,
+        "prompt_n": 6311,
+        "cache_n": 0,
+        "predicted_n": 3,
+        "prompt_ms": 1148.592,
+        "predicted_ms": 32.157,
+        "input_n": 6311,
+        "sha256": "0bdbe088f66a549ec7c61549fe8d5353f0d18945f3618b47af802d7cac31b46a"
+      },
+      "warm": {
+        "text": "最快",
+        "ttft_ms": 50.334900000052585,
+        "wall_ms": 67.7746000001207,
+        "prompt_n": 99,
+        "cache_n": 6212,
+        "predicted_n": 2,
+        "prompt_ms": 47.115,
+        "predicted_ms": 16.848,
+        "input_n": 6311,
+        "sha256": "0bdbe088f66a549ec7c61549fe8d5353f0d18945f3618b47af802d7cac31b46a"
+      }
+    },
+    {
+      "case": "TRACE-DIALOGUE-0590-V3",
+      "role": "导航",
+      "turn": 1,
+      "off": "最快",
+      "on": "最短",
+      "cold": {
+        "text": "最快",
+        "ttft_ms": 1093.494599999758,
+        "wall_ms": 1101.6667000003508,
+        "prompt_n": 6383,
+        "cache_n": 0,
+        "predicted_n": 2,
+        "prompt_ms": 1077.627,
+        "predicted_ms": 7.741,
+        "input_n": 6383,
+        "sha256": "165b74b5e9d84abcc032a464b6d88a831885566d564c1656309af47bec2230cb"
+      },
+      "warm": {
+        "text": "最短",
+        "ttft_ms": 57.43789999996807,
+        "wall_ms": 86.92429999973683,
+        "prompt_n": 171,
+        "cache_n": 6212,
+        "predicted_n": 3,
+        "prompt_ms": 42.175,
+        "predicted_ms": 29.026,
+        "input_n": 6383,
+        "sha256": "165b74b5e9d84abcc032a464b6d88a831885566d564c1656309af47bec2230cb"
+      }
+    }
+  ]
+}

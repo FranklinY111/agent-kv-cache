@@ -1,0 +1,421 @@
+[
+ {
+  "title": "ProFocus: Proactive Perception and Focused Reasoning in Vision-and-Language Navigation",
+  "title_norm": "profocus proactive perception and focused reasoning in vision and language navig",
+  "abstract": "Vision-and-Language Navigation (VLN) requires agents to accurately perceive complex visual environments and reason over navigation instructions and histories. However, existing methods passively process redundant visual inputs and treat all historical contexts indiscriminately, resulting in inefficient perception and unfocused reasoning. To address these challenges, we propose \\textbf{ProFocus}, a training-free progressive framework that unifies \\underline{Pro}active Perception and \\underline{Focus}ed Reasoning through collaboration between large language models (LLMs) and vision-language models (VLMs). For proactive perception, ProFocus transforms panoramic observations into structured ego-centric semantic maps, enabling the orchestration agent to identify missing visual information needed for reliable decision-making, and to generate targeted visual queries with corresponding focus regions that guide the perception agent to acquire the required observations. For focused reasoning, we propose Branch-Diverse Monte Carlo Tree Search (BD-MCTS) to identify top-$k$ high-value waypoints from extensive historical candidates. The decision agent focuses reasoning on the historical contexts associated with these waypoints, rather than considering all historical waypoints equally. Extensive experiments validate the effectiveness of ProFocus, achieving state-of-the-art performance among zero-shot methods on R2R and REVERIE benchmarks.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Computer Vision and Pattern Recognition",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Wei Xue",
+   "Ming-Cheng Li",
+   "Xue-Cheng Wu",
+   "Jing Tang",
+   "Ding-Kang Yang",
+   "Li-Hua Zhang"
+  ],
+  "citations": 12,
+  "source": "semanticscholar",
+  "source_id": "b82135406ca16a6ea73a115ae1a2dd7aaa894442",
+  "paper_id": "dblp:journals/corr/abs-2603-05530",
+  "doi": "10.48550/arXiv.2603.05530",
+  "arxiv_id": "2603.05530",
+  "dblp_key": "journals/corr/abs-2603-05530",
+  "paper_url": "https://www.semanticscholar.org/paper/b82135406ca16a6ea73a115ae1a2dd7aaa894442",
+  "published_iso": "2026-03-01",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation",
+  "title_norm": "aerowam progress aware world action model for long horizon aerial vision languag",
+  "abstract": "Aerial vision-language navigation opens new opportunities for greater UAV autonomy. However, existing methods focus largely on short-horizon instructions in open spaces and perform poorly on long-horizon instructions, especially in confined and cluttered environments. We propose AeroWAM, a world action model for aerial navigation that incorporates progress awareness to achieve long-horizon instruction following. First, we develop a compact temporal visual memory and compress historical observations into visual tokens with temporal encodings. Together with the current instruction, these tokens condition a diffusion transformer through cross-attention to generate history-aware actions. Second, we jointly predict a termination signal alongside the flight action and future states, so that termination decisions account for both past progress and anticipated motion outcomes. This progress-aware design substantially improves sub-instruction completion prediction, enabling more reliable long-horizon instruction following. On the IndoorUAV benchmark for 3D UAV navigation, AeroWAM substantially outperforms existing approaches, improving the long-horizon success rate in unseen environments by 26.27 percentage points. To reduce inference cost, we further develop activation-guided pruning and latent-guided distillation, reaching an inference rate of 1.3 Hz on a Jetson Orin NX. Finally, we show that with fully onboard inference, AeroWAM achieves continuous, smooth real-world flight in confined environments while following long-horizon language instructions.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Yu-Cong Wang",
+   "Zi-Chen Yan",
+   "Yi-Chao Gao",
+   "Rui Huang",
+   "Shen'ao Wang",
+   "Li-Dong Li"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "24746058e3627c81f01d55e3d116166af5d8881a",
+  "paper_id": "arxiv:2612.12981",
+  "doi": "",
+  "arxiv_id": "2612.12981",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/24746058e3627c81f01d55e3d116166af5d8881a",
+  "published_iso": "2026-12-08",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "ScoutNav: Look-Act Decoupling for Cost-Efficient Agentic Vision-and-Language Navigation",
+  "title_norm": "scoutnav look act decoupling for cost efficient agentic vision and language navi",
+  "abstract": "Tool-calling vision-language models (VLMs) enable agentic navigation by acquiring spatial evidence and retrieving visual memories before acting. However, invoking a powerful API VLM model throughout this process makes each movement depend on multiple costly inference rounds. We introduce ScoutNav, an agentic framework for cost-efficient vision-and-language navigation in continuous environments based on look-act decoupling. The key idea is to allocate model capacity according to an operation's effect on the trajectory: gather evidence locally and retain the stronger model for action selection. A local Scout queries depth and recalls past observations until it proposes moving or stopping, at which point control passes to a core VLM Decider without executing the proposal. The Decider receives current observations and a compact evidence packet augmented with a geometric scene sketch, and can request further evidence before choosing an action. When a waypoint fails the geometric feasibility check, bounded local repair searches for an executable target within the Decider's intended direction. This division of work requires neither navigation specific training nor a learned routing model. On the Rand100 protocol for R2R-CE val-unseen, ScoutNav achieves a success rate of up to 86.0% while reducing costs by nearly half.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Bin Wang",
+   "Zi-Hao Xin",
+   "Tuo Chen",
+   "Weihao Luo",
+   "Lianyu Hu",
+   "Run-Min Cong"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "5575ccca90c14ac5dbf57ed00de3824163131078",
+  "paper_id": "arxiv:2611.41535",
+  "doi": "",
+  "arxiv_id": "2611.41535",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/5575ccca90c14ac5dbf57ed00de3824163131078",
+  "published_iso": "2026-11-30",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation",
+  "title_norm": "navigent a geometry grounded agentic framework for vision language navigation",
+  "abstract": "Vision-and-Language Navigation (VLN) with general-purpose multimodal large language models (MLLMs) offers a flexible alternative to task-specific navigation policies, while reliable long-horizon execution remains challenging. Agents must track navigation progress, detect discrepancies between commanded and actual motion, and recognize when movement has passed relevant landmarks or entrances. We present Navigent, an agentic VLN framework built around a frozen MLLM and a Geometry-Grounded Execution Critic (GEC). GEC performs two complementary checks: action-to-motion consistency, which evaluates measured displacement against commanded movement, and motion-to-landmark consistency, which tracks agent-selected visual anchors and entrance candidates in world coordinates. Detected discrepancies interrupt the remaining action sequence and trigger reobservation, local adjustment, or node-based recovery. Historical visual memory supports progress tracking across extended routes. An offline self-improvement procedure further analyzes successful and failed training trajectories to refine navigation prompts and GEC logic while keeping model weights fixed. On the R2R-CE validation-unseen split (1,839 episodes) and RxR-CE validation-unseen split(3,669 episodes), Navigent achieves 84.0%/86.0% SR and 72.9%/69.1% SPL, respectively, demonstrating the value of geometry-grounded execution verification for reliable agentic navigation. Project Page: https://marslab-navigent.github.io/navigent.github.io/ Code: https://github.com/MarsLab-Navigent/Navigent",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Xin-Yu Zhou",
+   "Wei-Ren Cai",
+   "Yi-Tong Chen",
+   "Sheng-Hai Yuan",
+   "Zi-Han Mu",
+   "Bo-Yu Ma"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b2638530dd92b9c688cf4f81ed0493a781cdc23b",
+  "paper_id": "arxiv:2611.34249",
+  "doi": "",
+  "arxiv_id": "2611.34249",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/b2638530dd92b9c688cf4f81ed0493a781cdc23b",
+  "published_iso": "2026-11-25",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "PoseVLN: Learning Geometric State Evolution for Vision-Language Navigation",
+  "title_norm": "posevln learning geometric state evolution for vision language navigation",
+  "abstract": "Vision-Language Navigation (VLN) requires an embodied agent to relate past experience, current spatial state, and future motion while following natural-language instructions. Recent approaches improve these capabilities through long-horizon memory, state-aware reasoning, and future prediction, yet these components are often modeled separately, leaving navigation state evolution insufficiently connected across time. We argue that camera pose provides a natural geometric representation for bridging past, present, and future states. Based on this insight, we propose PoseVLN, a pose-aware VLN framework that jointly learns navigation decisions and geometric state evolution. PoseVLN organizes visual memory and the current observation in an episode-relative coordinate frame, and jointly predicts the next K navigation actions together with a local $\\Delta$Pose over the same horizon. The predicted $\\Delta$Pose is composed with the current trajectory-level pose to obtain the future pose state, which is recursively propagated throughout navigation, forming a continuous geometric state evolution from past memory to future motion. Experiments on the R2R-CE and RxR-CE Val-Unseen splits demonstrate the effectiveness of explicitly modeling geometric state evolution, with PoseVLN outperforming the strongest compared baselines by 2.6 and 2.9 percentage points in success rate, respectively, using only single RGB observations.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Peng-Yu Hou",
+   "Ming-Fei Han",
+   "Hai-Hong Hao",
+   "Xiao-Long Wu",
+   "Bo Dong",
+   "Xiao-Jun Chang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "55c1d077f8c646b685f28781b1a7fcc176473ccc",
+  "paper_id": "arxiv:2611.32218",
+  "doi": "",
+  "arxiv_id": "2611.32218",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/55c1d077f8c646b685f28781b1a7fcc176473ccc",
+  "published_iso": "2026-11-24",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "Ask to Evolve: A Unified Harness for Lifelong Embodied Navigation with Hybrid Action Space and Persistent Memory",
+  "title_norm": "ask to evolve a unified harness for lifelong embodied navigation with hybrid act",
+  "abstract": "Giving embodied agents the freedom to act autonomously, initiate interactions, and understand their surroundings through experience is a step toward bringing them to life in the physical world. Realizing this vision requires action, interaction, and memory to work together, so that each encounter can inform current decisions and contribute experience for future tasks. We present EvoLife, a unified navigation harness that enables a multimodal embodied agent to choose how to move, when to ask, and what experience to carry forward. Its hybrid action space supports waypoint navigation, local discrete adjustments, pixel-based navigation, and object-directed navigation. Active interaction allows the agent to seek clarification or assistance when it encounters ambiguity or difficulty, while persistent spatial memory binds observations and dialogue to places, retaining useful experience to guide subsequent visits. We evaluate eight benchmarks across four task families: vision-language navigation, object navigation, interactive instance navigation, and continuous multi-task navigation. With an average of only 1.87 active interactions per episode, our method achieves a first-visit success rate (SR) of 100% across four 100-episode sets spanning vision-language navigation and object navigation. Complete-sequence SR reaches 98% on 50 LHPR-VLN sequences and 94% on 50 GOAT-Bench sequences. In the R2R revisit setting, success weighted by path length (SPL) increases from 82.23% to 93.31% with retained experience. Multi-day physical navigation further demonstrates exploration, proactive help-seeking, and revisiting remembered places. Together, these results advance the vision of bringing embodied agents to life through autonomous action, proactive interaction, and the accumulation and reuse of experience.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Kai Sheng",
+   "Liu-Yi Wang",
+   "Jin-Long Li",
+   "Hao-Jie Dai",
+   "Cheng-Ju Liu",
+   "Qi-Jun Chen"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "5bd32fc6a39ef4648012f6e0fbc6532b162abc8d",
+  "paper_id": "dblp:journals/corr/abs-2610-39446",
+  "doi": "10.48550/arXiv.2610.39446",
+  "arxiv_id": "2610.39446",
+  "dblp_key": "journals/corr/abs-2610-39446",
+  "paper_url": "https://www.semanticscholar.org/paper/5bd32fc6a39ef4648012f6e0fbc6532b162abc8d",
+  "published_iso": "2026-10-29",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "ForeFly: A Dual-Horizon World Action Model for Aerial Vision-Language Navigation",
+  "title_norm": "forefly a dual horizon world action model for aerial vision language navigation",
+  "abstract": "Aerial Vision-Language Navigation (AVLN) requires UAVs to maintain reliable instruction following over long trajectories in complex 3D environments. However, existing AVLN approaches are predominantly reactive or limited to single-horizon prediction, overlooking complementary future cues across different temporal horizons. To address this limitation, we propose ForeFly, a dual-horizon latent world action model that predicts both a proximal future for local continuity and an adaptive route-critical future for long-range guidance. Horizon-specific foresight queries are primed with recent and route-critical visual memories, providing history-aware context for future prediction. To exploit their distinct roles in action generation, we introduce Foresight-Guided Action Refinement (FGAR), which asymmetrically exploits proximal foresight for local action enhancement and route-critical foresight for feature-wise correction and route-level guidance. Experiments on the TravelUAV and UAV-ON benchmarks show that ForeFly consistently outperforms strong baselines across seen and unseen settings, validating the effectiveness of dual-horizon foresight and FGAR learning. The code is available at: https://github.com/kunhuiW/ForeFly",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Kun-Hui Wang",
+   "Xin-Tong Zhang",
+   "Junyu Gao",
+   "Chang-Sheng Xu"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "0972fe031abb8d10e9733d991bdb9ff310f989b9",
+  "paper_id": "dblp:journals/corr/abs-2609-33581",
+  "doi": "10.48550/arXiv.2609.33581",
+  "arxiv_id": "2609.33581",
+  "dblp_key": "journals/corr/abs-2609-33581",
+  "paper_url": "https://www.semanticscholar.org/paper/0972fe031abb8d10e9733d991bdb9ff310f989b9",
+  "published_iso": "2026-09-27",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "What do VLM-Based Vision-Language Navigation Models Rely on: Interpreting and Steering Policy Behavior",
+  "title_norm": "what do vlm based vision language navigation models rely on interpreting and ste",
+  "abstract": "Modern Vision-Language Navigation (VLN) models rely mostly on pre-trained large Vision-Language Models (VLMs) to predict navigation actions. While this fusion of language instructions and visual observations allows multimodal reasoning, it obscures how information is routed across modalities or what mechanisms drive navigation decisions. Thus, it remains unclear whether VLN models ground their predictions in relevant semantic cues or can track task progress. In this work, we study the interpretability and steerability of VLN models. We use intervention-based metrics that measure how visual observations, instructions, and visual memory causally influence navigation decisions. Our results show that these navigation policies are sensitive to all input modalities and do not depend on a single one. We further show that these agents encode navigation progress and retain semantic structure from their VLM backbones, enabling concept-level steering through internal activations. Finally, we extract activation vectors for abstract behaviors to transfer them zero-shot to out-of-distribution real-world scenarios, improving performance without additional fine-tuning.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Débora Oliveira Makowski",
+   "Samiran Gode",
+   "Abhijeet Nayak",
+   "Marco Hutter",
+   "C. Schmid",
+   "Lukas Schmid"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f9272aae6a45871a72f9d3698878e0ed9202acc8",
+  "paper_id": "dblp:journals/corr/abs-2609-24576",
+  "doi": "10.48550/arXiv.2609.24576",
+  "arxiv_id": "2609.24576",
+  "dblp_key": "journals/corr/abs-2609-24576",
+  "paper_url": "https://www.semanticscholar.org/paper/f9272aae6a45871a72f9d3698878e0ed9202acc8",
+  "published_iso": "2026-09-21",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "LibraryNav: Vision-Language Navigation for Quadruped Robots in Library Environments",
+  "title_norm": "librarynav vision language navigation for quadruped robots in library environmen",
+  "abstract": "We present LibraryNav, a deployed language-conditioned quadruped navigation system for dense library environments. The contribution is primarily systems integration and real-world validation: geometric SLAM, DWA-based control, and calibrated edge–cloud routing carry most of the navigation stack, while a cloud-hosted vision-language model (VLM) is invoked selectively for semantic disambiguation. The system introduces: (1) a Viewpoint-Aware 3D Semantic Scene Graph (3D-SSG) that down-weights geometrically unreliable low-angle projections via distance-, tilt-, and height-dependent confidence terms, and (2) an Asymmetric Dual-Engine Architecture that routes each decision between an onboard Edge Local Engine (ELE) and a cloud-hosted VLM (CGR) using a calibrated score fusing normalized entropy, top-action margin, and a dynamic-risk ratio. We evaluate over 180 physical trials in a 500 m2 university library, achieving 82.4 % SR / 0.75 SPL on static tasks and 67.3 % SR / 0.61 SPL on dynamic tasks, with statistically significant gains over CLIP-Nav and consistent gains over VLMaps, while maintaining 85 ms edge-side control latency. The code is available at Github.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Ao-Duo Li",
+   "Hao-Ran Lv",
+   "Jian-Cheng Li",
+   "Jia-Hao Xian",
+   "Pei-Kai Lin",
+   "Ying-Dong Li"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "440a16d254a006b25bdaede420d5e76b23dc8de6",
+  "paper_id": "doi:10.1109/IROS61738.2026.11777042",
+  "doi": "10.1109/IROS61738.2026.11777042",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/440a16d254a006b25bdaede420d5e76b23dc8de6",
+  "published_iso": "2026-09-01",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "Vision-and-Language Navigation: A Component-Centric Survey of Interactions, Coupling, and Deployment",
+  "title_norm": "vision and language navigation a component centric survey of interactions coupli",
+  "abstract": "Vision-and-Language Navigation (VLN) is a representative task in embodied artificial intelligence, requiring agents to perceive, understand, and make navigation decisions in partially observable environments according to natural language instructions. As research has expanded from early discrete simulation benchmarks to continuous control, interactive clarification, open-vocabulary perception, and real-world robotic deployment, VLN has evolved from a path-following multimodal task into an important research area connecting language understanding, environment modeling, spatial reasoning, and embodied execution. Existing surveys mainly organize the literature by timeline, model paradigm, or benchmark, while paying less attention to the internal components of VLN systems and their functional coupling. In this survey, we revisit VLN from a component-internal perspective, viewing it as a navigation system composed of internal components such as instructions, environment representations, and embodied agents, and organizing existing work around the functions and interactions of these components. Specifically, we summarize task definitions, datasets, and evaluation settings, and review representative methods and technical progress in instruction understanding and action generation, instruction–environment alignment, and robot–environment interaction understanding. We further discuss key trends as VLN moves from closed benchmarks toward open-world and real-world deployment, including reasoning-enhanced planning, open-vocabulary and online semantic mapping, long-horizon memory and structured spatial representation, and sim-to-real transfer across platforms. We hope this survey provides a clearer component-level analytical framework for understanding the evolution of internal VLN capabilities and for informing future method design and embodied-system deployment.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Applied Sciences",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Xiang-Xun Wu",
+   "Yin-Sheng Wu",
+   "Xiao-Jiang Peng"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "7bb29f5622f0dedecc307ad51b564a6e5d90b8a1",
+  "paper_id": "doi:10.3390/app16168050",
+  "doi": "10.3390/app16168050",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/app16168050",
+  "published_iso": "2026-08-12",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "HUMEMBR: Learning Human Routines for Predictive Embodied Navigation",
+  "title_norm": "humembr learning human routines for predictive embodied navigation",
+  "abstract": "Understanding and navigating human-centered environments over extended periods of time while considering human behavior and routines remains a fundamental challenge in robotics. In real-world settings, robots may be asked to locate a specific individual, predict where that person is likely to be, or estimate when they typically leave a building. Addressing such queries requires reasoning over extensive histories of observations and capturing long-term behavioral patterns. To this end, we introduce Human-Centered Memory for Embodied Robots (HUMEMBR), a system designed for embodied question answering and routine-conditioned navigation. HUMEMBR integrates a continuous memory construction process with a parallel retrieval and querying mechanism, enabling the system to accumulate structured representations of human routines while supporting interactive, user-driven queries. Our experimental results indicate that HUMEMBR improves long-horizon reasoning about human behavior relative to full-context LLM baselines, while using substantially fewer tokens. Furthermore, we deploy HUMEMBR on a physical robot in two distinct environments, showing its ability to handle diverse queries and navigation tasks under real-world conditions. The code, videos, benchmark questions, and execution logs can be found at: https://samirahuber.github.io/humembr/",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "S. Huber",
+   "Klaas Pelzer",
+   "D. Nguyen",
+   "Xue-Su Xiao",
+   "S. Pirk"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "4f15a936c75633c600ac0148ebd315bf6abe5298",
+  "paper_id": "dblp:journals/corr/abs-2606-30404",
+  "doi": "10.1109/IROS61738.2026.11776836",
+  "arxiv_id": "2606.30404",
+  "dblp_key": "journals/corr/abs-2606-30404",
+  "paper_url": "https://arxiv.org/pdf/2606.30404",
+  "published_iso": "2026-06-29",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "Embodied, situated, and sociocultural spatial cognition: Toward theoretical integration",
+  "title_norm": "embodied situated and sociocultural spatial cognition toward theoretical integra",
+  "abstract": "ABSTRACT Spatial cognition research has long outgrown the view that spatial thought is simply the manipulation of abstract internal representations. Work on embodied navigation, environmental structure, wayfinding, maps, digital navigation, multisensory orientation, collaboration, and cultural variation has created a field that is empirically rich but theoretically fragmented. This opinion essay asks what follows from taking this diversity seriously. I argue that spatial cognition is best understood as coordinated activity across body, environment, symbolic media, technology, and sociocultural practice. I distinguish five interacting domains and suggest that spatial metacognition — the monitoring and regulation of spatial uncertainty — can connect them.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Spatial Cogn. Comput.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "M. Knauff"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "99717077b751cf1aac4208f1aaa5d3ea820ffe7b",
+  "paper_id": "dblp:journals/scc/Knauff26",
+  "doi": "10.1080/13875868.2026.2678799",
+  "arxiv_id": "",
+  "dblp_key": "journals/scc/Knauff26",
+  "paper_url": "https://www.tandfonline.com/doi/pdf/10.1080/13875868.2026.2678799",
+  "published_iso": "2026-04-03",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "Benchmarking Interaction, Beyond Policy: a Reproducible Benchmark for Collaborative Instance Object Navigation",
+  "title_norm": "benchmarking interaction beyond policy a reproducible benchmark for collaborativ",
+  "abstract": "We propose Question-Asking Navigation (QAsk-Nav), the first reproducible benchmark for Collaborative Instance Object Navigation (CoIN) that enables an explicit, separate assessment of embodied navigation and collaborative question asking. CoIN tasks an embodied agent with reaching a target specified in free-form natural language under partial observability, using only egocentric visual observations and interactive natural-language dialogue with a human, where the dialogue can help to resolve ambiguity among visually similar object instances. Existing CoIN benchmarks are primarily focused on navigation success and offer no support for consistent evaluation of collaborative interaction. To address this limitation, QAsk-Nav provides (i) a lightweight question-asking protocol scored independently of navigation, (ii) an enhanced navigation protocol with realistic, diverse, high-quality target descriptions, and (iii) an open-source dataset, that includes 28,000 quality-checked reasoning and question-asking traces for training and analysis of interactive capabilities of CoIN models. Using the proposed QAsk-Nav benchmark, we develop Light-CoNav, a lightweight unified model for collaborative navigation that is 3x smaller and 70x faster than existing modular methods, while outperforming state-of-the-art CoIN approaches in generalization to unseen objects and environments. Project page at https://benchmarking-interaction.github.io/",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Proceedings of the British Machine Vision Conference 2026",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Edoardo Zorzi",
+   "Francesco Taioli",
+   "Yi-Ming Wang",
+   "M. Cristani",
+   "A. Farinelli",
+   "A. Castellini"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "063d7d5ed0d451b4446928e3ef9e0b1473a89c06",
+  "paper_id": "dblp:journals/corr/abs-2604-00265",
+  "doi": "10.48550/arXiv.2604.00265",
+  "arxiv_id": "2604.00265",
+  "dblp_key": "journals/corr/abs-2604-00265",
+  "paper_url": "https://www.semanticscholar.org/paper/063d7d5ed0d451b4446928e3ef9e0b1473a89c06",
+  "published_iso": "2026-03-31",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ },
+ {
+  "title": "LIME: Learning Intent-aware Camera Motion from Egocentric Video",
+  "title_norm": "lime learning intent aware camera motion from egocentric video",
+  "abstract": "Autonomous robots often need to move their camera before they can act: to inspect an object, reveal an occluded region, or obtain a view that responds to a user's intent. While vision-language navigation translates instructions to base motion and vision-language-action policies map instructions to manipulation actions, vision-language conditioned camera motion remains comparatively underexplored as a first-class action. We formulate vision-language conditioned camera motion generation: given a current RGB observation and a free-form natural-language intent, predict a relative target camera pose for the next observation. The challenge is that useful viewpoint changes depend on latent perceptual intent, ranging from coarse spatial moves to fine-grained inspection or occlusion revealing. To model this structure, we mine multi-intent camera-motion supervision from egocentric video via hindsight labeling, pairing each relative SE(3) target pose with plausible intents and observation-gain descriptions inferred from the reached view. We propose LIME, a vision-language camera-motion generator that combines an autoregressive observation-gain output with a continuous flow-matching pose head. This design lets the model jointly predict what the next view should reveal while representing multi-hypothesis target views. Across viewpoint-prediction experiments and downstream robotic tasks, we show that LIME learns intent-conditioned camera motion from passive egocentric video, turning ordinary human recordings into supervision for a reusable active-perception primitive that supports general-purpose viewpoint selection, manipulation, embodied question answering, and mid-distance navigation.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bo-Yang Sun",
+   "Jiajie Li",
+   "Yung-Hsu Yang",
+   "Chenyangguang Zhang",
+   "Tim Engelbracht",
+   "Sung-Jin Hong"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "c467ad37384c6faec8034fb13e14a8c000980799",
+  "paper_id": "dblp:journals/corr/abs-2607-02417",
+  "doi": "10.48550/arXiv.2607.02417",
+  "arxiv_id": "2607.02417",
+  "dblp_key": "journals/corr/abs-2607-02417",
+  "paper_url": "https://www.semanticscholar.org/paper/c467ad37384c6faec8034fb13e14a8c000980799",
+  "published_iso": "2026-07-02",
+  "from_query": [
+   "((VLN | \"vision and language navigation\" | \"vision-language navigation\") (clarification | \"visual recall\" | disambiguation | \"history retrieval\" | \"view selection\" | \"active perception\" | \"visual memory\")) | (\"embodied navigation\" (clarification | asking)) | (navigation \"view selection\" landmark)"
+  ]
+ }
+]

@@ -1,0 +1,1 @@
+{"undeclared":[{"site":"latent_sets.py:320–332; latent_exec.py:99–100; latent_exec_stream.py:66–69,102–105","decision":"114 步填参只使用无后缀的 90% 名义覆盖档。逐步追加的隐状态与融合两臂都采用 gated 请求，与全目录配对比较。80% 档仅重放路由。","why_it_matters":"同样本切换到 80% 档会改变批量隐状态 83/114 步、增量隐状态 81/114 步、增量融合 72/114 步的展示目录、顺序或聚焦标记。已测填参命中率只适用于 90% 档。","class":"semantic"}],"stale_rows":[],"semantic_undeclared":1,"verdict":"gaps"}

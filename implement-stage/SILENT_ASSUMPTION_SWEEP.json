@@ -1,0 +1,74 @@
+{
+  "route": {
+    "backend": "codex",
+    "host": "codex",
+    "source": "host-default",
+    "tier": "regular",
+    "requested_model": "gpt-6-astra",
+    "effort": "xhigh",
+    "transport": "native",
+    "fork_turns": "none",
+    "session": "/root/assumption_sweep",
+    "cwd": "C:/Users/FranklinY/Documents/ChatGPT/agent KV Cache"
+  },
+  "executor": "Codex GPT-6",
+  "reviewer": "Codex GPT-6 (inherited, exact variant unreported)",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "rounds": [
+    {
+      "undeclared": [
+        {
+          "site": "prefix_lab/context_run.py:27–56",
+          "decision": "中止一轮时保留此前成功的写入与记忆，后续仍按预置用户话语继续，不回滚或重试。",
+          "why_it_matters": "分域臂有 5 轮在写入后中止，共享臂出现后续缺少 planned_routes 的连带失败。",
+          "class": "semantic"
+        },
+        {
+          "site": "prefix_lab/cockpit_actions.py:363–369",
+          "decision": "绝对温度的规则目标由技能组合决定，有风向技能时取副驾，否则取两侧，菜单中的主驾不会获准执行。",
+          "why_it_matters": "温区冲突指模型与任务模板不一致，不能直接理解为模型违反用户显式温区。",
+          "class": "semantic"
+        },
+        {
+          "site": "prefix_lab/context_score.py:36–51",
+          "decision": "严格率按分域减共享计算，轮级按轮加权。重算和时间按两臂总量差除以共享总量计算，使用全部对话。",
+          "why_it_matters": "同一结果表的差值单位与方向不同，资源节省还包含两臂请求数不同的影响。",
+          "class": "semantic"
+        },
+        {
+          "site": "prefix_lab/skill_router.py:24–37",
+          "decision": "将数字和开发词典中的地点替换后取最相似开发句的有序技能组合，相似度低于 0.25 时放弃路由。",
+          "why_it_matters": "决定技能命中和排除同族后的诊断口径。",
+          "class": "semantic"
+        },
+        {
+          "site": "prefix_lab/agent_context.py:24–34,142–151",
+          "decision": "配置必须恰含六域，预算为非负整数，完整提示限 1 至 8100 token。必要内容仍超限则中止该轮。",
+          "why_it_matters": "决定自定义配置的合法范围与超限行为。",
+          "class": "interface"
+        }
+      ],
+      "stale_rows": [
+        {
+          "id": "A4/A8",
+          "site": "prefix_lab/agent_context.py:93–102,126–140；prefix_lab/cockpit_actions.py:215–230,411–415",
+          "decision": "分域约束主要作用于模型输入。能源与导航联合的 ev-trip-plan 将整句交给能源，实际有 42 轮。统一动作控制器可直接读取其他域分句和调用其他域技能，不全经显式依赖传递。"
+        },
+        {
+          "id": "A14",
+          "site": "prefix_lab/context_audit.py:34–42；prefix_lab/retrieve.py:26–27",
+          "decision": "literal_overlap 按忽略大小写、标点和空白的归一化文本计算。当前样本原文与归一化计数碰巧均为 251。"
+        }
+      ],
+      "semantic_undeclared": 4,
+      "verdict": "gaps"
+    },
+    {
+      "undeclared": [],
+      "stale_rows": [],
+      "semantic_undeclared": 0,
+      "verdict": "clean"
+    }
+  ]
+}

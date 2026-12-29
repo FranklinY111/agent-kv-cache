@@ -1,0 +1,157 @@
+{
+  "before": {
+    "prompt_tokens_total": 0.0,
+    "prompt_tokens_cached_total": 0.0,
+    "prompt_seconds_total": 0.0,
+    "tokens_predicted_total": 0.0,
+    "tokens_predicted_seconds_total": 0.0,
+    "n_decode_total": 0.0,
+    "n_tokens_max": 0.0,
+    "spec_decode_num_draft_tokens_total": 0.0,
+    "spec_decode_num_accepted_tokens_total": 0.0,
+    "spec_decode_num_drafts_total": 0.0,
+    "prompt_tokens_seconds": 0.0,
+    "predicted_tokens_seconds": 0.0,
+    "requests_processing": 0.0,
+    "requests_deferred": 0.0,
+    "n_busy_slots_per_decode": 0.0
+  },
+  "serial": {
+    "rows": [
+      {
+        "text": " certainly describe a car in detail here is a comprehensive description of a modern luxury sedan with advanced features and design elements",
+        "ttft_ms": 69.5280999998431,
+        "wall_ms": 302.51659999976255,
+        "prompt_n": 30,
+        "cache_n": 0,
+        "predicted_n": 22,
+        "prompt_ms": 68.292,
+        "predicted_ms": 232.955,
+        "input_n": 30,
+        "sha256": "3234b6388566d7753606a9665d39ce6bd8ccdba8b33e168c2880c85ab10780c7"
+      },
+      {
+        "text": " certainly describe a car in detail here is a comprehensive description of a modern luxury sedan with advanced features and design elements",
+        "ttft_ms": 51.576200000454264,
+        "wall_ms": 249.06079999982467,
+        "prompt_n": 30,
+        "cache_n": 0,
+        "predicted_n": 22,
+        "prompt_ms": 31.716,
+        "predicted_ms": 196.981,
+        "input_n": 30,
+        "sha256": "98a69e6a64cb039c725886236a95e7835161bf23fdd122cf3302ff3d23cc0517"
+      }
+    ],
+    "wall_ms": 551.8940000001749,
+    "metrics": {
+      "prompt_tokens_total": 60.0,
+      "prompt_tokens_cached_total": 0.0,
+      "prompt_seconds_total": 0.050813,
+      "tokens_predicted_total": 44.0,
+      "tokens_predicted_seconds_total": 0.429936,
+      "n_decode_total": 44.0,
+      "n_tokens_max": 51.0,
+      "spec_decode_num_draft_tokens_total": 0.0,
+      "spec_decode_num_accepted_tokens_total": 0.0,
+      "spec_decode_num_drafts_total": 0.0,
+      "prompt_tokens_seconds": 1180.8,
+      "predicted_tokens_seconds": 97.689,
+      "requests_processing": 0.0,
+      "requests_deferred": 0.0,
+      "n_busy_slots_per_decode": 1.0
+    }
+  },
+  "parallel": {
+    "rows": [
+      {
+        "text": " certainly describe a car in detail here is a comprehensive description of a modern luxury sedan with advanced features and design elements",
+        "ttft_ms": 36.264099999243626,
+        "wall_ms": 377.0790999997189,
+        "prompt_n": 30,
+        "cache_n": 0,
+        "predicted_n": 22,
+        "prompt_ms": 34.77,
+        "predicted_ms": 340.665,
+        "input_n": 30,
+        "sha256": "3234b6388566d7753606a9665d39ce6bd8ccdba8b33e168c2880c85ab10780c7"
+      },
+      {
+        "text": " certainly describe a car in detail here is a comprehensive description of a modern luxury sedan with advanced features and design elements",
+        "ttft_ms": 56.094100000336766,
+        "wall_ms": 377.1028999999544,
+        "prompt_n": 30,
+        "cache_n": 0,
+        "predicted_n": 22,
+        "prompt_ms": 54.869,
+        "predicted_ms": 320.776,
+        "input_n": 30,
+        "sha256": "98a69e6a64cb039c725886236a95e7835161bf23fdd122cf3302ff3d23cc0517"
+      }
+    ],
+    "wall_ms": 378.3378999996785,
+    "metrics": {
+      "prompt_tokens_total": 120.0,
+      "prompt_tokens_cached_total": 0.0,
+      "prompt_seconds_total": 0.063401,
+      "tokens_predicted_total": 88.0,
+      "tokens_predicted_seconds_total": 1.09138,
+      "n_decode_total": 66.0,
+      "n_tokens_max": 51.0,
+      "spec_decode_num_draft_tokens_total": 0.0,
+      "spec_decode_num_accepted_tokens_total": 0.0,
+      "spec_decode_num_drafts_total": 0.0,
+      "prompt_tokens_seconds": 4766.44,
+      "predicted_tokens_seconds": 63.4977,
+      "requests_processing": 0.0,
+      "requests_deferred": 0.0,
+      "n_busy_slots_per_decode": 1.33333
+    }
+  },
+  "parallel_warm": {
+    "rows": [
+      {
+        "text": " certainly describe a car in detail here is a comprehensive description of a modern luxury sedan with advanced features and design elements",
+        "ttft_ms": 25.831299999481416,
+        "wall_ms": 380.080299999463,
+        "prompt_n": 1,
+        "cache_n": 29,
+        "predicted_n": 22,
+        "prompt_ms": 24.515,
+        "predicted_ms": 354.201,
+        "input_n": 30,
+        "sha256": "3234b6388566d7753606a9665d39ce6bd8ccdba8b33e168c2880c85ab10780c7"
+      },
+      {
+        "text": " certainly describe a car in detail here is a comprehensive description of a modern luxury sedan with advanced features and design elements",
+        "ttft_ms": 46.7410999999629,
+        "wall_ms": 380.2643999997599,
+        "prompt_n": 1,
+        "cache_n": 29,
+        "predicted_n": 22,
+        "prompt_ms": 45.423,
+        "predicted_ms": 333.535,
+        "input_n": 30,
+        "sha256": "98a69e6a64cb039c725886236a95e7835161bf23fdd122cf3302ff3d23cc0517"
+      }
+    ],
+    "wall_ms": 380.6033999999272,
+    "metrics": {
+      "prompt_tokens_total": 122.0,
+      "prompt_tokens_cached_total": 58.0,
+      "prompt_seconds_total": 0.066997,
+      "tokens_predicted_total": 132.0,
+      "tokens_predicted_seconds_total": 1.77911,
+      "n_decode_total": 88.0,
+      "n_tokens_max": 51.0,
+      "spec_decode_num_draft_tokens_total": 0.0,
+      "spec_decode_num_accepted_tokens_total": 0.0,
+      "spec_decode_num_drafts_total": 0.0,
+      "prompt_tokens_seconds": 556.174,
+      "predicted_tokens_seconds": 61.0699,
+      "requests_processing": 0.0,
+      "requests_deferred": 0.0,
+      "n_busy_slots_per_decode": 1.5
+    }
+  }
+}

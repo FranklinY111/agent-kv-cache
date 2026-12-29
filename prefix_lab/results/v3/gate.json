@@ -1,0 +1,39 @@
+{
+  "totals": {
+    "each": {
+      "route": 121,
+      "effect": 127,
+      "prefs": 128,
+      "state": 127,
+      "extra": 0,
+      "strict": 121,
+      "turns": 128,
+      "elapsed_ms": 20863.936300000205,
+      "requests": 390,
+      "memory_calls": 128,
+      "input_n": 410406,
+      "prompt_n": 57319,
+      "predicted_n": 1239
+    },
+    "selective": {
+      "route": 123,
+      "effect": 127,
+      "prefs": 128,
+      "state": 127,
+      "extra": 0,
+      "strict": 123,
+      "turns": 128,
+      "elapsed_ms": 19860.443900002792,
+      "requests": 286,
+      "memory_calls": 24,
+      "input_n": 386147,
+      "prompt_n": 55316,
+      "predicted_n": 903
+    }
+  },
+  "paired": {
+    "same_actions": 128,
+    "same_route": 124,
+    "selective_faster": 6
+  }
+}

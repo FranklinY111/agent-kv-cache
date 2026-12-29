@@ -1,0 +1,373 @@
+{
+  "source": {
+    "skills_revision": "309714aa7dcc4c54ae1f7d2bff0fbc4908593285",
+    "tools_sha256": "c7de981340c194852c2e0eefd44067a71774f747c2d7c204ffc0258d44287297",
+    "tokenizer_sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "permissions_sha256": "a14bec1f355962385d3a5fd77bd041ea962f8adf7940e913122265d560e655cb",
+    "input_splits": "prefix_lab/results/split.json",
+    "template": [
+      "<|im_start|>system\nUse only the tools declared below. Follow the skill instructions.\n",
+      "<|im_end|>\n<|im_start|>user\n"
+    ]
+  },
+  "scope": "Declared CAR-bench leaf scopes. Offline static token accounting on singleton switches.",
+  "training_tasks": 300,
+  "held_tasks": 700,
+  "eligible_train_tasks": 67,
+  "eligible_held_tasks": 123,
+  "training_switches": 67,
+  "held_switches": 123,
+  "skipped_train": {
+    "not_both_singletons": 301,
+    "same_singleton": 9
+  },
+  "skipped_held": {
+    "not_both_singletons": 760,
+    "same_singleton": 30
+  },
+  "skills": 30,
+  "declared_tool_union": 53,
+  "available_tools": 70,
+  "components": [
+    {
+      "skills": [
+        "navigation-add-waypoint",
+        "navigation-change-destination",
+        "navigation-remove-waypoint",
+        "navigation-replace-waypoint",
+        "navigation-start",
+        "poi-search"
+      ],
+      "optimal_weighted_shared_block_tokens": 49368
+    }
+  ],
+  "star_exhaustion": {
+    "center": "navigation-start",
+    "optimum": 49368,
+    "optimal_center_orders": 2
+  },
+  "examples": {
+    "header": {
+      "from_start": {
+        "navigation-replace-waypoint": {
+          "role_first": {
+            "first": 1470,
+            "second": 1433,
+            "lcp": 22,
+            "rewritten": 1411
+          },
+          "tools_alpha": {
+            "first": 1470,
+            "second": 1433,
+            "lcp": 926,
+            "rewritten": 507
+          },
+          "tools_by_skill_count": {
+            "first": 1470,
+            "second": 1433,
+            "lcp": 926,
+            "rewritten": 507
+          },
+          "tools_dp": {
+            "first": 1470,
+            "second": 1433,
+            "lcp": 926,
+            "rewritten": 507
+          }
+        },
+        "navigation-add-waypoint": {
+          "role_first": {
+            "first": 1470,
+            "second": 1494,
+            "lcp": 22,
+            "rewritten": 1472
+          },
+          "tools_alpha": {
+            "first": 1470,
+            "second": 1494,
+            "lcp": 926,
+            "rewritten": 568
+          },
+          "tools_by_skill_count": {
+            "first": 1470,
+            "second": 1494,
+            "lcp": 926,
+            "rewritten": 568
+          },
+          "tools_dp": {
+            "first": 1470,
+            "second": 1494,
+            "lcp": 926,
+            "rewritten": 568
+          }
+        }
+      },
+      "train": {
+        "role_first": {
+          "whole_tool_tokens_sum": 0,
+          "mean_lcp": 21.82089552238806,
+          "mean_rewritten": 1732.6268656716418,
+          "rewritten_sum": 116086
+        },
+        "tools_alpha": {
+          "whole_tool_tokens_sum": 31644,
+          "mean_lcp": 496.5074626865672,
+          "mean_rewritten": 1257.9402985074628,
+          "rewritten_sum": 84282
+        },
+        "tools_by_skill_count": {
+          "whole_tool_tokens_sum": 43416,
+          "mean_lcp": 672.2089552238806,
+          "mean_rewritten": 1082.2388059701493,
+          "rewritten_sum": 72510
+        },
+        "tools_dp": {
+          "whole_tool_tokens_sum": 49368,
+          "mean_lcp": 759.6119402985074,
+          "mean_rewritten": 994.8358208955224,
+          "rewritten_sum": 66654
+        }
+      },
+      "held": {
+        "role_first": {
+          "whole_tool_tokens_sum": 0,
+          "mean_lcp": 21.788617886178862,
+          "mean_rewritten": 1823.7235772357724,
+          "rewritten_sum": 224318
+        },
+        "tools_alpha": {
+          "whole_tool_tokens_sum": 54198,
+          "mean_lcp": 464.8292682926829,
+          "mean_rewritten": 1380.6829268292684,
+          "rewritten_sum": 169824
+        },
+        "tools_by_skill_count": {
+          "whole_tool_tokens_sum": 85518,
+          "mean_lcp": 719.4634146341464,
+          "mean_rewritten": 1126.0487804878048,
+          "rewritten_sum": 138504
+        },
+        "tools_dp": {
+          "whole_tool_tokens_sum": 95222,
+          "mean_lcp": 796.6666666666666,
+          "mean_rewritten": 1048.8455284552845,
+          "rewritten_sum": 129008
+        }
+      },
+      "max_tokens": 4427,
+      "over_8192": [],
+      "held_dp_savings_ci95_by_task": {
+        "role_first": [
+          774.8780487804878,
+          725.055894308943,
+          822.0660569105692
+        ],
+        "tools_alpha": [
+          331.8373983739837,
+          249.28841463414633,
+          416.3739837398374
+        ],
+        "tools_by_skill_count": [
+          77.20325203252033,
+          59.577235772357724,
+          95.2520325203252
+        ]
+      }
+    },
+    "full": {
+      "from_start": {
+        "navigation-replace-waypoint": {
+          "role_first": {
+            "first": 6539,
+            "second": 4328,
+            "lcp": 22,
+            "rewritten": 4306
+          },
+          "tools_alpha": {
+            "first": 6539,
+            "second": 4328,
+            "lcp": 926,
+            "rewritten": 3402
+          },
+          "tools_by_skill_count": {
+            "first": 6539,
+            "second": 4328,
+            "lcp": 926,
+            "rewritten": 3402
+          },
+          "tools_dp": {
+            "first": 6539,
+            "second": 4328,
+            "lcp": 926,
+            "rewritten": 3402
+          }
+        },
+        "navigation-add-waypoint": {
+          "role_first": {
+            "first": 6539,
+            "second": 4423,
+            "lcp": 22,
+            "rewritten": 4401
+          },
+          "tools_alpha": {
+            "first": 6539,
+            "second": 4423,
+            "lcp": 926,
+            "rewritten": 3497
+          },
+          "tools_by_skill_count": {
+            "first": 6539,
+            "second": 4423,
+            "lcp": 926,
+            "rewritten": 3497
+          },
+          "tools_dp": {
+            "first": 6539,
+            "second": 4423,
+            "lcp": 926,
+            "rewritten": 3497
+          }
+        }
+      },
+      "train": {
+        "role_first": {
+          "whole_tool_tokens_sum": 0,
+          "mean_lcp": 21.82089552238806,
+          "mean_rewritten": 5284.373134328358,
+          "rewritten_sum": 354053
+        },
+        "tools_alpha": {
+          "whole_tool_tokens_sum": 31644,
+          "mean_lcp": 496.5074626865672,
+          "mean_rewritten": 4809.686567164179,
+          "rewritten_sum": 322249
+        },
+        "tools_by_skill_count": {
+          "whole_tool_tokens_sum": 43416,
+          "mean_lcp": 672.2089552238806,
+          "mean_rewritten": 4633.985074626866,
+          "rewritten_sum": 310477
+        },
+        "tools_dp": {
+          "whole_tool_tokens_sum": 49368,
+          "mean_lcp": 759.6119402985074,
+          "mean_rewritten": 4546.582089552238,
+          "rewritten_sum": 304621
+        }
+      },
+      "held": {
+        "role_first": {
+          "whole_tool_tokens_sum": 0,
+          "mean_lcp": 21.788617886178862,
+          "mean_rewritten": 5433.634146341464,
+          "rewritten_sum": 668337
+        },
+        "tools_alpha": {
+          "whole_tool_tokens_sum": 54198,
+          "mean_lcp": 464.8292682926829,
+          "mean_rewritten": 4990.59349593496,
+          "rewritten_sum": 613843
+        },
+        "tools_by_skill_count": {
+          "whole_tool_tokens_sum": 85518,
+          "mean_lcp": 719.4634146341464,
+          "mean_rewritten": 4735.959349593496,
+          "rewritten_sum": 582523
+        },
+        "tools_dp": {
+          "whole_tool_tokens_sum": 95222,
+          "mean_lcp": 796.6666666666666,
+          "mean_rewritten": 4658.756097560976,
+          "rewritten_sum": 573027
+        }
+      },
+      "max_tokens": 10491,
+      "over_8192": [
+        "ev-trip-plan"
+      ]
+    }
+  },
+  "navigation": {
+    "shared_reads": [
+      "get_current_navigation_state",
+      "get_location_id_by_location_name",
+      "get_routes_from_start_to_destination",
+      "get_user_preferences"
+    ],
+    "private_writes": {
+      "navigation-start": [
+        "set_new_navigation"
+      ],
+      "navigation-replace-waypoint": [
+        "navigation_replace_one_waypoint"
+      ],
+      "navigation-add-waypoint": [
+        "navigation_add_one_waypoint"
+      ]
+    },
+    "common_schema_mass": 900,
+    "common_template_prefix": 15
+  },
+  "counts": [
+    {
+      "previous": "navigation-start",
+      "next": "navigation-add-waypoint",
+      "train": 13,
+      "held": 25,
+      "lcp": {
+        "role_first": 22,
+        "tools_alpha": 926,
+        "tools_by_skill_count": 926,
+        "tools_dp": 926
+      }
+    },
+    {
+      "previous": "navigation-start",
+      "next": "navigation-change-destination",
+      "train": 12,
+      "held": 26,
+      "lcp": {
+        "role_first": 22,
+        "tools_alpha": 23,
+        "tools_by_skill_count": 923,
+        "tools_dp": 1075
+      }
+    },
+    {
+      "previous": "navigation-start",
+      "next": "navigation-remove-waypoint",
+      "train": 16,
+      "held": 22,
+      "lcp": {
+        "role_first": 22,
+        "tools_alpha": 482,
+        "tools_by_skill_count": 23,
+        "tools_dp": 275
+      }
+    },
+    {
+      "previous": "navigation-start",
+      "next": "navigation-replace-waypoint",
+      "train": 14,
+      "held": 24,
+      "lcp": {
+        "role_first": 22,
+        "tools_alpha": 926,
+        "tools_by_skill_count": 926,
+        "tools_dp": 926
+      }
+    },
+    {
+      "previous": "navigation-start",
+      "next": "poi-search",
+      "train": 12,
+      "held": 26,
+      "lcp": {
+        "role_first": 21,
+        "tools_alpha": 23,
+        "tools_by_skill_count": 716,
+        "tools_dp": 716
+      }
+    }
+  ]
+}

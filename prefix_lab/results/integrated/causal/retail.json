@@ -1,0 +1,26 @@
+{
+  "primary": 1598,
+  "drop": 22,
+  "top_different": 0,
+  "focus_different": 0,
+  "proto_different": 0,
+  "required_different": 0,
+  "mode_different": 0,
+  "false_dispatch": 1727,
+  "count": 19188,
+  "calls": 10360,
+  "primary_calls": 794,
+  "tool_hits": 8379,
+  "dispatch_hit": 8351,
+  "episodes": 1380,
+  "unique_users": 53,
+  "primary_episodes": 115,
+  "longest_history": 16784,
+  "longest_route": 2185,
+  "max_abs_head_diff": 2.2064386802078673e-06,
+  "data": {
+    "gpt-4o-retail.json": "df01707894836168ff0ec9616b0bf08f66c7e5afcf313e5fe4f7a2f5c2ec938b",
+    "sonnet-35-new-retail.json": "0df526398e9d2720c32d340815cffb04fe8c4f8a61b1f4f84bf3bb558f760131"
+  },
+  "access_hash": "0427c8ffa15a33d6518eacd3a016d7739f7396711cebf687f87eebfc97e253b6"
+}

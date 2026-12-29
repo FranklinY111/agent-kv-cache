@@ -1,0 +1,15 @@
+{
+  "contract_version": 2,
+  "request_id": "a6297e5f-3737-44e3-bf15-acd6903f492a",
+  "spec_hash": "4966d46ff2e5638a4bd1dc69ad631b3c7c69902f0bb3de3a832d4c137d308f93",
+  "inputs_sha256": {
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\technical_expansion.json": "8340da0ec0e1493f88c5090834854cc2a33c5d9e0df760ebfbbd87a6961d1848",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\cost_assessment.json": "077f3debec46aaf7bfe8204d2f8127c1da55470c45474d203026b0672ebec97a",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\phase4\\work\\phase4_implementability.json": "3c8ddfb69bcbea19b437e9d38f856d080fa1704aab2fcace7dd89214c9d07b5e",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\vln-tail-evidence_2\\run_contract.json": "6b845ba4dadf7854dc17d1034b21da124c81b8c50f32a5ec75d046dfda62de30",
+    "C:\\Users\\FranklinY\\Documents\\ChatGPT\\agent KV Cache\\ideaspark_run\\.runtime\\idea-spark\\references\\system-prompts\\derive_plain.txt": "652ee51daecb14dbf153ec8ee50c0bde105850ba78530b78125bec62e829b8ed"
+  },
+  "outputs_sha256": {
+    "phase4/work/derive_map.json": "8e89bfad2e9ea7a0723ddff0a67b2fb858cb49b17af2dbff29cc71d4466c1bbb"
+  }
+}
